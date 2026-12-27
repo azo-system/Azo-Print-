@@ -8,9 +8,9 @@
 <meta name="description" content="Deine digitale Stempelkarte.">
 <meta name="theme-color" content="#0b0b0f">
 <title>Meine Stempelkarte</title>
-<link rel="manifest" href="manifest.webmanifest?v=111">
-<link rel="icon" href="icon.svg?v=111" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg?v=111">
+<link rel="manifest" href="manifest.webmanifest?v=112">
+<link rel="icon" href="icon.svg?v=112" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=112">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -216,6 +216,7 @@ html.js-3d [data-tilt]{transition:transform .18s ease-out,opacity .55s ease}
 @keyframes rewardLockedPulse{50%{box-shadow:0 0 0 2px rgba(255,77,77,.75),0 0 48px rgba(255,45,45,.75),0 24px 60px rgba(0,0,0,.5)}}
 @keyframes rewardReadyPulse{50%{box-shadow:0 0 0 3px rgba(46,230,107,.85),0 0 54px rgba(34,197,94,.85),0 24px 60px rgba(0,0,0,.5)}}
 @media (prefers-reduced-motion:reduce){.vip-card.reward-locked,.vip-card.reward-ready{animation:none}}
+body{font-size:17px}.btn{min-height:52px;font-size:1rem}.studio-nav button{font-size:1rem;padding:13px 16px}.brandbar .bn{font-size:1.25rem;overflow-wrap:anywhere}input,textarea,select{font-size:1rem!important;min-height:52px}h2{font-size:1.45rem}
 </style>
 </head>
 <body>
@@ -236,9 +237,6 @@ html.js-3d [data-tilt]{transition:transform .18s ease-out,opacity .55s ease}
     <h1 id="welcomeTitle" style="font-size:2rem"></h1>
     <p class="lead" id="welcomeText"></p>
     <div class="banner near hidden" id="welcomeNotice" role="status" style="text-align:left"></div>
-    <p><span class="season-pill hidden" id="welcomeSeason"></span></p>
-    <div id="welcomeCampaign" class="banner campaign hidden" role="status" style="text-align:left"></div>
-    <div id="welcomeReferral" class="banner near hidden" role="status" style="text-align:left"></div>
     <div class="stamps" id="welcomeStamps" role="img"></div>
     <button class="btn primary" id="createBtn" type="button">Meine Stempelkarte erstellen</button>
     <p class="small muted">Kostenlos, ohne App und ohne Konto. Die Karte wird nur auf diesem Handy gespeichert.</p>
@@ -257,15 +255,8 @@ html.js-3d [data-tilt]{transition:transform .18s ease-out,opacity .55s ease}
   <section id="cardView" class="hidden">
     <div id="winback" class="banner winback hidden" role="status"><div class="bt" id="winbackTitle"></div><div id="winbackText"></div></div>
     <div id="broadcast" class="banner broadcast hidden" role="status"></div>
-    <div id="campaignBanner" class="banner campaign hidden" role="status"></div>
-    <div id="nearRewardBanner" class="banner near hidden" role="status"></div>
-    <div id="birthdayBanner" class="banner birthday hidden" role="status"></div>
-    <div class="card gold vip-card" id="vipCard" data-tilt style="text-align:center" tabindex="0" aria-label="Elite-Stempelkarte. Mit Pfeiltasten oder Maus leicht neigbar.">
-      <div class="card-toprow">
-        <span class="tier-pill tier-bronze" id="tierPill">Bronze</span>
-        <span class="season-pill hidden" id="seasonPill"></span>
-      </div>
-      <div class="eyebrow" style="margin-top:14px">Elite-Stempelkarte</div>
+    <div class="card gold vip-card" id="vipCard" data-tilt style="text-align:center" tabindex="0" aria-label="Stempelkarte. Mit Pfeiltasten oder Maus leicht neigbar.">
+      <div class="eyebrow" style="margin-top:14px">Stempelkarte</div>      <div class="eyebrow" style="margin-top:14px">Stempelkarte</div>
       <div class="eyebrow" id="holderLine" style="margin-top:8px">Meine Stempelkarte</div>
       <h1 id="offerTitle" style="font-size:1.9rem"></h1>
       <p class="lead" id="offerText"></p>
@@ -274,16 +265,6 @@ html.js-3d [data-tilt]{transition:transform .18s ease-out,opacity .55s ease}
       <p id="progressText" style="font-weight:750;margin:14px 0 4px" aria-live="polite"></p>
       <button class="btn primary hidden" id="rewardBtn" type="button" style="margin-top:10px">Meine Prämie anzeigen</button>
       <div class="card-number" id="cardNumberLine"></div>
-      <div class="member-line" id="memberLine"></div>
-      <div class="mini-stats" aria-label="Deine Kartenwerte">
-        <div class="stat"><b id="statVisits">–</b><span>Besuche</span></div>
-        <div class="stat"><b id="statLifetime">–</b><span>Stempel gesamt</span></div>
-        <div class="stat"><b id="statRedeemed">–</b><span>Prämien</span></div>
-      </div>
-      <div class="tier-progress">
-        <div class="progress" aria-hidden="true"><i id="tierBar" style="width:0%"></i></div>
-        <p class="muted small" id="tierText" style="margin:8px 0 0"></p>
-      </div>
       <p class="muted small" id="cardMeta"></p>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
         <button class="btn small ghost" id="refreshBtn" type="button">↻ Aktualisieren</button>
@@ -322,7 +303,7 @@ html.js-3d [data-tilt]{transition:transform .18s ease-out,opacity .55s ease}
 
     <section id="walletCard" class="card" aria-label="Wallet">
       <h2>Wallet</h2>
-      <p class="muted small" id="walletStatus" style="line-height:1.55" aria-live="polite">Wallet-Status wird geprüft …</p>
+      <p class="muted small" id="walletStatus" style="line-height:1.55" aria-live="polite">Wallet noch nicht aktiv</p>
       <div class="inline-actions">
         <a class="btn hidden" id="walletAppleBtn" href="#" target="_blank" rel="noopener noreferrer">Zu Apple Wallet hinzufügen</a>
         <a class="btn hidden" id="walletGoogleBtn" href="#" target="_blank" rel="noopener noreferrer">Zu Google Wallet hinzufügen</a>
@@ -330,30 +311,14 @@ html.js-3d [data-tilt]{transition:transform .18s ease-out,opacity .55s ease}
       </div>
     </section>
 
-    <form id="birthdayForm" class="card hidden">
-      <h2>Geburtstagsüberraschung <span class="muted small">(freiwillig)</span></h2>
-      <p class="muted small" style="line-height:1.55" id="birthdayText">Nur Tag und Monat, kein Jahr. Die Angabe ist freiwillig, nur für deine Überraschung bei diesem Laden und jederzeit löschbar.</p>
-      <div class="field-grid">
-        <div><label for="birthdayDay">Tag</label>
-        <input id="birthdayDay" type="number" min="1" max="31" step="1" inputmode="numeric" autocomplete="bday-day" placeholder="z. B. 14"></div>
-        <div><label for="birthdayMonth">Monat</label>
-        <input id="birthdayMonth" type="number" min="1" max="12" step="1" inputmode="numeric" autocomplete="bday-month" placeholder="z. B. 5"></div>
-      </div>
-      <div class="inline-actions">
-        <button class="btn" id="birthdaySaveBtn" type="submit">Geburtstag speichern</button>
-        <button class="btn ghost hidden" id="birthdayDeleteBtn" type="button">Angabe löschen</button>
-      </div>
-      <p class="status" id="birthdayStatus" aria-live="polite"></p>
-    </form>
-
     <section id="shopProfile" class="card hidden" aria-label="Ladenprofil"></section>
 
 
     <div id="homeHint" class="card hidden">
-      <h2>Karte auf den Home-Bildschirm</h2>
+      <h2>Auf den Home-Bildschirm</h2>
       <p class="muted" id="homeHintText" style="line-height:1.55"></p>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button class="btn small" id="installBtn" type="button">Jetzt hinzufügen</button>
+        <button class="btn small" id="installBtn" type="button">Home-Bildschirm: Anleitung anzeigen</button>
         <button class="btn small ghost" id="homeHintClose" type="button">Später</button>
       </div>
     </div>
@@ -363,7 +328,7 @@ html.js-3d [data-tilt]{transition:transform .18s ease-out,opacity .55s ease}
       <h2>Benachrichtigungen</h2>
       <p class="muted small" style="line-height:1.55">Erhalte eine Nachricht, wenn ein besonderes Angebot auf dich wartet oder wir dich vermissen. Höchstens 1 Nachricht pro Tag, keine Werbung von Dritten, jederzeit hier deaktivierbar.</p>
       <button class="btn" id="pushToggleBtn" type="button" disabled aria-describedby="pushStatus">Benachrichtigungen aktivieren</button>
-      <p class="status" id="pushStatus" aria-live="polite">Benachrichtigungen werden geprüft …</p>
+      <p class="status" id="pushStatus" aria-live="polite">Push noch nicht aktiv</p>
     </section>
 
   </section>
@@ -450,20 +415,21 @@ if (!SHOP) {
   } catch (_) {}
 } else {
   try {
-    localStorage.setItem("azo_last_shop", SHOP);
+    localStorage.setItem("azo_last_shop", SHOP); localStorage.setItem("azo_pwa_shop", SHOP);
     const standalone = window.matchMedia("(display-mode: standalone)").matches ||
       window.navigator.standalone === true;
-    if (standalone) localStorage.setItem("azo_pwa_shop", SHOP);
+    localStorage.setItem("azo_pwa_shop", SHOP);
   } catch (_) {}
 }
-const APP_VERSION = "111";
+const APP_VERSION = "112";
 (function installShopManifest(){
   if (!SHOP) return;
   try {
     const start = new URL("karte.html?shop=" + encodeURIComponent(SHOP) + "&v=" + APP_VERSION, location.href).toString();
     const manifest = {name:"AZO Stempelkarte",short_name:"Stempelkarte",description:"Digitale Stempelkarte ohne App und ohne Konto.",lang:"de",display:"standalone",display_override:["standalone","minimal-ui"],orientation:"portrait",scope:new URL("./",location.href).toString(),id:start,start_url:start,background_color:"#120d0a",theme_color:"#120d0a",icons:[{src:new URL("icon.svg?v="+APP_VERSION,location.href).toString(),sizes:"any",type:"image/svg+xml",purpose:"any maskable"}]};
     const link=document.querySelector('link[rel="manifest"]');
-    if(link) link.href=URL.createObjectURL(new Blob([JSON.stringify(manifest)],{type:"application/manifest+json"}));
+    const known=["azo","food-lover","hausmeisterservice-il"].includes(SHOP);
+    if(link) link.href=known ? ("manifest-"+SHOP+".webmanifest?v="+APP_VERSION) : URL.createObjectURL(new Blob([JSON.stringify(manifest)],{type:"application/manifest+json"}));
   } catch (_) {}
 })();
 let sb = null;
@@ -880,7 +846,7 @@ function seasonalEdition(src, now) {
     return { id: "custom", label: name, text: pText(src.seasonal_edition_text || src.seasonal_text, 240) };
   if (mode === "custom") return null;
   const m = now.getMonth() + 1;
-  if (m === 12 || m <= 2) return { id: "winter", label: "Winter-Edition", text: "Unsere Karte im ruhigen Winterkleid." };
+  if (m === 12 || m <= 2) return { id: "winter", label: "", text: "Unsere Karte im ruhigen Winterkleid." };
   if (m <= 5) return { id: "spring", label: "Frühlings-Edition", text: "Unsere Karte im frischen Frühlingskleid." };
   if (m <= 8) return { id: "summer", label: "Sommer-Edition", text: "Unsere Karte im hellen Sommerkleid." };
   return { id: "autumn", label: "Herbst-Edition", text: "Unsere Karte im warmen Herbstkleid." };
@@ -1146,7 +1112,7 @@ function renderLineChart(box, series) {
   const rows = Array.isArray(series) ? series.filter(r => r && typeof r === "object") : [];
   if (!rows.length) {
     box.appendChild(el("p", "muted small",
-      "Verlaufskurve erscheint, sobald das Premium-Dashboard Daten liefert (DB-Update)."));
+      "Verlaufskurve erscheint, sobald das  Daten liefert (DB-Update)."));
     return;
   }
   const fields = [
@@ -1372,63 +1338,11 @@ function initPage3D() {
   }
   function renderPremium(c, offer, stamps, goalNow, redeemed) {
     const src = mergedSrc(offer);
-    renderCampaignBanner($("campaignBanner"), src);
-    applySeason($("vipCard"), $("seasonPill"), src);
-    const lifetime = pInt(src.total_stamps_lifetime ?? src.lifetime_stamps ?? src.total_stamps,
-      redeemed * goalNow + stamps);
-    const tier = tierInfo(lifetime, src);
-    const tierPill = $("tierPill");
-    tierPill.textContent = tier.label + " · " + lifetime + " Stempel";
-    tierPill.className = "tier-pill tier-" + tier.id;
-    $("tierBar").style.width = tier.progress + "%";
-    $("tierText").textContent = tier.nextLabel
-      ? "Noch " + tier.remaining + " Stempel bis " + tier.nextLabel + " (ab " + tier.nextAt + " Stempeln gesamt)."
-      : "Höchster Status erreicht – danke für deine Treue.";
     $("cardNumberLine").textContent = "Karte Nr. " + String(c.card_number).padStart(4, "0");
-    const memberSince = fmtMemberSince(src.member_since || src.card_created_at || c.member_since);
-    const lastVisit = src.last_visit_at || src.last_activity_at;
-    $("memberLine").textContent = [memberSince ? "Mitglied seit " + memberSince : "",
-      lastVisit ? "Letzter Besuch: " + fmtDate(lastVisit) : ""].filter(Boolean).join(" · ");
-    $("statVisits").textContent = src.total_visits ?? src.visits_count ?? "–";
-    $("statLifetime").textContent = lifetime;
-    $("statRedeemed").textContent = redeemed;
     $("rewardBtn").classList.toggle("hidden", stamps < goalNow);
     $("vipCard").classList.toggle("reward-ready", stamps >= goalNow);
     $("vipCard").classList.toggle("reward-locked", stamps < goalNow);
-    $("vipCard").setAttribute("aria-label", stamps >= goalNow ? "Elite-Stempelkarte, Prämie einlösbar. Mit Pfeiltasten oder Maus leicht neigbar." : "Elite-Stempelkarte, Prämie noch nicht einlösbar. Mit Pfeiltasten oder Maus leicht neigbar.");
-    /* Erinnerung kurz vor der Prämie (Anzeige; Push-Automatik macht der Server) */
-    const remaining = goalNow - stamps;
-    const nearThreshold = Math.min(10, Math.max(1, pInt(src.near_reward_threshold, 2)));
-    const nearBox = $("nearRewardBanner");
-    if (src.near_reward_enabled !== false && stamps > 0 && remaining > 0 && remaining <= nearThreshold) {
-      nearBox.replaceChildren();
-      nearBox.appendChild(el("div", "bt", remaining === 1
-        ? "Fast geschafft: nur noch 1 Stempel" : "Fast geschafft: nur noch " + remaining + " Stempel"));
-      nearBox.appendChild(el("div", null, pText(src.near_reward_text, 300) ||
-        "Deine Prämie ist zum Greifen nah – beim nächsten Besuch bist du noch näher dran."));
-      nearBox.classList.remove("hidden");
-    } else nearBox.classList.add("hidden");
-    /* Geburtstag: nur wenn der Shop ihn aktiviert hat */
-    const birthdayOn = src.birthday_enabled === true;
-    $("birthdayForm").classList.toggle("hidden", !birthdayOn);
-    if (birthdayOn) {
-      if (src.birthday_reward_text)
-        $("birthdayText").textContent = pText(src.birthday_reward_text, 300) +
-          " Nur Tag und Monat, kein Jahr – freiwillig und jederzeit löschbar.";
-      if (document.activeElement !== $("birthdayDay") && src.birthday_day != null)
-        $("birthdayDay").value = src.birthday_day;
-      if (document.activeElement !== $("birthdayMonth") && src.birthday_month != null)
-        $("birthdayMonth").value = src.birthday_month;
-      $("birthdayDeleteBtn").classList.toggle("hidden", !(src.birthday_day && src.birthday_month));
-    }
-    const bBox = $("birthdayBanner");
-    if (birthdayOn && (src.birthday_reward_available === true || src.birthday_today === true)) {
-      bBox.replaceChildren();
-      bBox.appendChild(el("div", "bt", "Alles Gute zum Geburtstag!"));
-      bBox.appendChild(el("div", null, pText(src.birthday_reward_text, 300) ||
-        "Deine Geburtstagsüberraschung wartet an der Kasse auf dich."));
-      bBox.classList.remove("hidden");
-    } else bBox.classList.add("hidden");
+    $("vipCard").setAttribute("aria-label", stamps >= goalNow ? "Stempelkarte, Prämie einlösbar. Mit Pfeiltasten oder Maus leicht neigbar." : "Stempelkarte, Prämie noch nicht einlösbar. Mit Pfeiltasten oder Maus leicht neigbar.");
     /* Verlauf */
     const history = Array.isArray(src.history) ? src.history
       : Array.isArray(src.card_history) ? src.card_history : null;
@@ -1493,14 +1407,14 @@ function initPage3D() {
     if (googleUrl) googleBtn.href = googleUrl;
     createBtn.classList.toggle("hidden", !(walletConfigured && !appleUrl && !googleUrl));
     $("walletStatus").textContent = !walletConfigured
-      ? "Wallet ist für diesen Laden noch nicht aktiv. Deine Elite-Karte funktioniert hier und auf dem Home-Bildschirm – ganz ohne Wallet."
+      ? "Wallet noch nicht aktiv."
       : (appleUrl || googleUrl)
         ? "Füge deine Karte zu deiner Wallet hinzu. Stempelstand und Prämie bleiben mit dieser Karte synchron."
         : src.wallet_sync_status === "pending_sync"
-          ? "Wallet-Pass wird erstellt und synchronisiert – das kann einen Moment dauern."
+          ? "Wallet wird erstellt …"
           : src.wallet_sync_status === "sync_error"
             ? "Wallet-Synchronisierung hat einen Fehler. Bitte später erneut versuchen."
-            : "Wallet ist für diesen Laden aktiv. Erstelle deinen persönlichen Wallet-Pass:";
+            : "Wallet aktiv.";
     /* Ladenprofil nur bei Aenderung neu aufbauen (Fokus/Polling schonen) */
     const pSig = JSON.stringify([src.logo_url, src.photo_url, src.cover_url, src.address,
       src.phone, src.instagram, src.instagram_url, src.maps_url, src.opening_hours,
@@ -1544,6 +1458,8 @@ function initPage3D() {
     c.stamps = stamps; c.redeemed_count = redeemed;
     $("welcome").classList.add("hidden"); $("cardError").classList.add("hidden"); $("cardView").classList.remove("hidden");
     $("holderLine").textContent = c.holder_name ? ("Stempelkarte von " + c.holder_name) : "Meine Stempelkarte";
+    $("brandName").textContent = c.holder_name || (shop && shop.brand_name ? possessiveName(shop.brand_name) : "Stempelkarte");
+    $("slogan").textContent = c.holder_name && shop && shop.brand_name ? possessiveName(shop.brand_name) : (shop && shop.slogan || "");
     if (document.activeElement !== $("holderInput")) $("holderInput").value = c.holder_name || "";
     const grid = $("stampGrid");
     renderStamps(grid, stamps, goal);
@@ -1759,13 +1675,17 @@ function initPage3D() {
     const ua = navigator.userAgent;
     const isIOS = /iPhone|iPad|iPod/.test(ua);
     $("homeHintText").textContent = isIOS
-      ? "iPhone: Tippe unten auf „Teilen“ und dann auf „Zum Home-Bildschirm“. Öffne die Karte danach vom Startbildschirm – nur dort (ab iOS 16.4) kannst du auch Benachrichtigungen aktivieren."
-      : "Android: Tippe im Browser-Menü (⋮) auf „App installieren“ bzw. „Zum Startbildschirm hinzufügen“. So liegt deine Karte wie eine App auf dem Startbildschirm.";
-    $("installBtn").classList.toggle("hidden", !installPrompt);
+      ? "1. Unten auf „Teilen“ tippen. 2. „Zum Home-Bildschirm“ wählen. 3. „Hinzufügen“ tippen."
+      : "1. Browser-Menü öffnen. 2. „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.";
+    $("installBtn").classList.remove("hidden");
     $("homeHint").classList.remove("hidden");
   }
   window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installPrompt = e; if (card) showHomeHint(); });
-  $("installBtn").addEventListener("click", async () => { if (installPrompt) { installPrompt.prompt(); installPrompt = null; $("homeHint").classList.add("hidden"); } });
+  $("installBtn").addEventListener("click", async () => {
+    try{localStorage.setItem("azo_last_shop",SHOP);localStorage.setItem("azo_pwa_shop",SHOP);history.replaceState(null,"",pageLink("karte.html"))}catch(_){}
+    if (installPrompt) { installPrompt.prompt(); try{await installPrompt.userChoice}catch(_){} installPrompt = null; return; }
+    $("homeHintText").scrollIntoView({behavior:"smooth",block:"center"});
+  });
   $("homeHintClose").addEventListener("click", () => { localStorage.setItem("azo_home_hint_" + SHOP, "off"); $("homeHint").classList.add("hidden"); });
 
   $("createBtn").addEventListener("click", async () => {
@@ -1807,7 +1727,7 @@ function initPage3D() {
     try {
       const name = $("holderInput").value.trim().slice(0, 40);
       const r = row(await rpc("update_card_holder_with_token", { p_tenant_slug: SHOP, p_card_number: card.card_number, p_owner_token: card.owner_token, p_holder_name: name }));
-      card.holder_name = (r && r.out_holder_name != null) ? r.out_holder_name : name;
+      card.holder_name = (r && r.out_holder_name != null) ? r.out_holder_name : name; $("brandName").textContent = card.holder_name || (shop && shop.brand_name ? possessiveName(shop.brand_name) : "Stempelkarte"); $("holderLine").textContent = card.holder_name ? ("Stempelkarte von " + card.holder_name) : "Meine Stempelkarte";
       render(card, null); setStatus("status", name ? "Name gespeichert." : "Name entfernt.", "ok");
     } catch (err) { setStatus("status", friendly(err), "err"); }
     finally { $("saveNameBtn").disabled = false; }
@@ -1877,40 +1797,6 @@ function initPage3D() {
     if (navigator.share) { try { await navigator.share(shareData); } catch (_) {} }
     else $("referralCopyBtn").click();
   });
-  function validBirthday(day, month) {
-    const maxDay = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1];
-    return Number.isInteger(day) && Number.isInteger(month) &&
-      month >= 1 && month <= 12 && day >= 1 && day <= maxDay;
-  }
-  async function saveBirthday(day, month) {
-    if (!card) return;
-    $("birthdaySaveBtn").disabled = true; $("birthdayDeleteBtn").disabled = true;
-    try {
-      const res = await optionalRpc("update_card_birthday_with_token", {
-        p_tenant_slug: SHOP, p_card_number: card.card_number, p_owner_token: card.owner_token,
-        p_birthday_day: day, p_birthday_month: month });
-      if (res.missing) {
-        setStatus("birthdayStatus", "Geburtstag wird gerade eingerichtet und konnte noch nicht gespeichert werden.", "err");
-        return;
-      }
-      if (!res.ok) throw res.error;
-      premium = Object.assign({}, premium || {}, { birthday_day: day, birthday_month: month });
-      if (day == null) { $("birthdayDay").value = ""; $("birthdayMonth").value = ""; }
-      render(card, null);
-      setStatus("birthdayStatus", day == null ? "Geburtstagsangabe gelöscht." :
-        "Gespeichert. Wir melden uns nur zu deiner Überraschung.", "ok");
-    } catch (e) { setStatus("birthdayStatus", friendly(e), "err"); }
-    finally { $("birthdaySaveBtn").disabled = false; $("birthdayDeleteBtn").disabled = false; }
-  }
-  $("birthdayForm").addEventListener("submit", e => {
-    e.preventDefault();
-    const day = Number($("birthdayDay").value), month = Number($("birthdayMonth").value);
-    if (!validBirthday(day, month)) {
-      setStatus("birthdayStatus", "Bitte gültigen Tag und Monat eingeben (kein Jahr nötig).", "err"); return;
-    }
-    saveBirthday(day, month);
-  });
-  $("birthdayDeleteBtn").addEventListener("click", () => saveBirthday(null, null));
   $("walletCreateBtn").addEventListener("click", async () => {
     if (!card) return;
     const btn = $("walletCreateBtn"); btn.disabled = true;
@@ -1933,7 +1819,7 @@ function initPage3D() {
             idempotency_key: (crypto.randomUUID ? crypto.randomUUID() : null) })
         });
         await loadPremium();
-      } catch (_) { /* Outbox + Cron-Fallback */ }
+      } catch (_) { /*  + Cron-Fallback */ }
       const w = row(res.data) || {};
       premium = Object.assign({}, premium || {}, {
         wallet_provider_configured: true, wallet_enabled: true,
@@ -1962,7 +1848,7 @@ function initPage3D() {
      speichern/loeschen, ehrliche Zustaende anzeigen. iOS: Push nur in der
      installierten Web-App (iOS 16.4+), nicht im Safari-Tab.
      Android/Samsung: Chrome bzw. Samsung Internet mit PushManager. */
-  try { localStorage.setItem("azo_last_shop", SHOP); } catch (_) {}
+  try { localStorage.setItem("azo_last_shop", SHOP); localStorage.setItem("azo_pwa_shop", SHOP); } catch (_) {}
   const pushBtn = $("pushToggleBtn"), pushStatusEl = $("pushStatus");
   let pushConfig = null, pushBusy = false, pushInitDone = false;
   const isIOSDevice = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
@@ -2033,7 +1919,7 @@ function initPage3D() {
     const cfg = await loadPushConfig();
     if (!cfg.enabled || !cfg.vapid_public_key) {
       setPushUi("Benachrichtigungen aktivieren", true,
-        "Benachrichtigungen werden gerade eingerichtet – bald verfügbar.");
+        "Push noch nicht aktiv.");
       return;
     }
     if (Notification.permission === "denied") {
@@ -2136,8 +2022,7 @@ function initPage3D() {
        und aus der Adresszeile entfernt. */
     storedReferral();
     if (params.has("ref")) { const u = new URL(location.href); u.searchParams.delete("ref"); history.replaceState(null, "", u.toString()); }
-    applySeason(null, $("welcomeSeason"), shop);
-    renderCampaignBanner($("welcomeCampaign"), shop);
+    
     if (storedReferral()) {
       const rb = $("welcomeReferral");
       rb.replaceChildren();
