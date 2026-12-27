@@ -1,9 +1,8 @@
-/* AZO Stempelkarte v115 – Service Worker (Web Push + Home-Screen-App).
-   Bewusst KEIN Cache: keine Seiten, keine Kartendaten, keine Shop-Daten.
-   Stempelstand/Broadcast/Winback kommen immer frisch vom Server, damit
-   Cache nie fremde oder veraltete Karten zeigt. Alte Caches frueherer
-   Versionen werden bei Aktivierung geloescht. Der SW macht nur
-   Push-Anzeige und Klick-Navigation auf die eigene Karte. */
+/* AZO Stempelkarte v116 – Service Worker (Web Push + Home-Screen-App).
+   Keine Kartendaten im Cache. Navigationen laufen network-first mit
+   cache:"no-store", damit eine alte HTML-Version (z.B. generisches
+   Manifest ohne ?shop) nie aus dem HTTP-Cache wiederkommt. Alte Caches
+   frueherer Versionen werden bei Aktivierung geloescht. */
 "use strict";
 
 self.addEventListener("install", (event) => {
@@ -33,7 +32,7 @@ self.addEventListener("push", (event) => {
   try { data = event.data ? event.data.json() : {}; } catch (_) { data = {}; }
   const title = String(data.title || "Deine Stempelkarte").slice(0, 80);
   const body = String(data.body || "Es gibt Neuigkeiten bei deinem Laden.").slice(0, 240);
-  const target = validPushUrl(data.url) || { url: "./karte.html", shop: "" };
+  const target = validPushUrl(data.url) || { url: "./karte.html?v=116", shop: "" };
   const rawTag = typeof data.tag === "string" ? data.tag.replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40) : "push";
   const options = {
     body,
@@ -50,7 +49,7 @@ self.addEventListener("push", (event) => {
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   const data = event.notification.data || {};
-  const target = validPushUrl(data.url) || { url: "./karte.html", shop: "" };
+  const target = validPushUrl(data.url) || { url: "./karte.html?v=116", shop: "" };
   const targetUrl = new URL(target.url, self.registration.scope).toString();
   event.waitUntil((async () => {
     const wins = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
@@ -68,6 +67,15 @@ self.addEventListener("notificationclick", (event) => {
     }
     await self.clients.openWindow(targetUrl);
   })());
+});
+
+
+/* v116: App-Shell immer frisch vom Netz (GitHub Pages sendet max-age=600).
+   Nur Navigationen, keine API-/Kartendaten, nichts wird gecacht. */
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET" || req.mode !== "navigate") return;
+  event.respondWith(fetch(req, { cache: "no-store" }).catch(() => fetch(req)));
 });
 
 /* Subscription kann vom Browser erneuert werden: Seite informieren, damit
