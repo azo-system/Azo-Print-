@@ -1481,6 +1481,8 @@ function initPage3D() {
         }), reducedMotion() ? 0 : 650);
       }
     }
+    if (prevStamps != null && stamps < prevStamps && !(prevRedeemed != null && redeemed > prevRedeemed))
+      setStatus("status", "Stempelstand aktualisiert: " + stamps + " von " + goal + ".", "ok");
     if (prevRedeemed != null && redeemed > prevRedeemed)
       toast("Prämie eingelöst – die nächste Runde startet.");
     prevStamps = stamps; prevRedeemed = redeemed;
@@ -1512,10 +1514,25 @@ function initPage3D() {
     if (!card || refreshInFlight) return;
     refreshInFlight = true;
     try {
-      let offer = row(await rpc("get_card_offer", { p_tenant_slug: SHOP, p_card_number: card.card_number, p_owner_token: card.owner_token }));
+      /* Realtime: Karte + Premium + Shop-Design parallel laden,
+         damit +1/-1/Einlösen/Design sofort sichtbar werden. */
+      const [offerRes, , freshShop] = await Promise.all([
+        rpc("get_card_offer", { p_tenant_slug: SHOP, p_card_number: card.card_number, p_owner_token: card.owner_token }),
+        loadPremium(),
+        loadShop().catch(() => null)
+      ]);
+      let offer = row(offerRes);
       if (await redeemPendingReferral())
         offer = row(await rpc("get_card_offer", { p_tenant_slug: SHOP, p_card_number: card.card_number, p_owner_token: card.owner_token })) || offer;
-      await loadPremium();
+      try {
+        if (freshShop) {
+          shop = freshShop; applyBrand(shop);
+          $("brandName").textContent = shop.brand_name ? possessiveName(shop.brand_name) : "Stempelkarte";
+          $("slogan").textContent = shop.slogan || "";
+          $("offerTitle").textContent = shop.offer_title || "Stempel sammeln, Prämie sichern";
+          $("offerText").textContent = shop.offer_text || "";
+        }
+      } catch (_) { /* Design-Refresh darf Karten-Refresh nie blockieren */ }
       if (offer && offer.card_number != null && String(offer.card_number) !== String(card.card_number))
         throw new Error("card number mismatch");
       if (offer) render(card, offer);
@@ -1814,9 +1831,16 @@ function initPage3D() {
     } catch (e) { $("walletStatus").textContent = friendly(e); }
     finally { btn.disabled = false; }
   });
+  /* Realtime-Update der geöffneten Karte/PWA ohne Reload:
+     +1/-1/Einlösen/Design/Prämie erscheinen innerhalb weniger Sekunden.
+     Sicher: nur eigene Karte über Owner-Token-RPC, keine fremden Daten.
+     Polling nur bei sichtbarer Seite; sofort bei Sichtbarkeit/Fokus/
+     Wiederverbindung/BFCache-Rückkehr. */
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshOffer(true); });
   window.addEventListener("focus", () => refreshOffer(true));
-  polling = setInterval(() => { if (!document.hidden) refreshOffer(true); }, 30000);
+  window.addEventListener("pageshow", () => refreshOffer(true));
+  window.addEventListener("online", () => refreshOffer(true));
+  polling = setInterval(() => { if (!document.hidden) refreshOffer(true); }, 4000);
 
   /* ================= Web Push (Opt-in/Widerruf, echt) =================
      Versand + Tageslimit (max. 1 Push/Karte/Tag, Europe/Berlin) erzwingt
