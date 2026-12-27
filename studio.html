@@ -8,9 +8,9 @@
 <meta name="description" content="Laden, Angebot und Nachrichten verwalten.">
 <meta name="theme-color" content="#0b0b0f">
 <title>Studio – Stempelkarte</title>
-<link rel="manifest" href="manifest.webmanifest?v=109">
-<link rel="icon" href="icon.svg?v=109" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg?v=109">
+<link rel="manifest" href="manifest.webmanifest?v=110">
+<link rel="icon" href="icon.svg?v=110" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg?v=110">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -847,7 +847,7 @@ const params = new URLSearchParams(sanitizeUrlSearch(location.search, PAGE_PARAM
 })();
 const slugRaw = (params.get("shop") || "").trim().toLowerCase();
 const SHOP = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(slugRaw) ? slugRaw : null;
-const APP_VERSION = "109";
+const APP_VERSION = "110";
 (function installShopManifest(){
   if (!SHOP) return;
   try {
@@ -2047,7 +2047,7 @@ function initPage3D() {
       [wbSent, "Winback erreicht"],
       [wbReturned, "Zurückgekehrt"],
       [fmtPct(wbRate), "Winback-Erfolgsquote"],
-      [pInt(src.winback_stage1_returned, null), "Winback-Rückkehr 3–14 Tage"],
+      [pInt(src.winback_stage1_returned, null), "Winback-Rückkehr 3–7 Tage"],
       [pInt(src.winback_stage2_returned, null), "Winback-Rückkehr 15–30 Tage"]
     ]);
     $("winbackRateText").textContent = wbRate == null
@@ -2478,7 +2478,7 @@ function initPage3D() {
     } else {
       setStatus("walletDispatchStatus",
         (r.status === 404
-          ? "Wallet-Dispatch-Endpunkt noch nicht live – Update liegt in der Outbox und wird per Cron nachgeholt."
+          ? "Wallet-Dispatch-Endpunkt noch nicht live – Update liegt in der Outbox und wird nachgeholt, sobald Dispatch/Cron live ist."
           : "Sofort-Versand fehlgeschlagen (" + r.error + ") – Update liegt in der Outbox und wird per Retry/Cron nachgeholt.") +
         " Buchung/Einstellungen sind gespeichert.", "err");
       btn.hidden = false;
@@ -3580,7 +3580,6 @@ function qrEncode(text) {
       if (r.status === "ok") setStatus("auditStatus", "Protokoll geleert. Lade es neu, um den dauerhaften Leeren-Eintrag zu sehen.", "ok");
     } catch (err) { setStatus("auditClearStatus", friendly(err), "err"); }
   });
-  loadAuditClearStatus();
   $("auditForm").addEventListener("submit", async e => {
     e.preventDefault();
     try { await loadAudit(false); }
@@ -3900,6 +3899,7 @@ $("pushQuietStart").value = "22:00"; $("pushQuietEnd").value = "10:00";
     } catch (e) { setStatus("settingsStatus", friendly(e), "err"); }
     loadPremiumSettings();
     loadWalletDesign();
+    loadAuditClearStatus();
     loadStats();
     loadPush();
   }
