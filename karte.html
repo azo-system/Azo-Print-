@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.supabase.co; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; manifest-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.supabase.co; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; manifest-src 'self' blob:; base-uri 'self'; object-src 'none'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Deine digitale Stempelkarte.">
 <meta name="theme-color" content="#0b0b0f">
 <title>Meine Stempelkarte</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest?v=109">
+<link rel="icon" href="icon.svg?v=109" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg?v=109">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -203,6 +203,13 @@ html.js-3d .card:not(.inview),html.js-3d .step:not(.inview){opacity:.55;transfor
   .vip-card .stamps,.vip-card .tier-pill,.vip-card .season-pill{transform:none}
 }
 html.js-3d [data-tilt]{transition:transform .18s ease-out,opacity .55s ease}
+
+/* Geräte-Farbe: nur dieses Gerät + dieser Shop, Shop-Standard bleibt */
+.device-theme-btn{margin-left:auto;white-space:nowrap}
+.theme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.themeopt{display:flex;gap:10px;align-items:center;text-align:left;padding:10px;border-radius:14px;border:1px solid var(--line);background:var(--field);color:var(--text);cursor:pointer;font:inherit}
+.themeopt[aria-checked="true"]{border-color:var(--brand);box-shadow:0 0 0 2px color-mix(in srgb,var(--brand) 45%,transparent)}
+.minicard{width:54px;height:36px;border-radius:8px;flex:0 0 auto;border:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -222,6 +229,7 @@ html.js-3d [data-tilt]{transition:transform .18s ease-out,opacity .55s ease}
     <div class="eyebrow">Willkommen</div>
     <h1 id="welcomeTitle" style="font-size:2rem"></h1>
     <p class="lead" id="welcomeText"></p>
+    <div class="banner near hidden" id="welcomeNotice" role="status" style="text-align:left"></div>
     <p><span class="season-pill hidden" id="welcomeSeason"></span></p>
     <div id="welcomeCampaign" class="banner campaign hidden" role="status" style="text-align:left"></div>
     <div id="welcomeReferral" class="banner near hidden" role="status" style="text-align:left"></div>
@@ -396,12 +404,13 @@ function sanitizeUrlSearch(search, allowed) {
     let v = values[0];
     if (key === "shop") v = v.trim().toLowerCase();
     if (key === "new" && v !== "1") continue;
+    if (key === "v" && !/^[0-9]{1,4}$/.test(v.trim())) continue;
     if (key === "ref" && !/^[A-Za-z0-9_-]{4,64}$/.test(v.trim())) continue;
     out.set(key, v);
   }
   return out.toString();
 }
-const PAGE_PARAMS = ["shop", "ref", "new"];
+const PAGE_PARAMS = ["shop", "ref", "new", "v"];
 const params = new URLSearchParams(sanitizeUrlSearch(location.search, PAGE_PARAMS));
 (function normalizeUrl() {
   const clean = params.toString();
@@ -447,6 +456,16 @@ if (!SHOP) {
     if (standalone) localStorage.setItem("azo_pwa_shop", SHOP);
   } catch (_) {}
 }
+const APP_VERSION = "109";
+(function installShopManifest(){
+  if (!SHOP) return;
+  try {
+    const start = new URL("karte.html?shop=" + encodeURIComponent(SHOP) + "&v=" + APP_VERSION, location.href).toString();
+    const manifest = {name:"AZO Stempelkarte",short_name:"Stempelkarte",description:"Digitale Stempelkarte ohne App und ohne Konto.",lang:"de",display:"standalone",display_override:["standalone","minimal-ui"],orientation:"portrait",scope:new URL("./",location.href).toString(),id:start,start_url:start,background_color:"#120d0a",theme_color:"#120d0a",icons:[{src:new URL("icon.svg?v="+APP_VERSION,location.href).toString(),sizes:"any",type:"image/svg+xml",purpose:"any maskable"}]};
+    const link=document.querySelector('link[rel="manifest"]');
+    if(link) link.href=URL.createObjectURL(new Blob([JSON.stringify(manifest)],{type:"application/manifest+json"}));
+  } catch (_) {}
+})();
 let sb = null;
 try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } }); } catch (e) { console.error(e); }
 const $ = id => document.getElementById(id);
@@ -466,7 +485,9 @@ function friendly(e) {
 }
 async function rpc(name, args) {
   if (!sb) throw new Error("network");
-  const { data, error } = await sb.rpc(name, args || {});
+  const req = sb.rpc(name, args || {});
+  const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error("network timeout")), 15000));
+  const { data, error } = await Promise.race([req, timeout]);
   if (error) { console.error(name, error); throw error; }
   return data;
 }
@@ -487,16 +508,18 @@ async function loadShop() {
   return shop;
 }
 function applyBrand(shop) {
-  const t = shopTheme(shop);
+  window.__azoShop = shop || window.__azoShop || null;
+  const t = effectiveTheme(shop);
   applyTheme(t.id, t.mode);
   if (shop && shop.brand_name) document.title = shop.brand_name + " – Stempelkarte";
 }
 function pageLink(page, extra) {
-  const q = new URLSearchParams(); q.set("shop", SHOP);
+  const q = new URLSearchParams(); q.set("shop", SHOP); q.set("v", APP_VERSION);
   if (extra) for (const [k, v] of Object.entries(extra)) q.set(k, v);
   return page + "?" + q.toString();
 }
 function bindFooter() {
+  bindDeviceThemeButton();
   const k = $("footKasse"), s = $("footStudio"), i = $("footIndex");
   if (k) k.href = pageLink("kasse.html"); if (s) s.href = pageLink("studio.html"); if (i) i.href = pageLink("index.html");
 }
@@ -591,6 +614,59 @@ function shopTheme(shop) {
   const mode = shop && (shop.theme_mode === "light" || shop.theme_mode === "dark" || shop.theme_mode === "auto")
     ? shop.theme_mode : "dark";
   return { id, mode };
+}
+
+function deviceThemeKey(){return "azo_device_theme_"+SHOP}
+function deviceTheme(){try{const v=JSON.parse(localStorage.getItem(deviceThemeKey())||"null");
+  if(v&&THEMES[v.id]&&["light","dark","auto"].includes(v.mode))return{id:v.id,mode:v.mode}}catch(_){}return null}
+function effectiveTheme(shop){return deviceTheme()||shopTheme(shop)}
+function openDeviceThemePicker(){
+  const current=deviceTheme()||shopTheme(window.__azoShop||null);
+  let chosen={id:current.id,mode:current.mode};
+  const back=el("div","modalback"),box=el("div","modal");
+  box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");box.setAttribute("aria-label","Farbe auf diesem Gerät");
+  box.appendChild(el("h2",null,"Farbe auf diesem Gerät"));
+  box.appendChild(el("p","muted","Nur für dich auf diesem Gerät und für diesen Laden. Die Ladenfarbe für alle Kunden ändert sich nicht."));
+  const grid=el("div","theme-grid");grid.id="deviceThemeGrid";grid.setAttribute("role","radiogroup");
+  function draw(){
+    grid.replaceChildren();
+    for(const id of THEME_IDS){const t=resolveTheme(id,chosen.mode),k=t.tokens;
+      const b=el("button","themeopt");b.type="button";b.setAttribute("role","radio");
+      b.setAttribute("aria-checked",String(id===chosen.id));b.dataset.deviceTheme=id;
+      const mini=el("span","minicard");mini.style.background="linear-gradient(135deg,"+k.panel2+","+k.bg+")";
+      mini.style.borderColor=k.brand;mini.style.boxShadow="inset 0 0 0 2px "+k.brand;
+      const lab=el("span",null,THEMES[id].name);b.append(mini,lab);
+      b.addEventListener("click",()=>{chosen.id=id;save();draw();});grid.appendChild(b);}
+    box.querySelectorAll("[data-dmode]").forEach(n=>n.setAttribute("aria-pressed",String(n.dataset.dmode===chosen.mode)));
+  }
+  function save(){try{localStorage.setItem(deviceThemeKey(),JSON.stringify(chosen))}catch(_){}
+    applyTheme(chosen.id,chosen.mode);if(typeof preview==="function")preview();}
+  const modes=el("div","segments");modes.id="deviceThemeMode";modes.setAttribute("role","group");
+  modes.setAttribute("aria-label","Hell, Dunkel oder Automatisch");
+  for(const [mode,label] of [["light","Hell"],["dark","Dunkel"],["auto","Automatisch"]]){
+    const b=el("button","seg",label);b.type="button";b.dataset.dmode=mode;b.setAttribute("aria-pressed","false");
+    b.addEventListener("click",()=>{chosen.mode=mode;save();draw();});modes.appendChild(b);}
+  const row=el("div","btnrow");
+  const reset=el("button","btn ghost","Ladenfarbe verwenden");reset.type="button";reset.id="deviceThemeReset";
+  const close=el("button","btn primary","Fertig");close.type="button";close.id="deviceThemeClose";close.style.width="auto";
+  const prev=document.activeElement;
+  function done(){back.remove();document.removeEventListener("keydown",onKey);if(prev&&prev.focus)prev.focus()}
+  function onKey(e){if(e.key==="Escape")done()}
+  reset.addEventListener("click",()=>{try{localStorage.removeItem(deviceThemeKey())}catch(_){}
+    const t=shopTheme(window.__azoShop||null);chosen={id:t.id,mode:t.mode};applyTheme(t.id,t.mode);
+    if(typeof preview==="function")preview();draw();});
+  close.addEventListener("click",done);row.append(reset,close);
+  box.append(grid,modes,row);back.appendChild(box);document.body.appendChild(back);
+  document.addEventListener("keydown",onKey);back.addEventListener("click",e=>{if(e.target===back)done()});
+  draw();close.focus();
+}
+try{const _dt=deviceTheme();if(_dt)applyTheme(_dt.id,_dt.mode)}catch(_){}
+function bindDeviceThemeButton(){
+  const bar=document.querySelector(".brandbar");if(!bar||document.getElementById("deviceThemeBtn"))return;
+  const b=el("button","btn small ghost device-theme-btn","🎨 Farbe");b.type="button";b.id="deviceThemeBtn";
+  b.setAttribute("aria-haspopup","dialog");b.addEventListener("click",openDeviceThemePicker);
+  const logout=document.getElementById("logoutBtn");
+  if(logout){logout.style.marginLeft="0";bar.insertBefore(b,logout)}else bar.appendChild(b);
 }
 /* Fünfzackige Premium-Krone (ersetzt den Stern überall). */
 const CROWN_PATH = "M4 42 L3 17 L15 29 L20 13 L27 27 L32 9 L37 27 L44 13 L49 29 L61 17 L60 42 Q32 49 4 42 Z";
@@ -1387,11 +1463,7 @@ function initPage3D() {
       if (rSig !== referralSig) {
         referralSig = rSig;
         $("referralText").textContent = refCode
-          ? "Teile deinen Link. Sobald deine Empfehlung ihre Karte nutzt und den ersten echten Stempel sammelt, " +
-            "bekommt ihr beide euren Bonus" +
-            (bonusOwn != null || bonusFriend != null
-              ? " (du: " + (bonusOwn ?? "–") + " Stempel, dein Freund/deine Freundin: " + (bonusFriend ?? "–") + " Stempel)" : "") +
-            ". Der Bonus wird serverseitig geprüft."
+          ? "Teile deinen Link. Die eingeladene Person erstellt ihre Karte und bekommt den normalen ersten Stempel, aber keinen Zusatzbonus. Erst wenn die Kasse auf ihrer Karte den ersten echten Stempel bucht, erhältst du +1 Bonus. Eigen-Empfehlung und Mehrfachnutzung blockiert der Server."
           : "Empfehlungen werden für diesen Laden gerade eingerichtet – dein persönlicher Link erscheint hier, sobald er aktiv ist.";
         $("referralCode").textContent = refCode;
         $("referralCode").classList.toggle("hidden", !refCode);
@@ -1421,7 +1493,11 @@ function initPage3D() {
       ? "Wallet ist für diesen Laden noch nicht aktiv. Deine Elite-Karte funktioniert hier und auf dem Home-Bildschirm – ganz ohne Wallet."
       : (appleUrl || googleUrl)
         ? "Füge deine Karte zu deiner Wallet hinzu. Stempelstand und Prämie bleiben mit dieser Karte synchron."
-        : "Wallet ist für diesen Laden aktiv. Erstelle deinen persönlichen Wallet-Pass:";
+        : src.wallet_sync_status === "pending_sync"
+          ? "Wallet-Pass wird erstellt und synchronisiert – das kann einen Moment dauern."
+          : src.wallet_sync_status === "sync_error"
+            ? "Wallet-Synchronisierung hat einen Fehler. Bitte später erneut versuchen."
+            : "Wallet ist für diesen Laden aktiv. Erstelle deinen persönlichen Wallet-Pass:";
     /* Ladenprofil nur bei Aenderung neu aufbauen (Fokus/Polling schonen) */
     const pSig = JSON.stringify([src.logo_url, src.photo_url, src.cover_url, src.address,
       src.phone, src.instagram, src.instagram_url, src.maps_url, src.opening_hours,
@@ -1446,7 +1522,7 @@ function initPage3D() {
       p_owner_token: card.owner_token, p_referral_code: code });
     if (res.ok) {
       try { localStorage.removeItem("azo_ref_" + SHOP); } catch (_) {}
-      setStatus("status", "Empfehlung übernommen – dein Bonus wird nach dem ersten echten Stempel gutgeschrieben.", "ok");
+      setStatus("status", "Empfehlung übernommen – du bekommst keinen Zusatzbonus. Die einladende Person erhält +1, sobald die Kasse deinen ersten echten Stempel bucht.", "ok");
       return true;
     }
     if (!res.missing) {
@@ -1612,27 +1688,65 @@ function initPage3D() {
   function claim(explicitReplace) {
     if (claimInFlight) return claimInFlight;
     const run = async () => {
+      const once = async () => {
+        try { return await claimOnce(explicitReplace); }
+        catch (e) {
+          /* Endgültig gelöschte/recycelte Karte: alter Token darf die
+             ausdrückliche Neuanlage nicht blockieren. Kein Zugriff auf
+             fremde Daten – es wird eine komplett frische Karte erstellt. */
+          if (explicitReplace && isInvalidOwner(e)) {
+            clearSavedCard();
+            return await claimOnce(true);
+          }
+          throw e;
+        }
+      };
       if (navigator.locks && navigator.locks.request) {
-        return await navigator.locks.request("azo-card-" + SHOP, () => claimOnce(explicitReplace));
+        return await navigator.locks.request("azo-card-" + SHOP, once);
       }
-      return claimOnce(explicitReplace);
+      return once();
     };
     claimInFlight = run().finally(() => { claimInFlight = null; });
     return claimInFlight;
   }
 
+  function isInvalidOwner(e) { return /INVALID_OWNER_TOKEN/i.test(String(e && e.message || e || "")); }
+  function clearSavedCard() {
+    try {
+      localStorage.removeItem(KEY);
+      localStorage.removeItem("azo_claim_idem_" + SHOP);
+      const po = localStorage.getItem("azo_push_owner") || "";
+      if (po.startsWith(SHOP + ":")) localStorage.removeItem("azo_push_owner");
+    } catch (_) {}
+    card = null; premium = null; prevStamps = null; prevRedeemed = null;
+  }
+  function showWelcome(notice) {
+    $("cardView").classList.add("hidden"); $("cardError").classList.add("hidden");
+    $("welcomeTitle").textContent = shop.offer_title || "Deine Stempelkarte";
+    $("welcomeText").textContent = shop.offer_text || ("Sammle " + goal + " Stempel bei " + (shop.brand_name || "uns") + " und sichere dir deine Prämie.");
+    renderStamps($("welcomeStamps"), 0, goal);
+    const n = $("welcomeNotice");
+    n.textContent = notice || ""; n.classList.toggle("hidden", !notice);
+    $("createBtn").textContent = notice ? "Neue Stempelkarte erstellen" : "Meine Stempelkarte erstellen";
+    $("welcome").classList.remove("hidden");
+  }
   function cardError(msg) {
     $("welcome").classList.add("hidden"); $("cardView").classList.add("hidden");
     $("cardErrorMsg").textContent = msg; $("cardError").classList.remove("hidden");
   }
 
   async function openExisting() {
-    try { const c = await claim(false); render(c, null); await refreshOffer(true); }
+    try { const c = await claim(false); render(c, null); await refreshOffer(true); return true; }
     catch (e) {
-      const network = /fetch|network|failed to/i.test(String(e && e.message || ""));
+      if (isInvalidOwner(e)) {
+        showWelcome("Deine alte Karte ist nicht mehr vorhanden oder wurde zurückgesetzt. Erstelle einfach eine neue Karte – du startest frisch mit deinem ersten Stempel.");
+        return false;
+      }
+      const network = /fetch|network|failed to|timeout/i.test(String(e && e.message || ""));
       cardError(network
         ? "Keine Verbindung. Bitte Internet prüfen und erneut versuchen – deine gespeicherte Karte bleibt unverändert."
         : "Deine gespeicherte Karte konnte nicht bestätigt werden. Sie wurde nicht ersetzt und keine neue Karte angelegt. Bitte erneut versuchen oder bewusst eine neue Karte erstellen.");
+      return false;
     }
   }
 
@@ -1652,17 +1766,24 @@ function initPage3D() {
   $("homeHintClose").addEventListener("click", () => { localStorage.setItem("azo_home_hint_" + SHOP, "off"); $("homeHint").classList.add("hidden"); });
 
   $("createBtn").addEventListener("click", async () => {
-    $("createBtn").disabled = true;
+    const btn = $("createBtn"); const oldText = btn.textContent;
+    btn.disabled = true; btn.textContent = "Karte wird erstellt …";
+    setStatus("status", "Einen Moment – deine Karte wird erstellt …");
     try {
       const existed = !!readSaved();
-      const c = await claim(false); /* idempotent: nie Doppel-Claim */
+      let c; let recovered=false;
+      try { c = await claim(false); /* idempotent: nie Doppel-Claim */ }
+      catch (e) {
+        if (!isInvalidOwner(e)) throw e;
+        clearSavedCard(); recovered=true; c = await claim(true);
+      }
       render(c, null); await refreshOffer(true);
-      setStatus("status", existed
-        ? "Deine Karte Nr. " + String(c.card_number).padStart(4, "0") + " wurde geladen."
+      setStatus("status", existed && !recovered
+        ? "Deine Karte Nr. " + String(c.card_number).padStart(4, "0") + " ist bereit."
         : "Deine Karte Nr. " + String(c.card_number).padStart(4, "0") + " ist erstellt.", "ok");
     }
     catch (e) { setStatus("status", friendly(e), "err"); }
-    finally { $("createBtn").disabled = false; }
+    finally { btn.disabled = false; btn.textContent = oldText; }
   });
   $("retryBtn").addEventListener("click", openExisting);
   $("newCardBtn").addEventListener("click", async () => {
@@ -1820,6 +1941,18 @@ function initPage3D() {
         btn.classList.add("hidden"); return;
       }
       if (!res.ok) throw res.error;
+      /* Sofort-Dispatch (Owner-Token, karten-scoped); danach frische
+         URLs laden. Geraete-Polling kann trotzdem Minuten dauern. */
+      try {
+        await fetch(SUPABASE_URL + "/functions/v1/azo-wallet/dispatch-now", {
+          method: "POST",
+          headers: { apikey: SUPABASE_ANON_KEY, "Content-Type": "application/json" },
+          body: JSON.stringify({ tenant_slug: SHOP,
+            card_number: card.card_number, owner_token: card.owner_token,
+            idempotency_key: (crypto.randomUUID ? crypto.randomUUID() : null) })
+        });
+        await loadPremium();
+      } catch (_) { /* Outbox + Cron-Fallback */ }
       const w = row(res.data) || {};
       premium = Object.assign({}, premium || {}, {
         wallet_provider_configured: true, wallet_enabled: true,
@@ -1874,7 +2007,8 @@ function initPage3D() {
   }
   async function pushRegistration() {
     if (!("serviceWorker" in navigator)) return null;
-    return await navigator.serviceWorker.register("sw.js", { scope: "./" });
+    const reg = await navigator.serviceWorker.register("sw.js?v=" + APP_VERSION, { scope: "./", updateViaCache: "none" });
+    reg.update().catch(() => {}); return reg;
   }
   async function loadPushConfig() {
     if (pushConfig) return pushConfig;
@@ -2027,17 +2161,18 @@ function initPage3D() {
       const rb = $("welcomeReferral");
       rb.replaceChildren();
       rb.appendChild(el("div", "bt", "Du wurdest empfohlen"));
-      rb.appendChild(el("div", null, "Erstelle deine Karte und sammle deinen ersten echten Stempel – dann wird euer Empfehlungsbonus serverseitig gutgeschrieben."));
+      rb.appendChild(el("div", null, "Erstelle deine Karte. Du bekommst den normalen ersten Stempel, aber keinen Zusatzbonus. Erst wenn die Kasse deinen ersten echten Stempel bucht, erhält die Person, die dich eingeladen hat, +1 Bonus."));
       rb.classList.remove("hidden");
     }
     showApp();
     const saved = readSaved();
-    if (saved) { await openExisting(); return; }
-    if (params.get("new") === "1") { $("createBtn").click(); return; }
-    $("welcomeTitle").textContent = shop.offer_title || "Deine Stempelkarte";
-    $("welcomeText").textContent = shop.offer_text || ("Sammle " + goal + " Stempel bei " + (shop.brand_name || "uns") + " und sichere dir deine Prämie.");
-    renderStamps($("welcomeStamps"), 0, goal);
-    $("welcome").classList.remove("hidden");
+    if (saved) {
+      const opened = await openExisting();
+      if (!opened && params.get("new") === "1" && !$("welcome").classList.contains("hidden")) $("createBtn").click();
+      return;
+    }
+    showWelcome("");
+    if (params.get("new") === "1") $("createBtn").click();
   })();
 })();
 

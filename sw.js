@@ -1,4 +1,4 @@
-/* AZO Stempelkarte – Service Worker (Web Push + Home-Screen-App).
+/* AZO Stempelkarte v109 – Service Worker (Web Push + Home-Screen-App).
    Bewusst KEIN Cache: keine Seiten, keine Kartendaten, keine Shop-Daten.
    Stempelstand/Broadcast/Winback kommen immer frisch vom Server, damit
    Cache nie fremde oder veraltete Karten zeigt. Alte Caches frueherer
@@ -24,7 +24,7 @@ self.addEventListener("activate", (event) => {
    (kein card/id/token in Push-Links). */
 function validPushUrl(value) {
   if (typeof value !== "string") return null;
-  const m = /^\.\/(karte|index)\.html\?shop=([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)$/.exec(value);
+  const m = /^\.\/(karte|index)\.html\?shop=([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(?:&v=[0-9]{1,4})?$/.exec(value);
   return m ? { url: value, shop: m[2] } : null;
 }
 
