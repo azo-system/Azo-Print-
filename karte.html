@@ -1385,12 +1385,13 @@ function initPage3D() {
     return n + "’s";                             /* z. B. Food Lover’s */
   }
   /* v120 Kartenkopf: gespeicherter Name ersetzt Shopname.
-     Oben z. B. Test’s, direkt darunter Stempelkarte. */
+     Oben z. B. Test’s, direkt darunter der aktuelle Ladenname
+     (aendert sich automatisch mit, wenn er im Studio geaendert wird). */
   function setCardHeader(holderName) {
     const holder = String(holderName || "").trim().replace(/\s+/g, " ");
     if (holder) {
       $("brandName").textContent = possessiveName(holder);
-      $("slogan").textContent = "Stempelkarte";
+      $("slogan").textContent = (shop && shop.brand_name) || "Stempelkarte";
       $("holderLine").textContent = possessiveName(holder) + " Stempelkarte";
     } else {
       $("brandName").textContent = shop && shop.brand_name ? possessiveName(shop.brand_name) : "Stempelkarte";
