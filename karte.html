@@ -300,6 +300,7 @@ body{font-size:17px}.btn{min-height:52px;font-size:1rem}.studio-nav button{font-
 @media (prefers-reduced-motion:no-preference){#rewardBtn.ready{animation:rewardBtnPulse 1.8s ease-in-out infinite}}
 @keyframes rewardBtnPulse{50%{box-shadow:0 0 0 3px rgba(52,224,122,.8),0 0 52px rgba(46,230,107,.95),0 14px 34px rgba(0,0,0,.5)}}
 @media (prefers-reduced-motion:reduce){#rewardBtn.ready{animation:none}}
+.gold-btn{background:linear-gradient(135deg,#f6d365,#c9a227 55%,#8a6d1f);color:#1a1405;border:1px solid #ffe9a8;font-weight:800;box-shadow:0 4px 14px rgba(201,162,39,.45)}
 </style>
 </head>
 <body>
@@ -361,8 +362,8 @@ body{font-size:17px}.btn{min-height:52px;font-size:1rem}.studio-nav button{font-
       <div class="card-number" id="cardNumberLine"></div>
       <p class="muted small" id="cardMeta"></p>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-        <button class="btn small ghost" id="refreshBtn" type="button">↻ Aktualisieren</button>
-        <button class="btn small ghost hidden" id="tiltBtn" type="button">Neigung aktivieren</button>
+        <button class="btn small gold-btn" id="refreshBtn" type="button">↻ Aktualisieren</button>
+        <button class="btn small gold-btn hidden" id="tiltBtn" type="button">✓ Neigung an</button>
       </div>
     </div>
 
@@ -1361,7 +1362,7 @@ function initElite3D(cardEl, gyroBtn) {
       if (gyroOn) {
         gyroOn = false; baseBeta = baseGamma = null;
         window.removeEventListener("deviceorientation", onOrient);
-        gyroBtn.textContent = "Neigung aktivieren"; reset(); return;
+        gyroBtn.textContent = "✓ Neigung an"; reset(); return;
       }
       try {
         if (typeof DeviceOrientationEvent.requestPermission === "function") {
@@ -1370,7 +1371,7 @@ function initElite3D(cardEl, gyroBtn) {
         }
         gyroOn = true; baseBeta = baseGamma = null;
         window.addEventListener("deviceorientation", onOrient, { passive: true });
-        gyroBtn.textContent = "Neigung aus";
+        gyroBtn.textContent = "✓ Neigung aus";
       } catch (_) { gyroBtn.textContent = "Neigung nicht verfügbar"; }
     });
   } else if (gyroBtn) gyroBtn.classList.add("hidden");
