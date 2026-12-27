@@ -1,4 +1,4 @@
-/* AZO Stempelkarte v112 – Service Worker (Web Push + Home-Screen-App).
+/* AZO Stempelkarte v113 – Service Worker (Web Push + Home-Screen-App).
    Bewusst KEIN Cache: keine Seiten, keine Kartendaten, keine Shop-Daten.
    Stempelstand/Broadcast/Winback kommen immer frisch vom Server, damit
    Cache nie fremde oder veraltete Karten zeigt. Alte Caches frueherer
