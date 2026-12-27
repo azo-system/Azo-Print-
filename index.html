@@ -1322,9 +1322,6 @@ function initPage3D() {
           " ansehen (" + s + "/" + g + ")";
         const lifetime = pInt(offer.total_stamps_lifetime ?? offer.lifetime_stamps ?? offer.total_stamps,
           (Number(offer.redeemed_count) || 0) * g + s);
-        const tier = tierInfo(lifetime, Object.assign({}, shop, offer));
-        const tp = $("tierPill");
-        tp.textContent = tier.label; tp.className = "tier-pill tier-" + tier.id;
         const nearRemaining = g - s;
         const nearThreshold = Math.min(10, Math.max(1, pInt(offer.near_reward_threshold ?? shop.near_reward_threshold, 2)));
         if (offer.near_reward_enabled !== false && shop.near_reward_enabled !== false &&
