@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; manifest-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.supabase.co; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; manifest-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Laden, Angebot und Nachrichten verwalten.">
 <meta name="theme-color" content="#0b0b0f">
@@ -11,33 +11,37 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Stempelkarte">
 <style>
-:root{--bg:#0b0b0f;--panel:#15151d;--panel2:#1c1c27;--text:#f5f1e8;--muted:#b8b2a4;--brand:#d4af37;--brand2:#f3d27a;--line:rgba(255,255,255,.12);--ok:#5fd68a;--err:#ff7a7a;--radius:20px}
+:root{--bg:#120d0a;--panel:#1d1611;--panel2:#261c15;--field:#17110d;--text:#f7efe3;--muted:#cbb99f;--brand:#c9a45c;--brand2:#eed9a4;--brand-text:#eed9a4;--accent:#a37f42;--on-brand:#241a08;--line:rgba(238,217,164,.20);--ok:#5fd68a;--err:#ff8a8a;--danger-bg:#3a1414;--danger-text:#ffb4b4;--danger-line:#7a2b2b;--shadow:rgba(0,0,0,.5);--radius:20px;color-scheme:dark}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 50% -10%,color-mix(in srgb,var(--brand) 22%,transparent),transparent 60%),var(--bg);color:var(--text);min-height:100vh}
-a{color:var(--brand2)} .hidden{display:none!important}
+a{color:var(--brand-text)} .hidden{display:none!important}
 .wrap{max-width:760px;margin:0 auto;padding:20px 16px 40px}
 .wrap.wide{max-width:1060px}
 .brandbar{display:flex;align-items:center;gap:12px;padding:10px 2px 18px}
-.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,var(--brand2),var(--brand));display:grid;place-items:center;color:#191204;font-size:24px;font-weight:800;flex:none}
+.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,var(--brand2),var(--brand));display:grid;place-items:center;color:var(--on-brand);font-size:24px;font-weight:800;flex:none}
 .brandbar .bn{font-weight:800;letter-spacing:.04em;font-size:1.05rem}
 .brandbar .bs{color:var(--muted);font-size:.85rem}
 .hero{text-align:center;padding:26px 10px 8px}
-.eyebrow{letter-spacing:.28em;text-transform:uppercase;color:var(--brand2);font-size:.72rem;font-weight:700}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;color:var(--brand-text);font-size:.72rem;font-weight:700}
 h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2rem,7vw,3.2rem);line-height:1.08;margin:.35em 0}
 h2{font-size:1.25rem;margin:0 0 12px}h3{font-size:1rem;margin:0 0 8px}
 .lead{color:var(--muted);font-size:1.05rem;line-height:1.55;max-width:34em;margin:0 auto}
 .card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin:16px 0;box-shadow:0 18px 44px rgba(0,0,0,.45)}
 .gold{border-color:color-mix(in srgb,var(--brand) 55%,transparent)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:14px;padding:13px 20px;font-size:1rem;font-weight:700;cursor:pointer;text-decoration:none;min-height:50px}
-.btn.primary{background:linear-gradient(145deg,var(--brand2),var(--brand));color:#191204;border:none;width:100%;font-size:1.08rem;padding:16px}
-.btn.danger{background:#3a1414;border-color:#7a2b2b;color:#ffb4b4}
+.btn.primary{background:linear-gradient(145deg,var(--brand2),var(--brand));color:var(--on-brand);border:none;width:100%;font-size:1.08rem;padding:16px}
+.btn.danger{background:var(--danger-bg);border-color:var(--danger-line);color:var(--danger-text)}
 .btn.ghost{background:transparent}.btn.small{padding:9px 14px;min-height:42px;font-size:.92rem}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--brand2);outline-offset:2px}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--brand-text);outline-offset:2px}
 .stamps{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0}
 .slot{width:52px;height:52px;border-radius:50%;border:2px dashed color-mix(in srgb,var(--brand) 45%,transparent);display:grid;place-items:center;color:var(--muted);font-weight:700;background:rgba(255,255,255,.03)}
-.slot.filled{border-style:solid;background:radial-gradient(circle at 35% 30%,var(--brand2),var(--brand));color:#191204;box-shadow:0 6px 18px color-mix(in srgb,var(--brand) 45%,transparent);font-size:1.25rem}
+.slot.filled{border-style:solid;background:radial-gradient(circle at 35% 30%,var(--brand2),var(--brand));color:var(--on-brand);box-shadow:0 6px 18px color-mix(in srgb,var(--brand) 45%,transparent);font-size:1.25rem}
 .slot.pop{animation:pop .5s ease}@keyframes pop{40%{transform:scale(1.25)}}
 .progress{height:10px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
 .progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));border-radius:99px;transition:width .6s ease}
@@ -47,53 +51,212 @@ h2{font-size:1.25rem;margin:0 0 12px}h3{font-size:1rem;margin:0 0 8px}
 .banner .bt{font-weight:800;margin-bottom:4px}
 .status{min-height:1.4em;margin:12px 0;color:var(--muted)} .status.ok{color:var(--ok)} .status.err{color:var(--err)}
 label{display:block;font-weight:650;margin:14px 0 6px}
-input,textarea,select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#0f0f16;color:var(--text);font:inherit}
+input,textarea,select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--text);font:inherit}
 textarea{min-height:84px;resize:vertical}
 input[type=color]{height:52px;padding:6px}
 .check{display:flex;gap:10px;align-items:center;font-weight:600}.check input{width:22px;height:22px;accent-color:var(--brand)}
 .grid{display:grid;gap:14px}.grid2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
 .stat{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
-.stat b{display:block;font-size:1.7rem;color:var(--brand2)} .stat span{color:var(--muted);font-size:.85rem}
+.stat b{display:block;font-size:1.7rem;color:var(--brand-text)} .stat span{color:var(--muted);font-size:.85rem}
 .segments{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .seg{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:99px;padding:10px 16px;font-weight:700;cursor:pointer}
-.seg[aria-pressed=true]{background:var(--brand);color:#191204;border-color:var(--brand)}
+.seg[aria-pressed=true]{background:linear-gradient(145deg,var(--brand2),var(--brand));color:var(--on-brand);border-color:var(--brand)}
 .rowitem{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:14px 16px;margin:8px 0;cursor:pointer;font:inherit}
 .rowitem.sel{border-color:var(--brand)} .rowitem .muted,.muted{color:var(--muted)} .small{font-size:.88rem}
-.pill{display:inline-block;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--brand) 22%,transparent);color:var(--brand2);font-size:.8rem;font-weight:700}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--brand) 22%,transparent);color:var(--brand-text);font-size:.8rem;font-weight:700}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .actions .big{grid-column:1/-1;font-size:1.25rem;padding:20px}
 footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
 footer a{color:var(--muted)}
 #loader{text-align:center;padding:90px 20px;color:var(--muted)}
-.spin{width:44px;height:44px;margin:0 auto 16px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--brand);animation:sp 1s linear infinite}
+.spin{width:44px;height:44px;margin:0 auto 16px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--brand-text);animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:18px}
 .step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
-.step b{color:var(--brand2);font-size:1.3rem;display:block;margin-bottom:6px}
-.phone{max-width:330px;margin:0 auto;border:10px solid #26262f;border-radius:38px;padding:22px 18px;background:radial-gradient(400px 220px at 50% 0,color-mix(in srgb,var(--brand) 25%,transparent),transparent),#101016;text-align:center;min-height:480px}
+.step b{color:var(--brand-text);font-size:1.3rem;display:block;margin-bottom:6px}
+.phone{max-width:330px;margin:0 auto;border:10px solid color-mix(in srgb,var(--text) 22%,var(--panel));border-radius:38px;padding:22px 18px;background:radial-gradient(400px 220px at 50% 0,color-mix(in srgb,var(--brand) 25%,transparent),transparent),#101016;text-align:center;min-height:480px}
 .phone .slot{width:40px;height:40px}
 .modalback{position:fixed;inset:0;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:18px;z-index:50}
 .modal{background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:24px;max-width:440px;width:100%}
 .modal .btnrow{display:flex;gap:10px;margin-top:18px}.modal .btnrow .btn{flex:1}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:60;background:#22222e;border:1px solid var(--brand);color:var(--text);border-radius:16px;padding:14px 16px;display:flex;gap:14px;align-items:center;box-shadow:0 16px 40px rgba(0,0,0,.6);max-width:min(94vw,520px)}
-#toast button{background:var(--brand);color:#191204;border:none;border-radius:10px;padding:9px 14px;font-weight:800;cursor:pointer}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:60;background:var(--panel2);border:1px solid var(--brand);color:var(--text);border-radius:16px;padding:14px 16px;display:flex;gap:14px;align-items:center;box-shadow:0 16px 40px rgba(0,0,0,.6);max-width:min(94vw,520px)}
+#toast button{background:linear-gradient(145deg,var(--brand2),var(--brand));color:var(--on-brand);border:none;border-radius:10px;padding:9px 14px;font-weight:800;cursor:pointer}
 .logitem{border-bottom:1px solid var(--line);padding:10px 2px;line-height:1.45}
+
+/* VIP: metallische Kante, Guilloché, Lichtreflex, ruhige Tiefe */
+body{background:radial-gradient(900px 520px at 50% -12%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 62%),radial-gradient(700px 420px at 85% 110%,color-mix(in srgb,var(--brand) 12%,transparent),transparent 60%),var(--bg);transition:background-color .4s ease,color .4s ease}
+.logo{background:radial-gradient(circle at 32% 26%,var(--panel2),var(--panel) 72%);border:1px solid var(--brand);color:var(--brand-text);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--brand2) 65%,transparent),inset 0 0 0 3px color-mix(in srgb,var(--brand) 14%,transparent),0 8px 20px var(--shadow)}
+.logo .crown{width:30px;height:26px;display:block}
+.brandbar .bn{text-transform:uppercase;letter-spacing:.14em;font-family:Georgia,"Times New Roman",serif}
+.card{background:repeating-radial-gradient(circle at 88% -30%,transparent 0 22px,color-mix(in srgb,var(--brand) 5%,transparent) 22px 23px,transparent 23px 46px),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:inset 0 1px 0 color-mix(in srgb,var(--brand2) 28%,transparent),0 18px 44px var(--shadow)}
+.gold{border-color:color-mix(in srgb,var(--brand) 62%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--brand2) 55%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--brand) 16%,transparent),0 22px 52px var(--shadow)}
+.vip-card{position:relative;overflow:hidden;transform-style:preserve-3d;will-change:transform}
+.vip-card::before{content:"";position:absolute;inset:9px;border:1px solid color-mix(in srgb,var(--brand) 34%,transparent);border-radius:calc(var(--radius) - 7px);pointer-events:none}
+.vip-card::after{content:"";position:absolute;inset:-40% -70%;background:linear-gradient(105deg,transparent 42%,color-mix(in srgb,var(--brand2) 13%,transparent) 50%,transparent 58%);transform:translateX(-55%);animation:vipSheen 9s ease-in-out infinite;pointer-events:none}
+@keyframes vipSheen{0%,55%{transform:translateX(-55%)}85%,100%{transform:translateX(55%)}}
+.slot{background:color-mix(in srgb,var(--text) 4%,transparent)}
+.slot.filled{background:radial-gradient(circle at 34% 28%,var(--brand2),var(--brand) 68%);color:var(--on-brand);box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--on-brand) 16%,transparent),inset 0 2px 3px color-mix(in srgb,#fff 45%,transparent),0 7px 18px color-mix(in srgb,var(--brand) 42%,transparent)}
+.slot .crown{width:30px;height:26px;display:block}
+.phone .slot .crown{width:23px;height:20px}
+.progress{background:color-mix(in srgb,var(--text) 10%,transparent);box-shadow:inset 0 1px 2px var(--shadow)}
+.progress>i{background:linear-gradient(90deg,var(--accent),var(--brand),var(--brand2),var(--brand));background-size:200% 100%;animation:vipFlow 5s linear infinite}
+@keyframes vipFlow{to{background-position:-200% 0}}
+.btn.primary{box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 40%,transparent),0 10px 24px color-mix(in srgb,var(--brand) 32%,transparent)}
+.pill{border:1px solid color-mix(in srgb,var(--brand) 45%,transparent);letter-spacing:.08em;text-transform:uppercase}
+h1{letter-spacing:.01em}
+
+/* Farbwelt-Editor */
+.theme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:10px 0 4px}
+.themeopt{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:16px;padding:10px;cursor:pointer;font:inherit;text-align:left}
+.themeopt[aria-checked=true]{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand),0 10px 24px var(--shadow)}
+.themeopt:focus-visible{outline:3px solid var(--brand-text);outline-offset:2px}
+.minicard{border-radius:12px;padding:12px 12px 10px;min-height:86px;position:relative;overflow:hidden;border:1px solid}
+.minicard::after{content:"";position:absolute;inset:5px;border:1px solid;border-radius:8px;opacity:.45;pointer-events:none}
+.minicard .mc-crown{width:30px;height:26px;display:block}
+.minicard .mc-line{height:5px;border-radius:99px;margin-top:9px;opacity:.75}
+.minicard .mc-line.short{width:55%}
+.minicard .mc-coins{display:flex;gap:5px;margin-top:10px}
+.minicard .mc-coin{width:15px;height:15px;border-radius:50%;display:grid;place-items:center}
+.minicard .mc-coin .crown{width:10px;height:9px;display:block}
+.minicard .mc-coin.empty{background:transparent!important;border:1px dashed;opacity:.7}
+.themeopt .tname{display:block;font-weight:750;margin-top:9px;font-size:.92rem}
+.themeopt .tsub{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
+/* Flyer */
+.flyer-wrap{display:grid;grid-template-columns:minmax(240px,420px) 1fr;gap:22px;align-items:start}
+@media (max-width:760px){.flyer-wrap{grid-template-columns:1fr}}
+#flyerCanvas{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 24px 54px var(--shadow);border:1px solid var(--line)}
+.flyer-actions{display:grid;gap:10px;margin-top:14px}
+#flyerPrint{display:none}
+@page{size:A5 portrait;margin:0}
+@media print{
+  body>*{display:none!important}
+  #flyerPrint{display:block!important}
+  #flyerPrint img{width:148mm;height:210mm;display:block;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+/* Audit */
+.audit-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;align-items:end}
+.audit-filters label{margin-top:0}
+.logitem{cursor:pointer}
+.logitem:hover{background:color-mix(in srgb,var(--brand) 6%,transparent)}
+.logitem .loghead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.audit-detail{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:8px 0 14px}
+.audit-detail dl{display:grid;grid-template-columns:minmax(130px,220px) 1fr;gap:6px 16px;margin:0}
+.audit-detail dt{color:var(--muted);font-weight:650;overflow-wrap:anywhere}
+.audit-detail dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+@media (max-width:560px){.audit-detail dl{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ===== Premium-Erweiterungen (eigenes Design, Farbwelten bleiben Basis) ===== */
+.vip-card{--mx:50%;--my:0%;--season:var(--brand);border:1px solid color-mix(in srgb,var(--brand) 72%,transparent);background:radial-gradient(520px 240px at var(--mx) var(--my),color-mix(in srgb,var(--brand2) 20%,transparent),transparent 62%),repeating-radial-gradient(circle at 88% -30%,transparent 0 22px,color-mix(in srgb,var(--brand) 5%,transparent) 22px 23px,transparent 23px 46px),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:inset 0 1px 0 color-mix(in srgb,var(--brand2) 72%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--brand) 55%,transparent),inset 1px 0 0 color-mix(in srgb,var(--brand) 38%,transparent),inset -1px 0 0 color-mix(in srgb,var(--brand) 38%,transparent),inset 0 0 0 4px color-mix(in srgb,var(--brand) 8%,transparent),0 24px 54px var(--shadow);transition:transform .18s ease-out}
+.vip-card:focus-visible{outline:3px solid var(--brand-text);outline-offset:3px}
+.vip-card.season-winter{--season:#9fc6e8}.vip-card.season-spring{--season:#8fd0a8}
+.vip-card.season-summer{--season:#f0c46a}.vip-card.season-autumn{--season:#d99a68}
+.vip-card.season-custom{--season:var(--accent)}
+.vip-card::before{border-color:color-mix(in srgb,var(--season) 42%,transparent)}
+.card-toprow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.tier-pill{display:inline-block;padding:5px 13px;border-radius:99px;font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#241a08;border:1px solid color-mix(in srgb,#fff 35%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 12px var(--shadow)}
+.tier-bronze{background:linear-gradient(145deg,#eec39a,#c98d5a)}
+.tier-silver{background:linear-gradient(145deg,#f4f6f8,#b9c2cc)}
+.tier-gold{background:linear-gradient(145deg,#f6e2ac,#d9b45f)}
+.tier-vip{background:linear-gradient(145deg,var(--brand2),var(--brand));color:var(--on-brand)}
+.season-pill{display:inline-block;padding:5px 12px;border-radius:99px;border:1px solid color-mix(in srgb,var(--season,var(--brand)) 65%,transparent);color:var(--brand-text);font-size:.8rem;font-weight:750;letter-spacing:.06em}
+.card-number{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.22em;font-weight:700;color:var(--brand-text);margin-top:14px}
+.member-line{color:var(--muted);font-size:.9rem;margin-top:4px}
+.mini-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;margin:16px 0 4px;position:relative;z-index:1}
+.mini-stats .stat{padding:11px 8px}.mini-stats .stat b{font-size:1.25rem}
+.tier-progress{margin-top:12px;text-align:left;position:relative;z-index:1}
+.slot.new-stamp{animation:stampIn .65s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stampIn{0%{transform:scale(2.1) rotate(-14deg);opacity:0}55%{transform:scale(.92) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+.banner.near{background:color-mix(in srgb,var(--accent) 18%,var(--panel));border:1px solid color-mix(in srgb,var(--accent) 65%,transparent)}
+.banner.campaign{background:linear-gradient(150deg,color-mix(in srgb,var(--brand) 34%,var(--panel)),var(--panel));border:1px solid var(--brand)}
+.banner.birthday{background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 30%,var(--panel)),var(--panel));border:1px solid var(--accent)}
+.history-list{list-style:none;margin:0;padding:0}
+.history-list li{display:flex;justify-content:space-between;gap:14px;padding:11px 2px;border-bottom:1px solid var(--line);line-height:1.45}
+.history-list li:last-child{border-bottom:none}
+.history-delta{font-weight:800;color:var(--brand-text);white-space:nowrap}
+.profile-photo{width:100%;max-height:230px;object-fit:cover;border-radius:14px;border:1px solid var(--line);display:block;margin-bottom:14px}
+.profile-head{display:flex;gap:14px;align-items:center}
+.profile-logo{width:58px;height:58px;border-radius:16px;object-fit:cover;border:1px solid var(--brand);flex:none;background:var(--panel2)}
+.profile-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
+.profile-actions .btn{width:100%}
+.hours-table{width:100%;border-collapse:collapse;margin-top:8px}
+.hours-table th,.hours-table td{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line);font-weight:600}
+.hours-table td:last-child{text-align:right;color:var(--muted)}
+.open-now{font-weight:800;color:var(--ok)}.closed-now{font-weight:800;color:var(--err)}
+.reward-overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);display:grid;place-items:center;padding:18px;z-index:70}
+.reward-box{position:relative;overflow:hidden;background:radial-gradient(420px 220px at 50% 0,color-mix(in srgb,var(--brand2) 28%,transparent),transparent 65%),linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--brand);border-radius:24px;padding:34px 26px;max-width:440px;width:100%;text-align:center;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--brand2) 65%,transparent),0 30px 70px rgba(0,0,0,.6);animation:rewardIn .55s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes rewardIn{from{transform:scale(.82) translateY(18px);opacity:0}}
+.reward-box .crown{width:84px;height:74px;color:var(--brand-text);margin:0 auto 8px;display:block;animation:rewardGlow 1.6s ease-in-out infinite alternate}
+@keyframes rewardGlow{from{filter:drop-shadow(0 0 2px color-mix(in srgb,var(--brand) 40%,transparent))}to{filter:drop-shadow(0 0 16px color-mix(in srgb,var(--brand) 85%,transparent))}}
+.reward-spark{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--brand2);opacity:0;animation:spark 1.15s ease-out both;pointer-events:none}
+@keyframes spark{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.chart-wrap{overflow-x:auto}.chart-wrap svg{width:100%;min-width:320px;height:auto;display:block;color:var(--muted)}
+.chart-legend{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0;font-size:.9rem;color:var(--muted)}
+.chart-legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.bar-row{display:grid;grid-template-columns:minmax(86px,150px) 1fr 52px;gap:10px;align-items:center;margin:7px 0}
+.bar-track{height:14px;border-radius:99px;background:color-mix(in srgb,var(--text) 10%,transparent);overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--brand),var(--brand2));min-width:2px}
+.bar-value{text-align:right;font-weight:750;color:var(--brand-text)}
+.segment-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.segment-card{text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:16px;padding:15px;cursor:pointer;font:inherit}
+.segment-card[aria-pressed=true]{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.segment-card b{display:block;font-size:1.55rem;color:var(--brand-text)}
+.segment-card span{font-weight:750}.segment-card small{display:block;color:var(--muted);margin-top:4px;line-height:1.4}
+.data-table{width:100%;border-collapse:collapse;margin:10px 0}
+.data-table th,.data-table td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.data-table th{color:var(--brand-text)}
+.table-scroll{overflow-x:auto}
+details.premium-details{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:14px 0;background:color-mix(in srgb,var(--panel2) 55%,transparent)}
+details.premium-details summary{cursor:pointer;font-weight:800;padding:4px 0}
+details.premium-details summary:focus-visible{outline:3px solid var(--brand-text);outline-offset:2px}
+.field-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 16px}
+.inline-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.inline-actions .btn{flex:1 1 160px}
+.referral-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.25rem;letter-spacing:.18em;font-weight:800;color:var(--brand-text);text-align:center;padding:14px;border:1px dashed color-mix(in srgb,var(--brand) 60%,transparent);border-radius:14px;margin:12px 0;overflow-wrap:anywhere}
+@media print{
+  body.printing-report .brandbar,body.printing-report footer,body.printing-report #studio>*{display:none!important}
+  body.printing-report #studio>#monthlyReportSection{display:block!important}
+  body.printing-report .card{box-shadow:none}
+  body.printing-report .no-print{display:none!important}
+}
+
+/* ===== Elite-3D: Neigung, Parallax-Licht, Tiefe (eigene Optik) ===== */
+html.js-3d .wrap{animation:pageIn .5s ease-out both}
+@keyframes pageIn{from{opacity:.35;transform:translateY(12px)}to{opacity:1;transform:none}}
+html.js-3d .card,html.js-3d .step{transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.3,1)}
+html.js-3d .card:not(.inview),html.js-3d .step:not(.inview){opacity:.55;transform:perspective(1100px) rotateX(3.5deg) translateY(14px)}
+[data-tilt]{--px:0;--py:0;--shx:0px;--shy:24px;transform-style:preserve-3d;backface-visibility:hidden}
+.vip-card[data-tilt]{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--brand2) 72%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--brand) 55%,transparent),inset 1px 0 0 color-mix(in srgb,var(--brand) 38%,transparent),inset -1px 0 0 color-mix(in srgb,var(--brand) 38%,transparent),inset 0 0 0 4px color-mix(in srgb,var(--brand) 8%,transparent),var(--shx) var(--shy) 54px var(--shadow)}
+.vip-card .stamps{transform:translate(calc(var(--px)*7px),calc(var(--py)*5px));transition:transform .18s ease-out}
+.vip-card .tier-pill,.vip-card .season-pill{transform:translate(calc(var(--px)*-4px),calc(var(--py)*-3px));transition:transform .18s ease-out}
+.vip-card h1,.vip-card .card-number{text-shadow:0 2px 14px color-mix(in srgb,var(--brand) 35%,transparent)}
+.logo .crown{animation:crownFloat 3.6s ease-in-out infinite alternate;filter:drop-shadow(0 4px 6px var(--shadow))}
+@keyframes crownFloat{from{transform:translateY(0)}to{transform:translateY(-2.5px)}}
+.slot.filled .crown{animation:crownFloat 3.2s ease-in-out infinite alternate}
+.slot.filled{box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--on-brand) 16%,transparent),inset 0 2px 3px color-mix(in srgb,#fff 45%,transparent),0 10px 20px color-mix(in srgb,var(--brand) 42%,transparent)}
+.phone[data-tilt]{box-shadow:var(--shx) var(--shy) 44px var(--shadow);transition:transform .18s ease-out}
+@media (prefers-reduced-motion:reduce){
+  html.js-3d .wrap{animation:none}
+  html.js-3d .card:not(.inview),html.js-3d .step:not(.inview){opacity:1;transform:none}
+  .logo .crown,.slot.filled .crown{animation:none}
+  .vip-card .stamps,.vip-card .tier-pill,.vip-card .season-pill{transform:none}
+}
+html.js-3d [data-tilt]{transition:transform .18s ease-out,opacity .55s ease}
 </style>
 </head>
 <body>
 <div id="loader" role="status"><div class="spin"></div><p>Wird geladen …</p></div>
 <main id="errorView" class="wrap hidden">
   <div class="card gold" style="text-align:center;padding:36px 24px">
-    <div class="logo" style="margin:0 auto 16px">★</div>
+    <div class="logo" style="margin:0 auto 16px"><svg class="crown" viewBox="0 0 64 56" aria-hidden="true"><path d="M4 42 L3 17 L15 29 L20 13 L27 27 L32 9 L37 27 L44 13 L49 29 L61 17 L60 42 Q32 49 4 42 Z" fill="currentColor"/><path d="M7 45.5 Q32 51.5 57 45.5 L57 49.5 Q32 55.5 7 49.5 Z" fill="currentColor"/><circle cx="3" cy="14" r="3.1" fill="currentColor"/><circle cx="20" cy="10" r="3.1" fill="currentColor"/><circle cx="32" cy="6" r="3.1" fill="currentColor"/><circle cx="44" cy="10" r="3.1" fill="currentColor"/><circle cx="61" cy="14" r="3.1" fill="currentColor"/><circle cx="20" cy="37" r="2.1" fill="#000" opacity=".26"/><circle cx="32" cy="37" r="2.1" fill="#000" opacity=".26"/><circle cx="44" cy="37" r="2.1" fill="#000" opacity=".26"/></svg></div>
     <h1 id="errorTitle" style="font-size:1.8rem">Fehler</h1>
     <p id="errorMsg" class="lead"></p>
   </div>
 </main>
 
 <main id="app" class="wrap wide hidden">
-  <div class="brandbar"><div class="logo">★</div><div><div class="bn" id="brandName">Studio</div><div class="bs" id="staffLine"></div></div>
+  <div class="brandbar"><div class="logo"><svg class="crown" viewBox="0 0 64 56" aria-hidden="true"><path d="M4 42 L3 17 L15 29 L20 13 L27 27 L32 9 L37 27 L44 13 L49 29 L61 17 L60 42 Q32 49 4 42 Z" fill="currentColor"/><path d="M7 45.5 Q32 51.5 57 45.5 L57 49.5 Q32 55.5 7 49.5 Z" fill="currentColor"/><circle cx="3" cy="14" r="3.1" fill="currentColor"/><circle cx="20" cy="10" r="3.1" fill="currentColor"/><circle cx="32" cy="6" r="3.1" fill="currentColor"/><circle cx="44" cy="10" r="3.1" fill="currentColor"/><circle cx="61" cy="14" r="3.1" fill="currentColor"/><circle cx="20" cy="37" r="2.1" fill="#000" opacity=".26"/><circle cx="32" cy="37" r="2.1" fill="#000" opacity=".26"/><circle cx="44" cy="37" r="2.1" fill="#000" opacity=".26"/></svg></div><div><div class="bn" id="brandName">Studio</div><div class="bs" id="staffLine"></div></div>
     <button class="btn small ghost hidden" id="logoutBtn" type="button" style="margin-left:auto">Abmelden</button></div>
 
   <form id="loginForm" class="card gold hidden" style="max-width:460px;margin:30px auto">
@@ -118,8 +281,76 @@ footer a{color:var(--muted)}
   </form>
 
   <div id="studio" class="hidden">
-    <section class="card"><h2>📊 Zahlen auf einen Blick</h2><div class="stats" id="stats"></div>
+    <section class="card"><h2>Zahlen auf einen Blick</h2><div class="stats" id="stats"></div>
       <p class="status" id="statsStatus" aria-live="polite"></p></section>
+
+    <section class="card gold" id="premiumDashboard">
+      <h2>Premium-Dashboard</h2>
+      <div class="field-grid">
+        <div><label for="dashPeriod">Zeitraum</label>
+          <select id="dashPeriod">
+            <option value="7">Letzte 7 Tage</option>
+            <option value="30" selected>Letzte 30 Tage</option>
+            <option value="90">Letzte 90 Tage</option>
+          </select></div>
+        <div><label for="dashReloadBtn">Aktualisieren</label>
+          <button class="btn" id="dashReloadBtn" type="button" style="width:100%">Dashboard laden</button></div>
+      </div>
+      <h3 style="margin-top:20px">Heute</h3>
+      <div class="stats" id="todayStats"></div>
+      <h3 style="margin-top:22px">Verlauf</h3>
+      <div id="dashChart"></div>
+      <div class="grid grid2" style="align-items:start;margin-top:18px">
+        <div><h3>Beste Wochentage</h3><div id="bestWeekdays"></div></div>
+        <div><h3>Beste Uhrzeiten</h3><div id="bestHours"></div></div>
+      </div>
+      <h3 style="margin-top:22px">Winback-Erfolg</h3>
+      <div class="stats" id="winbackStats"></div>
+      <p class="muted small" id="winbackRateText" style="line-height:1.55"></p>
+      <h3 style="margin-top:22px">Kundensegmente</h3>
+      <p class="muted small">Segment antippen für Definition und Export. Zielgruppen für Push/Aktionen entscheidet der Server anhand derselben Regeln.</p>
+      <div class="segment-grid" id="segmentGrid" role="group" aria-label="Kundensegmente"></div>
+      <p class="muted small" id="segmentInfo" aria-live="polite" style="line-height:1.55"></p>
+      <div class="inline-actions">
+        <button class="btn small" id="segmentExportBtn" type="button">Segment als CSV exportieren</button>
+      </div>
+      <h3 style="margin-top:24px">Kampagnen-Wirkung</h3>
+      <div class="table-scroll" id="campaignImpact"></div>
+      <p class="status" id="dashStatus" aria-live="polite"></p>
+    </section>
+
+    <section class="card" id="monthlyReportSection">
+      <h2>Monatsbericht</h2>
+      <p class="muted small">Kompakter Monatsüberblick für den Laden – als CSV oder Druck/PDF. Rückkehrer und Winback-Erfolg werden gemessen, kein Umsatz versprochen.</p>
+      <div class="field-grid">
+        <div><label for="reportMonth">Monat</label><input id="reportMonth" type="month"></div>
+        <div><label for="reportLoadBtn">Bericht laden</label>
+          <button class="btn" id="reportLoadBtn" type="button" style="width:100%">Monatsbericht laden</button></div>
+      </div>
+      <div id="monthlyReport" style="margin-top:14px"></div>
+      <div class="inline-actions no-print">
+        <button class="btn small" id="reportCsvBtn" type="button" disabled>Bericht als CSV</button>
+        <button class="btn small ghost" id="reportPrintBtn" type="button" disabled>Drucken / PDF</button>
+      </div>
+      <p class="status" id="reportStatus" aria-live="polite"></p>
+    </section>
+
+    <section class="card" id="dataSection">
+      <h2>Kunden-CSV: Export &amp; Import</h2>
+      <p class="muted small" style="line-height:1.55">Export enthält keine Owner-Tokens oder PINs. Import legt Karten serverseitig an (Nummern-Recycling bleibt Sache des Servers); bestehende Karten werden übersprungen, nichts wird gelöscht.</p>
+      <div class="inline-actions">
+        <button class="btn" id="exportCustomersBtn" type="button">Kunden als CSV exportieren</button>
+        <button class="btn ghost" id="exportSummaryBtn" type="button">Kennzahlen als CSV</button>
+        <button class="btn ghost" id="importTemplateBtn" type="button">Import-Vorlage</button>
+      </div>
+      <label for="importFile">CSV-Datei für Import (Spalten: holder_name;stamps;birthday_day;birthday_month)</label>
+      <input id="importFile" type="file" accept=".csv,text/csv">
+      <div id="importPreview" style="margin-top:12px"></div>
+      <div class="inline-actions">
+        <button class="btn primary" id="importBtn" type="button" disabled style="width:auto">Import serverseitig ausführen</button>
+      </div>
+      <p class="status" id="dataStatus" aria-live="polite"></p>
+    </section>
 
     <div class="grid grid2" style="align-items:start">
       <form id="settingsForm" class="card" style="margin:0">
@@ -128,22 +359,135 @@ footer a{color:var(--muted)}
         <label for="fSlogan">Slogan</label><input id="fSlogan" maxlength="120">
         <label for="fOfferTitle">Prämien-Titel</label><input id="fOfferTitle" maxlength="120" required>
         <label for="fOfferText">Prämien-Text</label><textarea id="fOfferText" maxlength="500"></textarea>
-        <div class="grid grid2">
-          <div><label for="fGoal">Stempelziel</label><input id="fGoal" type="number" min="1" max="50" step="1" required></div>
-          <div><label for="fColor">Markenfarbe</label><input id="fColor" type="color" value="#d4af37"></div>
+        <div><label for="fGoal">Stempelziel</label><input id="fGoal" type="number" min="1" max="50" step="1" required></div>
+        <label id="themeLabel">Luxus-Farbwelt</label>
+        <div class="theme-grid" id="themeGrid" role="radiogroup" aria-labelledby="themeLabel"></div>
+        <div class="segments" id="themeMode" role="group" aria-label="Hell, Dunkel oder Automatisch">
+          <button class="seg" type="button" data-mode="light" aria-pressed="false">Hell</button>
+          <button class="seg" type="button" data-mode="dark" aria-pressed="true">Dunkel</button>
+          <button class="seg" type="button" data-mode="auto" aria-pressed="false">Automatisch</button>
         </div>
+        <p class="muted small">Die Farbwelt gilt für Startseite, Kundenkarte, Kasse, Studio und Flyer. „Automatisch“ folgt der Hell-/Dunkel-Einstellung des Handys. Vorschau rechts und Flyer unten zeigen sie sofort – gespeichert wird mit „Einstellungen speichern“.</p>
 
-        <h2 style="margin-top:28px">📣 Nachricht (Broadcast)</h2>
+        <h2 style="margin-top:28px">Nachricht (Broadcast)</h2>
         <label for="fBroadcast">Nachrichtentext</label><textarea id="fBroadcast" maxlength="300"></textarea>
         <label class="check"><input type="checkbox" id="fBcHome"> Auf der Startseite anzeigen</label>
         <label class="check"><input type="checkbox" id="fBcCard"> Auf den Kundenkarten anzeigen</label>
 
-        <h2 style="margin-top:28px">💌 Winback (lange nicht da)</h2>
-        <label class="check"><input type="checkbox" id="fWbActive"> Winback-Angebot aktiv</label>
-        <label for="fWbTitle">Winback-Titel</label><input id="fWbTitle" maxlength="120">
-        <label for="fWbText">Winback-Text</label><textarea id="fWbText" maxlength="500"></textarea>
-        <label for="fWbDays">Anzeigen ab wie vielen Tagen Inaktivität?</label>
-        <input id="fWbDays" type="number" min="1" max="365" step="1">
+        <h2 style="margin-top:28px">Winback (lange nicht da)</h2>
+        <h3>Stufe 1</h3>
+        <label class="check"><input type="checkbox" id="fWbActive"> Winback Stufe 1 aktiv</label>
+        <label>Anzeigen ab wie vielen Tagen Inaktivität? (Stufe 1: 3–14 Tage)</label>
+        <div class="segments" id="wbQuick" role="group" aria-label="Schnellwahl Stufe 1">
+          <button class="seg" type="button" data-wb1="3" aria-pressed="false">3</button>
+          <button class="seg" type="button" data-wb1="5" aria-pressed="false">5</button>
+          <button class="seg" type="button" data-wb1="7" aria-pressed="false">7</button>
+          <button class="seg" type="button" data-wb1="10" aria-pressed="false">10</button>
+          <button class="seg" type="button" data-wb1="14" aria-pressed="false">14</button>
+
+        </div>
+        <label for="fWbDays">Tage Stufe 1 (auswählbar 3–14)</label>
+        <input id="fWbDays" type="number" min="3" max="14" step="1" value="14">
+        <label for="fWbTitle">Titel Stufe 1</label><input id="fWbTitle" maxlength="120">
+        <label for="fWbText">Text Stufe 1</label><textarea id="fWbText" maxlength="500"></textarea>
+        <h3 style="margin-top:24px">Stufe 2 <span class="muted small">(optional, später – stärkeres Angebot)</span></h3>
+        <label class="check"><input type="checkbox" id="fWb2Active"> Winback Stufe 2 aktiv</label>
+        <label for="fWb2Days">Tage Stufe 2 (auswählbar 15–30)</label>
+        <input id="fWb2Days" type="number" min="15" max="30" step="1" value="30">
+        <label for="fWb2Title">Titel Stufe 2</label><input id="fWb2Title" maxlength="120">
+        <label for="fWb2Text">Text Stufe 2</label><textarea id="fWb2Text" maxlength="500"></textarea>
+        <p class="status" id="wbHint" aria-live="polite"></p>
+
+
+        <h2 style="margin-top:28px">Ladenprofil</h2>
+        <p class="muted small">Logo/Foto nur als Supabase-Storage-URL (https). Profil erscheint auf Startseite und Kundenkarte.</p>
+        <label for="fLogoUrl">Logo-URL (Supabase Storage)</label><input id="fLogoUrl" type="url" maxlength="500" placeholder="https://…supabase.co/storage/…">
+        <label for="fPhotoUrl">Foto-URL (Supabase Storage)</label><input id="fPhotoUrl" type="url" maxlength="500" placeholder="https://…supabase.co/storage/…">
+        <label for="fAddress">Adresse (für Route)</label><input id="fAddress" maxlength="240" placeholder="Straße Nr., PLZ Ort">
+        <div class="field-grid">
+          <div><label for="fPhone">Telefon (Anrufen)</label><input id="fPhone" type="tel" maxlength="40" placeholder="+49 …"></div>
+          <div><label for="fInstagram">Instagram (@name oder URL)</label><input id="fInstagram" maxlength="120" placeholder="@deinladen"></div>
+        </div>
+        <label for="fOpeningHours">Öffnungszeiten (eine Zeile pro Tag, z. B. „Montag 09:00-18:00“ oder „Sonntag geschlossen“)</label>
+        <textarea id="fOpeningHours" maxlength="700" placeholder="Montag 09:00-18:00&#10;Dienstag 09:00-18:00&#10;Sonntag geschlossen"></textarea>
+        <label for="fProfileActionTitle">Aktuelle Aktion im Profil: Titel</label><input id="fProfileActionTitle" maxlength="120">
+        <label for="fProfileActionText">Aktuelle Aktion im Profil: Text</label><textarea id="fProfileActionText" maxlength="400"></textarea>
+
+        <h2 style="margin-top:28px">Aktion / Doppelstempel</h2>
+        <label class="check"><input type="checkbox" id="fCampaignActive"> Aktion aktiv (Buchung vervielfacht der Server)</label>
+        <label for="fCampaignTitle">Aktions-Titel</label><input id="fCampaignTitle" maxlength="120" placeholder="z. B. Doppelstempel-Wochenende">
+        <label for="fCampaignText">Aktions-Text</label><textarea id="fCampaignText" maxlength="400"></textarea>
+        <div class="field-grid">
+          <div><label for="fCampaignMultiplier">Stempel-Faktor (1–5)</label>
+            <input id="fCampaignMultiplier" type="number" min="1" max="5" step="1" value="2"></div>
+          <div><label for="fCampaignSegment">Zielsegment</label>
+            <select id="fCampaignSegment">
+              <option value="all">Alle Kunden</option>
+              <option value="new_30d">Neu (30 Tage)</option>
+              <option value="active_30d">Aktiv (30 Tage)</option>
+              <option value="near_reward">Fast Prämie</option>
+              <option value="ready">Prämie bereit</option>
+              <option value="winback_stage1">Winback Stufe 1</option>
+              <option value="winback_stage2">Winback Stufe 2</option>
+              <option value="vip_status">Gold / VIP</option>
+              <option value="birthday_soon">Geburtstag bald</option>
+            </select></div>
+          <div><label for="fCampaignStart">Start</label><input id="fCampaignStart" type="datetime-local"></div>
+          <div><label for="fCampaignEnd">Ende</label><input id="fCampaignEnd" type="datetime-local"></div>
+        </div>
+
+        <h2 style="margin-top:28px">Erinnerung vor Prämie, Empfehlung, Geburtstag</h2>
+        <label class="check"><input type="checkbox" id="fNearActive" checked> Erinnerung kurz vor Prämie aktiv</label>
+        <div class="field-grid">
+          <div><label for="fNearThreshold">Erinnern ab „noch X Stempel“ (1–10)</label>
+            <input id="fNearThreshold" type="number" min="1" max="10" step="1" value="2"></div>
+          <div><label for="fNearDays">Frühestens nach X Tagen ohne Besuch</label>
+            <input id="fNearDays" type="number" min="1" max="60" step="1" value="7"></div>
+        </div>
+        <label for="fNearText">Erinnerungs-Text (optional)</label><textarea id="fNearText" maxlength="300"></textarea>
+        <label class="check"><input type="checkbox" id="fReferralActive" checked> Empfehlungsbonus aktiv</label>
+        <div class="field-grid">
+          <div><label for="fReferralOwn">Bonus für Empfehlende (Stempel)</label>
+            <input id="fReferralOwn" type="number" min="0" max="10" step="1" value="1"></div>
+          <div><label for="fReferralFriend">Bonus für neue Kunden (Stempel)</label>
+            <input id="fReferralFriend" type="number" min="0" max="10" step="1" value="1"></div>
+        </div>
+        <p class="muted small">Bonus erst nach erstem echten Stempel der empfohlenen Karte, serverseitig gegen Eigen-Empfehlung und Mehrfachnutzung geprüft.</p>
+        <label class="check"><input type="checkbox" id="fBirthdayActive"> Geburtstagsüberraschung aktiv (Kunden geben freiwillig nur Tag/Monat an)</label>
+        <label for="fBirthdayText">Geburtstags-Text</label><textarea id="fBirthdayText" maxlength="300" placeholder="z. B. An deinem Geburtstag wartet eine Überraschung an der Kasse."></textarea>
+        <div class="field-grid">
+          <div><label for="fBirthdayBonus">Geburtstags-Bonus (Stempel, 0 = Überraschung an der Kasse)</label>
+            <input id="fBirthdayBonus" type="number" min="0" max="10" step="1" value="1"></div>
+          <div><label for="fBirthdayWindow">Einlösefenster (Tage rund um Geburtstag)</label>
+            <input id="fBirthdayWindow" type="number" min="0" max="30" step="1" value="7"></div>
+        </div>
+
+        <h2 style="margin-top:28px">Status-Stufen &amp; Saison-Edition</h2>
+        <div class="field-grid">
+          <div><label for="fTierSilver">Silber ab Stempeln gesamt</label>
+            <input id="fTierSilver" type="number" min="1" max="10000" step="1" value="20"></div>
+          <div><label for="fTierGold">Gold ab Stempeln gesamt</label>
+            <input id="fTierGold" type="number" min="2" max="20000" step="1" value="50"></div>
+          <div><label for="fTierVip">VIP ab Stempeln gesamt</label>
+            <input id="fTierVip" type="number" min="3" max="50000" step="1" value="100"></div>
+          <div><label for="fSeasonMode">Saison-Edition</label>
+            <select id="fSeasonMode">
+              <option value="auto">Automatisch (Jahreszeit)</option>
+              <option value="off">Aus</option>
+              <option value="custom">Eigene Edition</option>
+            </select></div>
+        </div>
+        <label for="fSeasonName">Eigene Edition: Name</label><input id="fSeasonName" maxlength="80" placeholder="z. B. Jubiläums-Edition">
+        <label for="fSeasonText">Eigene Edition: Text</label><textarea id="fSeasonText" maxlength="240"></textarea>
+        <div class="field-grid">
+          <div><label for="fSeasonStart">Edition Start</label><input id="fSeasonStart" type="date"></div>
+          <div><label for="fSeasonEnd">Edition Ende</label><input id="fSeasonEnd" type="date"></div>
+        </div>
+
+        <h2 style="margin-top:28px">Wallet (optional)</h2>
+        <label class="check"><input type="checkbox" id="fWalletActive"> Wallet für Kunden anbieten (nur wirksam, wenn Provider serverseitig konfiguriert ist)</label>
+        <p class="muted small" id="walletProviderStatus" aria-live="polite">Provider-Status wird geprüft …</p>
+        <p class="muted small">API-Schlüssel gehören ausschließlich in Server-Secrets, nie hierher. Ohne konfigurierten Provider sehen Kunden ehrlich „noch nicht aktiv“ und keinen Button.</p>
 
         <button class="btn primary" id="saveBtn" type="submit" style="margin-top:22px">Einstellungen speichern</button>
         <p class="status" id="settingsStatus" aria-live="polite"></p>
@@ -154,41 +498,108 @@ footer a{color:var(--muted)}
           <h2>Zielgruppe &amp; Vorschau</h2>
           <div class="segments" id="audience" role="group" aria-label="Zielgruppe">
             <button class="seg" type="button" data-aud="all" aria-pressed="true">Alle</button>
-            <button class="seg" type="button" data-aud="14" aria-pressed="false">+14 Tage weg</button>
-            <button class="seg" type="button" data-aud="30" aria-pressed="false">+30 Tage weg</button>
+            <button class="seg" type="button" data-aud="stage1" aria-pressed="false" id="audStage1">Stufe 1</button>
+            <button class="seg" type="button" data-aud="stage2" aria-pressed="false" id="audStage2">Stufe 2</button>
           </div>
           <p class="muted" id="audienceInfo" style="line-height:1.55"></p>
-          <div class="phone" aria-label="Live-Handyvorschau">
-            <div class="logo" style="margin:0 auto 8px">★</div>
+          <div class="phone" data-tilt aria-label="Live-Handyvorschau">
+            <div class="logo" style="margin:0 auto 8px"><svg class="crown" viewBox="0 0 64 56" aria-hidden="true"><path d="M4 42 L3 17 L15 29 L20 13 L27 27 L32 9 L37 27 L44 13 L49 29 L61 17 L60 42 Q32 49 4 42 Z" fill="currentColor"/><path d="M7 45.5 Q32 51.5 57 45.5 L57 49.5 Q32 55.5 7 49.5 Z" fill="currentColor"/><circle cx="3" cy="14" r="3.1" fill="currentColor"/><circle cx="20" cy="10" r="3.1" fill="currentColor"/><circle cx="32" cy="6" r="3.1" fill="currentColor"/><circle cx="44" cy="10" r="3.1" fill="currentColor"/><circle cx="61" cy="14" r="3.1" fill="currentColor"/><circle cx="20" cy="37" r="2.1" fill="#000" opacity=".26"/><circle cx="32" cy="37" r="2.1" fill="#000" opacity=".26"/><circle cx="44" cy="37" r="2.1" fill="#000" opacity=".26"/></svg></div>
             <div class="bn" id="pvBrand" style="font-weight:800"></div>
             <div class="bs muted small" id="pvSlogan"></div>
             <div id="pvBanner" class="banner broadcast hidden" style="text-align:left"></div>
+            <p><span class="season-pill hidden" id="pvSeason"></span></p>
+            <div id="pvCampaign" class="banner campaign hidden" style="text-align:left"></div>
             <h3 id="pvOffer" style="margin-top:16px"></h3>
             <p class="muted small" id="pvOfferText"></p>
             <div class="stamps" id="pvStamps" role="img"></div>
             <p class="small muted" id="pvGoal"></p>
           </div>
-          <p class="small muted">Vorschau: „Alle“ zeigt die Broadcast-Nachricht, „+14/+30“ das Winback-Angebot. Wer es wirklich sieht, entscheidet der Server anhand der letzten Aktivität.</p>
+          <p class="small muted" id="previewNote">Vorschau: „Alle“ zeigt die Broadcast-Nachricht, die Stufen das jeweilige Winback-Angebot. Wer es wirklich sieht, entscheidet der Server anhand der letzten Aktivität.</p>
         </section>
 
-        <section class="card">
-          <h2>🔗 Kunden-Link &amp; Flyer</h2>
-          <p class="muted small">Diesen Link als QR-Code auf den Aufsteller/Flyer drucken (QR mit einem beliebigen Generator aus dem Link erzeugen – es werden keine Daten an Dritte gesendet, solange du den Link selbst einfügst).</p>
-          <label for="flyerLink">Link für neue Kunden</label>
+      </div>
+    </div>
+
+
+    <section class="card gold">
+      <h2>Kunden-Flyer · DIN A5 Hochformat</h2>
+      <p class="muted small">Premium-Flyer in deiner Farbwelt mit großem QR-Code auf die Startseite deines Ladens. Der QR-Code wird lokal im Browser erzeugt – keine Daten an Dritte. Ladenname, Prämie, Slogan und Farbwelt kommen aus den Einstellungen oben (Live-Vorschau).</p>
+      <div class="flyer-wrap">
+        <canvas id="flyerCanvas" width="1748" height="2480" role="img" aria-label="Live-Vorschau des A5-Flyers mit QR-Code"></canvas>
+        <div>
+          <label for="flyerLink">Link für neue Kunden (QR-Ziel: Startseite)</label>
           <input id="flyerLink" readonly>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+          <div class="flyer-actions">
+            <button class="btn primary" id="downloadPngBtn" type="button">Flyer als PNG herunterladen (A5, 300 dpi)</button>
+            <button class="btn" id="printFlyerBtn" type="button">Drucken / als PDF speichern (A5)</button>
             <button class="btn small" id="copyLinkBtn" type="button">Link kopieren</button>
             <button class="btn small" id="copyFlyerBtn" type="button">Flyer-Text kopieren</button>
             <button class="btn small ghost" id="downloadFlyerBtn" type="button">Flyer als Textdatei</button>
           </div>
           <p class="status" id="flyerStatus" aria-live="polite"></p>
-        </section>
+          <p class="muted small">Druck-Tipp: PNG ist druckfertig (1748×2480 px). Beim Browser-Druck DIN A5, Hochformat, „Hintergrundgrafiken“ an und Ränder „Keine“ wählen.</p>
+        </div>
       </div>
-    </div>
+    </section>
+
+    <!-- Web Push: zwei klare Sendewege. Tageslimits (max. 1 Alle- + 1
+         Winback-Kampagne/Shop/Tag und max. 1 Push/Karte/Tag, Europe/Berlin)
+         erzwingt der Server; hier nur Zaehler/Vorschau/Bestaetigung/Ergebnis. -->
+    <section class="card" id="pushSection">
+      <h2>Benachrichtigungen (Push)</h2>
+      <p class="muted small" style="line-height:1.55">Kunden aktivieren Benachrichtigungen freiwillig auf ihrer Karte (iPhone: nur in der installierten Karte ab iOS 16.4; Android/Samsung: Chrome). Pro Tag ist höchstens <strong>1 Push an alle</strong> und <strong>1 Winback-Push</strong> möglich – und pro Kunde höchstens 1 Nachricht insgesamt. In der Ruhezeit wird nicht gesendet und nichts nachgesendet.</p>
+      <p class="status" id="pushSetupStatus" aria-live="polite">Push-Status wird geladen …</p>
+
+      <div class="grid grid2" style="align-items:start">
+        <div class="card" style="margin:0">
+          <h3>1 · Push an alle senden</h3>
+          <p class="muted small" id="pushAllCount" style="line-height:1.55">Empfänger werden gezählt …</p>
+          <label for="pushAllTitle">Titel</label>
+          <input id="pushAllTitle" maxlength="80" placeholder="z. B. Neu bei uns!">
+          <label for="pushAllText">Text</label>
+          <textarea id="pushAllText" maxlength="240" placeholder="Kurze Nachricht an deine Kunden …"></textarea>
+          <label>Vorschau</label>
+          <div class="banner broadcast" id="pushAllPreview" style="text-align:left"></div>
+          <button class="btn primary" id="pushAllSendBtn" type="button" disabled style="margin-top:14px">Push an alle senden</button>
+          <p class="status" id="pushAllResult" aria-live="polite"></p>
+        </div>
+
+        <div class="card" style="margin:0">
+          <h3>2 · Push an Winback senden</h3>
+          <label>Stufe wählen</label>
+          <div class="segments" id="pushAudience" role="group" aria-label="Winback-Stufe">
+            <button class="seg" type="button" data-push-aud="stage1" aria-pressed="true" id="pushAudStage1">Winback Stufe 1</button>
+            <button class="seg" type="button" data-push-aud="stage2" aria-pressed="false" id="pushAudStage2">Winback Stufe 2</button>
+          </div>
+          <p class="muted small" id="pushWinbackCount" style="line-height:1.55">Empfänger werden gezählt …</p>
+          <label for="pushTitle">Titel</label>
+          <input id="pushTitle" maxlength="80" placeholder="z. B. Wir haben dich vermisst!">
+          <label for="pushText">Text</label>
+          <textarea id="pushText" maxlength="240" placeholder="Kurze Nachricht an Kunden, die lange nicht da waren …"></textarea>
+          <label>Vorschau</label>
+          <div class="banner winback" id="pushWinbackPreview" style="text-align:left"></div>
+          <button class="btn primary" id="pushSendBtn" type="button" disabled style="margin-top:14px">Push an Winback senden</button>
+          <p class="status" id="pushSendStatus" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:24px">Automatischer Winback &amp; Ruhezeiten</h3>
+      <label class="check"><input type="checkbox" id="pushEnabledToggle" checked> Push für diesen Shop aktiviert</label>
+      <label class="check"><input type="checkbox" id="pushAutoToggle"> Winback-Push automatisch senden (1× pro Tag, zählt als die eine Winback-Kampagne des Tages)</label>
+      <div class="grid grid2">
+        <div><label for="pushQuietStart">Ruhezeit ab</label><input id="pushQuietStart" type="time" value="21:00"></div>
+        <div><label for="pushQuietEnd">Ruhezeit bis</label><input id="pushQuietEnd" type="time" value="08:00"></div>
+      </div>
+      <button class="btn" id="pushSettingsBtn" type="button" disabled style="margin-top:14px">Push-Einstellungen speichern</button>
+      <p class="status" id="pushSettingsStatus" aria-live="polite"></p>
+
+      <h3 style="margin-top:24px">Letzte Push-Kampagnen</h3>
+      <div id="pushRecent"><p class="muted small">Noch keine Kampagnen.</p></div>
+    </section>
 
     <div class="grid grid2" style="align-items:start;margin-top:16px">
       <section class="card" style="margin:0">
-        <h2>🔐 Mitarbeiter-PIN</h2>
+        <h2>Mitarbeiter-PIN</h2>
         <p class="muted small">Deine persönliche PIN für geschützte Kassen-Aktionen (z. B. Korrektur, Löschen). Jeder Mitarbeiter setzt seine eigene.</p>
         <form id="staffPinForm">
           <label for="staffPin">Neue PIN (4–12 Ziffern)</label>
@@ -198,27 +609,54 @@ footer a{color:var(--muted)}
         <p class="status" id="staffPinStatus" aria-live="polite"></p>
       </section>
 
-      <section class="card" style="margin:0">
-        <h2>🧾 Audit-Protokoll</h2>
-        <p class="muted small">Nur lesen – Einträge können hier nicht gelöscht oder geändert werden.</p>
-        <form id="auditForm">
-          <label for="auditPin">Audit-PIN</label>
-          <input id="auditPin" type="password" inputmode="numeric" autocomplete="off">
-          <button class="btn" type="submit" style="margin-top:14px;width:100%">Protokoll laden</button>
-        </form>
-        <p class="status" id="auditStatus" aria-live="polite"></p>
-        <div id="logs"></div>
-        <details style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">Audit-PIN setzen / ändern</summary>
-          <form id="auditPinForm">
-            <label for="auditPinCurrent">Aktuelle PIN (leer, wenn noch keine)</label>
-            <input id="auditPinCurrent" type="password" inputmode="numeric" autocomplete="off">
-            <label for="auditPinNew">Neue PIN (4–12 Ziffern)</label>
-            <input id="auditPinNew" type="password" inputmode="numeric" pattern="[0-9]{4,12}" required autocomplete="new-password">
-            <button class="btn" type="submit" style="margin-top:14px;width:100%">Audit-PIN speichern</button>
-          </form>
-        </details>
-      </section>
+
     </div>
+
+    <section class="card">
+      <h2>Audit-Protokoll</h2>
+      <p class="muted small">Nur lesen – Einträge können hier nicht gelöscht oder geändert werden. Zeile antippen für alle Details (wer, wie, wo, was, wann – Zeit Europe/Berlin). Nach Eingabe der Audit-PIN bleibt das Protokoll 10 Minuten entsperrt.</p>
+      <form id="auditForm">
+        <div class="audit-filters">
+          <div><label for="auditPin">Audit-PIN (falls gesetzt)</label>
+          <input id="auditPin" type="password" inputmode="numeric" autocomplete="off"></div>
+          <div><label for="auditActor">Mitarbeiter</label>
+          <input id="auditActor" type="search" placeholder="Name, E-Mail oder Rolle" autocomplete="off"></div>
+          <div><label for="auditSearch">Suche</label>
+          <input id="auditSearch" type="search" placeholder="Name, Aktion, Notiz …" autocomplete="off"></div>
+          <div><label for="auditAction">Aktion</label>
+          <select id="auditAction"><option value="">Alle Aktionen</option></select></div>
+          <div><label for="auditArea">Bereich</label>
+          <select id="auditArea"><option value="">Alle Bereiche</option>
+            <option value="kasse">Kasse</option><option value="studio">Studio</option>
+            <option value="karte">Kundenkarte</option><option value="push">Push</option>
+            <option value="onboarding">Onboarding</option><option value="system">System</option>
+          </select></div>
+          <div><label for="auditCard">Kartennummer</label>
+          <input id="auditCard" inputmode="numeric" placeholder="z. B. 12" autocomplete="off"></div>
+          <div><label for="auditFrom">Von</label><input id="auditFrom" type="date"></div>
+          <div><label for="auditTo">Bis</label><input id="auditTo" type="date"></div>
+          <div><label for="auditLimit">Einträge pro Seite</label>
+          <select id="auditLimit"><option>50</option><option selected>100</option><option>200</option></select></div>
+          <button class="btn" type="submit">Protokoll laden</button>
+        </div>
+      </form>
+      <p class="status" id="auditStatus" aria-live="polite"></p>
+      <p class="muted small" id="auditSummary"></p>
+      <div id="logs"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <button class="btn small hidden" id="auditMoreBtn" type="button">Mehr anzeigen</button>
+        <button class="btn small" id="auditCsvBtn" type="button" disabled>Als CSV exportieren</button>
+      </div>
+      <details style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">Audit-PIN setzen / ändern</summary>
+        <form id="auditPinForm">
+          <label for="auditPinCurrent">Aktuelle PIN (leer, wenn noch keine)</label>
+          <input id="auditPinCurrent" type="password" inputmode="numeric" autocomplete="off">
+          <label for="auditPinNew">Neue PIN (6–12 Ziffern)</label>
+          <input id="auditPinNew" type="password" inputmode="numeric" pattern="[0-9]{6,12}" minlength="6" maxlength="12" required autocomplete="new-password">
+          <button class="btn" type="submit" style="margin-top:14px;width:100%">Audit-PIN speichern</button>
+        </form>
+      </details>
+    </section>
   </div>
   
 <footer>
@@ -229,17 +667,44 @@ footer a{color:var(--muted)}
 </footer>
 
 </main>
+<div id="flyerPrint" aria-hidden="true"><img id="flyerPrintImg" alt=""></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" crossorigin="anonymous"></script>
 <script>
 
 "use strict";
 const SUPABASE_URL = "https://dzewqqkridouerilyhmo.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR6ZXdxcWtyaWRvdWVyaWx5aG1vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NjU2NjYsImV4cCI6MjExMzM0MTY2Nn0.qHtvJg6ptoaLBcxEyXdXwTvIcubU64_kbYSWkXVK_eg"; /* öffentlicher Anon-Key, Schutz erfolgt serverseitig (RLS/RPC) */
-const params = new URLSearchParams(location.search);
+/* URL-Haertung: Nur erlaubte Parameter bleiben stehen. Karten-/ID-/Token-/
+   PIN-Parameter aus Links werden ignoriert und aus der Adresszeile entfernt
+   (Nummer oder Token allein in der URL ist niemals ein Zugriff). Doppelte
+   Parameter: erster Wert gewinnt, URL wird normalisiert. */
+function sanitizeUrlSearch(search, allowed) {
+  const p = new URLSearchParams(search || "");
+  const out = new URLSearchParams();
+  for (const key of allowed) {
+    const values = p.getAll(key);
+    if (!values.length) continue;
+    let v = values[0];
+    if (key === "shop") v = v.trim().toLowerCase();
+    if (key === "new" && v !== "1") continue;
+    if (key === "ref" && !/^[A-Za-z0-9_-]{4,64}$/.test(v.trim())) continue;
+    out.set(key, v);
+  }
+  return out.toString();
+}
+const PAGE_PARAMS = ["shop"];
+const params = new URLSearchParams(sanitizeUrlSearch(location.search, PAGE_PARAMS));
+(function normalizeUrl() {
+  const clean = params.toString();
+  const hashSensitive = /access_token|refresh_token|owner_token|id_token|token=|pin=|password/i.test(location.hash || "");
+  if (clean !== location.search.replace(/^\?/, "") || hashSensitive) {
+    try { history.replaceState(null, "", location.pathname + (clean ? "?" + clean : "")); } catch (_) {}
+  }
+})();
 const slugRaw = (params.get("shop") || "").trim().toLowerCase();
 const SHOP = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(slugRaw) ? slugRaw : null;
 let sb = null;
-try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch (e) { console.error(e); }
+try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { storageKey: "azo_staff_auth", persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } }); } catch (e) { console.error(e); }
 const $ = id => document.getElementById(id);
 function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = String(text); return n; }
 function row(d) { return Array.isArray(d) ? (d[0] ?? null) : (d ?? null); }
@@ -261,6 +726,27 @@ async function rpc(name, args) {
   if (error) { console.error(name, error); throw error; }
   return data;
 }
+/* Fehler-Audit (best effort): Fach-RPCs, die serverseitig abbrechen, koennen
+   ihren Fehler nicht selbst loggen (Rollback). Nur Staff-Aktionen, nur
+   Fehlercode (nie PIN/Token/Textinhalte). Vor 002 (Funktion fehlt) still. */
+function auditErrorCode(err) {
+  const m = String(err && err.message || "");
+  if ((err && err.code === "PGRST202") || /could not find the function|schema cache/i.test(m)) return null;
+  const match = m.match(/\b[A-Z][A-Z0-9_]{2,59}\b/);
+  if (match && !/^(PGRST|HTTP)/.test(match[0])) return match[0];
+  if (/fetch|network|failed to/i.test(m)) return "NETWORK_ERROR";
+  return "RPC_ERROR";
+}
+function logAuditFailure(action, area, cardNumber, err) {
+  const code = auditErrorCode(err);
+  if (!code || !SHOP || !sb) return;
+  try {
+    sb.rpc("log_audit_failure", { p_tenant_slug: SHOP, p_action: action,
+      p_area: area, p_card_number: cardNumber || "0000", p_error_code: code })
+      .then(() => {}, () => {});
+  } catch (_) { /* Audit darf die UI nie blockieren */ }
+}
+
 function showError(title, msg) {
   $("loader").classList.add("hidden"); $("app").classList.add("hidden");
   $("errorTitle").textContent = title; $("errorMsg").textContent = msg;
@@ -278,8 +764,8 @@ async function loadShop() {
   return shop;
 }
 function applyBrand(shop) {
-  if (shop && /^#[0-9a-fA-F]{6}$/.test(String(shop.brand_color || "")))
-    document.documentElement.style.setProperty("--brand", shop.brand_color);
+  const t = shopTheme(shop);
+  applyTheme(t.id, t.mode);
   if (shop && shop.brand_name) document.title = shop.brand_name + " – Stempelkarte";
 }
 function pageLink(page, extra) {
@@ -295,11 +781,126 @@ function fmtDate(v) {
   if (!v) return "–"; const d = new Date(v);
   return isNaN(d) ? "–" : d.toLocaleString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
 }
+/* ---- Luxus-Farbwelten (6 Welten, je Hell + Dunkel) ----
+   Tokens: bg, panel, panel2, field, text, muted, brand (Metall),
+   brand2 (Metall-Highlight), brandText (Metall als Text, WCAG-geprüft),
+   accent (Zweitfarbe), onBrand (Text auf Metall), line.
+   brand_color ist nur noch Legacy-/Migrationsquelle. */
+const THEMES = {
+  "obsidian-champagne": { name: "Obsidian Champagne",
+    dark:  { bg:"#120d0a", panel:"#1d1611", panel2:"#261c15", field:"#17110d", text:"#f7efe3", muted:"#cbb99f", brand:"#c9a45c", brand2:"#eed9a4", brandText:"#eed9a4", accent:"#a37f42", onBrand:"#241a08", line:"rgba(238,217,164,.20)" },
+    light: { bg:"#f6efe4", panel:"#fffaf0", panel2:"#f1e5d0", field:"#fffdf7", text:"#2b1e10", muted:"#6f5a3e", brand:"#b08a42", brand2:"#e6cf96", brandText:"#7d5c22", accent:"#8a6a34", onBrand:"#241a08", line:"rgba(125,92,34,.28)" } },
+  "ivory-emerald": { name: "Ivory Emerald",
+    dark:  { bg:"#07130f", panel:"#0d2019", panel2:"#123026", field:"#0a1a14", text:"#eef7f0", muted:"#a9c6b4", brand:"#c2a15a", brand2:"#e8d194", brandText:"#e8d194", accent:"#2e9e77", onBrand:"#1d1503", line:"rgba(232,209,148,.20)" },
+    light: { bg:"#f7f3e8", panel:"#fffdf6", panel2:"#e9f0e4", field:"#fffefa", text:"#123528", muted:"#476354", brand:"#b08d45", brand2:"#e0c98c", brandText:"#7a5c1e", accent:"#14684e", onBrand:"#1d1503", line:"rgba(20,104,78,.26)" } },
+  "midnight-sapphire": { name: "Midnight Sapphire",
+    dark:  { bg:"#070d1f", panel:"#0d1730", panel2:"#132141", field:"#0a1329", text:"#eef2fb", muted:"#aebbd6", brand:"#c7cede", brand2:"#f2f5fa", brandText:"#dbe4f5", accent:"#557fe0", onBrand:"#0a1226", line:"rgba(199,206,222,.22)" },
+    light: { bg:"#eef1f8", panel:"#ffffff", panel2:"#dde6f5", field:"#fbfcfe", text:"#10203f", muted:"#47597a", brand:"#93a3bd", brand2:"#d7e0ef", brandText:"#42597e", accent:"#24498f", onBrand:"#0a1226", line:"rgba(36,73,143,.26)" } },
+  "bordeaux-rose": { name: "Bordeaux Rosé",
+    dark:  { bg:"#190a10", panel:"#27111a", panel2:"#331826", field:"#200d15", text:"#fbeef1", muted:"#d3aebb", brand:"#d99a8a", brand2:"#f4c9b8", brandText:"#f4c9b8", accent:"#c04a63", onBrand:"#2a0f16", line:"rgba(244,201,184,.20)" },
+    light: { bg:"#faf0ee", panel:"#fffafa", panel2:"#f3dedd", field:"#fffcfb", text:"#3d1420", muted:"#7a4a55", brand:"#c07a6b", brand2:"#efc4b4", brandText:"#8a4438", accent:"#7e2238", onBrand:"#2a0f16", line:"rgba(126,34,56,.26)" } },
+  "pearl-amethyst": { name: "Pearl Amethyst",
+    dark:  { bg:"#140e20", panel:"#1f1733", panel2:"#2a2044", field:"#1a1229", text:"#f4effc", muted:"#c0b2da", brand:"#cbb7e8", brand2:"#efe6fb", brandText:"#e4d7f8", accent:"#9a6fd0", onBrand:"#221336", line:"rgba(203,183,232,.22)" },
+    light: { bg:"#f6f1fa", panel:"#fffdfd", panel2:"#eadff5", field:"#fefbff", text:"#2d1b45", muted:"#5d4a7a", brand:"#a37fd1", brand2:"#d9c6f2", brandText:"#6d439e", accent:"#7b4bb7", onBrand:"#221336", line:"rgba(109,67,158,.26)" } },
+  "graphite-copper": { name: "Graphite Copper",
+    dark:  { bg:"#101114", panel:"#1a1b1f", panel2:"#232429", field:"#151619", text:"#f2efe9", muted:"#bdb6aa", brand:"#c47b4a", brand2:"#eda978", brandText:"#eda978", accent:"#b57a45", onBrand:"#261207", line:"rgba(237,169,120,.20)" },
+    light: { bg:"#f2f0ec", panel:"#fbfaf7", panel2:"#e6e1d8", field:"#fdfcf9", text:"#26221d", muted:"#5a5245", brand:"#bc7440", brand2:"#e8b083", brandText:"#84461f", accent:"#8a5a33", onBrand:"#261207", line:"rgba(132,70,31,.28)" } }
+};
+const THEME_IDS = Object.keys(THEMES);
+function legacyThemeId(color) {
+  /* Gespeicherte brand_color -> nächstpassende neue Farbwelt (nur Migration). */
+  const m = /^#([0-9a-f]{6})$/i.exec(String(color || "").trim());
+  if (!m) return "obsidian-champagne";
+  const n = parseInt(m[1], 16), r = (n >> 16) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+  if (d < 0.08) return "graphite-copper"; /* Grau/Schwarz/Weiß */
+  let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  h = (h * 60 + 360) % 360;
+  if (h < 18 || h >= 335) return "bordeaux-rose";
+  if (h < 42) return "graphite-copper";       /* Kupfer/Orange/Bronze */
+  if (h < 72) return "obsidian-champagne";    /* Gold/Champagner */
+  if (h < 165) return "ivory-emerald";
+  if (h < 255) return "midnight-sapphire";
+  return "pearl-amethyst";
+}
+function resolveTheme(themeId, mode) {
+  const id = THEMES[themeId] ? themeId : "obsidian-champagne";
+  const m = (mode === "light" || mode === "dark" || mode === "auto") ? mode : "dark";
+  const variant = m === "auto"
+    ? (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
+    : m;
+  return { id, mode: m, variant, name: THEMES[id].name, tokens: THEMES[id][variant] };
+}
+let appliedTheme = { id: "obsidian-champagne", mode: "dark" };
+let onThemeSchemeChange = null;
+function applyTheme(themeId, mode) {
+  const t = resolveTheme(themeId, mode);
+  appliedTheme = { id: t.id, mode: t.mode };
+  const root = document.documentElement, k = t.tokens;
+  const vars = { "--bg": k.bg, "--panel": k.panel, "--panel2": k.panel2, "--field": k.field,
+    "--text": k.text, "--muted": k.muted, "--brand": k.brand, "--brand2": k.brand2,
+    "--brand-text": k.brandText, "--accent": k.accent, "--on-brand": k.onBrand, "--line": k.line,
+    "--ok": t.variant === "light" ? "#146c2e" : "#5fd68a",
+    "--err": t.variant === "light" ? "#b3261e" : "#ff8a8a",
+    "--danger-bg": t.variant === "light" ? "#fbe9e7" : "#3a1414",
+    "--danger-text": t.variant === "light" ? "#8c1d18" : "#ffb4b4",
+    "--danger-line": t.variant === "light" ? "#d8a09c" : "#7a2b2b",
+    "--shadow": t.variant === "light" ? "rgba(60,45,20,.18)" : "rgba(0,0,0,.5)" };
+  for (const [name, value] of Object.entries(vars)) root.style.setProperty(name, value);
+  root.style.colorScheme = t.variant;
+  root.dataset.theme = t.id; root.dataset.themeMode = t.mode; root.dataset.themeVariant = t.variant;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", k.bg);
+  return t;
+}
+if (window.matchMedia) {
+  const mq = window.matchMedia("(prefers-color-scheme: light)");
+  const onScheme = () => {
+    if (appliedTheme.mode !== "auto") return;
+    applyTheme(appliedTheme.id, "auto");
+    if (onThemeSchemeChange) onThemeSchemeChange();
+  };
+  if (mq.addEventListener) mq.addEventListener("change", onScheme);
+}
+function shopTheme(shop) {
+  /* Neue Felder theme_id/theme_mode; sonst Legacy-Migration aus brand_color. */
+  const id = shop && THEMES[shop.theme_id] ? shop.theme_id : legacyThemeId(shop && shop.brand_color);
+  const mode = shop && (shop.theme_mode === "light" || shop.theme_mode === "dark" || shop.theme_mode === "auto")
+    ? shop.theme_mode : "dark";
+  return { id, mode };
+}
+/* Fünfzackige Premium-Krone (ersetzt den Stern überall). */
+const CROWN_PATH = "M4 42 L3 17 L15 29 L20 13 L27 27 L32 9 L37 27 L44 13 L49 29 L61 17 L60 42 Q32 49 4 42 Z";
+const CROWN_BAND = "M7 45.5 Q32 51.5 57 45.5 L57 49.5 Q32 55.5 7 49.5 Z";
+const CROWN_TIPS = [[3, 14], [20, 10], [32, 6], [44, 10], [61, 14]];
+function crownSvg(cls) {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", "0 0 64 56"); svg.setAttribute("aria-hidden", "true");
+  if (cls) svg.setAttribute("class", cls);
+  for (const d of [CROWN_PATH, CROWN_BAND]) {
+    const p = document.createElementNS(NS, "path");
+    p.setAttribute("d", d); p.setAttribute("fill", "currentColor"); svg.appendChild(p);
+  }
+  for (const [cx, cy] of CROWN_TIPS) {
+    const c = document.createElementNS(NS, "circle");
+    c.setAttribute("cx", cx); c.setAttribute("cy", cy); c.setAttribute("r", "3.1");
+    c.setAttribute("fill", "currentColor"); svg.appendChild(c);
+  }
+  for (const cx of [20, 32, 44]) {
+    const c = document.createElementNS(NS, "circle");
+    c.setAttribute("cx", cx); c.setAttribute("cy", "37"); c.setAttribute("r", "2.1");
+    c.setAttribute("fill", "#000"); c.setAttribute("opacity", ".26"); svg.appendChild(c);
+  }
+  return svg;
+}
+
 function renderStamps(container, stamps, goal) {
   container.replaceChildren();
   const g = Math.max(1, Math.min(50, Number(goal) || 10)), s = Math.max(0, Number(stamps) || 0);
   for (let i = 0; i < g; i++) {
-    const d = el("div", "slot" + (i < s ? " filled" : ""), i < s ? "★" : String(i + 1));
+    const d = el("div", "slot" + (i < s ? " filled" : ""), i < s ? null : String(i + 1));
+    if (i < s) d.appendChild(crownSvg("crown"));
     d.setAttribute("aria-hidden", "true"); container.appendChild(d);
   }
   container.setAttribute("aria-label", s + " von " + g + " Stempeln");
@@ -345,33 +946,654 @@ function askConfirm(opts) {
 }
 function setStatus(id, msg, type) { const n = $(id); if (!n) return; n.textContent = msg || ""; n.className = "status" + (type ? " " + type : ""); }
 
+/* ===== Premium-Helper (defensiv: neue RPCs/Felder sind optional) =====
+   Fehlt eine Premium-RPC noch (PGRST202/Schema-Cache), wird sie pro Sitzung
+   nur einmal versucht und die UI faellt ehrlich auf den bisherigen Stand
+   zurueck. Nutzerdaten werden ausschliesslich per textContent/DOM gesetzt. */
+const AZO_PREMIUM = { missingRpc: new Set(), interacted: false };
+["pointerdown", "keydown", "touchstart"].forEach(evt =>
+  window.addEventListener(evt, () => { AZO_PREMIUM.interacted = true; }, { once: true, passive: true }));
+
+/* Gespeicherte Karte strikt validieren: Shop-Bindung, nur Ziffern-Nummer,
+   Token-Format. Fremd kopierte/veraenderte Eintraege werden verworfen,
+   der Server prueft den Token zusaetzlich immer selbst. */
+function validSavedCard(v, shop) {
+  if (!v || typeof v !== "object") return null;
+  if (v.shop != null && String(v.shop) !== String(shop)) return null;
+  const num = String(v.card_number == null ? "" : v.card_number);
+  const token = String(v.owner_token == null ? "" : v.owner_token);
+  if (!/^[0-9]{1,12}$/.test(num)) return null;
+  if (!/^[A-Za-z0-9._-]{16,256}$/.test(token)) return null;
+  return { card_number: num, owner_token: token };
+}
+/* Claim-Entscheidung: vorhandene Karte wird IMMER geladen (Reload, Home/
+   PWA-Start, QR erneut, ?new=1) – nie still ersetzt. Neu nur ohne Karte
+   (idempotent) oder nach ausdruecklicher Bestaetigung (replace). */
+function cardClaimDecision(saved, explicitReplace) {
+  if (saved && !explicitReplace) return "load";
+  if (saved && explicitReplace) return "replace";
+  return "create_idempotent";
+}
+function walletUrlAllowed(v, kind) {
+  const u = safeHttpsUrl(v);
+  if (!u) return null;
+  const host = new URL(u).hostname.toLowerCase();
+  if (kind === "google") return host === "pay.google.com" ? u : null;
+  return host === "walletwallet.dev" || host.endsWith(".walletwallet.dev") ||
+    host.endsWith(".supabase.co") ? u : null;
+}
+function reducedMotion() {
+  return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+}
+function isMissingRpc(e) {
+  const m = String(e && e.message || "").toLowerCase();
+  return (e && e.code === "PGRST202") || m.includes("could not find the function") ||
+    m.includes("schema cache") || m.includes("function public.") && m.includes("does not exist");
+}
+async function optionalRpc(name, args) {
+  if (AZO_PREMIUM.missingRpc.has(name)) return { ok: false, missing: true, data: null };
+  try { return { ok: true, missing: false, data: await rpc(name, args || {}) }; }
+  catch (e) {
+    if (isMissingRpc(e)) { AZO_PREMIUM.missingRpc.add(name); return { ok: false, missing: true, data: null, error: e }; }
+    return { ok: false, missing: false, data: null, error: e };
+  }
+}
+function pNum(v) { const n = Number(v); return v == null || v === "" || !isFinite(n) ? null : n; }
+function pInt(v, fallback) { const n = pNum(v); return n == null ? (fallback ?? null) : Math.trunc(n); }
+function pText(v, max) { return String(v == null ? "" : v).trim().slice(0, max || 500); }
+function safeHttpsUrl(v) {
+  try {
+    const u = new URL(String(v || "").trim());
+    if (u.protocol !== "https:" || u.username || u.password) return null;
+    return u.href;
+  } catch (_) { return null; }
+}
+function safeImageUrl(v) {
+  const s = String(v || "").trim();
+  if (/^data:image\/(png|jpeg|webp);base64,[a-z0-9+/=]+$/i.test(s) && s.length < 900000) return s;
+  const u = safeHttpsUrl(s);
+  if (!u) return null;
+  const host = new URL(u).hostname.toLowerCase();
+  /* CSP erlaubt nur eigene/Supabase-Bilder (kein Tracking ueber Fremd-URLs). */
+  return host === location.hostname || host.endsWith(".supabase.co") ? u : null;
+}
+function instagramUrl(v) {
+  const s = String(v || "").trim();
+  const handle = s.replace(/^@/, "");
+  if (/^[a-z0-9._]{1,30}$/i.test(handle)) return "https://www.instagram.com/" + encodeURIComponent(handle) + "/";
+  const u = safeHttpsUrl(s);
+  if (!u) return null;
+  const host = new URL(u).hostname.toLowerCase();
+  return host === "instagram.com" || host === "www.instagram.com" ? u : null;
+}
+function phoneHref(v) {
+  const s = String(v || "").replace(/[^+0-9]/g, "");
+  return /^\+?[0-9]{5,20}$/.test(s) ? "tel:" + s : null;
+}
+function routeUrl(src) {
+  const direct = safeHttpsUrl(src && (src.maps_url || src.route_url));
+  if (direct) {
+    const host = new URL(direct).hostname.toLowerCase();
+    if (/(^|\.)google\.[a-z.]+$/.test(host) || host === "maps.apple.com" ||
+        host === "www.openstreetmap.org" || host === "openstreetmap.org") return direct;
+  }
+  const addr = pText(src && (src.address || src.shop_address), 240);
+  return addr ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(addr) : null;
+}
+function fmtDateOnly(v) {
+  if (!v) return "–"; const d = new Date(v);
+  return isNaN(d) ? "–" : d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
+}
+function fmtMemberSince(v) {
+  if (!v) return null; const d = new Date(v);
+  return isNaN(d) ? null : d.toLocaleDateString("de-DE", { month: "long", year: "numeric" });
+}
+function fmtPct(v) {
+  const n = pNum(v); if (n == null) return "–";
+  const pct = n <= 1 ? n * 100 : n;
+  return pct.toLocaleString("de-DE", { maximumFractionDigits: 1 }) + " %";
+}
+function tierInfo(total, src) {
+  src = src || {};
+  let silver = pInt(src.tier_silver_at, 20), gold = pInt(src.tier_gold_at, 50), vip = pInt(src.tier_vip_at, 100);
+  if (!(silver > 0 && gold > silver && vip > gold)) { silver = 20; gold = 50; vip = 100; }
+  const t = Math.max(0, pInt(total, 0));
+  const levels = [
+    { id: "bronze", label: "Bronze", at: 0 }, { id: "silver", label: "Silber", at: silver },
+    { id: "gold", label: "Gold", at: gold }, { id: "vip", label: "VIP", at: vip }
+  ];
+  let idx = 0; levels.forEach((l, i) => { if (t >= l.at) idx = i; });
+  const cur = levels[idx], next = levels[idx + 1] || null;
+  return { id: cur.id, label: cur.label, total: t, nextLabel: next ? next.label : null,
+    nextAt: next ? next.at : null, remaining: next ? next.at - t : 0,
+    progress: next ? Math.min(100, Math.max(0, (t - cur.at) / (next.at - cur.at) * 100)) : 100,
+    thresholds: { silver, gold, vip } };
+}
+function seasonalEdition(src, now) {
+  src = src || {}; now = now || new Date();
+  const mode = pText(src.seasonal_mode, 20).toLowerCase();
+  if (mode === "off" || src.seasonal_enabled === false) return null;
+  const name = pText(src.seasonal_edition_name || src.seasonal_name, 80);
+  const starts = src.seasonal_starts_at ? new Date(src.seasonal_starts_at) : null;
+  const ends = src.seasonal_ends_at ? new Date(src.seasonal_ends_at) : null;
+  const inWindow = (!starts || isNaN(starts) || now >= starts) && (!ends || isNaN(ends) || now <= ends);
+  if ((mode === "custom" || name) && name && inWindow)
+    return { id: "custom", label: name, text: pText(src.seasonal_edition_text || src.seasonal_text, 240) };
+  if (mode === "custom") return null;
+  const m = now.getMonth() + 1;
+  if (m === 12 || m <= 2) return { id: "winter", label: "Winter-Edition", text: "Unsere Karte im ruhigen Winterkleid." };
+  if (m <= 5) return { id: "spring", label: "Frühlings-Edition", text: "Unsere Karte im frischen Frühlingskleid." };
+  if (m <= 8) return { id: "summer", label: "Sommer-Edition", text: "Unsere Karte im hellen Sommerkleid." };
+  return { id: "autumn", label: "Herbst-Edition", text: "Unsere Karte im warmen Herbstkleid." };
+}
+function applySeason(cardEl, pillEl, src) {
+  const ed = seasonalEdition(src);
+  if (cardEl) {
+    cardEl.classList.remove("season-winter", "season-spring", "season-summer", "season-autumn", "season-custom");
+    if (ed) cardEl.classList.add("season-" + ed.id);
+  }
+  if (pillEl) {
+    pillEl.textContent = ed ? ed.label : "";
+    pillEl.classList.toggle("hidden", !ed);
+    if (ed && ed.text) pillEl.title = ed.text;
+  }
+  return ed;
+}
+function campaignInfo(src) {
+  src = src || {};
+  const activeFlag = src.campaign_active ?? src.double_stamps_active ?? src.action_active;
+  const title = pText(src.campaign_title || src.action_title, 120);
+  const multiplier = Math.min(5, Math.max(1, pInt(src.campaign_multiplier ?? src.stamp_multiplier, 1)));
+  const starts = src.campaign_starts_at ? new Date(src.campaign_starts_at) : null;
+  const ends = src.campaign_ends_at ? new Date(src.campaign_ends_at) : null;
+  const now = new Date();
+  const inWindow = (!starts || isNaN(starts) || now >= starts) && (!ends || isNaN(ends) || now <= ends);
+  if (!inWindow || !(activeFlag === true || (activeFlag == null && title && multiplier > 1))) return null;
+  return { title: title || (multiplier > 1 ? multiplier + "-fach Stempel" : "Aktion"),
+    text: pText(src.campaign_text || src.action_text, 400), multiplier,
+    endsAt: ends && !isNaN(ends) ? ends : null,
+    segment: pText(src.campaign_segment, 40) };
+}
+function renderCampaignBanner(box, src) {
+  if (!box) return null;
+  const c = campaignInfo(src);
+  box.replaceChildren();
+  if (!c) { box.classList.add("hidden"); return null; }
+  box.appendChild(el("div", "bt", c.title + (c.multiplier > 1 ? " · " + c.multiplier + "-fach Stempel" : "")));
+  const detail = [c.text, c.endsAt ? "Gültig bis " + fmtDate(c.endsAt) + "." : ""].filter(Boolean).join(" ");
+  if (detail) box.appendChild(el("div", null, detail));
+  box.classList.remove("hidden");
+  return c;
+}
+function openingHoursRows(v) {
+  const dayLabels = { mon: "Montag", tue: "Dienstag", wed: "Mittwoch", thu: "Donnerstag",
+    fri: "Freitag", sat: "Samstag", sun: "Sonntag" };
+  let rows = [];
+  if (Array.isArray(v)) rows = v;
+  else if (v && typeof v === "object")
+    rows = Object.keys(dayLabels).filter(k => v[k] != null).map(k =>
+      typeof v[k] === "object" ? Object.assign({ day: k }, v[k]) : { day: k, text: String(v[k]) });
+  else if (typeof v === "string" && v.trim())
+    return v.split(/\n|;/).map(s => s.trim()).filter(Boolean).slice(0, 14)
+      .map(line => ({ label: line, text: "", raw: line }));
+  return rows.slice(0, 7).map(r => {
+    const day = pText(r.day, 10).toLowerCase().slice(0, 3);
+    const open = pText(r.open || r.from, 5), close = pText(r.close || r.to, 5);
+    const closed = r.closed === true || /geschlossen|closed/i.test(pText(r.text, 40));
+    return { day, label: pText(r.label, 30) || dayLabels[day] || day,
+      text: closed ? "geschlossen" : (open && close ? open + "–" + close + " Uhr" : pText(r.text, 60)),
+      open, close, closed };
+  }).filter(r => r.label && r.text);
+}
+function openNowState(rows) {
+  const structured = (rows || []).filter(r => r.day && r.open && r.close && !r.closed);
+  if (!structured.length) return null;
+  try {
+    const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin",
+      weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+    const get = t => (parts.find(p => p.type === t) || {}).value || "";
+    const day = get("weekday").toLowerCase().slice(0, 3);
+    const mins = Number(get("hour")) * 60 + Number(get("minute"));
+    const toMin = s => { const m = /^(\d{1,2}):(\d{2})$/.exec(s || ""); return m ? Number(m[1]) * 60 + Number(m[2]) : null; };
+    const order = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+    for (const r of structured) {
+      const o = toMin(r.open), c = toMin(r.close);
+      if (o == null || c == null) continue;
+      if (r.day === day && c > o && mins >= o && mins < c) return { open: true, until: r.close };
+      if (r.day === day && c <= o && mins >= o) return { open: true, until: r.close };
+      const prev = order[(order.indexOf(day) + 6) % 7];
+      if (r.day === prev && c <= o && mins < c) return { open: true, until: r.close };
+    }
+    return { open: false };
+  } catch (_) { return null; }
+}
+function renderShopProfile(box, src) {
+  if (!box) return false;
+  src = src || {};
+  const logo = safeImageUrl(src.logo_url), photo = safeImageUrl(src.photo_url || src.cover_url);
+  const address = pText(src.address || src.shop_address, 240);
+  const phone = pText(src.phone || src.shop_phone, 40);
+  const insta = instagramUrl(src.instagram || src.instagram_url);
+  const route = routeUrl(src);
+  const hours = openingHoursRows(src.opening_hours);
+  const actionTitle = pText(src.profile_action_title, 120), actionText = pText(src.profile_action_text, 400);
+  const has = logo || photo || address || phone || insta || route || hours.length || actionTitle || actionText;
+  box.replaceChildren();
+  box.classList.toggle("hidden", !has);
+  if (!has) return false;
+  box.appendChild(el("h2", null, "Dein Laden"));
+  if (photo) {
+    const img = el("img", "profile-photo"); img.src = photo;
+    img.alt = "Foto von " + (pText(src.brand_name, 80) || "deinem Laden"); img.loading = "lazy";
+    box.appendChild(img);
+  }
+  const head = el("div", "profile-head");
+  if (logo) {
+    const img = el("img", "profile-logo"); img.src = logo;
+    img.alt = "Logo von " + (pText(src.brand_name, 80) || "deinem Laden"); img.loading = "lazy";
+    head.appendChild(img);
+  }
+  const headText = el("div");
+  headText.appendChild(el("strong", null, pText(src.brand_name, 80) || "Dein Laden"));
+  if (address) headText.appendChild(el("div", "muted small", address));
+  const state = openNowState(hours);
+  if (state) {
+    const s = el("div", state.open ? "open-now" : "closed-now",
+      state.open ? "Jetzt geöffnet" + (state.until ? " bis " + state.until + " Uhr" : "") : "Gerade geschlossen");
+    headText.appendChild(s);
+  }
+  head.appendChild(headText); box.appendChild(head);
+  if (actionTitle || actionText) {
+    const b = el("div", "banner campaign");
+    if (actionTitle) b.appendChild(el("div", "bt", actionTitle));
+    if (actionText) b.appendChild(el("div", null, actionText));
+    box.appendChild(b);
+  }
+  if (hours.length) {
+    box.appendChild(el("h3", null, "Öffnungszeiten"));
+    const table = el("table", "hours-table");
+    const tbody = el("tbody");
+    for (const r of hours) {
+      const tr = el("tr");
+      tr.appendChild(el("th", null, r.raw ? r.raw : r.label));
+      tr.appendChild(el("td", null, r.raw ? "" : r.text));
+      tbody.appendChild(tr);
+    }
+    table.appendChild(tbody); box.appendChild(table);
+  }
+  const actions = el("div", "profile-actions");
+  function actionLink(label, href) {
+    if (!href) return;
+    const a = el("a", "btn small", label); a.href = href;
+    if (/^https:/.test(href)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+    actions.appendChild(a);
+  }
+  actionLink("Route öffnen", route);
+  actionLink(phone ? "Anrufen · " + phone : "Anrufen", phoneHref(phone));
+  actionLink("Instagram", insta);
+  if (actions.children.length) box.appendChild(actions);
+  return true;
+}
+function showRewardReveal(opts) {
+  opts = opts || {};
+  document.querySelectorAll(".reward-overlay").forEach(n => n.remove());
+  const back = el("div", "reward-overlay"), box = el("div", "reward-box");
+  box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true");
+  box.setAttribute("aria-label", opts.title || "Prämie bereit");
+  box.appendChild(crownSvg("crown"));
+  box.appendChild(el("div", "eyebrow", "Prämie bereit"));
+  const h = el("h2", null, opts.title || "Deine Prämie wartet auf dich");
+  h.style.fontSize = "1.7rem"; box.appendChild(h);
+  box.appendChild(el("p", "lead", opts.text || "Zeig diese Karte an der Kasse und löse deine Prämie ein."));
+  const close = el("button", "btn primary", "Zur Karte");
+  close.type = "button"; close.style.marginTop = "18px";
+  box.appendChild(close); back.appendChild(box); document.body.appendChild(back);
+  if (!reducedMotion()) {
+    for (let i = 0; i < 22; i++) {
+      const s = el("span", "reward-spark");
+      s.style.left = "50%"; s.style.top = "34%";
+      s.style.setProperty("--dx", Math.round((Math.random() - .5) * 330) + "px");
+      s.style.setProperty("--dy", Math.round((Math.random() - .72) * 300) + "px");
+      s.style.animationDelay = (Math.random() * .35) + "s";
+      box.appendChild(s);
+    }
+  }
+  const prevFocus = document.activeElement;
+  function done() {
+    back.remove(); document.removeEventListener("keydown", onKey);
+    if (prevFocus && prevFocus.focus) prevFocus.focus();
+  }
+  function onKey(e) { if (e.key === "Escape") done(); }
+  document.addEventListener("keydown", onKey);
+  close.addEventListener("click", done);
+  back.addEventListener("click", e => { if (e.target === back) done(); });
+  close.focus();
+}
+function celebrateStamp(slotEl, isReward) {
+  if (slotEl && !reducedMotion()) {
+    slotEl.classList.remove("new-stamp"); void slotEl.offsetWidth;
+    slotEl.classList.add("new-stamp");
+  }
+  /* Vibration nur nach echter Nutzerinteraktion in dieser Sitzung. */
+  if (AZO_PREMIUM.interacted && !reducedMotion() && navigator.vibrate) {
+    try { navigator.vibrate(isReward ? [70, 60, 70, 60, 140] : 55); } catch (_) {}
+  }
+}
+function csvCell(v) {
+  let s = v == null ? "" : String(v);
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; /* Formel-Schutz */
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+function downloadTextFile(filename, text, type) {
+  const blob = new Blob([text], { type: type || "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = el("a"); a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+function downloadCsv(filename, rows) {
+  const text = "\uFEFF" + rows.map(r => r.map(csvCell).join(";")).join("\r\n") + "\r\n";
+  downloadTextFile(filename, text, "text/csv;charset=utf-8");
+}
+function parseCsv(text) {
+  const src = String(text || "").replace(/^\uFEFF/, "");
+  const firstLine = src.split(/\r?\n/)[0] || "";
+  const delim = (firstLine.match(/;/g) || []).length >= (firstLine.match(/,/g) || []).length ? ";" : ",";
+  const rows = []; let rowArr = [], cell = "", quoted = false;
+  for (let i = 0; i < src.length; i++) {
+    const ch = src[i];
+    if (quoted) {
+      if (ch === '"' && src[i + 1] === '"') { cell += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else cell += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === delim) { rowArr.push(cell); cell = ""; }
+    else if (ch === "\n" || ch === "\r") {
+      if (ch === "\r" && src[i + 1] === "\n") i++;
+      rowArr.push(cell); cell = "";
+      if (rowArr.some(c => c.trim() !== "")) rows.push(rowArr);
+      rowArr = [];
+    } else cell += ch;
+  }
+  rowArr.push(cell);
+  if (rowArr.some(c => c.trim() !== "")) rows.push(rowArr);
+  if (!rows.length) return { headers: [], records: [] };
+  const headers = rows[0].map(h => h.trim().toLowerCase().replace(/\s+/g, "_"));
+  const records = rows.slice(1).map(r => {
+    const o = {}; headers.forEach((h, i) => { o[h] = (r[i] || "").trim(); }); return o;
+  });
+  return { headers, records };
+}
+function renderBarList(box, items, emptyText) {
+  if (!box) return;
+  box.replaceChildren();
+  const list = (items || []).filter(i => i && pNum(i.value) != null);
+  if (!list.length) { box.appendChild(el("p", "muted small", emptyText || "Noch keine Daten.")); return; }
+  const max = Math.max(1, ...list.map(i => Number(i.value) || 0));
+  for (const item of list) {
+    const rowEl = el("div", "bar-row");
+    rowEl.appendChild(el("span", null, pText(item.label, 40)));
+    const track = el("div", "bar-track"); track.setAttribute("aria-hidden", "true");
+    const fill = el("div", "bar-fill");
+    fill.style.width = Math.max(2, (Number(item.value) || 0) / max * 100) + "%";
+    track.appendChild(fill); rowEl.appendChild(track);
+    rowEl.appendChild(el("span", "bar-value", String(item.value)));
+    box.appendChild(rowEl);
+  }
+}
+function renderLineChart(box, series) {
+  if (!box) return;
+  box.replaceChildren();
+  const rows = Array.isArray(series) ? series.filter(r => r && typeof r === "object") : [];
+  if (!rows.length) {
+    box.appendChild(el("p", "muted small",
+      "Verlaufskurve erscheint, sobald das Premium-Dashboard Daten liefert (DB-Update)."));
+    return;
+  }
+  const fields = [
+    { key: "stamps", alt: "stamps_count", label: "Stempel", color: "var(--brand-text)" },
+    { key: "new_cards", alt: "cards_new", label: "Neue Karten", color: "var(--accent)" },
+    { key: "redeemed", alt: "redeemed_count", label: "Prämien", color: "var(--ok)" }
+  ].filter(f => rows.some(r => pNum(r[f.key] ?? r[f.alt]) != null));
+  const legend = el("div", "chart-legend");
+  for (const f of fields) {
+    const item = el("span"); const sw = el("i"); sw.style.background = f.color;
+    item.append(sw, document.createTextNode(f.label)); legend.appendChild(item);
+  }
+  box.appendChild(legend);
+  const W = 680, H = 260, padL = 44, padR = 16, padT = 16, padB = 38;
+  const max = Math.max(1, ...rows.flatMap(r => fields.map(f => Number(r[f.key] ?? r[f.alt]) || 0)));
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", "Verlauf: " + fields.map(f => f.label).join(", ") +
+    " über " + rows.length + " Zeiträume. Höchstwert " + max + ". Werte stehen in der Tabelle darunter.");
+  function line(x1, y1, x2, y2, stroke) {
+    const l = document.createElementNS(NS, "line");
+    l.setAttribute("x1", x1); l.setAttribute("y1", y1);
+    l.setAttribute("x2", x2); l.setAttribute("y2", y2);
+    l.style.stroke = stroke; l.setAttribute("stroke-width", "1"); svg.appendChild(l);
+  }
+  function text(x, y, value, anchor) {
+    const t = document.createElementNS(NS, "text");
+    t.setAttribute("x", x); t.setAttribute("y", y); t.setAttribute("text-anchor", anchor || "middle");
+    t.setAttribute("font-size", "12"); t.style.fill = "var(--muted)";
+    t.textContent = value; svg.appendChild(t);
+  }
+  for (let g = 0; g <= 4; g++) {
+    const y = padT + (H - padT - padB) * g / 4;
+    line(padL, y, W - padR, y, "var(--line)");
+    text(padL - 6, y + 4, String(Math.round(max * (1 - g / 4))), "end");
+  }
+  const xFor = i => rows.length === 1 ? (padL + W - padR) / 2
+    : padL + (W - padL - padR) * i / (rows.length - 1);
+  const yFor = v => padT + (H - padT - padB) * (1 - (Number(v) || 0) / max);
+  for (const f of fields) {
+    const pts = rows.map((r, i) => xFor(i).toFixed(1) + "," + yFor(r[f.key] ?? r[f.alt]).toFixed(1)).join(" ");
+    const poly = document.createElementNS(NS, "polyline");
+    poly.setAttribute("points", pts); poly.setAttribute("fill", "none");
+    poly.setAttribute("stroke-width", "3"); poly.setAttribute("stroke-linejoin", "round");
+    poly.style.stroke = f.color; svg.appendChild(poly);
+    rows.forEach((r, i) => {
+      const c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", xFor(i)); c.setAttribute("cy", yFor(r[f.key] ?? r[f.alt]));
+      c.setAttribute("r", "3.5"); c.style.fill = f.color; svg.appendChild(c);
+    });
+  }
+  const labelOf = r => pText(r.label || r.day || r.date || r.period, 24);
+  text(xFor(0), H - 12, labelOf(rows[0]));
+  if (rows.length > 2) text(xFor(Math.floor(rows.length / 2)), H - 12, labelOf(rows[Math.floor(rows.length / 2)]));
+  if (rows.length > 1) text(xFor(rows.length - 1), H - 12, labelOf(rows[rows.length - 1]));
+  const wrap = el("div", "chart-wrap"); wrap.appendChild(svg); box.appendChild(wrap);
+  const details = el("details", "premium-details");
+  details.appendChild(el("summary", null, "Werte als Tabelle"));
+  const scroll = el("div", "table-scroll"), table = el("table", "data-table");
+  const thead = el("thead"), htr = el("tr");
+  htr.appendChild(el("th", null, "Zeitraum"));
+  fields.forEach(f => htr.appendChild(el("th", null, f.label)));
+  thead.appendChild(htr); table.appendChild(thead);
+  const tbody = el("tbody");
+  for (const r of rows) {
+    const tr = el("tr"); tr.appendChild(el("td", null, labelOf(r)));
+    fields.forEach(f => tr.appendChild(el("td", null, String(r[f.key] ?? r[f.alt] ?? "–"))));
+    tbody.appendChild(tr);
+  }
+  table.appendChild(tbody); scroll.appendChild(table); details.appendChild(scroll);
+  box.appendChild(details);
+}
+
+
+
+/* Elite-3D: Pointer/Touch-Neigung, Parallax-Licht, Tiefenschatten.
+   Gyro startet ausschliesslich nach Klick auf den Neigungs-Button
+   (und System-Permission, wo noetig). Reduced Motion: komplett aus.
+   Performance: nur transform/CSS-Variablen, per requestAnimationFrame
+   gebuendelt, keine Layout-Arbeit pro Bewegung. */
+function initElite3D(cardEl, gyroBtn) {
+  if (!cardEl || reducedMotion()) { if (gyroBtn) gyroBtn.classList.add("hidden"); return; }
+  let raf = null, baseBeta = null, baseGamma = null, gyroOn = false;
+  function apply(rx, ry, mx, my) {
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      cardEl.style.transform = "perspective(950px) rotateX(" + rx.toFixed(2) +
+        "deg) rotateY(" + ry.toFixed(2) + "deg)";
+      cardEl.style.setProperty("--mx", (mx * 100).toFixed(1) + "%");
+      cardEl.style.setProperty("--my", (my * 100).toFixed(1) + "%");
+      cardEl.style.setProperty("--px", (mx - .5).toFixed(3));
+      cardEl.style.setProperty("--py", (my - .5).toFixed(3));
+      cardEl.style.setProperty("--shx", ((mx - .5) * -26).toFixed(1) + "px");
+      cardEl.style.setProperty("--shy", (24 + Math.abs(my - .5) * 22).toFixed(1) + "px");
+    });
+  }
+  function reset() {
+    if (raf) cancelAnimationFrame(raf);
+    cardEl.style.transform = "";
+    cardEl.style.setProperty("--mx", "50%"); cardEl.style.setProperty("--my", "0%");
+    cardEl.style.setProperty("--px", "0"); cardEl.style.setProperty("--py", "0");
+    cardEl.style.setProperty("--shx", "0px"); cardEl.style.setProperty("--shy", "24px");
+  }
+  cardEl.addEventListener("pointermove", e => {
+    if (gyroOn) return;
+    if (e.target.closest && e.target.closest("button,a,input,select,textarea,label")) return;
+    if (e.pointerType === "touch" && e.buttons === 0) return;
+    const r = cardEl.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const mx = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    const my = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+    const max = e.pointerType === "touch" ? 5 : 7;
+    apply((0.5 - my) * max, (mx - 0.5) * max, mx, my);
+  }, { passive: true });
+  cardEl.addEventListener("pointerleave", () => { if (!gyroOn) reset(); });
+  cardEl.addEventListener("pointerup", e => { if (e.pointerType === "touch" && !gyroOn) reset(); });
+  cardEl.addEventListener("pointercancel", () => { if (!gyroOn) reset(); });
+  cardEl.addEventListener("keydown", e => {
+    const step = 2.5; let used = true;
+    if (e.key === "ArrowLeft") apply(0, -step, .32, .5);
+    else if (e.key === "ArrowRight") apply(0, step, .68, .5);
+    else if (e.key === "ArrowUp") apply(step, 0, .5, .32);
+    else if (e.key === "ArrowDown") apply(-step, 0, .5, .68);
+    else if (e.key === "Escape") reset();
+    else used = false;
+    if (used) e.preventDefault();
+  });
+  cardEl.addEventListener("blur", () => { if (!gyroOn) reset(); });
+  function onOrient(e) {
+    if (e.beta == null || e.gamma == null) return;
+    if (baseBeta == null) { baseBeta = e.beta; baseGamma = e.gamma; }
+    const clamp = (v, m) => Math.max(-m, Math.min(m, v));
+    const dy = clamp(e.gamma - baseGamma, 22), dx = clamp(e.beta - baseBeta, 22);
+    apply(-dx / 22 * 6, dy / 22 * 6, .5 + dy / 44, .5 + dx / 44);
+  }
+  if (gyroBtn && "DeviceOrientationEvent" in window) {
+    gyroBtn.classList.remove("hidden");
+    gyroBtn.addEventListener("click", async () => {
+      if (gyroOn) {
+        gyroOn = false; baseBeta = baseGamma = null;
+        window.removeEventListener("deviceorientation", onOrient);
+        gyroBtn.textContent = "Neigung aktivieren"; reset(); return;
+      }
+      try {
+        if (typeof DeviceOrientationEvent.requestPermission === "function") {
+          const res = await DeviceOrientationEvent.requestPermission();
+          if (res !== "granted") { gyroBtn.textContent = "Neigung nicht erlaubt"; return; }
+        }
+        gyroOn = true; baseBeta = baseGamma = null;
+        window.addEventListener("deviceorientation", onOrient, { passive: true });
+        gyroBtn.textContent = "Neigung aus";
+      } catch (_) { gyroBtn.textContent = "Neigung nicht verfügbar"; }
+    });
+  } else if (gyroBtn) gyroBtn.classList.add("hidden");
+}
+function initPage3D() {
+  if (reducedMotion()) return;
+  document.documentElement.classList.add("js-3d");
+  const items = document.querySelectorAll(".card, .step");
+  if (!("IntersectionObserver" in window)) {
+    items.forEach(n => n.classList.add("inview")); return;
+  }
+  const io = new IntersectionObserver(entries => {
+    for (const en of entries) {
+      if (en.isIntersecting) { en.target.classList.add("inview"); io.unobserve(en.target); }
+    }
+  }, { threshold: 0.06, rootMargin: "0px 0px -4% 0px" });
+  items.forEach(n => io.observe(n));
+  document.querySelectorAll("[data-tilt]").forEach(n =>
+    initElite3D(n, n.id === "vipCard" ? document.getElementById("tiltBtn") : null));
+}
 
 (function () {
   if (!requireShop()) return;
   bindFooter();
+  initPage3D();
   let settings = null, audience = "all";
 
-  const F = ["fBrand","fSlogan","fOfferTitle","fOfferText","fGoal","fColor","fBroadcast","fBcHome","fBcCard","fWbActive","fWbTitle","fWbText","fWbDays"];
+  const F = ["fBrand","fSlogan","fOfferTitle","fOfferText","fGoal","fBroadcast","fBcHome","fBcCard","fWbActive","fWbTitle","fWbText","fWbDays","fWb2Active","fWb2Title","fWb2Text","fWb2Days",
+    "fCampaignActive","fCampaignTitle","fCampaignText","fCampaignMultiplier","fCampaignSegment","fCampaignStart","fCampaignEnd",
+    "fSeasonMode","fSeasonName","fSeasonText","fSeasonStart","fSeasonEnd"];
+  const wbDays1 = () => Number($("fWbDays").value);
+  const wbDays2 = () => Number($("fWb2Days").value);
+  function validateWinback() {
+    const d1 = wbDays1(), d2 = wbDays2();
+    if (!Number.isInteger(d1) || d1 < 3 || d1 > 14)
+      return "Stufe 1: Bitte eine ganze Zahl zwischen 3 und 14 Tagen wählen.";
+    if ($("fWb2Active").checked && (!Number.isInteger(d2) || d2 < 15 || d2 > 30))
+      return "Stufe 2: Bitte eine ganze Zahl zwischen 15 und 30 Tagen wählen.";
+    return "";
+  }
+  function syncWinbackUi() {
+    const d1 = wbDays1(), d2 = wbDays2(), err = validateWinback();
+    document.querySelectorAll("#wbQuick .seg").forEach(n =>
+      n.setAttribute("aria-pressed", String(Number(n.dataset.wb1) === d1)));
+    $("fWbDays").min = 3; $("fWbDays").max = 14;
+    $("fWb2Days").min = 15; $("fWb2Days").max = 30;
+    $("audStage1").textContent = "+" + (Number.isInteger(d1) ? d1 : "–") + " Tage weg";
+    $("audStage2").textContent = "+" + (Number.isInteger(d2) ? d2 : "–") + " Tage weg" +
+      ($("fWb2Active").checked ? "" : " (aus)");
+    $("audStage2").disabled = !$("fWb2Active").checked;
+    if (audience === "stage2" && !$("fWb2Active").checked) {
+      audience = "all";
+      document.querySelectorAll("#audience .seg").forEach(n =>
+        n.setAttribute("aria-pressed", String(n.dataset.aud === "all")));
+    }
+    $("pushAudStage1").textContent = "Winback Stufe 1 (+" + d1 + ")";
+    $("pushAudStage2").textContent = "Winback Stufe 2 (+" + d2 + ")" + ($("fWb2Active").checked ? "" : " (aus)");
+    $("previewNote").textContent = "Vorschau: „Alle“ zeigt die Broadcast-Nachricht, „+" + d1 + "“ Stufe 1" +
+      ($("fWb2Active").checked ? " und „+" + d2 + "“ Stufe 2" : "") +
+      " des Winback-Angebots. Wer es wirklich sieht, entscheidet der Server anhand der letzten Aktivität.";
+    setStatus("wbHint", err, err ? "err" : "");
+    return err;
+  }
   function fill(s) {
     settings = s;
     $("fBrand").value = s.brand_name || ""; $("fSlogan").value = s.slogan || "";
     $("fOfferTitle").value = s.offer_title || ""; $("fOfferText").value = s.offer_text || "";
     $("fGoal").value = Math.max(1, Number(s.stamp_goal) || 10);
-    $("fColor").value = /^#[0-9a-fA-F]{6}$/.test(String(s.brand_color || "")) ? s.brand_color : "#d4af37";
+    const th = shopTheme(s); /* theme_id/theme_mode oder Legacy-Migration aus brand_color */
+    selectedTheme = th.id; selectedMode = th.mode; syncThemeEditor();
     $("fBroadcast").value = s.broadcast_text || "";
     $("fBcHome").checked = !!s.broadcast_home_active; $("fBcCard").checked = !!s.broadcast_card_active;
     $("fWbActive").checked = !!s.winback_active;
     $("fWbTitle").value = s.winback_title || ""; $("fWbText").value = s.winback_text || "";
-    $("fWbDays").value = Math.max(1, Number(s.winback_days) || 14);
+    $("fWbDays").value = Math.min(14, Math.max(3, Number(s.winback_stage1_days ?? s.winback_days) || 14)); /* Default 14 */
+    $("fWb2Active").checked = s.winback_stage2_enabled != null ? !!s.winback_stage2_enabled : !!s.winback2_active;
+    $("fWb2Days").value = Math.min(30, Math.max(15, Number(s.winback_stage2_days ?? s.winback2_days) || 30)); /* Default 30 */
+    $("fWb2Title").value = s.winback2_title || ""; $("fWb2Text").value = s.winback2_text || "";
+    fillPremium(s);
     preview();
   }
   function audienceCount() {
     if (!settings) return null;
-    return audience === "all" ? settings.audience_all : audience === "14" ? settings.audience_14 : settings.audience_30;
+    if (audience === "all") return settings.audience_all;
+    if (audience === "stage1")
+      return settings.audience_stage1 ?? settings.audience_winback1 ??
+        (wbDays1() === 14 ? settings.audience_14 : null);
+    return settings.audience_stage2 ?? settings.audience_winback2 ??
+      (wbDays2() === 30 ? settings.audience_30 : null);
   }
   function preview() {
     const goal = Math.max(1, Math.min(50, Number($("fGoal").value) || 10));
-    document.documentElement.style.setProperty("--brand", $("fColor").value);
+    applyTheme(selectedTheme, selectedMode);
     $("pvBrand").textContent = $("fBrand").value || "Ladenname";
     $("pvSlogan").textContent = $("fSlogan").value;
     $("pvOffer").textContent = $("fOfferTitle").value || "Prämie";
@@ -384,19 +1606,33 @@ function setStatus(id, msg, type) { const n = $(id); if (!n) return; n.textConte
       if (t && ($("fBcHome").checked || $("fBcCard").checked)) { banner.textContent = t; banner.className = "banner broadcast"; }
       else banner.className = "banner broadcast hidden";
     } else {
-      if ($("fWbActive").checked && ($("fWbTitle").value.trim() || $("fWbText").value.trim())) {
-        banner.appendChild(el("div", "bt", $("fWbTitle").value.trim() || "Wir haben dich vermisst!"));
-        banner.appendChild(el("div", null, $("fWbText").value.trim()));
+      const stage2 = audience === "stage2";
+      const active = stage2 ? $("fWb2Active").checked : $("fWbActive").checked;
+      const title = (stage2 ? $("fWb2Title").value : $("fWbTitle").value).trim();
+      const text = (stage2 ? $("fWb2Text").value : $("fWbText").value).trim();
+      if (active && (title || text)) {
+        banner.appendChild(el("div", "bt", title || "Wir haben dich vermisst!"));
+        banner.appendChild(el("div", null, text));
         banner.className = "banner winback";
       } else banner.className = "banner winback hidden";
     }
+    previewPremium();
+    syncWinbackUi();
+    scheduleFlyer();
     const n = audienceCount();
-    const label = audience === "all" ? "alle Kunden" : "Kunden, die seit " + audience + "+ Tagen nicht da waren";
+    const stageDays = audience === "stage2" ? wbDays2() : wbDays1();
+    const label = audience === "all" ? "alle Kunden"
+      : "Kunden, die seit " + stageDays + "+ Tagen nicht da waren";
     $("audienceInfo").textContent = (n == null ? "" : "Aktuell " + n + " Karten in dieser Zielgruppe (" + label + "). ") +
       (audience === "all" ? "Sie sehen die Broadcast-Nachricht (je nach Schalter auf Startseite/Karte)."
-                          : "Sie sehen das Winback-Angebot auf ihrer Karte, sobald sie sie öffnen (Schwelle: " + ($("fWbDays").value || 14) + " Tage).");
+        : "Sie sehen das Winback-Angebot (Stufe " + (audience === "stage2" ? "2" : "1") +
+          ") auf ihrer Karte, sobald sie sie öffnen (Schwelle: +" + stageDays + " Tage).");
   }
   F.forEach(id => $(id).addEventListener("input", preview));
+  $("wbQuick").addEventListener("click", e => {
+    const b = e.target.closest("[data-wb1]"); if (!b) return;
+    $("fWbDays").value = b.dataset.wb1; preview();
+  });
   $("audience").addEventListener("click", e => {
     const b = e.target.closest("[data-aud]"); if (!b) return;
     audience = b.dataset.aud;
@@ -407,79 +1643,1273 @@ function setStatus(id, msg, type) { const n = $(id); if (!n) return; n.textConte
   async function loadStats() {
     try {
       const s = row(await rpc("studio_stats", { p_tenant_slug: SHOP })) || {};
+      const d1 = wbDays1() || 14, d2 = wbDays2() || 30;
       const defs = [["cards_total","Karten gesamt"],["cards_new_30d","Neue Karten (30 Tage)"],
         ["stamps_today","Stempel heute"],["redeemed_total","Prämien eingelöst"],
-        ["ready_count","Prämie bereit"],["inactive_14","14+ Tage weg"],
-        ["inactive_30","30+ Tage weg"],["winback_returned","Winback-Rückkehrer"]];
+        ["ready_count","Prämie bereit"],
+        [s.inactive_stage1 != null ? "inactive_stage1" : "inactive_14", d1 + "+ Tage weg"],
+        [s.inactive_stage2 != null ? "inactive_stage2" : "inactive_30",
+          d2 + "+ Tage weg" + ($("fWb2Active").checked ? "" : " (Stufe 2 aus)")],
+        ["winback_returned","Winback-Rückkehrer"],
+        ...(s.push_opt_ins != null ? [["push_opt_ins","Push aktiviert (Kunden)"],
+          ["push_sent_today","Push heute gesendet"],
+          ["push_blocked_today","Push heute Tageslimit"]] : [])];
       const box = $("stats"); box.replaceChildren();
       for (const [k, label] of defs) {
         const d = el("div", "stat"); d.appendChild(el("b", null, s[k] ?? "–")); d.appendChild(el("span", null, label)); box.appendChild(d);
       }
       setStatus("statsStatus", "");
-    } catch (e) { setStatus("statsStatus", friendly(e), "err"); }
+      loadPremiumDashboard(s);
+    } catch (e) { setStatus("statsStatus", friendly(e), "err"); loadPremiumDashboard(null); }
   }
 
-  $("settingsForm").addEventListener("submit", async e => {
-    e.preventDefault(); $("saveBtn").disabled = true;
+
+  /* ===== Premium-Studio: Dashboard, Segmente, Wirkung, Bericht, CSV ===== */
+  let premiumSettings = null, dashboardData = null, lastStats = null;
+  let selectedSegment = "all", importRows = [], monthlyData = null;
+  const SEGMENTS = [
+    { id: "all", label: "Alle Kunden", def: "Alle aktiven Karten dieses Ladens." },
+    { id: "new_30d", label: "Neu", def: "Karte in den letzten 30 Tagen erstellt." },
+    { id: "active_30d", label: "Aktiv", def: "In den letzten 30 Tagen mindestens ein Besuch." },
+    { id: "near_reward", label: "Fast Prämie", def: "Nur noch wenige Stempel bis zur Prämie (Schwelle aus den Einstellungen)." },
+    { id: "ready", label: "Prämie bereit", def: "Stempelstand hat das Ziel erreicht." },
+    { id: "winback_stage1", label: "Winback Stufe 1", def: "Inaktiv ab Stufe-1-Schwelle, noch unter Stufe 2." },
+    { id: "winback_stage2", label: "Winback Stufe 2", def: "Inaktiv ab Stufe-2-Schwelle (nur wenn Stufe 2 aktiv)." },
+    { id: "vip_status", label: "Gold / VIP", def: "Gold- oder VIP-Status nach Stempeln gesamt." },
+    { id: "birthday_soon", label: "Geburtstag bald", def: "Freiwillig angegebener Geburtstag im Einlösefenster." },
+    { id: "long_inactive", label: "Lange inaktiv", def: "Seit über 60 Tagen kein Besuch." },
+    { id: "referral", label: "Empfehlungen", def: "Kunden mit erfolgreicher Empfehlung." }
+  ];
+  function statTiles(box, defs) {
+    if (!box) return;
+    box.replaceChildren();
+    for (const [value, label] of defs) {
+      const d = el("div", "stat");
+      d.appendChild(el("b", null, value == null ? "–" : value));
+      d.appendChild(el("span", null, label));
+      box.appendChild(d);
+    }
+  }
+  function segmentCounts(src) {
+    const counts = {};
+    const raw = src && (src.segments || src.segment_counts);
+    if (Array.isArray(raw)) for (const r of raw) if (r && r.id) counts[r.id] = pInt(r.count ?? r.cards, null);
+    else if (raw && typeof raw === "object")
+      for (const [k, v] of Object.entries(raw)) counts[k] = pInt(v && typeof v === "object" ? v.count : v, null);
+    if (src) {
+      if (counts.all == null) counts.all = pInt(src.cards_total, null);
+      if (counts.new_30d == null) counts.new_30d = pInt(src.cards_new_30d, null);
+      if (counts.ready == null) counts.ready = pInt(src.ready_count, null);
+      if (counts.winback_stage1 == null) counts.winback_stage1 = pInt(src.inactive_stage1 ?? src.inactive_14, null);
+      if (counts.winback_stage2 == null) counts.winback_stage2 = pInt(src.inactive_stage2 ?? src.inactive_30, null);
+    }
+    return counts;
+  }
+  function renderSegments(src) {
+    const counts = segmentCounts(src);
+    const grid = $("segmentGrid"); grid.replaceChildren();
+    for (const seg of SEGMENTS) {
+      const b = el("button", "segment-card"); b.type = "button";
+      b.dataset.segment = seg.id;
+      b.setAttribute("aria-pressed", String(selectedSegment === seg.id));
+      b.appendChild(el("b", null, counts[seg.id] == null ? "–" : counts[seg.id]));
+      b.appendChild(el("span", null, seg.label));
+      b.appendChild(el("small", null, seg.def));
+      b.addEventListener("click", () => { selectedSegment = seg.id; renderSegments(dashboardData || lastStats); });
+      grid.appendChild(b);
+    }
+    const cur = SEGMENTS.find(s => s.id === selectedSegment) || SEGMENTS[0];
+    $("segmentInfo").textContent = "Ausgewählt: " + cur.label + " – " + cur.def +
+      (counts[cur.id] == null ? " Anzahl erscheint nach dem Datenbank-Update." : " Aktuell " + counts[cur.id] + " Karten.");
+  }
+  function bestItems(raw, kind) {
+    if (!raw) return [];
+    if (Array.isArray(raw)) return raw.map(r => ({
+      label: pText(r.label || r.weekday || r.day || r.hour, 30) +
+        (kind === "hour" && r.hour != null && !r.label ? ":00 Uhr" : ""),
+      value: pInt(r.value ?? r.count ?? r.stamps, null) })).filter(r => r.label && r.value != null);
+    if (typeof raw === "object")
+      return Object.entries(raw).map(([k, v]) => ({
+        label: kind === "hour" ? k + ":00 Uhr" : k, value: pInt(v, null) }))
+        .filter(r => r.value != null);
+    return [];
+  }
+  function renderCampaignImpact(rows) {
+    const box = $("campaignImpact"); box.replaceChildren();
+    const list = Array.isArray(rows) ? rows.filter(r => r && typeof r === "object") : [];
+    if (!list.length) {
+      box.appendChild(el("p", "muted small",
+        "Noch keine Kampagnen-Wirkung gemessen. Sobald Aktionen/Push laufen und das Dashboard Daten liefert, stehen hier gesendet, zurückgekehrt und eingelöst."));
+      return;
+    }
+    const table = el("table", "data-table");
+    const thead = el("thead"), htr = el("tr");
+    ["Kampagne", "Gesendet", "Zurückgekehrt", "Eingelöst", "Rückkehrquote", "Vergleich"].forEach(h =>
+      htr.appendChild(el("th", null, h)));
+    thead.appendChild(htr); table.appendChild(thead);
+    const tbody = el("tbody");
+    for (const r of list.slice(0, 30)) {
+      const tr = el("tr");
+      const sent = pInt(r.sent ?? r.recipients ?? r.delivered, null);
+      const returned = pInt(r.returned ?? r.returned_count, null);
+      const rate = r.return_rate ?? (sent && returned != null ? returned / sent : null);
+      const control = r.control_return_rate ?? r.control_rate;
+      tr.appendChild(el("td", null, pText(r.name || r.title || r.campaign || r.type, 90) || "Kampagne"));
+      tr.appendChild(el("td", null, sent ?? "–"));
+      tr.appendChild(el("td", null, returned ?? "–"));
+      tr.appendChild(el("td", null, pInt(r.redeemed ?? r.redeemed_count, null) ?? "–"));
+      tr.appendChild(el("td", null, fmtPct(rate)));
+      tr.appendChild(el("td", null, control == null ? "–" :
+        "Kontrolle " + fmtPct(control) + (rate != null
+          ? " · Differenz " + ((rate <= 1 ? rate * 100 : rate) - (control <= 1 ? control * 100 : control))
+              .toLocaleString("de-DE", { maximumFractionDigits: 1 }) + " Punkte" : "")));
+      tbody.appendChild(tr);
+    }
+    table.appendChild(tbody); box.appendChild(table);
+  }
+  function renderDashboard(d, stats) {
+    const src = Object.assign({}, stats || {}, d || {});
+    statTiles($("todayStats"), [
+      [pInt(src.stamps_today, null), "Stempel heute"],
+      [pInt(src.redeemed_today, null), "Prämien heute"],
+      [pInt(src.new_cards_today ?? src.cards_new_today, null), "Neue Karten heute"],
+      [pInt(src.returning_today ?? src.returned_today, null), "Rückkehrer heute"],
+      [pInt(src.active_cards_today ?? src.visits_today, null), "Besuche heute"]
+    ]);
+    renderLineChart($("dashChart"), src.series || src.daily_series || src.trend);
+    renderBarList($("bestWeekdays"), bestItems(src.best_weekdays || src.weekday_stamps, "day"),
+      "Beste Wochentage erscheinen mit Dashboard-Daten.");
+    renderBarList($("bestHours"), bestItems(src.best_hours || src.hour_stamps, "hour"),
+      "Beste Uhrzeiten erscheinen mit Dashboard-Daten.");
+    const wbSent = pInt(src.winback_sent ?? src.winback_eligible, null);
+    const wbReturned = pInt(src.winback_returned, null);
+    const wbRate = src.winback_return_rate ?? src.winback_success_rate ??
+      (wbSent && wbReturned != null ? wbReturned / wbSent : null);
+    statTiles($("winbackStats"), [
+      [wbSent, "Winback erreicht"],
+      [wbReturned, "Zurückgekehrt"],
+      [fmtPct(wbRate), "Winback-Erfolgsquote"],
+      [pInt(src.winback_stage1_returned, null), "Rückkehr Stufe 1"],
+      [pInt(src.winback_stage2_returned, null), "Rückkehr Stufe 2"]
+    ]);
+    $("winbackRateText").textContent = wbRate == null
+      ? "Die Erfolgsquote wird berechnet, sobald erreichte und zurückgekehrte Winback-Kunden serverseitig gezählt werden."
+      : "Von " + (wbSent ?? "–") + " erreichten Winback-Kunden sind " + (wbReturned ?? "–") +
+        " zurückgekehrt (" + fmtPct(wbRate) + ").";
+    renderSegments(src);
+    renderCampaignImpact(src.campaigns || src.campaign_impact);
+  }
+  async function loadPremiumDashboard(stats) {
+    if (stats) lastStats = stats;
+    const days = Number($("dashPeriod").value) || 30;
+    const res = await optionalRpc("studio_premium_dashboard", { p_tenant_slug: SHOP, p_days: days });
+    if (res.ok) {
+      dashboardData = row(res.data) || {};
+      renderDashboard(dashboardData, lastStats);
+      setStatus("dashStatus", "", "");
+    } else {
+      dashboardData = null;
+      renderDashboard(null, lastStats);
+      setStatus("dashStatus", res.missing
+        ? "Premium-Dashboard wird serverseitig gerade eingerichtet – Tageszahlen und Segmente zeigen den bisherigen Stand."
+        : friendly(res.error), res.missing ? "" : "err");
+    }
+  }
+  function openingHoursToText(v) {
+    const rows = openingHoursRows(v);
+    return rows.map(r => r.raw || (r.label + " " + (r.closed ? "geschlossen" :
+      (r.open && r.close ? r.open + "-" + r.close : r.text)))).join("\n");
+  }
+  function openingHoursFromText(text) {
+    const dayMap = { montag: "mon", dienstag: "tue", mittwoch: "wed", donnerstag: "thu",
+      freitag: "fri", samstag: "sat", sonntag: "sun", mo: "mon", di: "tue", mi: "wed",
+      do: "thu", fr: "fri", sa: "sat", so: "sun" };
+    const out = [];
+    for (const line of String(text || "").split(/\n|;/).map(s => s.trim()).filter(Boolean)) {
+      const m = /^([A-Za-zÄÖÜäöü]+)\.?\s+(?:(\d{1,2}:\d{2})\s*[-–]\s*(\d{1,2}:\d{2})|(geschlossen))$/i.exec(line);
+      if (!m) return null;
+      const day = dayMap[m[1].toLowerCase()];
+      if (!day) return null;
+      out.push(m[4] ? { day, closed: true } : { day, open: m[2].padStart(5, "0"), close: m[3].padStart(5, "0") });
+    }
+    return out;
+  }
+  function toLocalInput(v) {
+    if (!v) return "";
+    const d = new Date(v); if (isNaN(d)) return "";
+    const pad = n => String(n).padStart(2, "0");
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) +
+      "T" + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
+  function fillPremium(s) {
+    if (!s || typeof s !== "object") return;
+    premiumSettings = Object.assign({}, premiumSettings || {}, s);
+    const set = (id, v) => { if (v != null) $(id).value = v; };
+    const check = (id, v, fallback) => { $(id).checked = v == null ? !!fallback : !!v; };
+    set("fLogoUrl", s.logo_url || ""); set("fPhotoUrl", s.photo_url || s.cover_url || "");
+    set("fAddress", s.address || ""); set("fPhone", s.phone || "");
+    set("fInstagram", s.instagram || s.instagram_url || "");
+    if (s.opening_hours != null) $("fOpeningHours").value = openingHoursToText(s.opening_hours);
+    set("fProfileActionTitle", s.profile_action_title || "");
+    set("fProfileActionText", s.profile_action_text || "");
+    check("fCampaignActive", s.campaign_active ?? s.double_stamps_active, false);
+    set("fCampaignTitle", s.campaign_title || ""); set("fCampaignText", s.campaign_text || "");
+    set("fCampaignMultiplier", s.campaign_multiplier ?? s.stamp_multiplier ?? 2);
+    if (s.campaign_segment) $("fCampaignSegment").value = s.campaign_segment;
+    set("fCampaignStart", toLocalInput(s.campaign_starts_at));
+    set("fCampaignEnd", toLocalInput(s.campaign_ends_at));
+    check("fNearActive", s.near_reward_enabled, true);
+    set("fNearThreshold", s.near_reward_threshold ?? 2);
+    set("fNearDays", s.near_reward_inactive_days ?? 7);
+    set("fNearText", s.near_reward_text || "");
+    check("fReferralActive", s.referral_enabled, true);
+    set("fReferralOwn", s.referral_bonus_referrer ?? s.referral_bonus_stamps ?? 1);
+    set("fReferralFriend", s.referral_bonus_friend ?? s.referral_bonus_referee ?? 1);
+    check("fBirthdayActive", s.birthday_enabled, false);
+    set("fBirthdayText", s.birthday_reward_text || "");
+    set("fBirthdayBonus", s.birthday_bonus_stamps ?? 1);
+    set("fBirthdayWindow", s.birthday_window_days ?? 7);
+    set("fTierSilver", s.tier_silver_at ?? 20);
+    set("fTierGold", s.tier_gold_at ?? 50);
+    set("fTierVip", s.tier_vip_at ?? 100);
+    if (s.seasonal_mode) $("fSeasonMode").value = s.seasonal_mode;
+    set("fSeasonName", s.seasonal_edition_name || s.seasonal_name || "");
+    set("fSeasonText", s.seasonal_edition_text || s.seasonal_text || "");
+    set("fSeasonStart", s.seasonal_starts_at ? String(s.seasonal_starts_at).slice(0, 10) : "");
+    set("fSeasonEnd", s.seasonal_ends_at ? String(s.seasonal_ends_at).slice(0, 10) : "");
+    check("fWalletActive", s.wallet_enabled, false);
+    $("walletProviderStatus").textContent = s.wallet_provider_configured === true
+      ? "Provider serverseitig konfiguriert" +
+        (s.wallet_installed_count != null ? " · Installierte Pässe: " + s.wallet_installed_count : "") +
+        (s.wallet_sync_errors != null ? " · Sync-Fehler: " + s.wallet_sync_errors : "") + "."
+      : "Provider noch nicht konfiguriert – Kunden sehen keinen Wallet-Button, nur den ehrlichen Status „noch nicht aktiv“.";
+    previewPremium();
+  }
+  async function loadPremiumSettings() {
+    const res = await optionalRpc("studio_get_premium_settings", { p_tenant_slug: SHOP });
+    if (res.ok && row(res.data)) fillPremium(row(res.data));
+    else if (res.missing && !(premiumSettings && premiumSettings.wallet_provider_configured != null))
+      $("walletProviderStatus").textContent =
+        "Provider noch nicht konfiguriert – Kunden sehen keinen Wallet-Button, nur den ehrlichen Status „noch nicht aktiv“.";
+  }
+  function premiumPayloadFromForm() {
+    return {
+      logo_url: $("fLogoUrl").value.trim() || null,
+      photo_url: $("fPhotoUrl").value.trim() || null,
+      address: $("fAddress").value.trim() || null,
+      phone: $("fPhone").value.trim() || null,
+      instagram: $("fInstagram").value.trim() || null,
+      opening_hours: openingHoursFromText($("fOpeningHours").value),
+      profile_action_title: $("fProfileActionTitle").value.trim() || null,
+      profile_action_text: $("fProfileActionText").value.trim() || null,
+      campaign_active: $("fCampaignActive").checked,
+      campaign_title: $("fCampaignTitle").value.trim() || null,
+      campaign_text: $("fCampaignText").value.trim() || null,
+      campaign_multiplier: Number($("fCampaignMultiplier").value) || 1,
+      campaign_segment: $("fCampaignSegment").value,
+      campaign_starts_at: $("fCampaignStart").value ? new Date($("fCampaignStart").value).toISOString() : null,
+      campaign_ends_at: $("fCampaignEnd").value ? new Date($("fCampaignEnd").value).toISOString() : null,
+      near_reward_enabled: $("fNearActive").checked,
+      near_reward_threshold: Number($("fNearThreshold").value) || 2,
+      near_reward_inactive_days: Number($("fNearDays").value) || 7,
+      near_reward_text: $("fNearText").value.trim() || null,
+      referral_enabled: $("fReferralActive").checked,
+      referral_bonus_referrer: Number($("fReferralOwn").value) || 0,
+      referral_bonus_friend: Number($("fReferralFriend").value) || 0,
+      birthday_enabled: $("fBirthdayActive").checked,
+      birthday_reward_text: $("fBirthdayText").value.trim() || null,
+      birthday_bonus_stamps: Number($("fBirthdayBonus").value) || 0,
+      birthday_window_days: Number($("fBirthdayWindow").value) || 0,
+      tier_silver_at: Number($("fTierSilver").value) || 20,
+      tier_gold_at: Number($("fTierGold").value) || 50,
+      tier_vip_at: Number($("fTierVip").value) || 100,
+      seasonal_mode: $("fSeasonMode").value,
+      seasonal_edition_name: $("fSeasonName").value.trim() || null,
+      seasonal_edition_text: $("fSeasonText").value.trim() || null,
+      seasonal_starts_at: $("fSeasonStart").value || null,
+      seasonal_ends_at: $("fSeasonEnd").value || null,
+      wallet_enabled: $("fWalletActive").checked
+    };
+  }
+  function validatePremium() {
+    const p = premiumPayloadFromForm();
+    if (p.logo_url && !safeImageUrl(p.logo_url)) return "Logo-URL muss eine https-Supabase-Storage-URL sein.";
+    if (p.photo_url && !safeImageUrl(p.photo_url)) return "Foto-URL muss eine https-Supabase-Storage-URL sein.";
+    if (p.instagram && !instagramUrl(p.instagram)) return "Instagram bitte als @name oder instagram.com-URL angeben.";
+    if (p.phone && !phoneHref(p.phone)) return "Telefonnummer bitte gültig angeben.";
+    if ($("fOpeningHours").value.trim() && p.opening_hours == null)
+      return "Öffnungszeiten bitte je Zeile wie „Montag 09:00-18:00“ oder „Sonntag geschlossen“ angeben.";
+    if (!(p.campaign_multiplier >= 1 && p.campaign_multiplier <= 5))
+      return "Stempel-Faktor bitte zwischen 1 und 5 wählen.";
+    if (p.campaign_starts_at && p.campaign_ends_at && p.campaign_ends_at <= p.campaign_starts_at)
+      return "Aktions-Ende muss nach dem Start liegen.";
+    if (!(p.near_reward_threshold >= 1 && p.near_reward_threshold <= 10))
+      return "Erinnerungs-Schwelle bitte zwischen 1 und 10 wählen.";
+    if (!(p.tier_silver_at > 0 && p.tier_gold_at > p.tier_silver_at && p.tier_vip_at > p.tier_gold_at))
+      return "Status-Stufen müssen aufsteigen: Silber < Gold < VIP.";
+    if (p.seasonal_mode === "custom" && !p.seasonal_edition_name)
+      return "Für die eigene Saison-Edition bitte einen Namen angeben.";
+    if (p.seasonal_starts_at && p.seasonal_ends_at && p.seasonal_ends_at < p.seasonal_starts_at)
+      return "Editions-Ende darf nicht vor dem Start liegen.";
+    return "";
+  }
+  async function savePremiumSettings() {
+    const payload = premiumPayloadFromForm();
+    const args = { p_tenant_slug: SHOP };
+    for (const [k, v] of Object.entries(payload)) args["p_" + k] = v;
+    const res = await optionalRpc("studio_update_premium_settings", args);
+    if (res.ok) { premiumSettings = Object.assign({}, premiumSettings || {}, payload); return ""; }
+    if (res.missing)
+      return "Premium-Einstellungen (Profil, Aktion, Empfehlung, Geburtstag, Stufen, Saison, Wallet-Schalter) werden serverseitig erst nach dem Datenbank-Update dauerhaft übernommen.";
+    throw res.error;
+  }
+  function previewPremium() {
+    const p = premiumPayloadFromForm();
+    applySeason(null, $("pvSeason"), p);
+    renderCampaignBanner($("pvCampaign"), p);
+  }
+  /* Monatsbericht */
+  function reportRows(d) {
+    const src = d || {};
+    return [
+      ["Neue Karten", src.new_cards ?? src.cards_new],
+      ["Stempel", src.stamps ?? src.stamps_count],
+      ["Prämien eingelöst", src.redeemed ?? src.redeemed_count],
+      ["Rückkehrer", src.returned ?? src.returning_customers],
+      ["Winback erreicht", src.winback_sent ?? src.winback_eligible],
+      ["Winback zurückgekehrt", src.winback_returned],
+      ["Winback-Erfolgsquote", fmtPct(src.winback_return_rate ?? src.winback_success_rate)],
+      ["Empfehlungen erfolgreich", src.referrals_completed],
+      ["Geburtstags-Überraschungen", src.birthday_rewards],
+      ["Aktive Karten", src.active_cards ?? src.cards_total]
+    ];
+  }
+  function renderMonthlyReport(d, note) {
+    monthlyData = d;
+    const box = $("monthlyReport"); box.replaceChildren();
+    if (note) box.appendChild(el("p", "muted small", note));
+    const grid = el("div", "stats");
+    for (const [label, value] of reportRows(d)) {
+      const tile = el("div", "stat");
+      tile.appendChild(el("b", null, value == null ? "–" : value));
+      tile.appendChild(el("span", null, label));
+      grid.appendChild(tile);
+    }
+    box.appendChild(grid);
+    if (d && (d.series || d.daily_series)) {
+      const chartBox = el("div"); chartBox.style.marginTop = "16px";
+      box.appendChild(chartBox);
+      renderLineChart(chartBox, d.series || d.daily_series);
+    }
+    $("reportCsvBtn").disabled = !d;
+    $("reportPrintBtn").disabled = !d;
+  }
+  async function loadMonthlyReport() {
+    const month = $("reportMonth").value;
+    if (!/^\d{4}-\d{2}$/.test(month)) { setStatus("reportStatus", "Bitte Monat wählen.", "err"); return; }
+    $("reportLoadBtn").disabled = true;
     try {
-      await rpc("studio_update_settings", {
+      const res = await optionalRpc("studio_monthly_report", { p_tenant_slug: SHOP, p_month: month });
+      if (res.ok) {
+        renderMonthlyReport(row(res.data) || {}, "Monat: " + month);
+        setStatus("reportStatus", "Monatsbericht geladen.", "ok");
+      } else if (res.missing) {
+        const nowBerlin = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin",
+          year: "numeric", month: "2-digit" }).format(new Date());
+        if (month === nowBerlin && (dashboardData || lastStats)) {
+          renderMonthlyReport(Object.assign({}, lastStats || {}, dashboardData || {}),
+            "Vorläufiger Bericht für " + month + " aus Dashboard-Daten – der echte Monatsbericht kommt mit dem Datenbank-Update.");
+          setStatus("reportStatus", "Vorläufiger Bericht aus Dashboard-Daten.", "");
+        } else {
+          renderMonthlyReport(null, "");
+          setStatus("reportStatus", "Monatsbericht wird serverseitig gerade eingerichtet.", "err");
+        }
+      } else throw res.error;
+    } catch (e) { setStatus("reportStatus", friendly(e), "err"); }
+    finally { $("reportLoadBtn").disabled = false; }
+  }
+  /* CSV Export/Import */
+  async function exportCustomers(segment) {
+    const res = await optionalRpc("studio_export_customers_csv",
+      { p_tenant_slug: SHOP, p_segment: segment || "all" });
+    if (res.missing) {
+      setStatus("dataStatus", "Kunden-Export wird serverseitig gerade eingerichtet. Kennzahlen-Export geht schon.", "err");
+      return;
+    }
+    if (!res.ok) throw res.error;
+    const d = row(res.data);
+    const csv = typeof res.data === "string" ? res.data : d && (d.csv || d.csv_text);
+    if (csv) downloadTextFile("kunden-" + SHOP + "-" + (segment || "all") + ".csv",
+      csv.startsWith("\uFEFF") ? csv : "\uFEFF" + csv, "text/csv;charset=utf-8");
+    else if (Array.isArray(res.data) && res.data.length) {
+      const keys = Object.keys(res.data[0]).filter(k => !/token|pin|secret/i.test(k));
+      downloadCsv("kunden-" + SHOP + "-" + (segment || "all") + ".csv",
+        [keys, ...res.data.map(r => keys.map(k => r[k]))]);
+    } else { setStatus("dataStatus", "Keine Kundendaten zum Exportieren.", "err"); return; }
+    setStatus("dataStatus", "Kunden-CSV exportiert (ohne Tokens/PINs).", "ok");
+  }
+  function bindPremiumStudio() {
+    $("dashPeriod").addEventListener("change", () => loadPremiumDashboard());
+    $("dashReloadBtn").addEventListener("click", () => loadPremiumDashboard());
+    $("segmentExportBtn").addEventListener("click", async () => {
+      try { await exportCustomers(selectedSegment); }
+      catch (e) { setStatus("dataStatus", friendly(e), "err"); }
+    });
+    $("reportLoadBtn").addEventListener("click", loadMonthlyReport);
+    $("reportCsvBtn").addEventListener("click", () => {
+      if (!monthlyData) return;
+      downloadCsv("monatsbericht-" + SHOP + "-" + ($("reportMonth").value || "monat") + ".csv",
+        [["Kennzahl", "Wert"], ...reportRows(monthlyData)]);
+    });
+    $("reportPrintBtn").addEventListener("click", () => {
+      document.body.classList.add("printing-report");
+      window.print();
+      setTimeout(() => document.body.classList.remove("printing-report"), 600);
+    });
+    $("exportCustomersBtn").addEventListener("click", async () => {
+      try { await exportCustomers("all"); }
+      catch (e) { setStatus("dataStatus", friendly(e), "err"); }
+    });
+    $("exportSummaryBtn").addEventListener("click", () => {
+      const src = Object.assign({}, lastStats || {}, dashboardData || {});
+      const rows = [["Kennzahl", "Wert"],
+        ...Object.entries(src).filter(([, v]) => v == null || ["string", "number", "boolean"].includes(typeof v))];
+      downloadCsv("kennzahlen-" + SHOP + ".csv", rows);
+      setStatus("dataStatus", "Kennzahlen-CSV exportiert.", "ok");
+    });
+    $("importTemplateBtn").addEventListener("click", () =>
+      downloadCsv("import-vorlage-" + SHOP + ".csv",
+        [["holder_name", "stamps", "birthday_day", "birthday_month"], ["Max Beispiel", 3, 14, 5]]));
+    $("importFile").addEventListener("change", async e => {
+      const file = e.target.files && e.target.files[0];
+      importRows = []; $("importBtn").disabled = true;
+      const box = $("importPreview"); box.replaceChildren();
+      if (!file) return;
+      try {
+        const parsed = parseCsv(await file.text());
+        const rows = [];
+        let invalid = 0;
+        for (const r of parsed.records.slice(0, 1000)) {
+          const name = pText(r.holder_name || r.name, 40);
+          const stamps = pInt(r.stamps, 0);
+          const bDay = r.birthday_day ? pInt(r.birthday_day, null) : null;
+          const bMonth = r.birthday_month ? pInt(r.birthday_month, null) : null;
+          const birthdayOk = bDay == null && bMonth == null ||
+            bDay >= 1 && bDay <= 31 && bMonth >= 1 && bMonth <= 12;
+          if (stamps == null || stamps < 0 || stamps > 10000 || !birthdayOk) { invalid++; continue; }
+          rows.push({ holder_name: name || null, stamps,
+            birthday_day: bDay, birthday_month: bMonth });
+        }
+        importRows = rows;
+        box.appendChild(el("p", "muted small",
+          rows.length + " gültige Zeilen" + (invalid ? ", " + invalid + " ungültige übersprungen" : "") +
+          (parsed.records.length > 1000 ? " (nur erste 1000 Zeilen)" : "") +
+          ". Geburtstag nur, wenn Kunden ihn freiwillig angegeben haben."));
+        if (rows.length) {
+          const scroll = el("div", "table-scroll"), table = el("table", "data-table");
+          const thead = el("thead"), htr = el("tr");
+          ["Name", "Stempel", "Geburtstag"].forEach(h => htr.appendChild(el("th", null, h)));
+          thead.appendChild(htr); table.appendChild(thead);
+          const tbody = el("tbody");
+          for (const r of rows.slice(0, 5)) {
+            const tr = el("tr");
+            tr.appendChild(el("td", null, r.holder_name || "Ohne Namen"));
+            tr.appendChild(el("td", null, r.stamps));
+            tr.appendChild(el("td", null, r.birthday_day ? r.birthday_day + "." + r.birthday_month + "." : "–"));
+            tbody.appendChild(tr);
+          }
+          table.appendChild(tbody); scroll.appendChild(table); box.appendChild(scroll);
+          $("importBtn").disabled = false;
+        }
+        setStatus("dataStatus", "", "");
+      } catch (err) { setStatus("dataStatus", "CSV konnte nicht gelesen werden.", "err"); }
+    });
+    $("importBtn").addEventListener("click", async () => {
+      if (!importRows.length) return;
+      const ok = await askConfirm({ title: "Kunden importieren?",
+        text: importRows.length + " Karten werden serverseitig angelegt. Bestehende Karten werden übersprungen, nichts wird gelöscht.",
+        confirmLabel: "Importieren" });
+      if (!ok) return;
+      $("importBtn").disabled = true;
+      try {
+        const res = await optionalRpc("studio_import_customers",
+          { p_tenant_slug: SHOP, p_rows: importRows, p_mode: "skip_existing" });
+        if (res.missing) {
+          setStatus("dataStatus", "Import wird serverseitig gerade eingerichtet – es wurde nichts importiert.", "err");
+          return;
+        }
+        if (!res.ok) throw res.error;
+        const d = row(res.data) || {};
+        setStatus("dataStatus", "Import fertig: " + (d.imported ?? d.created ?? "?") + " angelegt, " +
+          (d.skipped ?? 0) + " übersprungen.", "ok");
+        importRows = []; $("importFile").value = ""; $("importPreview").replaceChildren();
+        loadStats();
+      } catch (e) { setStatus("dataStatus", friendly(e), "err"); }
+      finally { $("importBtn").disabled = !importRows.length; }
+    });
+    try {
+      $("reportMonth").value = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin",
+        year: "numeric", month: "2-digit" }).format(new Date());
+    } catch (_) {}
+    renderSegments(null);
+    renderDashboard(null, null);
+  }
+
+  bindPremiumStudio();
+
+  $("settingsForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const wbErr = validateWinback() || validatePremium();
+    if (wbErr) { setStatus("settingsStatus", wbErr, "err"); syncWinbackUi(); return; }
+    $("saveBtn").disabled = true;
+    try {
+      const payload = {
         p_tenant_slug: SHOP,
         p_brand_name: $("fBrand").value.trim(), p_offer_title: $("fOfferTitle").value.trim(),
         p_offer_text: $("fOfferText").value.trim(), p_slogan: $("fSlogan").value.trim(),
         p_broadcast_text: $("fBroadcast").value.trim(),
         p_broadcast_home_active: $("fBcHome").checked, p_broadcast_card_active: $("fBcCard").checked,
         p_winback_active: $("fWbActive").checked, p_winback_title: $("fWbTitle").value.trim(),
-        p_winback_text: $("fWbText").value.trim(), p_winback_days: Number($("fWbDays").value) || 14,
-        p_stamp_goal: Number($("fGoal").value) || 10, p_brand_color: $("fColor").value
-      });
+        p_winback_text: $("fWbText").value.trim(), p_winback_days: wbDays1(),
+        p_stamp_goal: Number($("fGoal").value) || 10,
+        /* brand_color nur noch als Legacy-Spiegel der Farbwelt für alte Clients */
+        p_brand_color: THEMES[selectedTheme].dark.brand
+      };
+      let themeSaved = true;
+      try {
+        await rpc("studio_update_settings", Object.assign({}, payload, {
+          p_theme_id: selectedTheme, p_theme_mode: selectedMode,
+          p_winback_stage1_days: wbDays1(),
+          p_winback_stage2_enabled: $("fWb2Active").checked,
+          p_winback_stage2_days: Math.min(30, Math.max(15, wbDays2() || 30)),
+          p_winback2_title: $("fWb2Title").value.trim(), p_winback2_text: $("fWb2Text").value.trim()
+        }));
+      } catch (err) {
+        const msg = String(err && err.message || "").toLowerCase();
+        const missingFn = (err && err.code === "PGRST202") ||
+          msg.includes("could not find the function") || msg.includes("schema cache");
+        if (!missingFn) throw err;
+        themeSaved = false;
+        await rpc("studio_update_settings", payload);
+      }
+      const premiumWarning = await savePremiumSettings();
       const s = row(await rpc("studio_get_settings", { p_tenant_slug: SHOP }));
       if (s) fill(s);
-      setStatus("settingsStatus", "Gespeichert – Kunden sehen die Änderung sofort.", "ok");
+      const warnings = [!themeSaved
+        ? "Farbwelt und Winback-Stufe 2 werden serverseitig erst nach dem Datenbank-Update dauerhaft übernommen (Vorschau/Flyer zeigen sie schon)."
+        : "", premiumWarning].filter(Boolean);
+      setStatus("settingsStatus", warnings.length
+        ? "Gespeichert. Hinweis: " + warnings.join(" ")
+        : "Gespeichert – Kunden sehen die Änderung sofort.",
+        warnings.length ? "err" : "ok");
       loadStats();
-    } catch (err) { setStatus("settingsStatus", friendly(err), "err"); }
+      loadPush();
+    } catch (err) {
+      logAuditFailure("settings_update_failed", "studio", "0000", err);
+      setStatus("settingsStatus", friendly(err), "err");
+    }
     finally { $("saveBtn").disabled = false; }
   });
 
-  function flyerUrl() { return new URL(pageLink("karte.html", { new: "1" }), location.href).toString(); }
+  function flyerUrl() { return new URL(pageLink("index.html"), location.href).toString(); } /* QR-Ziel: Startseite des Shops */
   function flyerText() {
     return ($("fBrand").value || "Unser Laden") + " – Digitale Stempelkarte\n" +
       ($("fOfferTitle").value || "") + "\n" + ($("fOfferText").value || "") + "\n" +
       "QR-Code scannen oder Link öffnen: " + flyerUrl() + "\nOhne App, ohne Konto.";
   }
-  async function copyText(t, okMsg) {
-    try { await navigator.clipboard.writeText(t); setStatus("flyerStatus", okMsg, "ok"); }
+  /* Flyer-Erzeugung im Audit melden (Format/Farbwelt/Zielgruppe, keine URL). */
+  function logFlyer(format) {
+    const aud = audience === "stage1" ? "winback_stage1"
+      : audience === "stage2" ? "winback_stage2" : "all";
+    rpc("log_flyer_generated", { p_tenant_slug: SHOP, p_format: format,
+      p_theme_id: selectedTheme, p_audience: aud }).catch(() => {});
+  }
+  async function copyText(t, okMsg, onOk) {
+    try { await navigator.clipboard.writeText(t); setStatus("flyerStatus", okMsg, "ok"); if (onOk) onOk(); }
     catch (_) { setStatus("flyerStatus", "Kopieren nicht möglich – bitte Text manuell markieren.", "err"); }
   }
-  $("copyLinkBtn").addEventListener("click", () => copyText(flyerUrl(), "Link kopiert."));
-  $("copyFlyerBtn").addEventListener("click", () => copyText(flyerText(), "Flyer-Text kopiert."));
+  $("copyLinkBtn").addEventListener("click", () => copyText(flyerUrl(), "Link kopiert.", () => logFlyer("link")));
+  $("copyFlyerBtn").addEventListener("click", () => copyText(flyerText(), "Flyer-Text kopiert.", () => logFlyer("text")));
   $("downloadFlyerBtn").addEventListener("click", () => {
     const a = el("a"); a.href = URL.createObjectURL(new Blob([flyerText()], { type: "text/plain;charset=utf-8" }));
     a.download = "flyer-" + SHOP + ".txt"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    logFlyer("text");
+  });
+
+/* ---- Lokaler QR-Encoder (Byte-Modus, Fehlerkorrektur M, Versionen 1–10) ----
+   Keine externe Bibliothek, kein CDN, keine Daten an Dritte.
+   Gibt die Modul-Matrix zurück (true = dunkel), ohne Ruhezone. */
+const QR_ECC_PER_BLOCK_M = [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26];
+const QR_NUM_BLOCKS_M = [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5];
+function qrRawDataModules(ver) {
+  let result = (16 * ver + 128) * ver + 64;
+  if (ver >= 2) {
+    const numAlign = Math.floor(ver / 7) + 2;
+    result -= (25 * numAlign - 10) * numAlign - 55;
+    if (ver >= 7) result -= 36;
+  }
+  return result;
+}
+function qrDataCodewords(ver) {
+  return Math.floor(qrRawDataModules(ver) / 8) - QR_ECC_PER_BLOCK_M[ver] * QR_NUM_BLOCKS_M[ver];
+}
+const QR_GF_EXP = new Uint8Array(512), QR_GF_LOG = new Uint8Array(256);
+(function qrInitGf() {
+  let x = 1;
+  for (let i = 0; i < 255; i++) { QR_GF_EXP[i] = x; QR_GF_LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11D; }
+  for (let i = 255; i < 512; i++) QR_GF_EXP[i] = QR_GF_EXP[i - 255];
+})();
+function qrGfMul(a, b) { return (a && b) ? QR_GF_EXP[QR_GF_LOG[a] + QR_GF_LOG[b]] : 0; }
+function qrRsDivisor(degree) {
+  const result = new Array(degree).fill(0);
+  result[degree - 1] = 1;
+  let root = 1;
+  for (let i = 0; i < degree; i++) {
+    for (let j = 0; j < result.length; j++) {
+      result[j] = qrGfMul(result[j], root);
+      if (j + 1 < result.length) result[j] ^= result[j + 1];
+    }
+    root = qrGfMul(root, 0x02);
+  }
+  return result;
+}
+function qrRsRemainder(data, divisor) {
+  const result = new Array(divisor.length).fill(0);
+  for (const b of data) {
+    const factor = b ^ result.shift();
+    result.push(0);
+    for (let i = 0; i < divisor.length; i++) result[i] ^= qrGfMul(divisor[i], factor);
+  }
+  return result;
+}
+function qrEncodeDataCodewords(bytes, ver) {
+  const capacityBits = qrDataCodewords(ver) * 8;
+  const bits = [];
+  const push = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+  push(0x4, 4);                                   /* Byte-Modus */
+  push(bytes.length, ver <= 9 ? 8 : 16);          /* Zeichenzahl */
+  for (const b of bytes) push(b, 8);
+  push(0, Math.min(4, capacityBits - bits.length)); /* Terminator */
+  while (bits.length % 8) bits.push(0);
+  const out = [];
+  for (let i = 0; i < bits.length; i += 8) {
+    let byte = 0;
+    for (let j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
+    out.push(byte);
+  }
+  for (let pad = 0xEC; out.length < qrDataCodewords(ver); pad ^= 0xEC ^ 0x11) out.push(pad);
+  return out;
+}
+function qrInterleave(data, ver) {
+  const numBlocks = QR_NUM_BLOCKS_M[ver], eccLen = QR_ECC_PER_BLOCK_M[ver];
+  const rawCodewords = Math.floor(qrRawDataModules(ver) / 8);
+  const numShort = numBlocks - rawCodewords % numBlocks;
+  const shortLen = Math.floor(rawCodewords / numBlocks);
+  const divisor = qrRsDivisor(eccLen);
+  const blocks = [];
+  let k = 0;
+  for (let i = 0; i < numBlocks; i++) {
+    const datLen = shortLen - eccLen + (i < numShort ? 0 : 1);
+    const block = data.slice(k, k + datLen); k += datLen;
+    blocks.push({ data: block, ecc: qrRsRemainder(block, divisor) });
+  }
+  const out = [];
+  const maxData = Math.max(...blocks.map(b => b.data.length));
+  for (let i = 0; i < maxData; i++)
+    for (const b of blocks) if (i < b.data.length) out.push(b.data[i]);
+  for (let i = 0; i < eccLen; i++)
+    for (const b of blocks) out.push(b.ecc[i]);
+  return out;
+}
+function qrAlignmentPositions(ver) {
+  if (ver === 1) return [];
+  const num = Math.floor(ver / 7) + 2, size = ver * 4 + 17;
+  const step = ver === 32 ? 26 : Math.floor((ver * 4 + num * 2 + 1) / (num * 2 - 2)) * 2;
+  const result = [6];
+  let pos = size - 7;
+  const tail = [];
+  for (let i = 0; i < num - 1; i++) { tail.unshift(pos); pos -= step; }
+  return result.concat(tail);
+}
+function qrBuildMatrix(ver, codewords, mask) {
+  const size = ver * 4 + 17;
+  const mod = Array.from({ length: size }, () => new Array(size).fill(false));
+  const fn = Array.from({ length: size }, () => new Array(size).fill(false));
+  const setFn = (x, y, dark) => {
+    if (0 <= x && x < size && 0 <= y && y < size) { mod[y][x] = !!dark; fn[y][x] = true; }
+  };
+  for (let i = 0; i < size; i++) {           /* Timing */
+    setFn(6, i, i % 2 === 0); setFn(i, 6, i % 2 === 0);
+  }
+  const finder = (cx, cy) => {
+    for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) {
+      const dist = Math.max(Math.abs(dx), Math.abs(dy));
+      setFn(cx + dx, cy + dy, dist !== 2 && dist !== 4);
+    }
+  };
+  finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+  const align = qrAlignmentPositions(ver);
+  for (const ay of align) for (const ax of align) {
+    if ((ax === align[0] && ay === align[0]) ||
+        (ax === align[0] && ay === align[align.length - 1]) ||
+        (ax === align[align.length - 1] && ay === align[0])) continue;
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++)
+      setFn(ax + dx, ay + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+  }
+  /* Format-Bits (Platzhalter für Datenplatzierung, Wert unten) */
+  const drawFormat = m => {
+    const data = m; /* ECC M: Formatbits 00 */
+    let rem = data;
+    for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+    const bits = ((data << 10) | rem) ^ 0x5412;
+    const get = i => ((bits >>> i) & 1) !== 0;
+    for (let i = 0; i <= 5; i++) setFn(8, i, get(i));
+    setFn(8, 7, get(6)); setFn(8, 8, get(7)); setFn(7, 8, get(8));
+    for (let i = 9; i < 15; i++) setFn(14 - i, 8, get(i));
+    for (let i = 0; i < 8; i++) setFn(size - 1 - i, 8, get(i));
+    for (let i = 8; i < 15; i++) setFn(8, size - 15 + i, get(i));
+    setFn(8, size - 8, true); /* dunkles Modul */
+  };
+  drawFormat(mask);
+  if (ver >= 7) {                              /* Versions-Bits */
+    let rem = ver;
+    for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1F25);
+    const bits = (ver << 12) | rem;
+    for (let i = 0; i < 18; i++) {
+      const dark = ((bits >>> i) & 1) !== 0;
+      setFn(size - 11 + i % 3, Math.floor(i / 3), dark);
+      setFn(Math.floor(i / 3), size - 11 + i % 3, dark);
+    }
+  }
+  /* Daten im Zickzack, mit Maske */
+  const maskBit = (x, y) => {
+    switch (mask) {
+      case 0: return (x + y) % 2 === 0;
+      case 1: return y % 2 === 0;
+      case 2: return x % 3 === 0;
+      case 3: return (x + y) % 3 === 0;
+      case 4: return (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0;
+      case 5: return (x * y) % 2 + (x * y) % 3 === 0;
+      case 6: return ((x * y) % 2 + (x * y) % 3) % 2 === 0;
+      default: return ((x + y) % 2 + (x * y) % 3) % 2 === 0;
+    }
+  };
+  let i = 0;
+  const totalBits = codewords.length * 8;
+  for (let right = size - 1; right >= 1; right -= 2) {
+    if (right === 6) right = 5;
+    for (let vert = 0; vert < size; vert++) {
+      for (let j = 0; j < 2; j++) {
+        const x = right - j;
+        const upward = ((right + 1) & 2) === 0;
+        const y = upward ? size - 1 - vert : vert;
+        if (!fn[y][x]) {
+          let dark = false;
+          if (i < totalBits) dark = ((codewords[i >>> 3] >>> (7 - (i & 7))) & 1) !== 0;
+          i++;
+          mod[y][x] = dark !== maskBit(x, y);
+        }
+      }
+    }
+  }
+  return mod;
+}
+function qrPenalty(mod) {
+  const size = mod.length;
+  let score = 0, dark = 0;
+  const runPenalty = line => {
+    let pen = 0, runColor = line[0], runLen = 1;
+    for (let i = 1; i <= line.length; i++) {
+      if (i < line.length && line[i] === runColor) runLen++;
+      else {
+        if (runLen >= 5) pen += 3 + (runLen - 5);
+        runColor = line[i]; runLen = 1;
+      }
+    }
+    return pen;
+  };
+  for (let y = 0; y < size; y++) {
+    score += runPenalty(mod[y]);
+    score += runPenalty(mod.map(row => row[y]));
+    for (let x = 0; x < size; x++) {
+      if (mod[y][x]) dark++;
+      if (x + 1 < size && y + 1 < size &&
+          mod[y][x] === mod[y][x + 1] && mod[y][x] === mod[y + 1][x] && mod[y][x] === mod[y + 1][x + 1])
+        score += 3;
+    }
+  }
+  const ratio = dark * 100 / (size * size);
+  score += Math.floor(Math.abs(ratio - 50) / 5) * 10;
+  return score;
+}
+function qrEncode(text) {
+  const bytes = Array.from(new TextEncoder().encode(String(text)));
+  for (let ver = 1; ver <= 10; ver++) {
+    const countBits = ver <= 9 ? 8 : 16;
+    if (4 + countBits + bytes.length * 8 > qrDataCodewords(ver) * 8) continue;
+    const codewords = qrInterleave(qrEncodeDataCodewords(bytes, ver), ver);
+    let best = null, bestScore = Infinity;
+    for (let mask = 0; mask < 8; mask++) {
+      const mod = qrBuildMatrix(ver, codewords, mask);
+      const score = qrPenalty(mod);
+      if (score < bestScore) { bestScore = score; best = mod; }
+    }
+    return { version: ver, size: best.length, modules: best };
+  }
+  throw new Error("QR-Inhalt zu lang");
+}
+
+  /* ---- Farbwelt-Editor (6 Welten, Hell/Dunkel/Automatisch) ---- */
+  let selectedTheme = "obsidian-champagne", selectedMode = "dark";
+  const THEME_SUB = {
+    "obsidian-champagne": "Schwarzbraun · Champagnergold",
+    "ivory-emerald": "Elfenbein · Smaragd · Messing",
+    "midnight-sapphire": "Mitternachtsblau · Platin",
+    "bordeaux-rose": "Bordeaux · Roségold",
+    "pearl-amethyst": "Perlmutt · Amethyst",
+    "graphite-copper": "Graphit · Kupfer · Bronze"
+  };
+  function buildThemeGrid() {
+    const grid = $("themeGrid"); grid.replaceChildren();
+    for (const id of THEME_IDS) {
+      const t = resolveTheme(id, selectedMode), k = t.tokens;
+      const b = el("button", "themeopt"); b.type = "button";
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", String(id === selectedTheme));
+      b.setAttribute("aria-label", t.name + ", " + (t.variant === "light" ? "hell" : "dunkel"));
+      const mini = el("div", "minicard");
+      mini.style.background = "linear-gradient(155deg," + k.panel2 + "," + k.bg + ")";
+      mini.style.borderColor = k.brand; mini.style.color = k.text;
+      const crown = crownSvg("mc-crown"); crown.style.color = k.brandText;
+      mini.appendChild(crown);
+      const l1 = el("div", "mc-line"); l1.style.background = k.text; l1.style.width = "72%";
+      const l2 = el("div", "mc-line short"); l2.style.background = k.muted;
+      mini.append(l1, l2);
+      const coins = el("div", "mc-coins");
+      for (let i = 0; i < 5; i++) {
+        const coin = el("span", "mc-coin" + (i < 3 ? "" : " empty"));
+        if (i < 3) {
+          coin.style.background = "radial-gradient(circle at 34% 28%," + k.brand2 + "," + k.brand + ")";
+          coin.style.color = k.onBrand; coin.appendChild(crownSvg("crown"));
+        } else coin.style.borderColor = k.brand;
+        coins.appendChild(coin);
+      }
+      mini.appendChild(coins);
+      b.appendChild(mini);
+      b.appendChild(el("span", "tname", t.name));
+      b.appendChild(el("span", "tsub", THEME_SUB[id] + " · " + (t.variant === "light" ? "Hell" : "Dunkel")));
+      b.addEventListener("click", () => { selectedTheme = id; syncThemeEditor(); preview(); });
+      grid.appendChild(b);
+    }
+    document.querySelectorAll("#themeMode .seg").forEach(n =>
+      n.setAttribute("aria-pressed", String(n.dataset.mode === selectedMode)));
+  }
+  function syncThemeEditor() { buildThemeGrid(); }
+  $("themeMode").addEventListener("click", e => {
+    const b = e.target.closest("[data-mode]"); if (!b) return;
+    selectedMode = b.dataset.mode; syncThemeEditor(); preview();
+  });
+  onThemeSchemeChange = () => { buildThemeGrid(); scheduleFlyer(); };
+  buildThemeGrid();
+
+  /* ---- A5-Flyer-Generator (Canvas, QR lokal, 1748×2480 = A5 @ 300 dpi) ---- */
+  const FLYER_W = 1748, FLYER_H = 2480;
+  let flyerTimer = null;
+  function scheduleFlyer() {
+    clearTimeout(flyerTimer);
+    flyerTimer = setTimeout(drawFlyer, 90);
+  }
+  function rr(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function wrapLines(ctx, text, maxWidth, maxLines) {
+    const words = String(text || "").trim().split(/\s+/).filter(Boolean);
+    const lines = []; let line = "";
+    for (const w of words) {
+      const test = line ? line + " " + w : w;
+      if (ctx.measureText(test).width <= maxWidth || !line) line = test;
+      else { lines.push(line); line = w; if (lines.length === maxLines) break; }
+    }
+    if (line && lines.length < maxLines) lines.push(line);
+    if (lines.length === maxLines && words.join(" ") !== lines.join(" "))
+      lines[maxLines - 1] = lines[maxLines - 1].replace(/…?$/, "…");
+    return lines;
+  }
+  function fitFont(ctx, text, weight, family, startPx, minPx, maxWidth) {
+    let px = startPx;
+    while (px > minPx) {
+      ctx.font = weight + " " + px + "px " + family;
+      if (ctx.measureText(text).width <= maxWidth) break;
+      px -= 4;
+    }
+    ctx.font = weight + " " + px + "px " + family;
+    return px;
+  }
+  function drawCrownCanvas(ctx, cx, cy, width, fill) {
+    ctx.save();
+    ctx.translate(cx, cy); ctx.scale(width / 64, width / 64); ctx.translate(-32, -28);
+    ctx.fillStyle = fill;
+    ctx.fill(new Path2D(CROWN_PATH)); ctx.fill(new Path2D(CROWN_BAND));
+    for (const [x, y] of CROWN_TIPS) { ctx.beginPath(); ctx.arc(x, y, 3.1, 0, Math.PI * 2); ctx.fill(); }
+    ctx.globalAlpha = .26; ctx.fillStyle = "#000";
+    for (const x of [20, 32, 44]) { ctx.beginPath(); ctx.arc(x, 37, 2.1, 0, Math.PI * 2); ctx.fill(); }
+    ctx.restore();
+  }
+  function drawFlyer() {
+    const canvas = $("flyerCanvas"); if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const t = resolveTheme(selectedTheme, selectedMode), k = t.tokens;
+    const SERIF = 'Georgia,"Times New Roman",serif';
+    const SANS = 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+    const brand = $("fBrand").value.trim() || "Unser Laden";
+    const slogan = $("fSlogan").value.trim();
+    const offerTitle = $("fOfferTitle").value.trim() || "Stempel sammeln, Prämie sichern";
+    const offerText = $("fOfferText").value.trim();
+    const goal = Math.max(1, Math.min(50, Number($("fGoal").value) || 10));
+    const url = flyerUrl();
+    /* Hintergrund + Guilloché + Reflex */
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, FLYER_H);
+    bgGrad.addColorStop(0, k.panel2); bgGrad.addColorStop(.45, k.bg); bgGrad.addColorStop(1, k.panel);
+    ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, FLYER_W, FLYER_H);
+    const glow = ctx.createRadialGradient(FLYER_W / 2, 180, 60, FLYER_W / 2, 180, 980);
+    glow.addColorStop(0, k.accent); glow.addColorStop(1, "transparent");
+    ctx.save(); ctx.globalAlpha = .20; ctx.fillStyle = glow; ctx.fillRect(0, 0, FLYER_W, 1250); ctx.restore();
+    ctx.save(); ctx.strokeStyle = k.brand; ctx.globalAlpha = .08; ctx.lineWidth = 2;
+    for (let r = 190; r <= 1150; r += 64) { ctx.beginPath(); ctx.arc(FLYER_W / 2, 235, r, 0, Math.PI * 2); ctx.stroke(); }
+    for (let r = 150; r <= 760; r += 64) { ctx.beginPath(); ctx.arc(FLYER_W / 2, FLYER_H - 60, r, 0, Math.PI * 2); ctx.stroke(); }
+    ctx.restore();
+    /* Metallische Doppelkante */
+    ctx.strokeStyle = k.brand; ctx.lineWidth = 5; ctx.strokeRect(54, 54, FLYER_W - 108, FLYER_H - 108);
+    ctx.save(); ctx.globalAlpha = .55; ctx.lineWidth = 2;
+    ctx.strokeRect(80, 80, FLYER_W - 160, FLYER_H - 160); ctx.restore();
+    for (const [cx, cy] of [[54, 54], [FLYER_W - 54, 54], [54, FLYER_H - 54], [FLYER_W - 54, FLYER_H - 54]]) {
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(Math.PI / 4);
+      ctx.fillStyle = k.brand; ctx.fillRect(-13, -13, 26, 26); ctx.restore();
+    }
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    const metal = ctx.createLinearGradient(0, 90, 0, 360);
+    metal.addColorStop(0, k.brand2); metal.addColorStop(1, k.brand);
+    drawCrownCanvas(ctx, FLYER_W / 2, 238, 310, metal);
+    let y = 452;
+    const namePx = fitFont(ctx, brand, "700", SERIF, 118, 58, 1420);
+    ctx.fillStyle = k.text;
+    const nameLines = wrapLines(ctx, brand, 1420, 2);
+    for (const line of nameLines) { ctx.fillText(line, FLYER_W / 2, y); y += namePx * 1.12; }
+    if (slogan) {
+      ctx.fillStyle = k.brandText;
+      fitFont(ctx, slogan.toUpperCase(), "700", SANS, 46, 30, 1380);
+      try { ctx.letterSpacing = "7px"; } catch (_) {}
+      ctx.fillText(slogan.toUpperCase(), FLYER_W / 2, y + 16);
+      try { ctx.letterSpacing = "0px"; } catch (_) {}
+      y += 74;
+    }
+    /* Trenner mit Raute */
+    y += 26;
+    ctx.strokeStyle = k.brand; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(FLYER_W / 2 - 330, y); ctx.lineTo(FLYER_W / 2 - 42, y);
+    ctx.moveTo(FLYER_W / 2 + 42, y); ctx.lineTo(FLYER_W / 2 + 330, y); ctx.stroke();
+    ctx.save(); ctx.translate(FLYER_W / 2, y); ctx.rotate(Math.PI / 4);
+    ctx.fillStyle = k.brand; ctx.fillRect(-15, -15, 30, 30); ctx.restore();
+    y += 92;
+    ctx.fillStyle = k.text;
+    ctx.font = "700 94px " + SERIF;
+    for (const line of wrapLines(ctx, offerTitle, 1400, 3)) { ctx.fillText(line, FLYER_W / 2, y); y += 112; }
+    if (offerText) {
+      ctx.fillStyle = k.muted; ctx.font = "400 52px " + SANS;
+      y += 8;
+      for (const line of wrapLines(ctx, offerText, 1340, 3)) { ctx.fillText(line, FLYER_W / 2, y); y += 70; }
+    }
+    /* Stempel-Münzen */
+    y += 44;
+    const coins = Math.min(goal, 10), coinR = 47, gap = 24;
+    const rowW = coins * coinR * 2 + (coins - 1) * gap;
+    let coinX = FLYER_W / 2 - rowW / 2 + coinR;
+    for (let i = 0; i < coins; i++) {
+      const cg = ctx.createRadialGradient(coinX - 16, y - 18, 8, coinX, y, coinR + 6);
+      cg.addColorStop(0, k.brand2); cg.addColorStop(1, k.brand);
+      ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(coinX, y, coinR, 0, Math.PI * 2); ctx.fill();
+      ctx.save(); ctx.globalAlpha = .35; ctx.strokeStyle = k.onBrand; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(coinX, y, coinR - 8, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+      drawCrownCanvas(ctx, coinX, y + 2, 56, k.onBrand);
+      coinX += coinR * 2 + gap;
+    }
+    y += 108;
+    ctx.fillStyle = k.brandText; ctx.font = "700 54px " + SANS;
+    ctx.fillText(goal + " Stempel = 1 Prämie", FLYER_W / 2, y);
+    /* QR groß, scharf, mit Ruhezone (4 Module), schwarz auf Weiß */
+    const qrTop = Math.max(y + 64, 1230);
+    const cardSize = Math.min(900, 2110 - qrTop);
+    const cardX = FLYER_W / 2 - cardSize / 2;
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 44; ctx.shadowOffsetY = 18;
+    rr(ctx, cardX, qrTop, cardSize, cardSize, 44);
+    ctx.fillStyle = "#ffffff"; ctx.fill();
+    ctx.restore();
+    rr(ctx, cardX, qrTop, cardSize, cardSize, 44);
+    ctx.strokeStyle = k.brand; ctx.lineWidth = 7; ctx.stroke();
+    try {
+      const qr = qrEncode(url);
+      const cell = Math.floor((cardSize - 72) / (qr.size + 8));
+      const qrPx = cell * (qr.size + 8);
+      const qx = FLYER_W / 2 - qrPx / 2, qy = qrTop + (cardSize - qrPx) / 2;
+      ctx.fillStyle = "#000000";
+      for (let rowI = 0; rowI < qr.size; rowI++)
+        for (let colI = 0; colI < qr.size; colI++)
+          if (qr.modules[rowI][colI])
+            ctx.fillRect(qx + (colI + 4) * cell, qy + (rowI + 4) * cell, cell, cell);
+    } catch (e) { console.error(e); }
+    let fy = qrTop + cardSize + 78;
+    ctx.fillStyle = k.text; ctx.font = "700 60px " + SANS;
+    ctx.fillText("QR-Code scannen & Stempel sammeln", FLYER_W / 2, fy);
+    fy += 72;
+    ctx.fillStyle = k.muted; ctx.font = "400 46px " + SANS;
+    ctx.fillText("Ohne App · Ohne Konto", FLYER_W / 2, fy);
+    fy += 64;
+    fitFont(ctx, url, "400", SANS, 36, 24, 1420);
+    ctx.fillText(url, FLYER_W / 2, fy);
+    /* Fußzeile */
+    drawCrownCanvas(ctx, FLYER_W / 2 - 238, FLYER_H - 142, 62, k.brandText);
+    ctx.fillStyle = k.muted; ctx.font = "700 38px " + SANS; ctx.textAlign = "left";
+    try { ctx.letterSpacing = "6px"; } catch (_) {}
+    ctx.fillText("AZO STEMPELKARTE", FLYER_W / 2 - 192, FLYER_H - 140);
+    try { ctx.letterSpacing = "0px"; } catch (_) {}
+    ctx.textAlign = "center";
+  }
+  $("downloadPngBtn").addEventListener("click", () => {
+    drawFlyer();
+    $("flyerCanvas").toBlob(blob => {
+      if (!blob) { setStatus("flyerStatus", "PNG konnte nicht erzeugt werden.", "err"); return; }
+      const a = el("a"); a.href = URL.createObjectURL(blob);
+      a.download = "flyer-" + SHOP + "-a5.png"; a.click(); logFlyer("png");
+      setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+      setStatus("flyerStatus", "PNG heruntergeladen (DIN A5, 1748×2480 px, 300 dpi).", "ok");
+    }, "image/png");
+  });
+  function prepareFlyerPrint() {
+    drawFlyer();
+    $("flyerPrintImg").src = $("flyerCanvas").toDataURL("image/png");
+  }
+  window.addEventListener("beforeprint", prepareFlyerPrint);
+  $("printFlyerBtn").addEventListener("click", () => {
+    prepareFlyerPrint(); logFlyer("print");
+    setStatus("flyerStatus", "Im Druckdialog: DIN A5, Hochformat, „Hintergrundgrafiken“ aktivieren, Ränder „Keine“ – oder als PDF speichern.", "ok");
+    setTimeout(() => window.print(), 60);
+  });
+
+  /* ---- Audit-Protokoll (002: studio_audit_unlock -> list_audit_logs /
+     export_audit_logs_csv; Filter serverseitig, Zeit Europe/Berlin) ---- */
+  const AUDIT_LABELS = {
+    stamp_plus: "Stempel vergeben", plus: "Stempel vergeben", "+1 Stempel": "Stempel vergeben",
+    stamp_minus: "Stempel korrigiert", minus: "Stempel korrigiert", "-1 Stempel": "Stempel korrigiert",
+    reward_redeemed: "Prämie eingelöst", redeem: "Prämie eingelöst",
+    card_created: "Karte erstellt", holder_name_changed: "Name geändert",
+    card_soft_deleted: "In Papierkorb", card_restored: "Wiederhergestellt",
+    card_purged: "Endgültig gelöscht", card_purged_number_freed: "Endgültig gelöscht (Nummer frei)",
+    trash_expired_purged: "Papierkorb abgelaufen gelöscht", cards_mass_purged: "Alle Karten gelöscht",
+    undo: "Rückgängig gemacht", brand_name_changed: "Ladenname geändert",
+    offer_changed: "Prämie geändert", slogan_changed: "Slogan geändert",
+    broadcast_changed: "Nachricht geändert", winback_changed: "Winback geändert",
+    stamp_goal_changed: "Stempelziel geändert", theme_changed: "Farbwelt geändert",
+    flyer_generated: "Flyer erzeugt", staff_added: "Mitarbeiter hinzugefügt",
+    staff_role_changed: "Rolle geändert", staff_removed: "Mitarbeiter entfernt",
+    staff_name_changed: "Mitarbeitername geändert", staff_pin_changed: "Mitarbeiter-PIN geändert",
+    audit_pin_changed: "Audit-PIN geändert", tenant_created: "Laden angelegt",
+    winback_seen: "Winback-Angebot gesehen", push_opt_in: "Push aktiviert",
+    push_opt_out: "Push deaktiviert", push_campaign_created: "Push-Kampagne angelegt",
+    push_campaign_blocked: "Push-Kampagne blockiert", push_campaign_sent: "Push-Kampagne abgeschlossen",
+    push_settings_changed: "Push-Einstellungen geändert",
+    settings_update_failed: "Einstellungen speichern fehlgeschlagen",
+    push_send_failed: "Push-Versand fehlgeschlagen"
+  };
+  const AUDIT_ACTIONS = ["stamp_plus","stamp_minus","reward_redeemed","undo","card_created",
+    "holder_name_changed","card_soft_deleted","card_restored","card_purged","purge",
+    "brand_name_changed","offer_changed","slogan_changed","broadcast_changed","winback_changed",
+    "stamp_goal_changed","theme_changed","flyer_generated","staff_added","staff_role_changed",
+    "staff_removed","staff_name_changed","staff_pin_changed","audit_pin_changed",
+    "tenant_created","winback_seen","push_opt_in","push_opt_out","push_campaign_created",
+    "push_campaign_blocked","push_campaign_sent","push_settings_changed"];
+  const AUDIT_AREAS = { kasse: "Kasse", studio: "Studio", karte: "Kundenkarte",
+    push: "Push", onboarding: "Onboarding", system: "System" };
+  const AUDIT_FIELDS = [["created_at_berlin","Zeit (Europe/Berlin)"],["actor_name","Mitarbeiter"],
+    ["actor_email","E-Mail"],["actor_role","Rolle"],["action","Aktion"],["area","Bereich"],
+    ["page","Seite"],["card_number","Karte"],["holder_name","Kunde"],["generation","Generation"],
+    ["delta","Delta"],["details","Details"],["old_value","Alt"],["new_value","Neu"],
+    ["result","Ergebnis"],["error_code","Fehlercode"],["source_channel","Quelle"],
+    ["device_class","Gerät"],["browser_family","Browser"],["os_family","System"],
+    ["tenant_name","Shop"],["id","Eintrag-ID"]];
+  let auditRows = [], auditTotal = 0, auditOffset = 0, auditLoaded = false;
+  let auditToken = null, auditTokenExpires = 0;
+  const auditLabel = a => AUDIT_LABELS[a] ||
+    (a ? a.replace(/_/g, " ").replace(/^./, c => c.toUpperCase()) : "Eintrag");
+  { const sel = $("auditAction");
+    for (const a of AUDIT_ACTIONS) {
+      const o = el("option", null, a === "purge" ? "Endgültig gelöscht (alle Arten)" : auditLabel(a));
+      o.value = a; sel.appendChild(o);
+    } }
+  function auditFilterParams() {
+    const from = $("auditFrom").value, to = $("auditTo").value;
+    let toIso = null;
+    if (to) { const d = new Date(to + "T00:00:00"); d.setDate(d.getDate() + 1); toIso = d.toISOString(); }
+    return {
+      p_actor: $("auditActor").value.trim() || null,
+      p_action: $("auditAction").value || null,
+      p_area: $("auditArea").value || null,
+      p_card_number: $("auditCard").value.trim() || null,
+      p_from: from ? new Date(from + "T00:00:00").toISOString() : null,
+      p_to: toIso,
+      p_search: $("auditSearch").value.trim() || null
+    };
+  }
+  async function auditUnlock() {
+    const pin = $("auditPin").value.trim();
+    const r = row(await rpc("studio_audit_unlock", { p_tenant_slug: SHOP, p_pin: pin }));
+    if (!r) throw new Error("AUDIT_UNLOCK_FAILED");
+    if (r.status === "invalid_pin") throw new Error("INVALID_AUDIT_PIN");
+    if (r.status === "locked") throw new Error("AUDIT_LOCKED");
+    if (!r.audit_token) throw new Error("AUDIT_UNLOCK_FAILED");
+    auditToken = r.audit_token;
+    auditTokenExpires = r.expires_at ? new Date(r.expires_at).getTime() : Date.now() + 9 * 60000;
+    $("auditPin").value = ""; /* PIN nicht im Formular stehen lassen */
+    return r;
+  }
+  async function auditCall(name, extra) {
+    if (!auditToken || Date.now() > auditTokenExpires - 15000) await auditUnlock();
+    try {
+      return await rpc(name, Object.assign(
+        { p_tenant_slug: SHOP, p_audit_token: auditToken }, auditFilterParams(), extra));
+    } catch (err) {
+      if (!String(err && err.message || "").includes("AUDIT_PIN_REQUIRED_OR_INVALID")) throw err;
+      auditToken = null; await auditUnlock(); /* Token abgelaufen: einmal neu entsperren */
+      return rpc(name, Object.assign(
+        { p_tenant_slug: SHOP, p_audit_token: auditToken }, auditFilterParams(), extra));
+    }
+  }
+  function auditWhenBerlin(r) {
+    const v = String(r.created_at_berlin || "");
+    const m = v.match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2})/);
+    return m ? m[3] + "." + m[2] + "." + m[1] + ", " + m[4] + " Uhr" : fmtDate(r.created_at);
+  }
+  function renderAudit() {
+    const box = $("logs"); box.replaceChildren();
+    const counts = {};
+    for (const r of auditRows) counts[r.action] = (counts[r.action] || 0) + 1;
+    const summary = Object.entries(counts).sort((a, b) => b[1] - a[1])
+      .map(([a, n]) => auditLabel(a) + ": " + n).join(" · ");
+    $("auditSummary").textContent = auditLoaded
+      ? auditRows.length + " von " + auditTotal + " Einträgen geladen (serverseitig gefiltert)" +
+        (summary ? " — " + summary : "")
+      : "";
+    $("auditCsvBtn").disabled = !auditLoaded;
+    for (const r of auditRows) {
+      const item = el("div", "logitem");
+      item.setAttribute("role", "button"); item.tabIndex = 0;
+      item.setAttribute("aria-expanded", "false");
+      const head = el("div", "loghead");
+      head.appendChild(el("strong", null, auditLabel(r.action) +
+        (r.card_number && r.card_number !== "0000" ? " · Karte Nr. " + r.card_number : "") +
+        (r.holder_name ? " · " + r.holder_name : "")));
+      if (r.delta) head.appendChild(el("span", "pill", (Number(r.delta) > 0 ? "+" : "") + r.delta));
+      if (r.result && r.result !== "success")
+        head.appendChild(el("span", "pill", r.result === "denied" ? "blockiert" : "Fehler"));
+      item.appendChild(head);
+      const who = [r.actor_name, r.actor_email, r.actor_role].filter(Boolean).join(" · ");
+      const sub = [auditWhenBerlin(r), who, AUDIT_AREAS[r.area] || r.area, r.details]
+        .filter(Boolean).join(" · ");
+      item.appendChild(el("div", "muted small", sub));
+      const detail = el("div", "audit-detail hidden");
+      const dl = el("dl");
+      for (const [key, label] of AUDIT_FIELDS) {
+        const v = r[key];
+        if (v == null || v === "" || (typeof v === "object" && !Object.keys(v).length)) continue;
+        dl.appendChild(el("dt", null, label));
+        dl.appendChild(el("dd", null,
+          key === "action" ? auditLabel(v) + " (" + v + ")" :
+          key === "area" ? (AUDIT_AREAS[v] || v) :
+          typeof v === "object" ? JSON.stringify(v, null, 2) : String(v)));
+      }
+      detail.appendChild(dl);
+      const toggle = () => {
+        const open = detail.classList.toggle("hidden") === false;
+        item.setAttribute("aria-expanded", String(open));
+      };
+      item.addEventListener("click", toggle);
+      item.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+      });
+      box.append(item, detail);
+    }
+    if (auditLoaded && !auditRows.length)
+      box.appendChild(el("p", "muted", "Keine Einträge für diese Filter."));
+    $("auditMoreBtn").classList.toggle("hidden", auditRows.length >= auditTotal);
+  }
+  async function loadAudit(append) {
+    const limit = Math.max(1, Math.min(200, Number($("auditLimit").value) || 100));
+    if (!append) { auditOffset = 0; auditRows = []; }
+    const data = await auditCall("list_audit_logs", { p_limit: limit, p_offset: auditOffset });
+    const rows = Array.isArray(data) ? data : (data ? [data] : []);
+    auditRows = auditRows.concat(rows);
+    auditOffset += rows.length;
+    auditTotal = rows.length && rows[0].total_count != null
+      ? Number(rows[0].total_count) : auditRows.length;
+    auditLoaded = true;
+    renderAudit();
+    setStatus("auditStatus", auditTotal + " Einträge gefunden.", "ok");
+  }
+  function auditFriendly(err) {
+    const m = String(err && err.message || "");
+    if (m.includes("INVALID_AUDIT_PIN")) return "Audit-PIN ist falsch. Bitte erneut versuchen.";
+    if (m.includes("AUDIT_LOCKED")) return "Zu viele falsche Audit-PIN-Versuche – bitte 15 Minuten warten.";
+    if (m.includes("FORBIDDEN_AUDIT_ROLE")) return "Das Protokoll dürfen nur Inhaber, Admins und Manager lesen.";
+    if (m.includes("AUDIT_PIN_REQUIRED")) return "Bitte Audit-PIN eingeben und Protokoll laden.";
+    return friendly(err);
+  }
+  $("auditForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    try { await loadAudit(false); }
+    catch (err) { setStatus("auditStatus", auditFriendly(err), "err"); }
+  });
+  let auditFilterTimer = null;
+  for (const id of ["auditActor","auditSearch","auditAction","auditArea","auditCard","auditFrom","auditTo","auditLimit"]) {
+    const onFilter = () => {
+      if (!auditLoaded) return;
+      clearTimeout(auditFilterTimer);
+      auditFilterTimer = setTimeout(async () => {
+        try { await loadAudit(false); }
+        catch (err) { setStatus("auditStatus", auditFriendly(err), "err"); }
+      }, 400);
+    };
+    $(id).addEventListener("input", onFilter);
+    $(id).addEventListener("change", onFilter);
+  }
+  $("auditMoreBtn").addEventListener("click", async () => {
+    try { await loadAudit(true); }
+    catch (err) { setStatus("auditStatus", auditFriendly(err), "err"); }
+  });
+  $("auditCsvBtn").addEventListener("click", async () => {
+    try {
+      const csv = await auditCall("export_audit_logs_csv", { p_limit: 10000 });
+      const text = typeof csv === "string" ? csv : String((row(csv) || {}).export_audit_logs_csv || "");
+      if (!text) throw new Error("CSV_EMPTY");
+      const a = el("a");
+      a.href = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
+      a.download = "audit-" + SHOP + ".csv"; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+      setStatus("auditStatus", "CSV exportiert (gefilterte Einträge, Zeit Europe/Berlin).", "ok");
+    } catch (err) { setStatus("auditStatus", auditFriendly(err), "err"); }
   });
 
   $("staffPinForm").addEventListener("submit", async e => {
     e.preventDefault();
     try { await rpc("set_my_staff_pin", { p_tenant_slug: SHOP, p_pin: $("staffPin").value.trim() });
       $("staffPin").value = ""; setStatus("staffPinStatus", "Deine Mitarbeiter-PIN ist gesetzt.", "ok");
-    } catch (err) { setStatus("staffPinStatus", friendly(err), "err"); }
-  });
-  $("auditForm").addEventListener("submit", async e => {
-    e.preventDefault();
-    try {
-      const data = await rpc("get_audit_logs_with_pin", { p_tenant_slug: SHOP, p_pin: $("auditPin").value.trim() });
-      const rows = Array.isArray(data) ? data : (data ? [data] : []);
-      const box = $("logs"); box.replaceChildren();
-      for (const r of rows) {
-        const d = el("div", "logitem");
-        const head = [r.card_number != null ? "Karte Nr. " + r.card_number : null, r.action,
-          r.delta != null ? "(" + (Number(r.delta) >= 0 ? "+" : "") + r.delta + ")" : null].filter(Boolean).join(" · ");
-        d.appendChild(el("strong", null, head || "Eintrag"));
-        const sub = [r.source || r.staff_email || r.actor, r.details, fmtDate(r.created_at)].filter(Boolean).join(" · ");
-        d.appendChild(el("div", "muted small", sub));
-        box.appendChild(d);
-      }
-      setStatus("auditStatus", rows.length + " Einträge geladen.", "ok");
-    } catch (err) { setStatus("auditStatus", friendly(err), "err"); }
+    } catch (err) {
+      logAuditFailure("staff_pin_change_failed", "studio", "0000", err);
+      setStatus("staffPinStatus", friendly(err), "err");
+    }
   });
   $("auditPinForm").addEventListener("submit", async e => {
     e.preventDefault();
@@ -487,7 +2917,10 @@ function setStatus(id, msg, type) { const n = $(id); if (!n) return; n.textConte
       await rpc("set_or_change_audit_pin", { p_tenant_slug: SHOP, p_current_pin: $("auditPinCurrent").value.trim(), p_new_pin: $("auditPinNew").value.trim() });
       $("auditPinCurrent").value = ""; $("auditPinNew").value = "";
       setStatus("auditStatus", "Audit-PIN gespeichert.", "ok");
-    } catch (err) { setStatus("auditStatus", friendly(err), "err"); }
+    } catch (err) {
+      logAuditFailure("audit_pin_change_failed", "studio", "0000", err);
+      setStatus("auditStatus", friendly(err), "err");
+    }
   });
 
   $("onboardForm").addEventListener("submit", async e => {
@@ -500,6 +2933,239 @@ function setStatus(id, msg, type) { const n = $(id); if (!n) return; n.textConte
       location.href = "studio.html?shop=" + encodeURIComponent(created);
     } catch (err) { setStatus("obStatus", friendly(err), "err"); $("obBtn").disabled = false; }
   });
+
+
+  /* ================= Web Push Studio: zwei Sendewege =================
+     1) "Push an alle senden"  = berechtigte Kunden OHNE Winback-Kunden.
+     2) "Push an Winback senden" = Stufe 1 oder Stufe 2 (auswaehlbar).
+     Zaehler getrennt; Tageslimits/Ruhezeiten erzwingt der Server (003),
+     blockierte Versuche meldet er mit Status zurueck (Studio + Audit). */
+  let pushData = null, pushConfigEnabled = false, pushStage = "stage1";
+  let pushAllDirty = false, pushWinbackDirty = false, pushSending = false;
+
+  function pushPreview(boxId, title, text) {
+    const box = $(boxId); if (!box) return;
+    box.replaceChildren();
+    const t = el("div", "bt", title.trim() || "Titel der Nachricht");
+    const b = el("div", null, text.trim() || "Text der Nachricht …");
+    box.append(t, b);
+  }
+  function refreshPushPreviews() {
+    pushPreview("pushAllPreview", $("pushAllTitle").value, $("pushAllText").value);
+    pushPreview("pushWinbackPreview", $("pushTitle").value, $("pushText").value);
+  }
+  function prefillPushTexts() {
+    if (!pushAllDirty) {
+      if (!$("pushAllTitle").value && settings && settings.brand_name)
+        $("pushAllTitle").value = String(settings.brand_name).slice(0, 80);
+      if (!$("pushAllText").value && settings && settings.broadcast_text)
+        $("pushAllText").value = String(settings.broadcast_text).slice(0, 240);
+    }
+    if (!pushWinbackDirty) {
+      const stage2 = pushStage === "stage2";
+      $("pushTitle").value = (stage2 ? $("fWb2Title").value : $("fWbTitle").value).slice(0, 80);
+      $("pushText").value = (stage2 ? $("fWb2Text").value : $("fWbText").value).slice(0, 240);
+    }
+    refreshPushPreviews();
+  }
+  function renderPushStatus() {
+    const d = pushData;
+    const allBtn = $("pushAllSendBtn"), wbBtn = $("pushSendBtn");
+    if (!d) {
+      setStatus("pushSetupStatus",
+        "Push wird gerade eingerichtet (Datenbank-Update fehlt noch) – Versand ist noch nicht möglich.", "err");
+      allBtn.disabled = true; wbBtn.disabled = true; $("pushSettingsBtn").disabled = true;
+      $("pushAllCount").textContent = "Empfängerzahl erst nach dem Datenbank-Update verfügbar.";
+      $("pushWinbackCount").textContent = "Empfängerzahl erst nach dem Datenbank-Update verfügbar.";
+      return;
+    }
+    const quiet = !!d.in_quiet_hours;
+    const quietTxt = "Ruhezeit " + String(d.quiet_start).slice(0, 5) + "–" +
+      String(d.quiet_end).slice(0, 5) + " Uhr (Europe/Berlin)";
+    let setup = Number(d.subscribed_cards || 0) + " Kunden haben Benachrichtigungen aktiviert. " +
+      "Heute: Alle-Kampagne " + (d.campaign_all_today ? "bereits gesendet" : "noch möglich") +
+      ", Winback-Kampagne " + (d.campaign_winback_today ? "bereits gesendet" : "noch möglich") + ".";
+    if (!pushConfigEnabled) setup += " Versand-Server wird noch eingerichtet.";
+    if (quiet) setup += " Gerade ist " + quietTxt + " – kein Versand, kein Nachsenden.";
+    if (!d.push_enabled) setup += " Push ist für diesen Shop deaktiviert.";
+    setStatus("pushSetupStatus", setup,
+      (!pushConfigEnabled || quiet || !d.push_enabled) ? "err" : "ok");
+
+    $("pushAllCount").textContent =
+      "Empfänger: " + d.audience_all_sendable + " von " + d.audience_all +
+      " berechtigten Kunden (ohne die " + d.audience_winback_total +
+      " aktuellen Winback-Kunden – die zählen getrennt unten)." +
+      (d.campaign_all_today ? " Heute bereits gesendet – Tageslimit erreicht (max. 1 Alle-Kampagne/Tag)." : "");
+    const stageCount = pushStage === "stage2" ? d.audience_stage2 : d.audience_stage1;
+    const stageSendable = pushStage === "stage2" ? d.audience_stage2_sendable : d.audience_stage1_sendable;
+    const stageDays = pushStage === "stage2" ? d.stage2_days : d.stage1_days;
+    $("pushWinbackCount").textContent =
+      "Getrennt gezählt: Stufe 1 (+" + d.stage1_days + " Tage): " + d.audience_stage1 +
+      " Kunden · Stufe 2 (+" + d.stage2_days + " Tage): " + d.audience_stage2 + " Kunden. " +
+      "Ausgewählt Stufe " + (pushStage === "stage2" ? "2" : "1") + " (+" + stageDays +
+      " Tage): " + stageSendable + " von " + stageCount + " berechtigten Kunden heute erreichbar." +
+      (!d.winback_active ? " Winback ist in den Einstellungen nicht aktiv." : "") +
+      (pushStage === "stage2" && !d.stage2_enabled ? " Stufe 2 ist deaktiviert." : "") +
+      (d.campaign_winback_today ? " Heute bereits eine Winback-Push gesendet – Tageslimit erreicht (max. 1/Tag)." : "");
+
+    const baseOff = !pushConfigEnabled || quiet || !d.push_enabled || pushSending;
+    allBtn.disabled = baseOff || !!d.campaign_all_today;
+    wbBtn.disabled = baseOff || !!d.campaign_winback_today || !d.winback_active ||
+      (pushStage === "stage2" && !d.stage2_enabled);
+    $("pushSettingsBtn").disabled = pushSending;
+    $("pushAutoToggle").checked = !!d.auto_winback_enabled;
+    $("pushEnabledToggle").checked = !!d.push_enabled;
+    if (document.activeElement !== $("pushQuietStart"))
+      $("pushQuietStart").value = String(d.quiet_start).slice(0, 5);
+    if (document.activeElement !== $("pushQuietEnd"))
+      $("pushQuietEnd").value = String(d.quiet_end).slice(0, 5);
+    prefillPushTexts();
+  }
+  async function loadPushRecent() {
+    const box = $("pushRecent");
+    try {
+      const rows = await rpc("studio_push_recent_campaigns",
+        { p_tenant_slug: SHOP, p_limit: 10 }) || [];
+      box.replaceChildren();
+      if (!rows.length) {
+        box.appendChild(el("p", "muted small", "Noch keine Kampagnen."));
+        return;
+      }
+      const audLabel = a => a === "all" ? "Alle (ohne Winback)"
+        : a === "stage1" ? "Winback Stufe 1" : a === "stage2" ? "Winback Stufe 2"
+        : "Winback automatisch";
+      const statusLabel = st => st === "done" ? "abgeschlossen"
+        : st === "blocked_daily_campaign" ? "blockiert: Tageslimit erreicht"
+        : st === "blocked_quiet_hours" ? "blockiert: Ruhezeit"
+        : st === "queued" || st === "sending" ? "wird gesendet" : st;
+      for (const c of rows) {
+        const line = el("div", "logitem",
+          fmtDate(c.created_at) + " · " + audLabel(c.audience) +
+          (c.source === "auto" ? " (automatisch)" : "") + " · „" + (c.title || "") + "“ · " +
+          statusLabel(c.status) + " · gesendet: " + c.sent_count +
+          " · Tageslimit übersprungen: " + c.skipped_daily_limit_count +
+          " · Fehler: " + c.error_count +
+          (c.created_by_email ? " · von " + c.created_by_email : ""));
+        box.appendChild(line);
+      }
+    } catch (_) { /* Verlauf optional */ }
+  }
+  async function loadPush() {
+    try {
+      const res = await fetch(SUPABASE_URL + "/functions/v1/azo-push/config",
+        { headers: { apikey: SUPABASE_ANON_KEY } });
+      const cfg = res.ok ? await res.json() : null;
+      pushConfigEnabled = !!(cfg && cfg.enabled);
+    } catch (_) { pushConfigEnabled = false; }
+    try {
+      pushData = row(await rpc("studio_push_status", { p_tenant_slug: SHOP }));
+    } catch (_) { pushData = null; }
+    renderPushStatus();
+    if (pushData) loadPushRecent();
+  }
+  function validatePushText(title, text) {
+    if (!title.trim() || !text.trim()) return "Bitte Titel und Text ausfüllen.";
+    if (/(https?:\/\/|www\.|\{\{)/i.test(title + " " + text) || /\d{4,}/.test(title + " " + text))
+      return "Bitte keine Links, Platzhalter oder langen Zahlen (z. B. Kartennummern) in der Push – Details stehen auf der Karte.";
+    return "";
+  }
+  async function sendPush(audience) {
+    if (pushSending || !pushData) return;
+    const isAll = audience === "all";
+    const title = (isAll ? $("pushAllTitle") : $("pushTitle")).value.trim();
+    const text = (isAll ? $("pushAllText") : $("pushText")).value.trim();
+    const statusId = isAll ? "pushAllResult" : "pushSendStatus";
+    const err = validatePushText(title, text);
+    if (err) { setStatus(statusId, err, "err"); return; }
+    const sendable = isAll ? pushData.audience_all_sendable
+      : pushStage === "stage2" ? pushData.audience_stage2_sendable
+      : pushData.audience_stage1_sendable;
+    const label = isAll ? "Push an alle (ohne Winback-Kunden)"
+      : "Winback-Push Stufe " + (pushStage === "stage2" ? "2" : "1");
+    const ok = await askConfirm({
+      title: label + " senden?",
+      text: "„" + title + "“ – " + text + "\n\nEmpfänger: " + sendable +
+        " Kunden mit aktivierten Benachrichtigungen. Das ist die eine " +
+        (isAll ? "Alle" : "Winback") + "-Kampagne von heute (max. 1 pro Tag, pro Kunde max. 1 Nachricht).",
+      confirmLabel: "Jetzt senden"
+    });
+    if (!ok) return;
+    pushSending = true; renderPushStatus();
+    setStatus(statusId, "Kampagne wird angelegt …");
+    try {
+      const created = row(await rpc("studio_push_create_campaign", {
+        p_tenant_slug: SHOP, p_audience: audience, p_title: title, p_body: text,
+        p_idempotency_key: (crypto.randomUUID ? crypto.randomUUID() : null)
+      }));
+      if (!created) throw new Error("no campaign");
+      if (created.status !== "queued") {
+        /* Serverseitig blockiert (Tageslimit/Ruhezeit/…): ehrlich anzeigen. */
+        setStatus(statusId, created.message || "Versand wurde serverseitig blockiert.", "err");
+        await loadPush();
+        return;
+      }
+      setStatus(statusId, "Wird gesendet an " + created.eligible_count + " berechtigte Kunden …");
+      const { data: sess } = await sb.auth.getSession();
+      const token = sess && sess.session && sess.session.access_token;
+      const res = await fetch(SUPABASE_URL + "/functions/v1/azo-push/send", {
+        method: "POST",
+        headers: { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + token,
+                   "Content-Type": "application/json" },
+        body: JSON.stringify({ campaign_id: created.campaign_id, tenant_slug: SHOP })
+      });
+      const payload = await res.json().catch(() => null);
+      if (!res.ok) throw new Error((payload && (payload.message || payload.error)) || "send_failed");
+      const result = row(await rpc("studio_push_campaign_result",
+        { p_tenant_slug: SHOP, p_campaign_id: created.campaign_id })) || {};
+      setStatus(statusId,
+        "Fertig: gesendet an " + (result.sent_count ?? 0) + " Kunden · " +
+        "übersprungen (Tageslimit erreicht): " + (result.skipped_daily_limit_count ?? 0) + " · " +
+        "Fehler: " + (result.error_count ?? 0) +
+        ((result.invalid_endpoint_count ?? 0) > 0
+          ? " · ungültige Geräte bereinigt: " + result.invalid_endpoint_count : "") + ".",
+        (result.error_count ?? 0) > 0 ? "err" : "ok");
+    } catch (e) {
+      console.error(e);
+      logAuditFailure("push_send_failed", "push", "0000", e);
+      setStatus(statusId, "Versand fehlgeschlagen: " + friendly(e) +
+        " Bitte Status oben prüfen – eine angelegte Kampagne zählt für heute, es wird nichts doppelt gesendet.", "err");
+    } finally {
+      pushSending = false;
+      await loadPush();
+    }
+  }
+  $("pushAllSendBtn").addEventListener("click", () => sendPush("all"));
+  $("pushSendBtn").addEventListener("click", () => sendPush(pushStage));
+  $("pushAudience").addEventListener("click", e => {
+    const b = e.target.closest("[data-push-aud]"); if (!b) return;
+    pushStage = b.dataset.pushAud;
+    document.querySelectorAll("#pushAudience .seg").forEach(n =>
+      n.setAttribute("aria-pressed", String(n === b)));
+    pushWinbackDirty = false;
+    renderPushStatus();
+  });
+  ["pushAllTitle", "pushAllText"].forEach(id =>
+    $(id).addEventListener("input", () => { pushAllDirty = true; refreshPushPreviews(); }));
+  ["pushTitle", "pushText"].forEach(id =>
+    $(id).addEventListener("input", () => { pushWinbackDirty = true; refreshPushPreviews(); }));
+  $("pushSettingsBtn").addEventListener("click", async () => {
+    $("pushSettingsBtn").disabled = true;
+    try {
+      await rpc("studio_push_update_settings", {
+        p_tenant_slug: SHOP, p_push_enabled: $("pushEnabledToggle").checked,
+        p_auto_winback_enabled: $("pushAutoToggle").checked,
+        p_quiet_start: $("pushQuietStart").value || "21:00",
+        p_quiet_end: $("pushQuietEnd").value || "08:00"
+      });
+      setStatus("pushSettingsStatus", "Push-Einstellungen gespeichert.", "ok");
+      await loadPush();
+    } catch (e) {
+      logAuditFailure("push_settings_update_failed", "push", "0000", e);
+      setStatus("pushSettingsStatus", friendly(e), "err");
+    }
+    finally { $("pushSettingsBtn").disabled = false; }
+  });
+  refreshPushPreviews();
 
   async function checkSession() {
     const { data } = await sb.auth.getSession();
@@ -519,7 +3185,9 @@ function setStatus(id, msg, type) { const n = $(id); if (!n) return; n.textConte
       const s = row(await rpc("studio_get_settings", { p_tenant_slug: SHOP }));
       if (s) { fill(s); $("brandName").textContent = (s.brand_name || "Laden") + " · Studio"; }
     } catch (e) { setStatus("settingsStatus", friendly(e), "err"); }
+    loadPremiumSettings();
     loadStats();
+    loadPush();
   }
   $("loginForm").addEventListener("submit", async e => {
     e.preventDefault(); $("loginBtn").disabled = true;

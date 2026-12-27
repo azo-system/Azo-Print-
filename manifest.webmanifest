@@ -1,19 +1,25 @@
 {
-  "name": "AZO Stempelkarte",
-  "short_name": "Stempelkarte",
+  "background_color": "#120d0a",
   "description": "Digitale Stempelkarte ohne App und ohne Konto.",
-  "lang": "de",
-  "start_url": "./index.html",
-  "scope": "./",
   "display": "standalone",
-  "background_color": "#0b0b0f",
-  "theme_color": "#0b0b0f",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "icons": [
     {
-      "src": "icon.svg",
+      "purpose": "any maskable",
       "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "icon.svg",
+      "type": "image/svg+xml"
     }
-  ]
+  ],
+  "id": "./karte.html",
+  "lang": "de",
+  "name": "AZO Stempelkarte",
+  "orientation": "portrait",
+  "scope": "./",
+  "short_name": "Stempelkarte",
+  "start_url": "./karte.html",
+  "theme_color": "#120d0a"
 }
