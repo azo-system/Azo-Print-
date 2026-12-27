@@ -8,9 +8,9 @@
 <meta name="description" content="Deine digitale Stempelkarte.">
 <meta name="theme-color" content="#0b0b0f">
 <title>Meine Stempelkarte</title>
-<link rel="manifest" href="manifest.webmanifest?v=109">
-<link rel="icon" href="icon.svg?v=109" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg?v=109">
+<link rel="manifest" href="manifest.webmanifest?v=110">
+<link rel="icon" href="icon.svg?v=110" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg?v=110">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -210,6 +210,12 @@ html.js-3d [data-tilt]{transition:transform .18s ease-out,opacity .55s ease}
 .themeopt{display:flex;gap:10px;align-items:center;text-align:left;padding:10px;border-radius:14px;border:1px solid var(--line);background:var(--field);color:var(--text);cursor:pointer;font:inherit}
 .themeopt[aria-checked="true"]{border-color:var(--brand);box-shadow:0 0 0 2px color-mix(in srgb,var(--brand) 45%,transparent)}
 .minicard{width:54px;height:36px;border-radius:8px;flex:0 0 auto;border:1px solid var(--line)}
+.vip-card.reward-locked{border-color:#ff4d4d;box-shadow:0 0 0 2px rgba(255,77,77,.55),0 0 34px rgba(255,45,45,.55),0 24px 60px rgba(0,0,0,.5)}
+.vip-card.reward-ready{border-color:#2ee66b;box-shadow:0 0 0 2px rgba(46,230,107,.6),0 0 38px rgba(34,197,94,.65),0 24px 60px rgba(0,0,0,.5)}
+@media (prefers-reduced-motion:no-preference){.vip-card.reward-locked{animation:rewardLockedPulse 2.4s ease-in-out infinite}.vip-card.reward-ready{animation:rewardReadyPulse 2s ease-in-out infinite}}
+@keyframes rewardLockedPulse{50%{box-shadow:0 0 0 2px rgba(255,77,77,.75),0 0 48px rgba(255,45,45,.75),0 24px 60px rgba(0,0,0,.5)}}
+@keyframes rewardReadyPulse{50%{box-shadow:0 0 0 3px rgba(46,230,107,.85),0 0 54px rgba(34,197,94,.85),0 24px 60px rgba(0,0,0,.5)}}
+@media (prefers-reduced-motion:reduce){.vip-card.reward-locked,.vip-card.reward-ready{animation:none}}
 </style>
 </head>
 <body>
@@ -285,6 +291,14 @@ html.js-3d [data-tilt]{transition:transform .18s ease-out,opacity .55s ease}
       </div>
     </div>
 
+    <form id="nameForm" class="card">
+      <h2>Dein Name <span class="muted small">(optional)</span></h2>
+      <p class="muted small">Hilft an der Kasse, deine Karte schneller zu finden. Leer lassen oder jederzeit löschen ist ok.</p>
+      <label for="holderInput">Name</label>
+      <input id="holderInput" maxlength="40" autocomplete="name" placeholder="z. B. Max">
+      <button class="btn" id="saveNameBtn" type="submit" style="margin-top:14px;width:100%">Name speichern</button>
+    </form>
+
     <section id="historyCard" class="card hidden" aria-label="Dein Verlauf">
       <h2>Dein Verlauf</h2>
       <p class="muted small" id="lastVisitLine"></p>
@@ -334,13 +348,6 @@ html.js-3d [data-tilt]{transition:transform .18s ease-out,opacity .55s ease}
 
     <section id="shopProfile" class="card hidden" aria-label="Ladenprofil"></section>
 
-    <section id="transferCard" class="card" aria-label="Karte übertragen">
-      <h2>Karte übertragen</h2>
-      <p class="muted small" style="line-height:1.55">Wenn deine Karte nach „Zum Home-Bildschirm“ in einem anderen Browser leer startet: Erstelle hier einen einmaligen Code und gib ihn dort ein. Nummer und Stempel bleiben gleich, der alte Zugang wird dabei ersetzt.</p>
-      <button class="btn" id="transferCreateBtn" type="button">Übertragungscode erstellen</button>
-      <div class="referral-code hidden" id="transferCodeOut" aria-live="polite"></div>
-      <p class="status" id="transferCreateStatus" aria-live="polite"></p>
-    </section>
 
     <div id="homeHint" class="card hidden">
       <h2>Karte auf den Home-Bildschirm</h2>
@@ -359,13 +366,6 @@ html.js-3d [data-tilt]{transition:transform .18s ease-out,opacity .55s ease}
       <p class="status" id="pushStatus" aria-live="polite">Benachrichtigungen werden geprüft …</p>
     </section>
 
-    <form id="nameForm" class="card">
-      <h2>Dein Name <span class="muted small">(optional)</span></h2>
-      <p class="muted small">Hilft an der Kasse, deine Karte schneller zu finden. Leer lassen oder jederzeit löschen ist ok.</p>
-      <label for="holderInput">Name</label>
-      <input id="holderInput" maxlength="40" autocomplete="name" placeholder="z. B. Max">
-      <button class="btn" id="saveNameBtn" type="submit" style="margin-top:14px;width:100%">Name speichern</button>
-    </form>
   </section>
 
   <section id="cardError" class="card hidden" style="text-align:center">
@@ -456,7 +456,7 @@ if (!SHOP) {
     if (standalone) localStorage.setItem("azo_pwa_shop", SHOP);
   } catch (_) {}
 }
-const APP_VERSION = "109";
+const APP_VERSION = "110";
 (function installShopManifest(){
   if (!SHOP) return;
   try {
@@ -1393,6 +1393,9 @@ function initPage3D() {
     $("statLifetime").textContent = lifetime;
     $("statRedeemed").textContent = redeemed;
     $("rewardBtn").classList.toggle("hidden", stamps < goalNow);
+    $("vipCard").classList.toggle("reward-ready", stamps >= goalNow);
+    $("vipCard").classList.toggle("reward-locked", stamps < goalNow);
+    $("vipCard").setAttribute("aria-label", stamps >= goalNow ? "Elite-Stempelkarte, Prämie einlösbar. Mit Pfeiltasten oder Maus leicht neigbar." : "Elite-Stempelkarte, Prämie noch nicht einlösbar. Mit Pfeiltasten oder Maus leicht neigbar.");
     /* Erinnerung kurz vor der Prämie (Anzeige; Push-Automatik macht der Server) */
     const remaining = goalNow - stamps;
     const nearThreshold = Math.min(10, Math.max(1, pInt(src.near_reward_threshold, 2)));
@@ -1812,28 +1815,6 @@ function initPage3D() {
 
   /* Karten-Uebertragung Browser <-> PWA: einmaliger, kurzlebiger Code,
      serverseitig widerrufbar, rotiert den Owner-Token. Kein Token in URL. */
-  $("transferCreateBtn").addEventListener("click", async () => {
-    if (!card) return;
-    const btn = $("transferCreateBtn"); btn.disabled = true;
-    try {
-      const res = await optionalRpc("create_card_transfer_code", {
-        p_tenant_slug: SHOP, p_card_number: card.card_number, p_owner_token: card.owner_token });
-      if (res.missing) {
-        setStatus("transferCreateStatus", "Übertragung wird gerade eingerichtet. Deine Karte bleibt hier unverändert.", "err");
-        return;
-      }
-      if (!res.ok) throw res.error;
-      const d = row(res.data) || {};
-      const code = pText(d.transfer_code || d.code, 24);
-      if (!code) throw new Error("no code");
-      const out = $("transferCodeOut");
-      out.textContent = code; out.classList.remove("hidden");
-      setStatus("transferCreateStatus",
-        "Code nur einmal und kurz gültig" + (d.expires_at ? " bis " + fmtDate(d.expires_at) : "") +
-        ". Gib ihn nur in deiner eigenen Karte auf dem Home-Bildschirm ein.", "ok");
-    } catch (e) { setStatus("transferCreateStatus", friendly(e), "err"); }
-    finally { btn.disabled = false; }
-  });
   $("transferForm").addEventListener("submit", async e => {
     e.preventDefault();
     const code = $("transferCodeInput").value.trim().toUpperCase().replace(/\s+/g, "");
