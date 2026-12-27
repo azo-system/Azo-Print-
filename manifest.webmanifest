@@ -10,7 +10,7 @@
     {
       "purpose": "any maskable",
       "sizes": "any",
-      "src": "icon.svg",
+      "src": "icon.svg?v=109",
       "type": "image/svg+xml"
     }
   ],
