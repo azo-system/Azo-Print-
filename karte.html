@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; manifest-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.supabase.co; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; manifest-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Deine digitale Stempelkarte.">
 <meta name="theme-color" content="#0b0b0f">
 <title>Meine Stempelkarte</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="icon.svg">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -106,6 +106,103 @@ body{background:radial-gradient(900px 520px at 50% -12%,color-mix(in srgb,var(--
 .pill{border:1px solid color-mix(in srgb,var(--brand) 45%,transparent);letter-spacing:.08em;text-transform:uppercase}
 h1{letter-spacing:.01em}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ===== Premium-Erweiterungen (eigenes Design, Farbwelten bleiben Basis) ===== */
+.vip-card{--mx:50%;--my:0%;--season:var(--brand);border:1px solid color-mix(in srgb,var(--brand) 72%,transparent);background:radial-gradient(520px 240px at var(--mx) var(--my),color-mix(in srgb,var(--brand2) 20%,transparent),transparent 62%),repeating-radial-gradient(circle at 88% -30%,transparent 0 22px,color-mix(in srgb,var(--brand) 5%,transparent) 22px 23px,transparent 23px 46px),linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:inset 0 1px 0 color-mix(in srgb,var(--brand2) 72%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--brand) 55%,transparent),inset 1px 0 0 color-mix(in srgb,var(--brand) 38%,transparent),inset -1px 0 0 color-mix(in srgb,var(--brand) 38%,transparent),inset 0 0 0 4px color-mix(in srgb,var(--brand) 8%,transparent),0 24px 54px var(--shadow);transition:transform .18s ease-out}
+.vip-card:focus-visible{outline:3px solid var(--brand-text);outline-offset:3px}
+.vip-card.season-winter{--season:#9fc6e8}.vip-card.season-spring{--season:#8fd0a8}
+.vip-card.season-summer{--season:#f0c46a}.vip-card.season-autumn{--season:#d99a68}
+.vip-card.season-custom{--season:var(--accent)}
+.vip-card::before{border-color:color-mix(in srgb,var(--season) 42%,transparent)}
+.card-toprow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.tier-pill{display:inline-block;padding:5px 13px;border-radius:99px;font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#241a08;border:1px solid color-mix(in srgb,#fff 35%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 12px var(--shadow)}
+.tier-bronze{background:linear-gradient(145deg,#eec39a,#c98d5a)}
+.tier-silver{background:linear-gradient(145deg,#f4f6f8,#b9c2cc)}
+.tier-gold{background:linear-gradient(145deg,#f6e2ac,#d9b45f)}
+.tier-vip{background:linear-gradient(145deg,var(--brand2),var(--brand));color:var(--on-brand)}
+.season-pill{display:inline-block;padding:5px 12px;border-radius:99px;border:1px solid color-mix(in srgb,var(--season,var(--brand)) 65%,transparent);color:var(--brand-text);font-size:.8rem;font-weight:750;letter-spacing:.06em}
+.card-number{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.22em;font-weight:700;color:var(--brand-text);margin-top:14px}
+.member-line{color:var(--muted);font-size:.9rem;margin-top:4px}
+.mini-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;margin:16px 0 4px;position:relative;z-index:1}
+.mini-stats .stat{padding:11px 8px}.mini-stats .stat b{font-size:1.25rem}
+.tier-progress{margin-top:12px;text-align:left;position:relative;z-index:1}
+.slot.new-stamp{animation:stampIn .65s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stampIn{0%{transform:scale(2.1) rotate(-14deg);opacity:0}55%{transform:scale(.92) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+.banner.near{background:color-mix(in srgb,var(--accent) 18%,var(--panel));border:1px solid color-mix(in srgb,var(--accent) 65%,transparent)}
+.banner.campaign{background:linear-gradient(150deg,color-mix(in srgb,var(--brand) 34%,var(--panel)),var(--panel));border:1px solid var(--brand)}
+.banner.birthday{background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 30%,var(--panel)),var(--panel));border:1px solid var(--accent)}
+.history-list{list-style:none;margin:0;padding:0}
+.history-list li{display:flex;justify-content:space-between;gap:14px;padding:11px 2px;border-bottom:1px solid var(--line);line-height:1.45}
+.history-list li:last-child{border-bottom:none}
+.history-delta{font-weight:800;color:var(--brand-text);white-space:nowrap}
+.profile-photo{width:100%;max-height:230px;object-fit:cover;border-radius:14px;border:1px solid var(--line);display:block;margin-bottom:14px}
+.profile-head{display:flex;gap:14px;align-items:center}
+.profile-logo{width:58px;height:58px;border-radius:16px;object-fit:cover;border:1px solid var(--brand);flex:none;background:var(--panel2)}
+.profile-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
+.profile-actions .btn{width:100%}
+.hours-table{width:100%;border-collapse:collapse;margin-top:8px}
+.hours-table th,.hours-table td{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line);font-weight:600}
+.hours-table td:last-child{text-align:right;color:var(--muted)}
+.open-now{font-weight:800;color:var(--ok)}.closed-now{font-weight:800;color:var(--err)}
+.reward-overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);display:grid;place-items:center;padding:18px;z-index:70}
+.reward-box{position:relative;overflow:hidden;background:radial-gradient(420px 220px at 50% 0,color-mix(in srgb,var(--brand2) 28%,transparent),transparent 65%),linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--brand);border-radius:24px;padding:34px 26px;max-width:440px;width:100%;text-align:center;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--brand2) 65%,transparent),0 30px 70px rgba(0,0,0,.6);animation:rewardIn .55s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes rewardIn{from{transform:scale(.82) translateY(18px);opacity:0}}
+.reward-box .crown{width:84px;height:74px;color:var(--brand-text);margin:0 auto 8px;display:block;animation:rewardGlow 1.6s ease-in-out infinite alternate}
+@keyframes rewardGlow{from{filter:drop-shadow(0 0 2px color-mix(in srgb,var(--brand) 40%,transparent))}to{filter:drop-shadow(0 0 16px color-mix(in srgb,var(--brand) 85%,transparent))}}
+.reward-spark{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--brand2);opacity:0;animation:spark 1.15s ease-out both;pointer-events:none}
+@keyframes spark{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.chart-wrap{overflow-x:auto}.chart-wrap svg{width:100%;min-width:320px;height:auto;display:block;color:var(--muted)}
+.chart-legend{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0;font-size:.9rem;color:var(--muted)}
+.chart-legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.bar-row{display:grid;grid-template-columns:minmax(86px,150px) 1fr 52px;gap:10px;align-items:center;margin:7px 0}
+.bar-track{height:14px;border-radius:99px;background:color-mix(in srgb,var(--text) 10%,transparent);overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--brand),var(--brand2));min-width:2px}
+.bar-value{text-align:right;font-weight:750;color:var(--brand-text)}
+.segment-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.segment-card{text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:16px;padding:15px;cursor:pointer;font:inherit}
+.segment-card[aria-pressed=true]{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.segment-card b{display:block;font-size:1.55rem;color:var(--brand-text)}
+.segment-card span{font-weight:750}.segment-card small{display:block;color:var(--muted);margin-top:4px;line-height:1.4}
+.data-table{width:100%;border-collapse:collapse;margin:10px 0}
+.data-table th,.data-table td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.data-table th{color:var(--brand-text)}
+.table-scroll{overflow-x:auto}
+details.premium-details{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:14px 0;background:color-mix(in srgb,var(--panel2) 55%,transparent)}
+details.premium-details summary{cursor:pointer;font-weight:800;padding:4px 0}
+details.premium-details summary:focus-visible{outline:3px solid var(--brand-text);outline-offset:2px}
+.field-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 16px}
+.inline-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.inline-actions .btn{flex:1 1 160px}
+.referral-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.25rem;letter-spacing:.18em;font-weight:800;color:var(--brand-text);text-align:center;padding:14px;border:1px dashed color-mix(in srgb,var(--brand) 60%,transparent);border-radius:14px;margin:12px 0;overflow-wrap:anywhere}
+@media print{
+  body.printing-report .brandbar,body.printing-report footer,body.printing-report #studio>*{display:none!important}
+  body.printing-report #studio>#monthlyReportSection{display:block!important}
+  body.printing-report .card{box-shadow:none}
+  body.printing-report .no-print{display:none!important}
+}
+
+/* ===== Elite-3D: Neigung, Parallax-Licht, Tiefe (eigene Optik) ===== */
+html.js-3d .wrap{animation:pageIn .5s ease-out both}
+@keyframes pageIn{from{opacity:.35;transform:translateY(12px)}to{opacity:1;transform:none}}
+html.js-3d .card,html.js-3d .step{transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.3,1)}
+html.js-3d .card:not(.inview),html.js-3d .step:not(.inview){opacity:.55;transform:perspective(1100px) rotateX(3.5deg) translateY(14px)}
+[data-tilt]{--px:0;--py:0;--shx:0px;--shy:24px;transform-style:preserve-3d;backface-visibility:hidden}
+.vip-card[data-tilt]{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--brand2) 72%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--brand) 55%,transparent),inset 1px 0 0 color-mix(in srgb,var(--brand) 38%,transparent),inset -1px 0 0 color-mix(in srgb,var(--brand) 38%,transparent),inset 0 0 0 4px color-mix(in srgb,var(--brand) 8%,transparent),var(--shx) var(--shy) 54px var(--shadow)}
+.vip-card .stamps{transform:translate(calc(var(--px)*7px),calc(var(--py)*5px));transition:transform .18s ease-out}
+.vip-card .tier-pill,.vip-card .season-pill{transform:translate(calc(var(--px)*-4px),calc(var(--py)*-3px));transition:transform .18s ease-out}
+.vip-card h1,.vip-card .card-number{text-shadow:0 2px 14px color-mix(in srgb,var(--brand) 35%,transparent)}
+.logo .crown{animation:crownFloat 3.6s ease-in-out infinite alternate;filter:drop-shadow(0 4px 6px var(--shadow))}
+@keyframes crownFloat{from{transform:translateY(0)}to{transform:translateY(-2.5px)}}
+.slot.filled .crown{animation:crownFloat 3.2s ease-in-out infinite alternate}
+.slot.filled{box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--on-brand) 16%,transparent),inset 0 2px 3px color-mix(in srgb,#fff 45%,transparent),0 10px 20px color-mix(in srgb,var(--brand) 42%,transparent)}
+.phone[data-tilt]{box-shadow:var(--shx) var(--shy) 44px var(--shadow);transition:transform .18s ease-out}
+@media (prefers-reduced-motion:reduce){
+  html.js-3d .wrap{animation:none}
+  html.js-3d .card:not(.inview),html.js-3d .step:not(.inview){opacity:1;transform:none}
+  .logo .crown,.slot.filled .crown{animation:none}
+  .vip-card .stamps,.vip-card .tier-pill,.vip-card .season-pill{transform:none}
+}
+html.js-3d [data-tilt]{transition:transform .18s ease-out,opacity .55s ease}
 </style>
 </head>
 <body>
@@ -125,25 +222,117 @@ h1{letter-spacing:.01em}
     <div class="eyebrow">Willkommen</div>
     <h1 id="welcomeTitle" style="font-size:2rem"></h1>
     <p class="lead" id="welcomeText"></p>
+    <p><span class="season-pill hidden" id="welcomeSeason"></span></p>
+    <div id="welcomeCampaign" class="banner campaign hidden" role="status" style="text-align:left"></div>
+    <div id="welcomeReferral" class="banner near hidden" role="status" style="text-align:left"></div>
     <div class="stamps" id="welcomeStamps" role="img"></div>
     <button class="btn primary" id="createBtn" type="button">Meine Stempelkarte erstellen</button>
     <p class="small muted">Kostenlos, ohne App und ohne Konto. Die Karte wird nur auf diesem Handy gespeichert.</p>
+    <details class="premium-details" style="text-align:left">
+      <summary>Ich habe schon eine Karte (anderer Browser / Home-Bildschirm)</summary>
+      <form id="transferForm">
+        <p class="muted small" style="line-height:1.55">Öffne deine vorhandene Karte, erstelle dort einen einmaligen Übertragungscode und gib ihn hier ein. So bleibt es exakt dieselbe Kartennummer – ohne neue Karte. Der Code ist kurz gültig und nur einmal nutzbar.</p>
+        <label for="transferCodeInput">Übertragungscode</label>
+        <input id="transferCodeInput" maxlength="24" autocomplete="one-time-code" autocapitalize="characters" placeholder="z. B. AB12-CD34">
+        <button class="btn" id="transferBtn" type="submit" style="margin-top:12px;width:100%">Karte übernehmen</button>
+        <p class="status" id="transferStatus" aria-live="polite"></p>
+      </form>
+    </details>
   </section>
 
   <section id="cardView" class="hidden">
     <div id="winback" class="banner winback hidden" role="status"><div class="bt" id="winbackTitle"></div><div id="winbackText"></div></div>
     <div id="broadcast" class="banner broadcast hidden" role="status"></div>
-    <div class="card gold vip-card" id="vipCard" style="text-align:center">
-      <div><span class="pill">VIP</span></div>
-      <div class="eyebrow" id="holderLine" style="margin-top:12px">Meine Stempelkarte</div>
+    <div id="campaignBanner" class="banner campaign hidden" role="status"></div>
+    <div id="nearRewardBanner" class="banner near hidden" role="status"></div>
+    <div id="birthdayBanner" class="banner birthday hidden" role="status"></div>
+    <div class="card gold vip-card" id="vipCard" data-tilt style="text-align:center" tabindex="0" aria-label="Elite-Stempelkarte. Mit Pfeiltasten oder Maus leicht neigbar.">
+      <div class="card-toprow">
+        <span class="tier-pill tier-bronze" id="tierPill">Bronze</span>
+        <span class="season-pill hidden" id="seasonPill"></span>
+      </div>
+      <div class="eyebrow" style="margin-top:14px">Elite-Stempelkarte</div>
+      <div class="eyebrow" id="holderLine" style="margin-top:8px">Meine Stempelkarte</div>
       <h1 id="offerTitle" style="font-size:1.9rem"></h1>
       <p class="lead" id="offerText"></p>
       <div class="stamps" id="stampGrid" role="img"></div>
       <div class="progress" aria-hidden="true"><i id="progressBar" style="width:0%"></i></div>
-      <p id="progressText" style="font-weight:750;margin:14px 0 4px"></p>
+      <p id="progressText" style="font-weight:750;margin:14px 0 4px" aria-live="polite"></p>
+      <button class="btn primary hidden" id="rewardBtn" type="button" style="margin-top:10px">Meine Prämie anzeigen</button>
+      <div class="card-number" id="cardNumberLine"></div>
+      <div class="member-line" id="memberLine"></div>
+      <div class="mini-stats" aria-label="Deine Kartenwerte">
+        <div class="stat"><b id="statVisits">–</b><span>Besuche</span></div>
+        <div class="stat"><b id="statLifetime">–</b><span>Stempel gesamt</span></div>
+        <div class="stat"><b id="statRedeemed">–</b><span>Prämien</span></div>
+      </div>
+      <div class="tier-progress">
+        <div class="progress" aria-hidden="true"><i id="tierBar" style="width:0%"></i></div>
+        <p class="muted small" id="tierText" style="margin:8px 0 0"></p>
+      </div>
       <p class="muted small" id="cardMeta"></p>
-      <button class="btn small ghost" id="refreshBtn" type="button">↻ Aktualisieren</button>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn small ghost" id="refreshBtn" type="button">↻ Aktualisieren</button>
+        <button class="btn small ghost hidden" id="tiltBtn" type="button">Neigung aktivieren</button>
+      </div>
     </div>
+
+    <section id="historyCard" class="card hidden" aria-label="Dein Verlauf">
+      <h2>Dein Verlauf</h2>
+      <p class="muted small" id="lastVisitLine"></p>
+      <ul class="history-list" id="historyList"></ul>
+      <p class="muted small hidden" id="historyEmpty">Noch keine Buchungen – dein erster Stempel erscheint hier.</p>
+    </section>
+
+    <section id="referralCard" class="card hidden" aria-label="Freunde empfehlen">
+      <h2>Freunde empfehlen, beide profitieren</h2>
+      <p class="muted small" id="referralText" style="line-height:1.55"></p>
+      <div class="referral-code hidden" id="referralCode"></div>
+      <label for="referralLink">Dein persönlicher Empfehlungslink</label>
+      <input id="referralLink" readonly>
+      <div class="inline-actions">
+        <button class="btn" id="referralShareBtn" type="button">Link teilen</button>
+        <button class="btn ghost" id="referralCopyBtn" type="button">Link kopieren</button>
+      </div>
+      <p class="status" id="referralStatus" aria-live="polite"></p>
+      <p class="muted small" id="referralCount"></p>
+    </section>
+
+    <section id="walletCard" class="card" aria-label="Wallet">
+      <h2>Wallet</h2>
+      <p class="muted small" id="walletStatus" style="line-height:1.55" aria-live="polite">Wallet-Status wird geprüft …</p>
+      <div class="inline-actions">
+        <a class="btn hidden" id="walletAppleBtn" href="#" target="_blank" rel="noopener noreferrer">Zu Apple Wallet hinzufügen</a>
+        <a class="btn hidden" id="walletGoogleBtn" href="#" target="_blank" rel="noopener noreferrer">Zu Google Wallet hinzufügen</a>
+        <button class="btn hidden" id="walletCreateBtn" type="button">Wallet-Pass erstellen</button>
+      </div>
+    </section>
+
+    <form id="birthdayForm" class="card hidden">
+      <h2>Geburtstagsüberraschung <span class="muted small">(freiwillig)</span></h2>
+      <p class="muted small" style="line-height:1.55" id="birthdayText">Nur Tag und Monat, kein Jahr. Die Angabe ist freiwillig, nur für deine Überraschung bei diesem Laden und jederzeit löschbar.</p>
+      <div class="field-grid">
+        <div><label for="birthdayDay">Tag</label>
+        <input id="birthdayDay" type="number" min="1" max="31" step="1" inputmode="numeric" autocomplete="bday-day" placeholder="z. B. 14"></div>
+        <div><label for="birthdayMonth">Monat</label>
+        <input id="birthdayMonth" type="number" min="1" max="12" step="1" inputmode="numeric" autocomplete="bday-month" placeholder="z. B. 5"></div>
+      </div>
+      <div class="inline-actions">
+        <button class="btn" id="birthdaySaveBtn" type="submit">Geburtstag speichern</button>
+        <button class="btn ghost hidden" id="birthdayDeleteBtn" type="button">Angabe löschen</button>
+      </div>
+      <p class="status" id="birthdayStatus" aria-live="polite"></p>
+    </form>
+
+    <section id="shopProfile" class="card hidden" aria-label="Ladenprofil"></section>
+
+    <section id="transferCard" class="card" aria-label="Karte übertragen">
+      <h2>Karte übertragen</h2>
+      <p class="muted small" style="line-height:1.55">Wenn deine Karte nach „Zum Home-Bildschirm“ in einem anderen Browser leer startet: Erstelle hier einen einmaligen Code und gib ihn dort ein. Nummer und Stempel bleiben gleich, der alte Zugang wird dabei ersetzt.</p>
+      <button class="btn" id="transferCreateBtn" type="button">Übertragungscode erstellen</button>
+      <div class="referral-code hidden" id="transferCodeOut" aria-live="polite"></div>
+      <p class="status" id="transferCreateStatus" aria-live="polite"></p>
+    </section>
 
     <div id="homeHint" class="card hidden">
       <h2>Karte auf den Home-Bildschirm</h2>
@@ -194,23 +383,72 @@ h1{letter-spacing:.01em}
 "use strict";
 const SUPABASE_URL = "https://dzewqqkridouerilyhmo.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR6ZXdxcWtyaWRvdWVyaWx5aG1vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NjU2NjYsImV4cCI6MjExMzM0MTY2Nn0.qHtvJg6ptoaLBcxEyXdXwTvIcubU64_kbYSWkXVK_eg"; /* öffentlicher Anon-Key, Schutz erfolgt serverseitig (RLS/RPC) */
-const params = new URLSearchParams(location.search);
+/* URL-Haertung: Nur erlaubte Parameter bleiben stehen. Karten-/ID-/Token-/
+   PIN-Parameter aus Links werden ignoriert und aus der Adresszeile entfernt
+   (Nummer oder Token allein in der URL ist niemals ein Zugriff). Doppelte
+   Parameter: erster Wert gewinnt, URL wird normalisiert. */
+function sanitizeUrlSearch(search, allowed) {
+  const p = new URLSearchParams(search || "");
+  const out = new URLSearchParams();
+  for (const key of allowed) {
+    const values = p.getAll(key);
+    if (!values.length) continue;
+    let v = values[0];
+    if (key === "shop") v = v.trim().toLowerCase();
+    if (key === "new" && v !== "1") continue;
+    if (key === "ref" && !/^[A-Za-z0-9_-]{4,64}$/.test(v.trim())) continue;
+    out.set(key, v);
+  }
+  return out.toString();
+}
+const PAGE_PARAMS = ["shop", "ref", "new"];
+const params = new URLSearchParams(sanitizeUrlSearch(location.search, PAGE_PARAMS));
+(function normalizeUrl() {
+  const clean = params.toString();
+  const hashSensitive = /access_token|refresh_token|owner_token|id_token|token=|pin=|password/i.test(location.hash || "");
+  if (clean !== location.search.replace(/^\?/, "") || hashSensitive) {
+    try { history.replaceState(null, "", location.pathname + (clean ? "?" + clean : "")); } catch (_) {}
+  }
+})();
 const slugRaw = (params.get("shop") || "").trim().toLowerCase();
 const SHOP = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(slugRaw) ? slugRaw : null;
 /* Installierte Web-App (Home-Bildschirm) startet ohne ?shop: letzten Shop
    wiederherstellen, damit Karte/Push direkt funktionieren. */
 if (!SHOP) {
+  /* Home/PWA-Start ohne ?shop: exakt die eigene Karte oeffnen. Gibt es nur
+     eine gespeicherte Karte, gewinnt sie; sonst PWA-Shop, sonst letzter
+     Shop – jeweils nur, wenn dafuer wirklich eine Karte gespeichert ist. */
   try {
+    const cardShops = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i) || "";
+      const m = /^azo_card_([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)$/.exec(k);
+      if (m) {
+        try {
+          const v = JSON.parse(localStorage.getItem(k) || "null");
+          if (v && v.card_number && v.owner_token) cardShops.push(m[1]);
+        } catch (_) {}
+      }
+    }
+    const pwaShop = localStorage.getItem("azo_pwa_shop") || "";
     const last = localStorage.getItem("azo_last_shop") || "";
-    if (/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(last)) {
-      location.replace("karte.html?shop=" + encodeURIComponent(last));
+    const target = cardShops.length === 1 ? cardShops[0]
+      : cardShops.includes(pwaShop) ? pwaShop
+      : cardShops.includes(last) ? last : last;
+    if (/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(target)) {
+      location.replace("karte.html?shop=" + encodeURIComponent(target));
     }
   } catch (_) {}
 } else {
-  try { localStorage.setItem("azo_last_shop", SHOP); } catch (_) {}
+  try {
+    localStorage.setItem("azo_last_shop", SHOP);
+    const standalone = window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
+    if (standalone) localStorage.setItem("azo_pwa_shop", SHOP);
+  } catch (_) {}
 }
 let sb = null;
-try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch (e) { console.error(e); }
+try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } }); } catch (e) { console.error(e); }
 const $ = id => document.getElementById(id);
 function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = String(text); return n; }
 function row(d) { return Array.isArray(d) ? (d[0] ?? null) : (d ?? null); }
@@ -431,10 +669,586 @@ function askConfirm(opts) {
 }
 function setStatus(id, msg, type) { const n = $(id); if (!n) return; n.textContent = msg || ""; n.className = "status" + (type ? " " + type : ""); }
 
+/* ===== Premium-Helper (defensiv: neue RPCs/Felder sind optional) =====
+   Fehlt eine Premium-RPC noch (PGRST202/Schema-Cache), wird sie pro Sitzung
+   nur einmal versucht und die UI faellt ehrlich auf den bisherigen Stand
+   zurueck. Nutzerdaten werden ausschliesslich per textContent/DOM gesetzt. */
+const AZO_PREMIUM = { missingRpc: new Set(), interacted: false };
+["pointerdown", "keydown", "touchstart"].forEach(evt =>
+  window.addEventListener(evt, () => { AZO_PREMIUM.interacted = true; }, { once: true, passive: true }));
+
+/* Gespeicherte Karte strikt validieren: Shop-Bindung, nur Ziffern-Nummer,
+   Token-Format. Fremd kopierte/veraenderte Eintraege werden verworfen,
+   der Server prueft den Token zusaetzlich immer selbst. */
+function validSavedCard(v, shop) {
+  if (!v || typeof v !== "object") return null;
+  if (v.shop != null && String(v.shop) !== String(shop)) return null;
+  const num = String(v.card_number == null ? "" : v.card_number);
+  const token = String(v.owner_token == null ? "" : v.owner_token);
+  if (!/^[0-9]{1,12}$/.test(num)) return null;
+  if (!/^[A-Za-z0-9._-]{16,256}$/.test(token)) return null;
+  return { card_number: num, owner_token: token };
+}
+/* Claim-Entscheidung: vorhandene Karte wird IMMER geladen (Reload, Home/
+   PWA-Start, QR erneut, ?new=1) – nie still ersetzt. Neu nur ohne Karte
+   (idempotent) oder nach ausdruecklicher Bestaetigung (replace). */
+function cardClaimDecision(saved, explicitReplace) {
+  if (saved && !explicitReplace) return "load";
+  if (saved && explicitReplace) return "replace";
+  return "create_idempotent";
+}
+function walletUrlAllowed(v, kind) {
+  const u = safeHttpsUrl(v);
+  if (!u) return null;
+  const host = new URL(u).hostname.toLowerCase();
+  if (kind === "google") return host === "pay.google.com" ? u : null;
+  return host === "walletwallet.dev" || host.endsWith(".walletwallet.dev") ||
+    host.endsWith(".supabase.co") ? u : null;
+}
+function reducedMotion() {
+  return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+}
+function isMissingRpc(e) {
+  const m = String(e && e.message || "").toLowerCase();
+  return (e && e.code === "PGRST202") || m.includes("could not find the function") ||
+    m.includes("schema cache") || m.includes("function public.") && m.includes("does not exist");
+}
+async function optionalRpc(name, args) {
+  if (AZO_PREMIUM.missingRpc.has(name)) return { ok: false, missing: true, data: null };
+  try { return { ok: true, missing: false, data: await rpc(name, args || {}) }; }
+  catch (e) {
+    if (isMissingRpc(e)) { AZO_PREMIUM.missingRpc.add(name); return { ok: false, missing: true, data: null, error: e }; }
+    return { ok: false, missing: false, data: null, error: e };
+  }
+}
+function pNum(v) { const n = Number(v); return v == null || v === "" || !isFinite(n) ? null : n; }
+function pInt(v, fallback) { const n = pNum(v); return n == null ? (fallback ?? null) : Math.trunc(n); }
+function pText(v, max) { return String(v == null ? "" : v).trim().slice(0, max || 500); }
+function safeHttpsUrl(v) {
+  try {
+    const u = new URL(String(v || "").trim());
+    if (u.protocol !== "https:" || u.username || u.password) return null;
+    return u.href;
+  } catch (_) { return null; }
+}
+function safeImageUrl(v) {
+  const s = String(v || "").trim();
+  if (/^data:image\/(png|jpeg|webp);base64,[a-z0-9+/=]+$/i.test(s) && s.length < 900000) return s;
+  const u = safeHttpsUrl(s);
+  if (!u) return null;
+  const host = new URL(u).hostname.toLowerCase();
+  /* CSP erlaubt nur eigene/Supabase-Bilder (kein Tracking ueber Fremd-URLs). */
+  return host === location.hostname || host.endsWith(".supabase.co") ? u : null;
+}
+function instagramUrl(v) {
+  const s = String(v || "").trim();
+  const handle = s.replace(/^@/, "");
+  if (/^[a-z0-9._]{1,30}$/i.test(handle)) return "https://www.instagram.com/" + encodeURIComponent(handle) + "/";
+  const u = safeHttpsUrl(s);
+  if (!u) return null;
+  const host = new URL(u).hostname.toLowerCase();
+  return host === "instagram.com" || host === "www.instagram.com" ? u : null;
+}
+function phoneHref(v) {
+  const s = String(v || "").replace(/[^+0-9]/g, "");
+  return /^\+?[0-9]{5,20}$/.test(s) ? "tel:" + s : null;
+}
+function routeUrl(src) {
+  const direct = safeHttpsUrl(src && (src.maps_url || src.route_url));
+  if (direct) {
+    const host = new URL(direct).hostname.toLowerCase();
+    if (/(^|\.)google\.[a-z.]+$/.test(host) || host === "maps.apple.com" ||
+        host === "www.openstreetmap.org" || host === "openstreetmap.org") return direct;
+  }
+  const addr = pText(src && (src.address || src.shop_address), 240);
+  return addr ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(addr) : null;
+}
+function fmtDateOnly(v) {
+  if (!v) return "–"; const d = new Date(v);
+  return isNaN(d) ? "–" : d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
+}
+function fmtMemberSince(v) {
+  if (!v) return null; const d = new Date(v);
+  return isNaN(d) ? null : d.toLocaleDateString("de-DE", { month: "long", year: "numeric" });
+}
+function fmtPct(v) {
+  const n = pNum(v); if (n == null) return "–";
+  const pct = n <= 1 ? n * 100 : n;
+  return pct.toLocaleString("de-DE", { maximumFractionDigits: 1 }) + " %";
+}
+function tierInfo(total, src) {
+  src = src || {};
+  let silver = pInt(src.tier_silver_at, 20), gold = pInt(src.tier_gold_at, 50), vip = pInt(src.tier_vip_at, 100);
+  if (!(silver > 0 && gold > silver && vip > gold)) { silver = 20; gold = 50; vip = 100; }
+  const t = Math.max(0, pInt(total, 0));
+  const levels = [
+    { id: "bronze", label: "Bronze", at: 0 }, { id: "silver", label: "Silber", at: silver },
+    { id: "gold", label: "Gold", at: gold }, { id: "vip", label: "VIP", at: vip }
+  ];
+  let idx = 0; levels.forEach((l, i) => { if (t >= l.at) idx = i; });
+  const cur = levels[idx], next = levels[idx + 1] || null;
+  return { id: cur.id, label: cur.label, total: t, nextLabel: next ? next.label : null,
+    nextAt: next ? next.at : null, remaining: next ? next.at - t : 0,
+    progress: next ? Math.min(100, Math.max(0, (t - cur.at) / (next.at - cur.at) * 100)) : 100,
+    thresholds: { silver, gold, vip } };
+}
+function seasonalEdition(src, now) {
+  src = src || {}; now = now || new Date();
+  const mode = pText(src.seasonal_mode, 20).toLowerCase();
+  if (mode === "off" || src.seasonal_enabled === false) return null;
+  const name = pText(src.seasonal_edition_name || src.seasonal_name, 80);
+  const starts = src.seasonal_starts_at ? new Date(src.seasonal_starts_at) : null;
+  const ends = src.seasonal_ends_at ? new Date(src.seasonal_ends_at) : null;
+  const inWindow = (!starts || isNaN(starts) || now >= starts) && (!ends || isNaN(ends) || now <= ends);
+  if ((mode === "custom" || name) && name && inWindow)
+    return { id: "custom", label: name, text: pText(src.seasonal_edition_text || src.seasonal_text, 240) };
+  if (mode === "custom") return null;
+  const m = now.getMonth() + 1;
+  if (m === 12 || m <= 2) return { id: "winter", label: "Winter-Edition", text: "Unsere Karte im ruhigen Winterkleid." };
+  if (m <= 5) return { id: "spring", label: "Frühlings-Edition", text: "Unsere Karte im frischen Frühlingskleid." };
+  if (m <= 8) return { id: "summer", label: "Sommer-Edition", text: "Unsere Karte im hellen Sommerkleid." };
+  return { id: "autumn", label: "Herbst-Edition", text: "Unsere Karte im warmen Herbstkleid." };
+}
+function applySeason(cardEl, pillEl, src) {
+  const ed = seasonalEdition(src);
+  if (cardEl) {
+    cardEl.classList.remove("season-winter", "season-spring", "season-summer", "season-autumn", "season-custom");
+    if (ed) cardEl.classList.add("season-" + ed.id);
+  }
+  if (pillEl) {
+    pillEl.textContent = ed ? ed.label : "";
+    pillEl.classList.toggle("hidden", !ed);
+    if (ed && ed.text) pillEl.title = ed.text;
+  }
+  return ed;
+}
+function campaignInfo(src) {
+  src = src || {};
+  const activeFlag = src.campaign_active ?? src.double_stamps_active ?? src.action_active;
+  const title = pText(src.campaign_title || src.action_title, 120);
+  const multiplier = Math.min(5, Math.max(1, pInt(src.campaign_multiplier ?? src.stamp_multiplier, 1)));
+  const starts = src.campaign_starts_at ? new Date(src.campaign_starts_at) : null;
+  const ends = src.campaign_ends_at ? new Date(src.campaign_ends_at) : null;
+  const now = new Date();
+  const inWindow = (!starts || isNaN(starts) || now >= starts) && (!ends || isNaN(ends) || now <= ends);
+  if (!inWindow || !(activeFlag === true || (activeFlag == null && title && multiplier > 1))) return null;
+  return { title: title || (multiplier > 1 ? multiplier + "-fach Stempel" : "Aktion"),
+    text: pText(src.campaign_text || src.action_text, 400), multiplier,
+    endsAt: ends && !isNaN(ends) ? ends : null,
+    segment: pText(src.campaign_segment, 40) };
+}
+function renderCampaignBanner(box, src) {
+  if (!box) return null;
+  const c = campaignInfo(src);
+  box.replaceChildren();
+  if (!c) { box.classList.add("hidden"); return null; }
+  box.appendChild(el("div", "bt", c.title + (c.multiplier > 1 ? " · " + c.multiplier + "-fach Stempel" : "")));
+  const detail = [c.text, c.endsAt ? "Gültig bis " + fmtDate(c.endsAt) + "." : ""].filter(Boolean).join(" ");
+  if (detail) box.appendChild(el("div", null, detail));
+  box.classList.remove("hidden");
+  return c;
+}
+function openingHoursRows(v) {
+  const dayLabels = { mon: "Montag", tue: "Dienstag", wed: "Mittwoch", thu: "Donnerstag",
+    fri: "Freitag", sat: "Samstag", sun: "Sonntag" };
+  let rows = [];
+  if (Array.isArray(v)) rows = v;
+  else if (v && typeof v === "object")
+    rows = Object.keys(dayLabels).filter(k => v[k] != null).map(k =>
+      typeof v[k] === "object" ? Object.assign({ day: k }, v[k]) : { day: k, text: String(v[k]) });
+  else if (typeof v === "string" && v.trim())
+    return v.split(/\n|;/).map(s => s.trim()).filter(Boolean).slice(0, 14)
+      .map(line => ({ label: line, text: "", raw: line }));
+  return rows.slice(0, 7).map(r => {
+    const day = pText(r.day, 10).toLowerCase().slice(0, 3);
+    const open = pText(r.open || r.from, 5), close = pText(r.close || r.to, 5);
+    const closed = r.closed === true || /geschlossen|closed/i.test(pText(r.text, 40));
+    return { day, label: pText(r.label, 30) || dayLabels[day] || day,
+      text: closed ? "geschlossen" : (open && close ? open + "–" + close + " Uhr" : pText(r.text, 60)),
+      open, close, closed };
+  }).filter(r => r.label && r.text);
+}
+function openNowState(rows) {
+  const structured = (rows || []).filter(r => r.day && r.open && r.close && !r.closed);
+  if (!structured.length) return null;
+  try {
+    const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin",
+      weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+    const get = t => (parts.find(p => p.type === t) || {}).value || "";
+    const day = get("weekday").toLowerCase().slice(0, 3);
+    const mins = Number(get("hour")) * 60 + Number(get("minute"));
+    const toMin = s => { const m = /^(\d{1,2}):(\d{2})$/.exec(s || ""); return m ? Number(m[1]) * 60 + Number(m[2]) : null; };
+    const order = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+    for (const r of structured) {
+      const o = toMin(r.open), c = toMin(r.close);
+      if (o == null || c == null) continue;
+      if (r.day === day && c > o && mins >= o && mins < c) return { open: true, until: r.close };
+      if (r.day === day && c <= o && mins >= o) return { open: true, until: r.close };
+      const prev = order[(order.indexOf(day) + 6) % 7];
+      if (r.day === prev && c <= o && mins < c) return { open: true, until: r.close };
+    }
+    return { open: false };
+  } catch (_) { return null; }
+}
+function renderShopProfile(box, src) {
+  if (!box) return false;
+  src = src || {};
+  const logo = safeImageUrl(src.logo_url), photo = safeImageUrl(src.photo_url || src.cover_url);
+  const address = pText(src.address || src.shop_address, 240);
+  const phone = pText(src.phone || src.shop_phone, 40);
+  const insta = instagramUrl(src.instagram || src.instagram_url);
+  const route = routeUrl(src);
+  const hours = openingHoursRows(src.opening_hours);
+  const actionTitle = pText(src.profile_action_title, 120), actionText = pText(src.profile_action_text, 400);
+  const has = logo || photo || address || phone || insta || route || hours.length || actionTitle || actionText;
+  box.replaceChildren();
+  box.classList.toggle("hidden", !has);
+  if (!has) return false;
+  box.appendChild(el("h2", null, "Dein Laden"));
+  if (photo) {
+    const img = el("img", "profile-photo"); img.src = photo;
+    img.alt = "Foto von " + (pText(src.brand_name, 80) || "deinem Laden"); img.loading = "lazy";
+    box.appendChild(img);
+  }
+  const head = el("div", "profile-head");
+  if (logo) {
+    const img = el("img", "profile-logo"); img.src = logo;
+    img.alt = "Logo von " + (pText(src.brand_name, 80) || "deinem Laden"); img.loading = "lazy";
+    head.appendChild(img);
+  }
+  const headText = el("div");
+  headText.appendChild(el("strong", null, pText(src.brand_name, 80) || "Dein Laden"));
+  if (address) headText.appendChild(el("div", "muted small", address));
+  const state = openNowState(hours);
+  if (state) {
+    const s = el("div", state.open ? "open-now" : "closed-now",
+      state.open ? "Jetzt geöffnet" + (state.until ? " bis " + state.until + " Uhr" : "") : "Gerade geschlossen");
+    headText.appendChild(s);
+  }
+  head.appendChild(headText); box.appendChild(head);
+  if (actionTitle || actionText) {
+    const b = el("div", "banner campaign");
+    if (actionTitle) b.appendChild(el("div", "bt", actionTitle));
+    if (actionText) b.appendChild(el("div", null, actionText));
+    box.appendChild(b);
+  }
+  if (hours.length) {
+    box.appendChild(el("h3", null, "Öffnungszeiten"));
+    const table = el("table", "hours-table");
+    const tbody = el("tbody");
+    for (const r of hours) {
+      const tr = el("tr");
+      tr.appendChild(el("th", null, r.raw ? r.raw : r.label));
+      tr.appendChild(el("td", null, r.raw ? "" : r.text));
+      tbody.appendChild(tr);
+    }
+    table.appendChild(tbody); box.appendChild(table);
+  }
+  const actions = el("div", "profile-actions");
+  function actionLink(label, href) {
+    if (!href) return;
+    const a = el("a", "btn small", label); a.href = href;
+    if (/^https:/.test(href)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+    actions.appendChild(a);
+  }
+  actionLink("Route öffnen", route);
+  actionLink(phone ? "Anrufen · " + phone : "Anrufen", phoneHref(phone));
+  actionLink("Instagram", insta);
+  if (actions.children.length) box.appendChild(actions);
+  return true;
+}
+function showRewardReveal(opts) {
+  opts = opts || {};
+  document.querySelectorAll(".reward-overlay").forEach(n => n.remove());
+  const back = el("div", "reward-overlay"), box = el("div", "reward-box");
+  box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true");
+  box.setAttribute("aria-label", opts.title || "Prämie bereit");
+  box.appendChild(crownSvg("crown"));
+  box.appendChild(el("div", "eyebrow", "Prämie bereit"));
+  const h = el("h2", null, opts.title || "Deine Prämie wartet auf dich");
+  h.style.fontSize = "1.7rem"; box.appendChild(h);
+  box.appendChild(el("p", "lead", opts.text || "Zeig diese Karte an der Kasse und löse deine Prämie ein."));
+  const close = el("button", "btn primary", "Zur Karte");
+  close.type = "button"; close.style.marginTop = "18px";
+  box.appendChild(close); back.appendChild(box); document.body.appendChild(back);
+  if (!reducedMotion()) {
+    for (let i = 0; i < 22; i++) {
+      const s = el("span", "reward-spark");
+      s.style.left = "50%"; s.style.top = "34%";
+      s.style.setProperty("--dx", Math.round((Math.random() - .5) * 330) + "px");
+      s.style.setProperty("--dy", Math.round((Math.random() - .72) * 300) + "px");
+      s.style.animationDelay = (Math.random() * .35) + "s";
+      box.appendChild(s);
+    }
+  }
+  const prevFocus = document.activeElement;
+  function done() {
+    back.remove(); document.removeEventListener("keydown", onKey);
+    if (prevFocus && prevFocus.focus) prevFocus.focus();
+  }
+  function onKey(e) { if (e.key === "Escape") done(); }
+  document.addEventListener("keydown", onKey);
+  close.addEventListener("click", done);
+  back.addEventListener("click", e => { if (e.target === back) done(); });
+  close.focus();
+}
+function celebrateStamp(slotEl, isReward) {
+  if (slotEl && !reducedMotion()) {
+    slotEl.classList.remove("new-stamp"); void slotEl.offsetWidth;
+    slotEl.classList.add("new-stamp");
+  }
+  /* Vibration nur nach echter Nutzerinteraktion in dieser Sitzung. */
+  if (AZO_PREMIUM.interacted && !reducedMotion() && navigator.vibrate) {
+    try { navigator.vibrate(isReward ? [70, 60, 70, 60, 140] : 55); } catch (_) {}
+  }
+}
+function csvCell(v) {
+  let s = v == null ? "" : String(v);
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; /* Formel-Schutz */
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+function downloadTextFile(filename, text, type) {
+  const blob = new Blob([text], { type: type || "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = el("a"); a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+function downloadCsv(filename, rows) {
+  const text = "\uFEFF" + rows.map(r => r.map(csvCell).join(";")).join("\r\n") + "\r\n";
+  downloadTextFile(filename, text, "text/csv;charset=utf-8");
+}
+function parseCsv(text) {
+  const src = String(text || "").replace(/^\uFEFF/, "");
+  const firstLine = src.split(/\r?\n/)[0] || "";
+  const delim = (firstLine.match(/;/g) || []).length >= (firstLine.match(/,/g) || []).length ? ";" : ",";
+  const rows = []; let rowArr = [], cell = "", quoted = false;
+  for (let i = 0; i < src.length; i++) {
+    const ch = src[i];
+    if (quoted) {
+      if (ch === '"' && src[i + 1] === '"') { cell += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else cell += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === delim) { rowArr.push(cell); cell = ""; }
+    else if (ch === "\n" || ch === "\r") {
+      if (ch === "\r" && src[i + 1] === "\n") i++;
+      rowArr.push(cell); cell = "";
+      if (rowArr.some(c => c.trim() !== "")) rows.push(rowArr);
+      rowArr = [];
+    } else cell += ch;
+  }
+  rowArr.push(cell);
+  if (rowArr.some(c => c.trim() !== "")) rows.push(rowArr);
+  if (!rows.length) return { headers: [], records: [] };
+  const headers = rows[0].map(h => h.trim().toLowerCase().replace(/\s+/g, "_"));
+  const records = rows.slice(1).map(r => {
+    const o = {}; headers.forEach((h, i) => { o[h] = (r[i] || "").trim(); }); return o;
+  });
+  return { headers, records };
+}
+function renderBarList(box, items, emptyText) {
+  if (!box) return;
+  box.replaceChildren();
+  const list = (items || []).filter(i => i && pNum(i.value) != null);
+  if (!list.length) { box.appendChild(el("p", "muted small", emptyText || "Noch keine Daten.")); return; }
+  const max = Math.max(1, ...list.map(i => Number(i.value) || 0));
+  for (const item of list) {
+    const rowEl = el("div", "bar-row");
+    rowEl.appendChild(el("span", null, pText(item.label, 40)));
+    const track = el("div", "bar-track"); track.setAttribute("aria-hidden", "true");
+    const fill = el("div", "bar-fill");
+    fill.style.width = Math.max(2, (Number(item.value) || 0) / max * 100) + "%";
+    track.appendChild(fill); rowEl.appendChild(track);
+    rowEl.appendChild(el("span", "bar-value", String(item.value)));
+    box.appendChild(rowEl);
+  }
+}
+function renderLineChart(box, series) {
+  if (!box) return;
+  box.replaceChildren();
+  const rows = Array.isArray(series) ? series.filter(r => r && typeof r === "object") : [];
+  if (!rows.length) {
+    box.appendChild(el("p", "muted small",
+      "Verlaufskurve erscheint, sobald das Premium-Dashboard Daten liefert (DB-Update)."));
+    return;
+  }
+  const fields = [
+    { key: "stamps", alt: "stamps_count", label: "Stempel", color: "var(--brand-text)" },
+    { key: "new_cards", alt: "cards_new", label: "Neue Karten", color: "var(--accent)" },
+    { key: "redeemed", alt: "redeemed_count", label: "Prämien", color: "var(--ok)" }
+  ].filter(f => rows.some(r => pNum(r[f.key] ?? r[f.alt]) != null));
+  const legend = el("div", "chart-legend");
+  for (const f of fields) {
+    const item = el("span"); const sw = el("i"); sw.style.background = f.color;
+    item.append(sw, document.createTextNode(f.label)); legend.appendChild(item);
+  }
+  box.appendChild(legend);
+  const W = 680, H = 260, padL = 44, padR = 16, padT = 16, padB = 38;
+  const max = Math.max(1, ...rows.flatMap(r => fields.map(f => Number(r[f.key] ?? r[f.alt]) || 0)));
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", "Verlauf: " + fields.map(f => f.label).join(", ") +
+    " über " + rows.length + " Zeiträume. Höchstwert " + max + ". Werte stehen in der Tabelle darunter.");
+  function line(x1, y1, x2, y2, stroke) {
+    const l = document.createElementNS(NS, "line");
+    l.setAttribute("x1", x1); l.setAttribute("y1", y1);
+    l.setAttribute("x2", x2); l.setAttribute("y2", y2);
+    l.style.stroke = stroke; l.setAttribute("stroke-width", "1"); svg.appendChild(l);
+  }
+  function text(x, y, value, anchor) {
+    const t = document.createElementNS(NS, "text");
+    t.setAttribute("x", x); t.setAttribute("y", y); t.setAttribute("text-anchor", anchor || "middle");
+    t.setAttribute("font-size", "12"); t.style.fill = "var(--muted)";
+    t.textContent = value; svg.appendChild(t);
+  }
+  for (let g = 0; g <= 4; g++) {
+    const y = padT + (H - padT - padB) * g / 4;
+    line(padL, y, W - padR, y, "var(--line)");
+    text(padL - 6, y + 4, String(Math.round(max * (1 - g / 4))), "end");
+  }
+  const xFor = i => rows.length === 1 ? (padL + W - padR) / 2
+    : padL + (W - padL - padR) * i / (rows.length - 1);
+  const yFor = v => padT + (H - padT - padB) * (1 - (Number(v) || 0) / max);
+  for (const f of fields) {
+    const pts = rows.map((r, i) => xFor(i).toFixed(1) + "," + yFor(r[f.key] ?? r[f.alt]).toFixed(1)).join(" ");
+    const poly = document.createElementNS(NS, "polyline");
+    poly.setAttribute("points", pts); poly.setAttribute("fill", "none");
+    poly.setAttribute("stroke-width", "3"); poly.setAttribute("stroke-linejoin", "round");
+    poly.style.stroke = f.color; svg.appendChild(poly);
+    rows.forEach((r, i) => {
+      const c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", xFor(i)); c.setAttribute("cy", yFor(r[f.key] ?? r[f.alt]));
+      c.setAttribute("r", "3.5"); c.style.fill = f.color; svg.appendChild(c);
+    });
+  }
+  const labelOf = r => pText(r.label || r.day || r.date || r.period, 24);
+  text(xFor(0), H - 12, labelOf(rows[0]));
+  if (rows.length > 2) text(xFor(Math.floor(rows.length / 2)), H - 12, labelOf(rows[Math.floor(rows.length / 2)]));
+  if (rows.length > 1) text(xFor(rows.length - 1), H - 12, labelOf(rows[rows.length - 1]));
+  const wrap = el("div", "chart-wrap"); wrap.appendChild(svg); box.appendChild(wrap);
+  const details = el("details", "premium-details");
+  details.appendChild(el("summary", null, "Werte als Tabelle"));
+  const scroll = el("div", "table-scroll"), table = el("table", "data-table");
+  const thead = el("thead"), htr = el("tr");
+  htr.appendChild(el("th", null, "Zeitraum"));
+  fields.forEach(f => htr.appendChild(el("th", null, f.label)));
+  thead.appendChild(htr); table.appendChild(thead);
+  const tbody = el("tbody");
+  for (const r of rows) {
+    const tr = el("tr"); tr.appendChild(el("td", null, labelOf(r)));
+    fields.forEach(f => tr.appendChild(el("td", null, String(r[f.key] ?? r[f.alt] ?? "–"))));
+    tbody.appendChild(tr);
+  }
+  table.appendChild(tbody); scroll.appendChild(table); details.appendChild(scroll);
+  box.appendChild(details);
+}
+
+
+
+/* Elite-3D: Pointer/Touch-Neigung, Parallax-Licht, Tiefenschatten.
+   Gyro startet ausschliesslich nach Klick auf den Neigungs-Button
+   (und System-Permission, wo noetig). Reduced Motion: komplett aus.
+   Performance: nur transform/CSS-Variablen, per requestAnimationFrame
+   gebuendelt, keine Layout-Arbeit pro Bewegung. */
+function initElite3D(cardEl, gyroBtn) {
+  if (!cardEl || reducedMotion()) { if (gyroBtn) gyroBtn.classList.add("hidden"); return; }
+  let raf = null, baseBeta = null, baseGamma = null, gyroOn = false;
+  function apply(rx, ry, mx, my) {
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      cardEl.style.transform = "perspective(950px) rotateX(" + rx.toFixed(2) +
+        "deg) rotateY(" + ry.toFixed(2) + "deg)";
+      cardEl.style.setProperty("--mx", (mx * 100).toFixed(1) + "%");
+      cardEl.style.setProperty("--my", (my * 100).toFixed(1) + "%");
+      cardEl.style.setProperty("--px", (mx - .5).toFixed(3));
+      cardEl.style.setProperty("--py", (my - .5).toFixed(3));
+      cardEl.style.setProperty("--shx", ((mx - .5) * -26).toFixed(1) + "px");
+      cardEl.style.setProperty("--shy", (24 + Math.abs(my - .5) * 22).toFixed(1) + "px");
+    });
+  }
+  function reset() {
+    if (raf) cancelAnimationFrame(raf);
+    cardEl.style.transform = "";
+    cardEl.style.setProperty("--mx", "50%"); cardEl.style.setProperty("--my", "0%");
+    cardEl.style.setProperty("--px", "0"); cardEl.style.setProperty("--py", "0");
+    cardEl.style.setProperty("--shx", "0px"); cardEl.style.setProperty("--shy", "24px");
+  }
+  cardEl.addEventListener("pointermove", e => {
+    if (gyroOn) return;
+    if (e.target.closest && e.target.closest("button,a,input,select,textarea,label")) return;
+    if (e.pointerType === "touch" && e.buttons === 0) return;
+    const r = cardEl.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const mx = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    const my = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+    const max = e.pointerType === "touch" ? 5 : 7;
+    apply((0.5 - my) * max, (mx - 0.5) * max, mx, my);
+  }, { passive: true });
+  cardEl.addEventListener("pointerleave", () => { if (!gyroOn) reset(); });
+  cardEl.addEventListener("pointerup", e => { if (e.pointerType === "touch" && !gyroOn) reset(); });
+  cardEl.addEventListener("pointercancel", () => { if (!gyroOn) reset(); });
+  cardEl.addEventListener("keydown", e => {
+    const step = 2.5; let used = true;
+    if (e.key === "ArrowLeft") apply(0, -step, .32, .5);
+    else if (e.key === "ArrowRight") apply(0, step, .68, .5);
+    else if (e.key === "ArrowUp") apply(step, 0, .5, .32);
+    else if (e.key === "ArrowDown") apply(-step, 0, .5, .68);
+    else if (e.key === "Escape") reset();
+    else used = false;
+    if (used) e.preventDefault();
+  });
+  cardEl.addEventListener("blur", () => { if (!gyroOn) reset(); });
+  function onOrient(e) {
+    if (e.beta == null || e.gamma == null) return;
+    if (baseBeta == null) { baseBeta = e.beta; baseGamma = e.gamma; }
+    const clamp = (v, m) => Math.max(-m, Math.min(m, v));
+    const dy = clamp(e.gamma - baseGamma, 22), dx = clamp(e.beta - baseBeta, 22);
+    apply(-dx / 22 * 6, dy / 22 * 6, .5 + dy / 44, .5 + dx / 44);
+  }
+  if (gyroBtn && "DeviceOrientationEvent" in window) {
+    gyroBtn.classList.remove("hidden");
+    gyroBtn.addEventListener("click", async () => {
+      if (gyroOn) {
+        gyroOn = false; baseBeta = baseGamma = null;
+        window.removeEventListener("deviceorientation", onOrient);
+        gyroBtn.textContent = "Neigung aktivieren"; reset(); return;
+      }
+      try {
+        if (typeof DeviceOrientationEvent.requestPermission === "function") {
+          const res = await DeviceOrientationEvent.requestPermission();
+          if (res !== "granted") { gyroBtn.textContent = "Neigung nicht erlaubt"; return; }
+        }
+        gyroOn = true; baseBeta = baseGamma = null;
+        window.addEventListener("deviceorientation", onOrient, { passive: true });
+        gyroBtn.textContent = "Neigung aus";
+      } catch (_) { gyroBtn.textContent = "Neigung nicht verfügbar"; }
+    });
+  } else if (gyroBtn) gyroBtn.classList.add("hidden");
+}
+function initPage3D() {
+  if (reducedMotion()) return;
+  document.documentElement.classList.add("js-3d");
+  const items = document.querySelectorAll(".card, .step");
+  if (!("IntersectionObserver" in window)) {
+    items.forEach(n => n.classList.add("inview")); return;
+  }
+  const io = new IntersectionObserver(entries => {
+    for (const en of entries) {
+      if (en.isIntersecting) { en.target.classList.add("inview"); io.unobserve(en.target); }
+    }
+  }, { threshold: 0.06, rootMargin: "0px 0px -4% 0px" });
+  items.forEach(n => io.observe(n));
+  document.querySelectorAll("[data-tilt]").forEach(n =>
+    initElite3D(n, n.id === "vipCard" ? document.getElementById("tiltBtn") : null));
+}
 
 (function () {
   if (!requireShop()) return;
   bindFooter();
+  initPage3D();
   function possessiveName(name) {
     const n = String(name || "").trim().replace(/\s+/g, " ");
     if (!n) return n;
@@ -445,8 +1259,203 @@ function setStatus(id, msg, type) { const n = $(id); if (!n) return; n.textConte
   const KEY = "azo_card_" + SHOP; /* owner_token NUR hier (localStorage, pro Shop) – keine Cookies, kein Fenstername */
   let shop = null, card = null, goal = 10, polling = null, installPrompt = null;
 
-  function readSaved() { try { const v = JSON.parse(localStorage.getItem(KEY) || "null"); return (v && v.card_number && v.owner_token) ? v : null; } catch (_) { return null; } }
-  function saveCard(c) { localStorage.setItem(KEY, JSON.stringify({ card_number: c.card_number, owner_token: c.owner_token })); }
+  function readSaved() {
+    try { return validSavedCard(JSON.parse(localStorage.getItem(KEY) || "null"), SHOP); }
+    catch (_) { return null; }
+  }
+  function saveCard(c) {
+    localStorage.setItem(KEY, JSON.stringify({ v: 1, shop: SHOP,
+      card_number: String(c.card_number), owner_token: String(c.owner_token) }));
+    try {
+      if ("BroadcastChannel" in window)
+        new BroadcastChannel("azo-card-" + SHOP).postMessage({ type: "card-saved" });
+    } catch (_) {}
+  }
+
+  /* ===== Premium: Tier, Verlauf, Empfehlung, Geburtstag, Wallet-Status ===== */
+  let premium = null, prevStamps = null, prevRedeemed = null;
+  let profileSig = "", historySig = "", referralSig = "", referralAttempted = false;
+  function mergedSrc(offer) { return Object.assign({}, shop || {}, offer || {}, premium || {}); }
+  function storedReferral() {
+    try {
+      const fromUrl = (params.get("ref") || "").trim();
+      if (/^[A-Za-z0-9_-]{4,64}$/.test(fromUrl)) localStorage.setItem("azo_ref_" + SHOP, fromUrl);
+      const v = localStorage.getItem("azo_ref_" + SHOP) || "";
+      return /^[A-Za-z0-9_-]{4,64}$/.test(v) ? v : "";
+    } catch (_) { return ""; }
+  }
+  function historyLabel(item) {
+    if (item.label || item.title) return pText(item.label || item.title, 120);
+    const type = pText(item.type || item.action || item.event_type, 40).toLowerCase();
+    const map = { plus: "Stempel erhalten", stamp: "Stempel erhalten", minus: "Korrektur",
+      redeem: "Prämie eingelöst", redeemed: "Prämie eingelöst", bonus: "Bonus-Stempel",
+      referral: "Empfehlungsbonus", birthday: "Geburtstagsüberraschung",
+      campaign: "Aktions-Stempel", double: "Doppelstempel-Aktion",
+      winback: "Willkommens-Stempel", created: "Karte erstellt", import: "Karte übernommen" };
+    return map[type] || "Buchung";
+  }
+  function renderPremium(c, offer, stamps, goalNow, redeemed) {
+    const src = mergedSrc(offer);
+    renderCampaignBanner($("campaignBanner"), src);
+    applySeason($("vipCard"), $("seasonPill"), src);
+    const lifetime = pInt(src.total_stamps_lifetime ?? src.lifetime_stamps ?? src.total_stamps,
+      redeemed * goalNow + stamps);
+    const tier = tierInfo(lifetime, src);
+    const tierPill = $("tierPill");
+    tierPill.textContent = tier.label + " · " + lifetime + " Stempel";
+    tierPill.className = "tier-pill tier-" + tier.id;
+    $("tierBar").style.width = tier.progress + "%";
+    $("tierText").textContent = tier.nextLabel
+      ? "Noch " + tier.remaining + " Stempel bis " + tier.nextLabel + " (ab " + tier.nextAt + " Stempeln gesamt)."
+      : "Höchster Status erreicht – danke für deine Treue.";
+    $("cardNumberLine").textContent = "Karte Nr. " + String(c.card_number).padStart(4, "0");
+    const memberSince = fmtMemberSince(src.member_since || src.card_created_at || c.member_since);
+    const lastVisit = src.last_visit_at || src.last_activity_at;
+    $("memberLine").textContent = [memberSince ? "Mitglied seit " + memberSince : "",
+      lastVisit ? "Letzter Besuch: " + fmtDate(lastVisit) : ""].filter(Boolean).join(" · ");
+    $("statVisits").textContent = src.total_visits ?? src.visits_count ?? "–";
+    $("statLifetime").textContent = lifetime;
+    $("statRedeemed").textContent = redeemed;
+    $("rewardBtn").classList.toggle("hidden", stamps < goalNow);
+    /* Erinnerung kurz vor der Prämie (Anzeige; Push-Automatik macht der Server) */
+    const remaining = goalNow - stamps;
+    const nearThreshold = Math.min(10, Math.max(1, pInt(src.near_reward_threshold, 2)));
+    const nearBox = $("nearRewardBanner");
+    if (src.near_reward_enabled !== false && stamps > 0 && remaining > 0 && remaining <= nearThreshold) {
+      nearBox.replaceChildren();
+      nearBox.appendChild(el("div", "bt", remaining === 1
+        ? "Fast geschafft: nur noch 1 Stempel" : "Fast geschafft: nur noch " + remaining + " Stempel"));
+      nearBox.appendChild(el("div", null, pText(src.near_reward_text, 300) ||
+        "Deine Prämie ist zum Greifen nah – beim nächsten Besuch bist du noch näher dran."));
+      nearBox.classList.remove("hidden");
+    } else nearBox.classList.add("hidden");
+    /* Geburtstag: nur wenn der Shop ihn aktiviert hat */
+    const birthdayOn = src.birthday_enabled === true;
+    $("birthdayForm").classList.toggle("hidden", !birthdayOn);
+    if (birthdayOn) {
+      if (src.birthday_reward_text)
+        $("birthdayText").textContent = pText(src.birthday_reward_text, 300) +
+          " Nur Tag und Monat, kein Jahr – freiwillig und jederzeit löschbar.";
+      if (document.activeElement !== $("birthdayDay") && src.birthday_day != null)
+        $("birthdayDay").value = src.birthday_day;
+      if (document.activeElement !== $("birthdayMonth") && src.birthday_month != null)
+        $("birthdayMonth").value = src.birthday_month;
+      $("birthdayDeleteBtn").classList.toggle("hidden", !(src.birthday_day && src.birthday_month));
+    }
+    const bBox = $("birthdayBanner");
+    if (birthdayOn && (src.birthday_reward_available === true || src.birthday_today === true)) {
+      bBox.replaceChildren();
+      bBox.appendChild(el("div", "bt", "Alles Gute zum Geburtstag!"));
+      bBox.appendChild(el("div", null, pText(src.birthday_reward_text, 300) ||
+        "Deine Geburtstagsüberraschung wartet an der Kasse auf dich."));
+      bBox.classList.remove("hidden");
+    } else bBox.classList.add("hidden");
+    /* Verlauf */
+    const history = Array.isArray(src.history) ? src.history
+      : Array.isArray(src.card_history) ? src.card_history : null;
+    const hSig = JSON.stringify(history || []) + "|" + (lastVisit || "");
+    if (hSig !== historySig) {
+      historySig = hSig;
+      const list = $("historyList"); list.replaceChildren();
+      const items = (history || []).slice(0, 30);
+      for (const item of items) {
+        if (!item || typeof item !== "object") continue;
+        const li = el("li");
+        const left = el("span");
+        left.appendChild(el("strong", null, historyLabel(item)));
+        const when = item.created_at || item.at || item.booked_at;
+        if (when) left.appendChild(el("div", "muted small", fmtDate(when)));
+        if (item.note) left.appendChild(el("div", "muted small", pText(item.note, 160)));
+        li.appendChild(left);
+        const delta = pInt(item.delta ?? item.stamps_delta ?? item.amount, null);
+        if (delta != null && delta !== 0)
+          li.appendChild(el("span", "history-delta", (delta > 0 ? "+" : "") + delta));
+        list.appendChild(li);
+      }
+      $("historyEmpty").classList.toggle("hidden", items.length > 0);
+      $("historyCard").classList.toggle("hidden", history == null && !lastVisit);
+      $("lastVisitLine").textContent = lastVisit ? "Letzter Besuch: " + fmtDate(lastVisit) : "";
+    }
+    /* Empfehlungsbonus */
+    const refCode = pText(src.referral_code, 64);
+    const refOn = src.referral_enabled === true || (src.referral_enabled !== false && !!refCode);
+    $("referralCard").classList.toggle("hidden", !refOn);
+    if (refOn) {
+      const bonusFriend = pInt(src.referral_bonus_friend ?? src.referral_bonus_referee, null);
+      const bonusOwn = pInt(src.referral_bonus_referrer ?? src.referral_bonus_stamps, null);
+      const rSig = [refCode, bonusFriend, bonusOwn, src.referrals_completed, src.referrals_pending].join("|");
+      if (rSig !== referralSig) {
+        referralSig = rSig;
+        $("referralText").textContent = refCode
+          ? "Teile deinen Link. Sobald deine Empfehlung ihre Karte nutzt und den ersten echten Stempel sammelt, " +
+            "bekommt ihr beide euren Bonus" +
+            (bonusOwn != null || bonusFriend != null
+              ? " (du: " + (bonusOwn ?? "–") + " Stempel, dein Freund/deine Freundin: " + (bonusFriend ?? "–") + " Stempel)" : "") +
+            ". Der Bonus wird serverseitig geprüft."
+          : "Empfehlungen werden für diesen Laden gerade eingerichtet – dein persönlicher Link erscheint hier, sobald er aktiv ist.";
+        $("referralCode").textContent = refCode;
+        $("referralCode").classList.toggle("hidden", !refCode);
+        const link = refCode
+          ? new URL("index.html?shop=" + encodeURIComponent(SHOP) + "&ref=" + encodeURIComponent(refCode), location.href).toString()
+          : "";
+        $("referralLink").value = link;
+        $("referralShareBtn").disabled = !link;
+        $("referralCopyBtn").disabled = !link;
+        const done = pInt(src.referrals_completed, null), pending = pInt(src.referrals_pending, null);
+        $("referralCount").textContent = done == null && pending == null ? "" :
+          "Erfolgreiche Empfehlungen: " + (done ?? 0) + (pending ? " · noch offen: " + pending : "");
+      }
+    }
+    /* Wallet: Button nur bei konfiguriertem Provider + echter URL/Aktion.
+       Sonst ehrlicher Status, kein Fake-Button. */
+    const walletConfigured = src.wallet_provider_configured === true && src.wallet_enabled === true;
+    const appleUrl = walletUrlAllowed(src.apple_wallet_url || src.wallet_apple_url, "apple");
+    const googleUrl = walletUrlAllowed(src.google_wallet_url || src.wallet_google_url, "google");
+    const appleBtn = $("walletAppleBtn"), googleBtn = $("walletGoogleBtn"), createBtn = $("walletCreateBtn");
+    appleBtn.classList.toggle("hidden", !(walletConfigured && appleUrl));
+    googleBtn.classList.toggle("hidden", !(walletConfigured && googleUrl));
+    if (appleUrl) appleBtn.href = appleUrl;
+    if (googleUrl) googleBtn.href = googleUrl;
+    createBtn.classList.toggle("hidden", !(walletConfigured && !appleUrl && !googleUrl));
+    $("walletStatus").textContent = !walletConfigured
+      ? "Wallet ist für diesen Laden noch nicht aktiv. Deine Elite-Karte funktioniert hier und auf dem Home-Bildschirm – ganz ohne Wallet."
+      : (appleUrl || googleUrl)
+        ? "Füge deine Karte zu deiner Wallet hinzu. Stempelstand und Prämie bleiben mit dieser Karte synchron."
+        : "Wallet ist für diesen Laden aktiv. Erstelle deinen persönlichen Wallet-Pass:";
+    /* Ladenprofil nur bei Aenderung neu aufbauen (Fokus/Polling schonen) */
+    const pSig = JSON.stringify([src.logo_url, src.photo_url, src.cover_url, src.address,
+      src.phone, src.instagram, src.instagram_url, src.maps_url, src.opening_hours,
+      src.profile_action_title, src.profile_action_text, src.brand_name]);
+    if (pSig !== profileSig) { profileSig = pSig; renderShopProfile($("shopProfile"), src); }
+  }
+  async function loadPremium() {
+    if (!card) return;
+    const res = await optionalRpc("get_premium_card", {
+      p_tenant_slug: SHOP, p_card_number: card.card_number, p_owner_token: card.owner_token });
+    if (res.ok) {
+      const p = row(res.data) || {};
+      if (p.card_number == null || String(p.card_number) === String(card.card_number)) premium = p;
+    }
+  }
+  async function redeemPendingReferral() {
+    const code = storedReferral();
+    if (!code || !card || referralAttempted) return false;
+    referralAttempted = true;
+    const res = await optionalRpc("redeem_referral_with_token", {
+      p_tenant_slug: SHOP, p_card_number: card.card_number,
+      p_owner_token: card.owner_token, p_referral_code: code });
+    if (res.ok) {
+      try { localStorage.removeItem("azo_ref_" + SHOP); } catch (_) {}
+      setStatus("status", "Empfehlung übernommen – dein Bonus wird nach dem ersten echten Stempel gutgeschrieben.", "ok");
+      return true;
+    }
+    if (!res.missing) {
+      /* Ungueltig/eigener Code/bereits genutzt: nicht endlos erneut versuchen. */
+      try { localStorage.removeItem("azo_ref_" + SHOP); } catch (_) {}
+    }
+    return false;
+  }
+
 
   function render(c, offer) {
     card = c;
@@ -457,9 +1466,24 @@ function setStatus(id, msg, type) { const n = $(id); if (!n) return; n.textConte
     $("welcome").classList.add("hidden"); $("cardError").classList.add("hidden"); $("cardView").classList.remove("hidden");
     $("holderLine").textContent = c.holder_name ? ("Stempelkarte von " + c.holder_name) : "Meine Stempelkarte";
     if (document.activeElement !== $("holderInput")) $("holderInput").value = c.holder_name || "";
-    const grid = $("stampGrid"), before = grid.querySelectorAll(".slot.filled").length;
+    const grid = $("stampGrid");
     renderStamps(grid, stamps, goal);
-    if (stamps > before && before > 0) { const slots = grid.querySelectorAll(".slot"); if (slots[stamps - 1]) slots[stamps - 1].classList.add("pop"); }
+    if (prevStamps != null && stamps > prevStamps) {
+      const slots = grid.querySelectorAll(".slot");
+      const gained = stamps - prevStamps;
+      for (let i = Math.max(0, stamps - gained); i < stamps; i++)
+        if (slots[i]) setTimeout(() => celebrateStamp(slots[i], stamps >= goal), (i - (stamps - gained)) * 140);
+      setStatus("status", gained === 1 ? "Neuer Stempel erhalten." : gained + " neue Stempel erhalten.", "ok");
+      if (prevStamps < goal && stamps >= goal) {
+        setTimeout(() => showRewardReveal({
+          title: (shop && shop.offer_title) || "Deine Prämie wartet auf dich",
+          text: "Deine Karte ist voll. Zeig sie an der Kasse und löse deine Prämie ein."
+        }), reducedMotion() ? 0 : 650);
+      }
+    }
+    if (prevRedeemed != null && redeemed > prevRedeemed)
+      toast("Prämie eingelöst – die nächste Runde startet.");
+    prevStamps = stamps; prevRedeemed = redeemed;
     $("progressBar").style.width = Math.min(100, stamps / goal * 100) + "%";
     const remaining = goal - stamps;
     $("progressText").textContent = stamps >= goal ? "Deine Prämie ist bereit – zeig diese Karte an der Kasse." :
@@ -478,41 +1502,106 @@ function setStatus(id, msg, type) { const n = $(id); if (!n) return; n.textConte
       $("winbackText").textContent = offer.winback_text || "";
       wb.classList.remove("hidden");
     } else wb.classList.add("hidden");
+    renderPremium(c, offer, stamps, goal, redeemed);
     showHomeHint();
     initPush();
   }
 
+  let refreshInFlight = false;
   async function refreshOffer(silent) {
-    if (!card) return;
+    if (!card || refreshInFlight) return;
+    refreshInFlight = true;
     try {
-      const offer = row(await rpc("get_card_offer", { p_tenant_slug: SHOP, p_card_number: card.card_number, p_owner_token: card.owner_token }));
+      let offer = row(await rpc("get_card_offer", { p_tenant_slug: SHOP, p_card_number: card.card_number, p_owner_token: card.owner_token }));
+      if (await redeemPendingReferral())
+        offer = row(await rpc("get_card_offer", { p_tenant_slug: SHOP, p_card_number: card.card_number, p_owner_token: card.owner_token })) || offer;
+      await loadPremium();
+      if (offer && offer.card_number != null && String(offer.card_number) !== String(card.card_number))
+        throw new Error("card number mismatch");
       if (offer) render(card, offer);
       if (!silent) setStatus("status", "Aktualisiert.", "ok");
     } catch (e) { if (!silent) setStatus("status", friendly(e), "err"); }
+    finally { refreshInFlight = false; }
   }
 
-  async function claim(forceNew) {
+  let claimInFlight = null;
+  function claimIdempotencyKey(rotate) {
+    const k = "azo_claim_idem_" + SHOP;
+    try {
+      let v = rotate ? "" : (localStorage.getItem(k) || "");
+      if (!/^[A-Za-z0-9-]{16,64}$/.test(v)) {
+        v = crypto.randomUUID ? crypto.randomUUID()
+          : "idem-" + Date.now() + "-" + Math.random().toString(36).slice(2, 14);
+        localStorage.setItem(k, v);
+      }
+      return v;
+    } catch (_) { return "idem-" + Date.now(); }
+  }
+  async function claimOnce(explicitReplace) {
+    /* Innerhalb der Sperre erneut lesen: anderer Tab/PWA kann die Karte
+       gerade angelegt haben – dann exakt diese Nummer laden, nie doppelt. */
     const saved = readSaved();
-    const data = await rpc("claim_or_load_card", {
-      p_tenant_slug: SHOP,
-      p_card_number: forceNew ? "" : (saved ? saved.card_number : ""),
-      p_owner_token: forceNew ? "" : (saved ? saved.owner_token : ""),
-      p_force_new: !!forceNew
-    });
-    const r = row(data);
-    if (!r || r.out_card_number == null) throw new Error("no card");
+    const decision = cardClaimDecision(saved, explicitReplace);
+    let r = null;
+    if (decision === "create_idempotent" || decision === "replace") {
+      /* Idempotente Anlage (v2): gleicher Schluessel = gleiche Karte,
+         auch bei Reload/Retry nach Verbindungsabbruch. Fehlt v2 noch,
+         Legacy-Pfad als Fallback. */
+      const idem = claimIdempotencyKey(decision === "replace");
+      const v2 = await optionalRpc("claim_or_load_card_v2", {
+        p_tenant_slug: SHOP,
+        p_card_number: decision === "replace" && saved ? saved.card_number : "",
+        p_owner_token: decision === "replace" && saved ? saved.owner_token : "",
+        p_force_new: decision === "replace",
+        p_idempotency_key: idem
+      });
+      if (v2.ok) r = row(v2.data);
+      else if (!v2.missing) throw v2.error;
+    }
+    if (!r) {
+      const data = await rpc("claim_or_load_card", {
+        p_tenant_slug: SHOP,
+        p_card_number: decision === "load" && saved ? saved.card_number : "",
+        p_owner_token: decision === "load" && saved ? saved.owner_token : "",
+        p_force_new: decision !== "load"
+      });
+      r = row(data);
+    }
+    const outNumber = r && (r.out_card_number ?? r.card_number);
+    if (!r || outNumber == null) throw new Error("no card");
+    /* Stabilitaets-Guard: Beim Laden muss exakt die gespeicherte Nummer
+       zurueckkommen (0001 bleibt 0001). Andere/recycelte Nummer oder
+       fremde Karte wird nicht still uebernommen oder gespeichert. */
+    if (decision === "load" && saved && String(outNumber) !== String(saved.card_number)) {
+      const e = new Error("card number mismatch"); e.code = "CARD_MISMATCH"; throw e;
+    }
     const c = {
-      card_number: String(r.out_card_number),
-      holder_name: r.out_holder_name || "",
-      stamps: Number(r.out_stamps) || 0,
-      redeemed_count: Number(r.out_redeemed_count) || 0,
-      stamp_goal: r.out_stamp_goal,
-      /* Token gibt es nur bei neuer Karte; sonst gespeicherten Token behalten */
-      owner_token: r.out_owner_token ? String(r.out_owner_token) : (saved ? saved.owner_token : "")
+      card_number: String(outNumber),
+      holder_name: r.out_holder_name ?? r.holder_name ?? "",
+      stamps: Number(r.out_stamps ?? r.stamps) || 0,
+      redeemed_count: Number(r.out_redeemed_count ?? r.redeemed_count) || 0,
+      stamp_goal: r.out_stamp_goal ?? r.stamp_goal,
+      member_since: r.out_member_since || r.out_created_at || r.member_since || null,
+      /* Token gibt es nur bei neuer Karte/Rotation; sonst gespeicherten behalten */
+      owner_token: (r.out_owner_token || r.owner_token)
+        ? String(r.out_owner_token || r.owner_token)
+        : (saved ? saved.owner_token : "")
     };
-    if (!c.owner_token) throw new Error("no token");
+    if (!validSavedCard({ shop: SHOP, card_number: c.card_number, owner_token: c.owner_token }, SHOP))
+      throw new Error("no token");
     saveCard(c);
     return c;
+  }
+  function claim(explicitReplace) {
+    if (claimInFlight) return claimInFlight;
+    const run = async () => {
+      if (navigator.locks && navigator.locks.request) {
+        return await navigator.locks.request("azo-card-" + SHOP, () => claimOnce(explicitReplace));
+      }
+      return claimOnce(explicitReplace);
+    };
+    claimInFlight = run().finally(() => { claimInFlight = null; });
+    return claimInFlight;
   }
 
   function cardError(msg) {
@@ -522,7 +1611,12 @@ function setStatus(id, msg, type) { const n = $(id); if (!n) return; n.textConte
 
   async function openExisting() {
     try { const c = await claim(false); render(c, null); await refreshOffer(true); }
-    catch (e) { cardError(friendly(e) + " Falls deine Karte gelöscht wurde, kannst du eine neue erstellen – alte Stempel gehen dabei verloren."); }
+    catch (e) {
+      const network = /fetch|network|failed to/i.test(String(e && e.message || ""));
+      cardError(network
+        ? "Keine Verbindung. Bitte Internet prüfen und erneut versuchen – deine gespeicherte Karte bleibt unverändert."
+        : "Deine gespeicherte Karte konnte nicht bestätigt werden. Sie wurde nicht ersetzt und keine neue Karte angelegt. Bitte erneut versuchen oder bewusst eine neue Karte erstellen.");
+    }
   }
 
   function showHomeHint() {
@@ -542,7 +1636,14 @@ function setStatus(id, msg, type) { const n = $(id); if (!n) return; n.textConte
 
   $("createBtn").addEventListener("click", async () => {
     $("createBtn").disabled = true;
-    try { const c = await claim(true); render(c, null); await refreshOffer(true); setStatus("status", "Deine Karte Nr. " + c.card_number + " ist erstellt.", "ok"); }
+    try {
+      const existed = !!readSaved();
+      const c = await claim(false); /* idempotent: nie Doppel-Claim */
+      render(c, null); await refreshOffer(true);
+      setStatus("status", existed
+        ? "Deine Karte Nr. " + String(c.card_number).padStart(4, "0") + " wurde geladen."
+        : "Deine Karte Nr. " + String(c.card_number).padStart(4, "0") + " ist erstellt.", "ok");
+    }
     catch (e) { setStatus("status", friendly(e), "err"); }
     finally { $("createBtn").disabled = false; }
   });
@@ -550,9 +1651,12 @@ function setStatus(id, msg, type) { const n = $(id); if (!n) return; n.textConte
   $("newCardBtn").addEventListener("click", async () => {
     const ok = await askConfirm({ title: "Neue Karte erstellen?", text: "Die alte Karte auf diesem Handy wird ersetzt. Stempel der alten Karte werden nicht übertragen.", confirmLabel: "Neue Karte", danger: true });
     if (!ok) return;
-    localStorage.removeItem(KEY);
-    try { const c = await claim(true); render(c, null); await refreshOffer(true); }
-    catch (e) { cardError(friendly(e)); }
+    try {
+      const c = await claim(true); /* ausdrueckliches Ersetzen, alte Karte bleibt bis Erfolg gespeichert */
+      prevStamps = null; prevRedeemed = null; premium = null;
+      render(c, null); await refreshOffer(true);
+    }
+    catch (e) { cardError("Die neue Karte konnte nicht erstellt werden. Deine bisherige Karte bleibt unverändert gespeichert."); }
   });
   $("refreshBtn").addEventListener("click", () => refreshOffer(false));
   $("nameForm").addEventListener("submit", async e => {
@@ -568,23 +1672,148 @@ function setStatus(id, msg, type) { const n = $(id); if (!n) return; n.textConte
     finally { $("saveNameBtn").disabled = false; }
   });
 
-  /* Dezente 3D-Tiefe der VIP-Karte (nur feiner Zeiger, nicht bei reduzierter Bewegung) */
-  (function vipTilt() {
-    const cardEl = $("vipCard");
-    if (!cardEl || !window.matchMedia) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (!window.matchMedia("(pointer: fine)").matches) return;
-    let raf = null;
-    cardEl.addEventListener("pointermove", e => {
-      const r = cardEl.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      if (raf) cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        cardEl.style.transform = "perspective(900px) rotateY(" + (x * 4).toFixed(2) + "deg) rotateX(" + (-y * 4).toFixed(2) + "deg)";
+  /* Karten-Uebertragung Browser <-> PWA: einmaliger, kurzlebiger Code,
+     serverseitig widerrufbar, rotiert den Owner-Token. Kein Token in URL. */
+  $("transferCreateBtn").addEventListener("click", async () => {
+    if (!card) return;
+    const btn = $("transferCreateBtn"); btn.disabled = true;
+    try {
+      const res = await optionalRpc("create_card_transfer_code", {
+        p_tenant_slug: SHOP, p_card_number: card.card_number, p_owner_token: card.owner_token });
+      if (res.missing) {
+        setStatus("transferCreateStatus", "Übertragung wird gerade eingerichtet. Deine Karte bleibt hier unverändert.", "err");
+        return;
+      }
+      if (!res.ok) throw res.error;
+      const d = row(res.data) || {};
+      const code = pText(d.transfer_code || d.code, 24);
+      if (!code) throw new Error("no code");
+      const out = $("transferCodeOut");
+      out.textContent = code; out.classList.remove("hidden");
+      setStatus("transferCreateStatus",
+        "Code nur einmal und kurz gültig" + (d.expires_at ? " bis " + fmtDate(d.expires_at) : "") +
+        ". Gib ihn nur in deiner eigenen Karte auf dem Home-Bildschirm ein.", "ok");
+    } catch (e) { setStatus("transferCreateStatus", friendly(e), "err"); }
+    finally { btn.disabled = false; }
+  });
+  $("transferForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const code = $("transferCodeInput").value.trim().toUpperCase().replace(/\s+/g, "");
+    if (!/^[A-Z0-9-]{6,24}$/.test(code)) {
+      setStatus("transferStatus", "Bitte gültigen Übertragungscode eingeben.", "err"); return;
+    }
+    $("transferBtn").disabled = true;
+    try {
+      const res = await optionalRpc("redeem_card_transfer_code",
+        { p_tenant_slug: SHOP, p_transfer_code: code });
+      if (res.missing) {
+        setStatus("transferStatus", "Übertragung wird gerade eingerichtet – es wurde keine neue Karte angelegt.", "err");
+        return;
+      }
+      if (!res.ok) throw res.error;
+      const d = row(res.data) || {};
+      const c = {
+        card_number: String(d.out_card_number ?? d.card_number ?? ""),
+        owner_token: String(d.out_owner_token || d.owner_token || ""),
+        holder_name: d.out_holder_name ?? d.holder_name ?? "",
+        stamps: Number(d.out_stamps ?? d.stamps) || 0,
+        redeemed_count: Number(d.out_redeemed_count ?? d.redeemed_count) || 0,
+        stamp_goal: d.out_stamp_goal ?? d.stamp_goal,
+        member_since: d.out_member_since || d.member_since || null
+      };
+      if (!validSavedCard({ shop: SHOP, card_number: c.card_number, owner_token: c.owner_token }, SHOP))
+        throw new Error("transfer invalid");
+      saveCard(c); prevStamps = null; prevRedeemed = null;
+      render(c, null); await refreshOffer(true);
+      setStatus("status", "Karte Nr. " + c.card_number.padStart(4, "0") + " übernommen.", "ok");
+    } catch (err) {
+      setStatus("transferStatus", "Code konnte nicht bestätigt werden. Es wurde keine neue Karte angelegt.", "err");
+    } finally { $("transferBtn").disabled = false; }
+  });
+  /* Anderer Tab hat die Karte angelegt: exakt diese laden statt doppelt. */
+  window.addEventListener("storage", e => {
+    if (e.key === KEY && e.newValue && !card) openExisting();
+  });
+  try {
+    if ("BroadcastChannel" in window)
+      new BroadcastChannel("azo-card-" + SHOP).addEventListener("message", () => {
+        if (!card && readSaved()) openExisting();
       });
-    });
-    cardEl.addEventListener("pointerleave", () => { cardEl.style.transform = ""; });
-  })();
+  } catch (_) {}
+
+  /* Premium-Aktionen: Prämie, Empfehlung, Geburtstag, Wallet */
+  $("rewardBtn").addEventListener("click", () => showRewardReveal({
+    title: (shop && shop.offer_title) || "Deine Prämie wartet auf dich",
+    text: "Deine Karte ist voll. Zeig sie an der Kasse und löse deine Prämie ein."
+  }));
+  $("referralCopyBtn").addEventListener("click", async () => {
+    const link = $("referralLink").value; if (!link) return;
+    try { await navigator.clipboard.writeText(link); setStatus("referralStatus", "Link kopiert.", "ok"); }
+    catch (_) { $("referralLink").select(); setStatus("referralStatus", "Bitte Link markieren und kopieren.", "err"); }
+  });
+  $("referralShareBtn").addEventListener("click", async () => {
+    const link = $("referralLink").value; if (!link) return;
+    const shareData = { title: (shop && shop.brand_name) || "Stempelkarte",
+      text: "Sammle mit mir Stempel und sichere dir deine Prämie:", url: link };
+    if (navigator.share) { try { await navigator.share(shareData); } catch (_) {} }
+    else $("referralCopyBtn").click();
+  });
+  function validBirthday(day, month) {
+    const maxDay = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1];
+    return Number.isInteger(day) && Number.isInteger(month) &&
+      month >= 1 && month <= 12 && day >= 1 && day <= maxDay;
+  }
+  async function saveBirthday(day, month) {
+    if (!card) return;
+    $("birthdaySaveBtn").disabled = true; $("birthdayDeleteBtn").disabled = true;
+    try {
+      const res = await optionalRpc("update_card_birthday_with_token", {
+        p_tenant_slug: SHOP, p_card_number: card.card_number, p_owner_token: card.owner_token,
+        p_birthday_day: day, p_birthday_month: month });
+      if (res.missing) {
+        setStatus("birthdayStatus", "Geburtstag wird gerade eingerichtet und konnte noch nicht gespeichert werden.", "err");
+        return;
+      }
+      if (!res.ok) throw res.error;
+      premium = Object.assign({}, premium || {}, { birthday_day: day, birthday_month: month });
+      if (day == null) { $("birthdayDay").value = ""; $("birthdayMonth").value = ""; }
+      render(card, null);
+      setStatus("birthdayStatus", day == null ? "Geburtstagsangabe gelöscht." :
+        "Gespeichert. Wir melden uns nur zu deiner Überraschung.", "ok");
+    } catch (e) { setStatus("birthdayStatus", friendly(e), "err"); }
+    finally { $("birthdaySaveBtn").disabled = false; $("birthdayDeleteBtn").disabled = false; }
+  }
+  $("birthdayForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const day = Number($("birthdayDay").value), month = Number($("birthdayMonth").value);
+    if (!validBirthday(day, month)) {
+      setStatus("birthdayStatus", "Bitte gültigen Tag und Monat eingeben (kein Jahr nötig).", "err"); return;
+    }
+    saveBirthday(day, month);
+  });
+  $("birthdayDeleteBtn").addEventListener("click", () => saveBirthday(null, null));
+  $("walletCreateBtn").addEventListener("click", async () => {
+    if (!card) return;
+    const btn = $("walletCreateBtn"); btn.disabled = true;
+    try {
+      const res = await optionalRpc("create_wallet_pass_with_token", {
+        p_tenant_slug: SHOP, p_card_number: card.card_number, p_owner_token: card.owner_token });
+      if (res.missing) {
+        $("walletStatus").textContent = "Wallet ist für diesen Laden noch nicht aktiv.";
+        btn.classList.add("hidden"); return;
+      }
+      if (!res.ok) throw res.error;
+      const w = row(res.data) || {};
+      premium = Object.assign({}, premium || {}, {
+        wallet_provider_configured: true, wallet_enabled: true,
+        apple_wallet_url: w.apple_wallet_url || w.wallet_apple_url || null,
+        google_wallet_url: w.google_wallet_url || w.wallet_google_url || null });
+      render(card, null);
+      if (!premium.apple_wallet_url && !premium.google_wallet_url)
+        $("walletStatus").textContent = "Wallet-Pass konnte noch nicht erstellt werden. Bitte später erneut versuchen.";
+    } catch (e) { $("walletStatus").textContent = friendly(e); }
+    finally { btn.disabled = false; }
+  });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshOffer(true); });
   window.addEventListener("focus", () => refreshOffer(true));
   polling = setInterval(() => { if (!document.hidden) refreshOffer(true); }, 30000);
@@ -636,6 +1865,10 @@ function setStatus(id, msg, type) { const n = $(id); if (!n) return; n.textConte
     const reg = await pushRegistration();
     return reg ? await reg.pushManager.getSubscription() : null;
   }
+  const pushOwnerKey = () => SHOP + ":" + (card ? card.card_number : "");
+  function pushOwnerMatches() {
+    try { return localStorage.getItem("azo_push_owner") === pushOwnerKey(); } catch (_) { return false; }
+  }
   async function saveSubscription(sub) {
     const j = sub.toJSON();
     await rpc("push_subscribe", {
@@ -644,6 +1877,7 @@ function setStatus(id, msg, type) { const n = $(id); if (!n) return; n.textConte
       p_p256dh: (j.keys && j.keys.p256dh) || "", p_auth: (j.keys && j.keys.auth) || "",
       p_user_agent_class: isIOSDevice ? "ios" : /SamsungBrowser/.test(navigator.userAgent) ? "samsung" : "android-web"
     });
+    try { localStorage.setItem("azo_push_owner", pushOwnerKey()); } catch (_) {}
   }
   async function refreshPushUi() {
     if (!pushBtn || !card) return;
@@ -670,11 +1904,16 @@ function setStatus(id, msg, type) { const n = $(id); if (!n) return; n.textConte
     }
     let sub = null;
     try { sub = await currentSubscription(); } catch (_) {}
-    if (sub && Notification.permission === "granted") {
-      /* Subscription serverseitig abgleichen (Rotation/Kartenwechsel). */
+    if (sub && Notification.permission === "granted" && pushOwnerMatches()) {
+      /* Nur eigene Shop+Karte-Bindung automatisch abgleichen (Rotation). */
       try { await saveSubscription(sub); } catch (_) {}
       setPushUi("Benachrichtigungen deaktivieren", false,
         "Aktiv: Du erhältst höchstens 1 Nachricht pro Tag. Deaktivieren geht jederzeit hier.", "ok");
+    } else if (sub && Notification.permission === "granted") {
+      /* Subscription gehoert zu anderer Karte/Shop auf diesem Geraet:
+         nicht still umhaengen, nur per ausdruecklichem Klick. */
+      setPushUi("Benachrichtigungen für diese Karte aktivieren", false,
+        "Benachrichtigungen sind auf diesem Handy für eine andere Karte aktiv. Tippe, um sie auf diese Karte zu übertragen.");
     } else {
       setPushUi("Benachrichtigungen aktivieren", false,
         "Aus: Aktiviere sie, um Angebote und Erinnerungen zu bekommen (max. 1 pro Tag).");
@@ -685,6 +1924,13 @@ function setStatus(id, msg, type) { const n = $(id); if (!n) return; n.textConte
     pushBusy = true; pushBtn.disabled = true;
     try {
       const sub = await currentSubscription();
+      if (sub && Notification.permission === "granted" && !pushOwnerMatches()) {
+        /* Ausdrueckliche Uebertragung auf diese Shop+Karte. */
+        await saveSubscription(sub);
+        setPushUi("Benachrichtigungen deaktivieren", false,
+          "Aktiv für diese Karte: höchstens 1 Nachricht pro Tag.", "ok");
+        return;
+      }
       if (sub && Notification.permission === "granted") {
         /* Widerruf: erst serverseitig loeschen, dann lokal abmelden. */
         await rpc("push_unsubscribe", {
@@ -692,6 +1938,7 @@ function setStatus(id, msg, type) { const n = $(id); if (!n) return; n.textConte
           p_owner_token: card.owner_token, p_endpoint: sub.endpoint
         });
         await sub.unsubscribe();
+        try { localStorage.removeItem("azo_push_owner"); } catch (_) {}
         setPushUi("Benachrichtigungen aktivieren", false,
           "Deaktiviert. Du bekommst keine Push-Nachrichten mehr von diesem Laden.", "ok");
         return;
@@ -748,7 +1995,17 @@ function setStatus(id, msg, type) { const n = $(id); if (!n) return; n.textConte
     goal = Math.max(1, Number(shop.stamp_goal) || 10);
     /* Karten-Nummer aus der URL wird bewusst ignoriert (Nummer allein = kein Besitz)
        und aus der Adresszeile entfernt. */
-    if (params.has("card")) { const u = new URL(location.href); u.searchParams.delete("card"); history.replaceState(null, "", u.toString()); }
+    storedReferral();
+    if (params.has("ref")) { const u = new URL(location.href); u.searchParams.delete("ref"); history.replaceState(null, "", u.toString()); }
+    applySeason(null, $("welcomeSeason"), shop);
+    renderCampaignBanner($("welcomeCampaign"), shop);
+    if (storedReferral()) {
+      const rb = $("welcomeReferral");
+      rb.replaceChildren();
+      rb.appendChild(el("div", "bt", "Du wurdest empfohlen"));
+      rb.appendChild(el("div", null, "Erstelle deine Karte und sammle deinen ersten echten Stempel – dann wird euer Empfehlungsbonus serverseitig gutgeschrieben."));
+      rb.classList.remove("hidden");
+    }
     showApp();
     const saved = readSaved();
     if (saved) { await openExisting(); return; }
