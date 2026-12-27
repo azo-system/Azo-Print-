@@ -13,7 +13,7 @@
    iOS liest das Manifest beim "Zum Home-Bildschirm" u.U. bevor spaeteres JS
    laeuft; die generische Manifest-URL startete sonst ohne ?shop. */
 (function(){try{
-  var V="128",valid=function(s){return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(s||"")?s:null};
+  var V="129",valid=function(s){return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(s||"")?s:null};
   var shop=valid((new URLSearchParams(location.search).get("shop")||"").trim().toLowerCase());
   if(!shop){var cards=[],hints=[];
     for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||"",m;
@@ -29,7 +29,7 @@
   if(shop)window.__azoResolvedShop=shop;
 }catch(e){var l=document.createElement("link");l.rel="manifest";l.href="manifest.webmanifest?v=124";document.currentScript.parentNode.appendChild(l);}})();
 </script>
-<link rel="icon" href="icon.svg?v=124" type="image/svg+xml">
+<link rel="icon" type="image/svg+xml" href="azo-logo.svg">
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -98,7 +98,13 @@ footer a{color:var(--muted)}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:18px}
 .step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
 .step b{color:var(--brand-text);font-size:1.3rem;display:block;margin-bottom:6px}
-.phone{max-width:330px;margin:0 auto;border:10px solid color-mix(in srgb,var(--text) 22%,var(--panel));border-radius:38px;padding:22px 18px;background:radial-gradient(400px 220px at 50% 0,color-mix(in srgb,var(--brand) 25%,transparent),transparent),#101016;text-align:center;min-height:480px}
+.phone{max-width:330px;margin:0 auto;border:10px solid color-mix(in srgb,var(--text) 22%,var(--panel));border-radius:38px;padding:22px 18px;background:radial-gradient(400px 220px at 50% 0,color-mix(in srgb,var(--brand) 28%,transparent),transparent),linear-gradient(165deg,var(--panel2),var(--bg));color:var(--text);text-align:center;min-height:480px;box-shadow:inset 0 0 0 1px var(--line),0 24px 54px var(--shadow)}
+.phone .pv-photo{width:100%;height:130px;object-fit:cover;border-radius:20px;border:1px solid var(--line);margin-bottom:12px}
+.phone .pv-logo{width:74px;height:74px;object-fit:contain;border-radius:20px;border:1px solid var(--brand);background:var(--panel);padding:6px;margin:0 auto 8px;display:block}
+.phone .pv-meta{letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;color:var(--brand-text);font-weight:800;margin-top:10px}
+.phone .pv-redeem{width:100%;margin-top:14px;padding:13px;border-radius:14px;border:1px solid #ff8a8a;background:linear-gradient(145deg,#7a1d1d,#b3261e);color:#fff;font:inherit;font-weight:850;opacity:.92}
+.phone .pv-redeem.ready{border-color:#5fd68a;background:linear-gradient(145deg,#146c2e,#1f9d4d);box-shadow:0 0 22px rgba(95,214,138,.55)}
+.themeopt[aria-checked="true"] .tname::after{content:" ✓";color:var(--brand-text)}
 .phone .slot{width:40px;height:40px}
 .modalback{position:fixed;inset:0;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:18px;z-index:50}
 .modal{background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:24px;max-width:440px;width:100%}
@@ -310,14 +316,14 @@ main#app .brandbar h1.bn{margin:0;white-space:normal;overflow-wrap:normal;word-b
 <div id="loader" role="status"><div class="spin"></div><p>Wird geladen …</p></div>
 <main id="errorView" class="wrap hidden">
   <div class="card gold" style="text-align:center;padding:36px 24px">
-    <div class="logo" style="margin:0 auto 16px"><svg class="crown" viewBox="0 0 64 56" aria-hidden="true"><path d="M4 42 L3 17 L15 29 L20 13 L27 27 L32 9 L37 27 L44 13 L49 29 L61 17 L60 42 Q32 49 4 42 Z" fill="currentColor"/><path d="M7 45.5 Q32 51.5 57 45.5 L57 49.5 Q32 55.5 7 49.5 Z" fill="currentColor"/><circle cx="3" cy="14" r="3.1" fill="currentColor"/><circle cx="20" cy="10" r="3.1" fill="currentColor"/><circle cx="32" cy="6" r="3.1" fill="currentColor"/><circle cx="44" cy="10" r="3.1" fill="currentColor"/><circle cx="61" cy="14" r="3.1" fill="currentColor"/><circle cx="20" cy="37" r="2.1" fill="#000" opacity=".26"/><circle cx="32" cy="37" r="2.1" fill="#000" opacity=".26"/><circle cx="44" cy="37" r="2.1" fill="#000" opacity=".26"/></svg></div>
+    <div class="logo" style="margin:0 auto 16px"><img src="azo-logo.svg" alt="AZO Logo"></div>
     <h1 id="errorTitle" style="font-size:1.8rem">Fehler</h1>
     <p id="errorMsg" class="lead"></p>
   </div>
 </main>
 
 <main id="app" class="wrap wide hidden">
-  <div class="brandbar"><div class="logo"><svg class="crown" viewBox="0 0 64 56" aria-hidden="true"><path d="M4 42 L3 17 L15 29 L20 13 L27 27 L32 9 L37 27 L44 13 L49 29 L61 17 L60 42 Q32 49 4 42 Z" fill="currentColor"/><path d="M7 45.5 Q32 51.5 57 45.5 L57 49.5 Q32 55.5 7 49.5 Z" fill="currentColor"/><circle cx="3" cy="14" r="3.1" fill="currentColor"/><circle cx="20" cy="10" r="3.1" fill="currentColor"/><circle cx="32" cy="6" r="3.1" fill="currentColor"/><circle cx="44" cy="10" r="3.1" fill="currentColor"/><circle cx="61" cy="14" r="3.1" fill="currentColor"/><circle cx="20" cy="37" r="2.1" fill="#000" opacity=".26"/><circle cx="32" cy="37" r="2.1" fill="#000" opacity=".26"/><circle cx="44" cy="37" r="2.1" fill="#000" opacity=".26"/></svg></div><div><h1 class="bn" id="brandName">Studio</h1><div class="bs" id="staffLine"></div></div><button class="btn small ghost hidden" id="logoutBtn" type="button" style="margin-left:auto">Abmelden</button></div>
+  <div class="brandbar"><div class="logo"><img src="azo-logo.svg" alt="AZO Logo"></div><div><h1 class="bn" id="brandName">Studio</h1><div class="bs" id="staffLine"></div></div><button class="btn small ghost hidden" id="logoutBtn" type="button" style="margin-left:auto">Abmelden</button></div>
 <nav class="role-nav" aria-label="Bereich wählen">
 <a href="karte.html" data-role-link="karte"><b>👑 Kunde</b><span>Meine Karte &amp; Stempel</span></a>
 <a href="kasse.html" data-role-link="kasse"><b>🧾 Mitarbeiter</b><span>Kasse: scannen &amp; stempeln</span></a>
@@ -350,7 +356,6 @@ main#app .brandbar h1.bn{margin:0;white-space:normal;overflow-wrap:normal;word-b
 
   <div id="studio" class="hidden">
     <nav class="studio-nav" id="studioNav" aria-label="Studio-Bereiche">
-      <button type="button" data-studio-target="zahlen">Zahlen</button>
       <button type="button" data-studio-target="angebot">Angebot &amp; Auftritt</button>
       <button type="button" data-studio-target="nachricht">Nachricht &amp; Winback</button>
       <button type="button" data-studio-target="ladenprofil">Ladenprofil</button>
@@ -358,13 +363,8 @@ main#app .brandbar h1.bn{margin:0;white-space:normal;overflow-wrap:normal;word-b
       <button type="button" data-studio-target="flyer">Flyer</button>
       <button type="button" data-studio-target="push">Push</button>
       <button type="button" data-studio-target="kontrolle">Kontrolle</button>
+      <button type="button" data-studio-target="pin">Meine PIN</button>
     </nav>
-    <section class="card" data-studio-area="zahlen" id="customersKasseCard">
-      <h2>Zahlen auf einen Blick</h2>
-      <p class="muted">✓ Die Zahlen stehen jetzt direkt in der Kasse unter dem Login, bei den Karten – kein Suchen mehr im Studio.</p>
-      <a class="btn primary" id="openKasseBtn" href="kasse.html">Kasse öffnen</a>
-    </section>
-
     <div class="grid grid2" style="align-items:start">    <div class="grid grid2" style="align-items:start">
       <form id="settingsForm" class="card" style="margin:0">
         <h2>Angebot &amp; Auftritt</h2>
@@ -411,8 +411,13 @@ main#app .brandbar h1.bn{margin:0;white-space:normal;overflow-wrap:normal;word-b
 
         <h2 style="margin-top:28px">Ladenprofil</h2>
         <p class="muted small">Logo/Foto nur als Supabase-Storage-URL (https). Profil erscheint auf Startseite und Kundenkarte.</p>
-        <label for="fLogoUrl">Logo-URL (Supabase Storage)</label><input id="fLogoUrl" type="url" maxlength="500" placeholder="https://…supabase.co/storage/…">
-        <label for="fPhotoUrl">Foto-URL (Supabase Storage)</label><input id="fPhotoUrl" type="url" maxlength="500" placeholder="https://…supabase.co/storage/…">
+        <label for="fLogoUrl">Logo-URL (Supabase Storage)</label><input id="fLogoUrl" type="url" maxlength="500" placeholder="https://…supabase.co/storage/v1/object/…" autocomplete="off">
+        <p class="status" id="logoUrlStatus" aria-live="polite"></p>
+        <button class="btn small ghost" id="logoUrlClear" type="button">Logo entfernen</button>
+        <label for="fPhotoUrl">Foto-URL (Supabase Storage)</label><input id="fPhotoUrl" type="url" maxlength="500" placeholder="https://…supabase.co/storage/v1/object/…" autocomplete="off">
+        <p class="status" id="photoUrlStatus" aria-live="polite"></p>
+        <button class="btn small ghost" id="photoUrlClear" type="button">Foto entfernen</button>
+        <p class="muted small">Nur sichere https-Links aus deinem Supabase-Speicher. Die Vorschau rechts zeigt Logo und Foto sofort – gespeichert wird mit „Einstellungen speichern“.</p>
         <label for="fAddress">Adresse (für Route)</label><input id="fAddress" maxlength="240" placeholder="Straße Nr., PLZ Ort">
         <div class="field-grid">
           <div><label for="fPhone">Telefon (Anrufen)</label><input id="fPhone" type="tel" maxlength="40" placeholder="+49 …"></div>
@@ -425,7 +430,7 @@ main#app .brandbar h1.bn{margin:0;white-space:normal;overflow-wrap:normal;word-b
         <label class="check"><input type="checkbox" id="fReferralActive"> Empfehlung aktiv</label>
         <h2 style="margin-top:28px">Wallet</h2>
         <p class="muted" id="walletProviderStatus" aria-live="polite">Wallet noch nicht aktiv</p>
-        <p class="muted small">Vorschau = exakt die Felder des echten Passes (Free): Farbe als Preset, Stempel-Kronen, Prämie, Status, Kartennummer, QR und Rückseite mit Benachrichtigung. Eigenes Logo/Bild/exakte Farbe geht im Free-Plan nicht (Pro) – wird hier nicht vorgetäuscht. API-Schlüssel nur in Server-Secrets.</p>
+        <p class="muted small">Vorschau = exakt die Felder des echten Passes (Free): Farbe als Preset, Stempel-Kronen, Prämie, Status, Kartennummer und QR. Die Rückseite bleibt ohne Text. Eigenes Logo/Bild/exakte Farbe geht im Free-Plan nicht (Pro) – wird hier nicht vorgetäuscht. API-Schlüssel nur in Server-Secrets.</p>
         <label class="check"><input type="checkbox" id="fWalletActive" disabled> Wallet für Kunden anbieten</label>
         <h3 style="margin-top:22px">Vorschau</h3>
         <h3 style="margin-top:22px">Live-Vorschau</h3>
@@ -454,16 +459,21 @@ main#app .brandbar h1.bn{margin:0;white-space:normal;overflow-wrap:normal;word-b
           </div>
           <p class="muted" id="audienceInfo" style="line-height:1.55"></p>
           <div class="phone" data-tilt aria-label="Live-Handyvorschau">
-            <div class="logo" style="margin:0 auto 8px"><svg class="crown" viewBox="0 0 64 56" aria-hidden="true"><path d="M4 42 L3 17 L15 29 L20 13 L27 27 L32 9 L37 27 L44 13 L49 29 L61 17 L60 42 Q32 49 4 42 Z" fill="currentColor"/><path d="M7 45.5 Q32 51.5 57 45.5 L57 49.5 Q32 55.5 7 49.5 Z" fill="currentColor"/><circle cx="3" cy="14" r="3.1" fill="currentColor"/><circle cx="20" cy="10" r="3.1" fill="currentColor"/><circle cx="32" cy="6" r="3.1" fill="currentColor"/><circle cx="44" cy="10" r="3.1" fill="currentColor"/><circle cx="61" cy="14" r="3.1" fill="currentColor"/><circle cx="20" cy="37" r="2.1" fill="#000" opacity=".26"/><circle cx="32" cy="37" r="2.1" fill="#000" opacity=".26"/><circle cx="44" cy="37" r="2.1" fill="#000" opacity=".26"/></svg></div>
+            <div class="logo" style="margin:0 auto 8px"><img src="azo-logo.svg" alt="AZO Logo"></div>
+            <img class="pv-photo hidden" id="pvPhoto" alt="Foto deines Ladens">
+            <img class="pv-logo hidden" id="pvLogo" alt="Logo deines Ladens">
             <div class="bn" id="pvBrand" style="font-weight:800"></div>
             <div class="bs muted small" id="pvSlogan"></div>
             <div id="pvBanner" class="banner broadcast hidden" style="text-align:left"></div>
+            <div id="pvBanner2" class="banner winback hidden" style="text-align:left"></div>
             <h3 id="pvOffer" style="margin-top:16px"></h3>
             <p class="muted small" id="pvOfferText"></p>
+            <p class="pv-meta" id="pvMeta"></p>
             <div class="stamps" id="pvStamps" role="img"></div>
             <p class="small muted" id="pvGoal"></p>
+            <button class="pv-redeem" id="pvRedeem" type="button" disabled></button>
           </div>
-          <p class="small muted" id="previewNote">Vorschau: „Alle“ zeigt die Nachricht, die Tagesbereiche zeigen Winback. Wer es wirklich sieht, entscheidet der Server anhand der letzten Aktivität.</p>
+          <p class="small muted" id="previewNote">Live-Vorschau exakt wie auf der Kundenkarte: Farbwelt, Ladenname, Prämie und Stempel ändern sich sofort mit. Oben die Zielgruppe wählen – du siehst genau, was diese Kunden sehen.</p>
         </section>
 
       </div>
@@ -472,17 +482,33 @@ main#app .brandbar h1.bn{margin:0;white-space:normal;overflow-wrap:normal;word-b
 
     <section class="card gold">
       <h2>Flyer</h2>
-      <p class="muted">Flyer mit QR-Code für neue Kunden.</p>
+      <p class="muted">Flyer mit QR-Code für neue Kunden. Farbwelt und Text hier ändern – die Vorschau zeigt es sofort live.</p>
+      <label id="flyerThemeLabel">Farbwelt für den Flyer</label>
+      <div class="theme-grid" id="flyerThemeGrid" role="radiogroup" aria-labelledby="flyerThemeLabel"></div>
+      <div class="segments" id="flyerThemeMode" role="group" aria-label="Flyer Hell, Dunkel oder Automatisch">
+        <button class="seg" type="button" data-fmode="light" aria-pressed="false">Hell</button>
+        <button class="seg" type="button" data-fmode="dark" aria-pressed="true">Dunkel</button>
+        <button class="seg" type="button" data-fmode="auto" aria-pressed="false">Automatisch</button>
+      </div>
       <div class="flyer-wrap">
         <canvas id="flyerCanvas" width="1748" height="2480" role="img" aria-label="Live-Vorschau des A5-Flyers mit QR-Code"></canvas>
         <div>
-          <label for="flyerLink">Link für neue Kunden (QR-Ziel: Startseite)</label>
+          <label for="flyerHeadline">Überschrift auf dem Flyer</label>
+          <input id="flyerHeadline" maxlength="90" placeholder="Leer = Prämien-Titel von oben">
+          <label for="flyerSubtext">Text darunter</label>
+          <textarea id="flyerSubtext" maxlength="220" placeholder="Leer = Prämien-Text von oben"></textarea>
+          <label for="flyerCta">Text unter dem QR-Code</label>
+          <input id="flyerCta" maxlength="70" placeholder="QR-Code scannen &amp; Stempel sammeln">
+          <label for="flyerFooter">Große Zeile darunter</label>
+          <input id="flyerFooter" maxlength="50" placeholder="Ohne App · Ohne Konto">
+          <button class="btn small ghost" id="flyerTextReset" type="button">Flyer-Text zurücksetzen</button>
+          <label for="flyerLink">Echtes QR-Ziel (genau dieser Link steckt im QR-Code)</label>
           <input id="flyerLink" readonly>
           <div class="flyer-actions">
             <button class="btn primary" id="downloadPngBtn" type="button">Flyer herunterladen</button>
             <button class="btn" id="shareFlyerBtn" type="button">Flyer teilen</button>
           </div>
-          <p class="muted" id="flyerReadable" style="font-weight:700;line-height:1.5">Ohne App · Ohne Konto<br><span id="flyerReadableUrl"></span></p>
+          <p class="muted" id="flyerReadable" style="font-weight:700;line-height:1.5">Der QR-Code führt direkt zu deiner digitalen Stempelkarte – ohne App, ohne Konto.<br>Ziel: <span id="flyerReadableUrl"></span></p>
           <p class="status" id="flyerStatus" aria-live="polite"></p>
         </div>
       </div>
@@ -494,13 +520,15 @@ main#app .brandbar h1.bn{margin:0;white-space:normal;overflow-wrap:normal;word-b
     <section class="card" id="pushSection">
       <h2>Push</h2>
       <p class="muted" id="pushHeadlineStatus" aria-live="polite">Push-Status wird geladen …</p>
-      <p class="muted small" style="line-height:1.55"><b>Admin:</b> Du kannst hier jederzeit eine Push an <b>Alle</b> (ohne Winback-Kunden) oder an <b>Winback</b> (3–7 / 8–14 / 15–30 Tage weg) vorbereiten und senden. Server-Regeln: max. 1 Alle- + 1 Winback-Kampagne pro Tag, max. 1 Push pro Kunde/Tag, feste Ruhezeit 22–10 Uhr. Ist eine Regel erreicht, sagt dir die Seite klar warum – es wird nichts heimlich doppelt oder nachts gesendet.</p>
+      <p class="muted small" style="line-height:1.55"><b>Admin:</b> Du kannst hier jederzeit eine Push an <b>Alle</b> (ohne Winback-Kunden) oder an <b>Winback</b> (3–7 / 8–14 / 15–30 Tage weg) vorbereiten und senden. Server-Regeln: max. 1 Alle- + 1 Winback-Kampagne pro Tag, max. 1 Push pro Kunde/Tag, feste Ruhezeit 22–10 Uhr. Ist das Tageslimit erreicht, geht eine weitere Push nur mit deinem Sondercode (dein Zusatzcode, den du selbst unter Kontrolle setzt). Ruhezeit und Opt-in gelten immer.</p>
       <label>Push-Zielgruppe</label>
       <div class="segments" id="pushMode" role="group" aria-label="Push an Alle oder Winback">
         <button class="seg" type="button" data-push-mode="all" aria-pressed="true">Alle</button>
         <button class="seg" type="button" data-push-mode="winback" aria-pressed="false">Winback</button>
       </div>
       <p class="status" id="pushSetupStatus" aria-live="polite">Push-Status wird geladen …</p>
+      <label for="pushOverrideCode">Sondercode (nur nötig, wenn das Tageslimit schon erreicht ist)</label>
+      <input id="pushOverrideCode" type="password" autocomplete="off" placeholder="Dein Zusatzcode">
       <div class="card" style="margin:12px 0">
         <h3>Push-Einstellungen (nur Admin)</h3>
         <label class="check"><input type="checkbox" id="pushEnabledToggle"> Push für diesen Shop aktiv</label>
@@ -549,9 +577,24 @@ main#app .brandbar h1.bn{margin:0;white-space:normal;overflow-wrap:normal;word-b
 
 
 
+    <section class="card" data-studio-area="pin" id="myPinSection">
+      <h2>Meine PIN wechseln</h2>
+      <p class="muted small" style="line-height:1.55">Deine erste PIN setzt der Admin. Danach kannst du sie hier selbst wechseln: alte PIN eingeben, neue PIN wählen – fertig. Das geht nur für deine eigene PIN.</p>
+      <form id="myPinForm">
+        <label for="myPinOld">Alte PIN</label>
+        <input id="myPinOld" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required autocomplete="current-password">
+        <label for="myPinNew">Neue PIN (4–8 Ziffern)</label>
+        <input id="myPinNew" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required autocomplete="new-password">
+        <label for="myPinNew2">Neue PIN wiederholen</label>
+        <input id="myPinNew2" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required autocomplete="new-password">
+        <button class="btn primary" type="submit" style="margin-top:14px;width:100%">PIN wechseln</button>
+      </form>
+      <p class="status" id="myPinStatus" aria-live="polite"></p>
+    </section>
+
     <section class="card" id="rolesSection">
       <h2>Mitarbeiter &amp; Rollen (nur Admin)</h2>
-      <p class="muted small" style="line-height:1.55">Einfach E-Mail eintragen – fertig. <b>Admin:</b> Shop@azo.de, z. B. foodlover@azo.de (nur für diesen Shop). <b>Mitarbeiter:</b> Mitarbeiter@DeinLaden.de. Mitarbeiter darf alles Alltägliche (Kasse, Scan, +1/−1, Einlösen, Gäste), aber <b>kein Audit</b>, kein endgültiges Löschen, keine PINs/Einstellungen. Die Person registriert sich danach selbst mit genau dieser E-Mail und bestätigt sie – erst dann gilt die Rolle. Kein Konto wird hier angelegt.</p>
+      <p class="muted small" style="line-height:1.55">Einfach E-Mail eintragen – fertig. <b>Admin:</b> Shop@azo.de, z. B. foodlover@azo.de (nur für diesen Shop). <b>Mitarbeiter:</b> Mitarbeiter@DeinLaden.de. Mitarbeiter darf alles Alltägliche (Kasse, Scan, +1/−1, Einlösen, Gäste), aber <b>kein Audit</b>, kein endgültiges Löschen, keine fremden PINs/Einstellungen. Seine eigene PIN kann er selbst wechseln (Bereich „Meine PIN“). Die Person registriert sich danach selbst mit genau dieser E-Mail und bestätigt sie – erst dann gilt die Rolle. Kein Konto wird hier angelegt.</p>
       <form id="emailRoleForm">
         <label for="erEmail">E-Mail</label>
         <input id="erEmail" type="email" placeholder="Mitarbeiter@DeinLaden.de" autocomplete="off" required>
@@ -559,7 +602,7 @@ main#app .brandbar h1.bn{margin:0;white-space:normal;overflow-wrap:normal;word-b
         <input id="erName" type="text" maxlength="60" autocomplete="off">
         <label for="erRole">Rolle</label>
         <select id="erRole"><option value="staff">Mitarbeiter</option><option value="owner">Admin</option></select>
-        <label for="erPin">Mitarbeiter-PIN (optional, 4–8 Ziffern, setzt nur der Admin)</label>
+        <label for="erPin">Erste Mitarbeiter-PIN (optional, 4–8 Ziffern, setzt der Admin – danach selbst wechselbar)</label>
         <input id="erPin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" autocomplete="new-password">
         <button class="btn primary" type="submit" style="margin-top:14px;width:100%">E-Mail freischalten</button>
       </form>
@@ -570,7 +613,7 @@ main#app .brandbar h1.bn{margin:0;white-space:normal;overflow-wrap:normal;word-b
     <div class="grid grid2" style="align-items:start;margin-top:16px">
       <section class="card" style="margin:0">
         <h2>Meine Admin-PIN</h2>
-        <p class="muted small">Nur der Admin setzt PINs: hier deine eigene, oben bei „Mitarbeiter &amp; Rollen“ die PIN jedes Mitarbeiters. Endgültiges Löschen geht nur als Admin mit PIN.</p>
+        <p class="muted small">Hier deine eigene Admin-PIN. Die erste PIN jedes Mitarbeiters setzt du oben bei „Mitarbeiter &amp; Rollen“ – danach kann er sie selbst wechseln. Endgültiges Löschen geht nur als Admin mit PIN.</p>
         <form id="staffPinForm">
           <label for="staffPin">Neue PIN (4–12 Ziffern)</label>
           <input id="staffPin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required autocomplete="new-password">
@@ -584,7 +627,7 @@ main#app .brandbar h1.bn{margin:0;white-space:normal;overflow-wrap:normal;word-b
 
     <section class="card">
       <h2>Audit – Wer hat was gemacht?</h2>
-      <p class="muted small" style="line-height:1.55">Hier siehst du in einfachen Sätzen, <b>wer</b> <b>was</b> gemacht hat und <b>wann</b>. Nur du als Admin kannst das sehen. Einträge lassen sich nicht ändern oder heimlich löschen. Tippe auf einen Eintrag für mehr.</p>
+      <p class="muted small" style="line-height:1.55">Hier siehst du in einfachen Sätzen, <b>wer</b> <b>was</b> gemacht hat und <b>wann</b>. Nur du als Admin kannst das sehen – erst nach deiner Admin-PIN <b>und</b> deinem Zusatzcode. Einträge lassen sich nicht ändern oder heimlich löschen. Tippe auf einen Eintrag für mehr.</p>
       <div class="audit-quick" id="auditQuick" role="group" aria-label="Schnellfilter">
         <button type="button" data-quick="alle" aria-pressed="true">Alle</button>
         <button type="button" data-quick="heute" aria-pressed="false">Heute</button>
@@ -599,6 +642,8 @@ main#app .brandbar h1.bn{margin:0;white-space:normal;overflow-wrap:normal;word-b
         <div class="audit-filters">
           <div><label for="auditPin">Deine Admin-PIN</label>
           <input id="auditPin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN eingeben"></div>
+          <div><label for="auditCode">Dein Zusatzcode</label>
+          <input id="auditCode" type="password" autocomplete="off" placeholder="Zusatzcode eingeben"></div>
           <div><label for="auditActor">Wer?</label>
           <input id="auditActor" type="search" placeholder="Name oder E-Mail" autocomplete="off"></div>
           <div><label for="auditSearch">Suche</label>
@@ -633,8 +678,8 @@ main#app .brandbar h1.bn{margin:0;white-space:normal;overflow-wrap:normal;word-b
           <button class="btn" type="submit" style="margin-top:14px;width:100%">Audit-PIN speichern</button>
         </form>
       </details>
-      <details style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">Alles leeren (nur mit Zusatzcode)</summary>
-        <p class="muted small" style="line-height:1.55">Einzelne Einträge löschen geht nicht. Alles leeren geht nur mit deiner Admin-PIN und dem Zusatzcode. Danach bleibt ein Eintrag stehen: wer wann alles geleert hat.</p>
+      <details style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">Zusatzcode setzen / ändern · Alles leeren</summary>
+        <p class="muted small" style="line-height:1.55">Den Zusatzcode setzt nur du als Admin selbst – er wird nirgends im Klartext gespeichert. Ohne Zusatzcode wird das Audit nicht gezeigt. Einzelne Einträge löschen geht nicht. Alles leeren geht nur mit deiner Admin-PIN und dem Zusatzcode. Danach bleibt ein Eintrag stehen: wer wann alles geleert hat.</p>
         <p class="status" id="auditClearStatus" aria-live="polite">Zusatzcode-Status wird geprüft …</p>
         <form id="auditClearSetupForm">
           <label for="auditClearSetupPin">Audit-PIN</label>
@@ -744,12 +789,12 @@ if (SHOP) {
      keine neue Karte): Home-Start und Teilen zeigen immer den Laden. */
   try {
     if (!params.get("shop")) {
-      const q = new URLSearchParams(params); q.set("shop", SHOP); q.set("v", "128");
+      const q = new URLSearchParams(params); q.set("shop", SHOP); q.set("v", "129");
       history.replaceState(null, "", location.pathname + "?" + q.toString());
     }
   } catch (_) {}
 }
-const APP_VERSION = "128";
+const APP_VERSION = "129";
 (function installShopManifest(){
   if (!SHOP) return;
   try {
@@ -891,10 +936,6 @@ function bindFooter() {
     form.dataset.areaWrapped="1";
   }
   const assign=(el,area)=>{if(el)el.dataset.studioArea=area};
-  assign(document.getElementById("zahlenCard"),"zahlen");
-  assign(document.getElementById("premiumDashboard"),"zahlen");
-  assign(document.getElementById("monthlyReportSection"),"zahlen");
-  assign(document.getElementById("dataSection"),"zahlen");
   
   [...studio.querySelectorAll("section")].forEach(sec=>{
     if(sec.dataset.studioArea) return;
@@ -905,12 +946,12 @@ function bindFooter() {
     else if(h.includes("Mitarbeiter")) assign(sec,"kontrolle");
     else if(h.includes("Admin-PIN")) assign(sec,"kontrolle");
     else if(h.includes("Audit")) assign(sec,"kontrolle");
-    else assign(sec,"zahlen");
+    else assign(sec,"kontrolle");
   });
   if(form) form.dataset.studioArea="angebot nachricht ladenprofil wallet";
-  const valid=["zahlen","angebot","nachricht","ladenprofil","wallet","flyer","push","kontrolle"]; const legacyArea={overview:"zahlen",design:"angebot",customers:"zahlen",messages:"nachricht",stats:"zahlen",audit:"kontrolle",settings:"angebot"};
+  const valid=["angebot","nachricht","ladenprofil","wallet","flyer","push","kontrolle","pin"]; const legacyArea={overview:"angebot",design:"angebot",customers:"angebot",messages:"nachricht",stats:"angebot",zahlen:"angebot",audit:"kontrolle",settings:"angebot"};
   function show(area,scroll=true){
-    area=legacyArea[area]||area; if(!valid.includes(area)) area="zahlen";
+    area=legacyArea[area]||area; if(!valid.includes(area)) area="angebot";
     studio.querySelectorAll("[data-studio-area]").forEach(el=>{
       const areas=el.dataset.studioArea.split(/\s+/);
       el.classList.toggle("studio-hidden",!areas.includes(area));
@@ -920,7 +961,7 @@ function bindFooter() {
     if(scroll) document.getElementById("studioNav")?.scrollIntoView({behavior:"smooth",block:"start"});
   }
   document.querySelectorAll("[data-studio-target]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.studioTarget)));
-  let initial="zahlen";
+  let initial="angebot";
   try{initial=localStorage.getItem("azo_studio_area_"+SHOP)||initial}catch(_){}
   const hash=(location.hash.match(/studio=([a-z]+)/)||[])[1]; if(hash) initial=hash;
   show(initial,false);
@@ -1218,6 +1259,17 @@ function safeImageUrl(v) {
   const host = new URL(u).hostname.toLowerCase();
   /* CSP erlaubt nur eigene/Supabase-Bilder (kein Tracking ueber Fremd-URLs). */
   return host === location.hostname || host.endsWith(".supabase.co") ? u : null;
+}
+function safeShopImageUrl(v) {
+  const s = String(v || "").trim();
+  if (!s || s.length > 500) return null;
+  try {
+    const u = new URL(s);
+    if (u.protocol !== "https:" || u.username || u.password) return null;
+    if (!/^[a-z0-9-]+\.supabase\.co$/i.test(u.hostname)) return null;
+    if (!u.pathname.startsWith("/storage/v1/object/")) return null;
+    return u.toString();
+  } catch (_) { return null; }
 }
 function instagramUrl(v) {
   const s = String(v || "").trim();
@@ -1728,7 +1780,7 @@ function initPage3D() {
   }
   function syncWinbackUi() {
     syncAudienceButtons();
-    $("previewNote").textContent = "Vorschau: „Alle“ zeigt die Nachricht, die Tagesbereiche zeigen Winback. Wer es wirklich sieht, entscheidet der Server anhand der letzten Aktivität.";
+    $("previewNote").textContent = "Live-Vorschau exakt wie auf der Kundenkarte: Farbwelt, Ladenname, Prämie und Stempel ändern sich sofort mit. Oben die Zielgruppe wählen – du siehst genau, was diese Kunden sehen.";
     setStatus("wbHint", "", "");
     return "";
   }
@@ -1758,38 +1810,64 @@ function initPage3D() {
   }
   function preview() {
     const goal = Math.max(1, Math.min(50, Number($("fGoal").value) || 10));
-    const _device=deviceTheme(); applyTheme(_device?_device.id:selectedTheme,_device?_device.mode:selectedMode);
+    /* Vorschau exakt: gewaehlte Shop-Farbwelt zeigen, nicht die persoenliche Geraete-Farbe. */
+    applyTheme(selectedTheme, selectedMode);
+    const logoUrl = safeShopImageUrl($("fLogoUrl").value), photoUrl = safeShopImageUrl($("fPhotoUrl").value);
+    const pvLogo = $("pvLogo"), pvPhoto = $("pvPhoto");
+    if (logoUrl) { if (pvLogo.src !== logoUrl) pvLogo.src = logoUrl; pvLogo.classList.remove("hidden"); }
+    else { pvLogo.removeAttribute("src"); pvLogo.classList.add("hidden"); }
+    if (photoUrl) { if (pvPhoto.src !== photoUrl) pvPhoto.src = photoUrl; pvPhoto.classList.remove("hidden"); }
+    else { pvPhoto.removeAttribute("src"); pvPhoto.classList.add("hidden"); }
+    setStatus("logoUrlStatus", !$("fLogoUrl").value.trim() ? "" : logoUrl ? "✓ Logo-URL ist sicher und wird in der Vorschau gezeigt." : "✗ Nur https-Links aus deinem Supabase-Speicher (…supabase.co/storage/v1/object/…).", logoUrl ? "ok" : "err");
+    setStatus("photoUrlStatus", !$("fPhotoUrl").value.trim() ? "" : photoUrl ? "✓ Foto-URL ist sicher und wird in der Vorschau gezeigt." : "✗ Nur https-Links aus deinem Supabase-Speicher (…supabase.co/storage/v1/object/…).", photoUrl ? "ok" : "err");
     $("pvBrand").textContent = $("fBrand").value || "Ladenname";
     $("pvSlogan").textContent = $("fSlogan").value;
     $("pvOffer").textContent = $("fOfferTitle").value || "Prämie";
     $("pvOfferText").textContent = $("fOfferText").value;
-    renderStamps($("pvStamps"), Math.min(3, goal), goal);
+    const example = goal >= 10 ? 7 : Math.max(0, goal - 3);
+    const left = Math.max(0, goal - example);
+    renderStamps($("pvStamps"), example, goal);
+    $("pvMeta").textContent = "Karte 0001 · " + example + "/" + goal + (left ? " · Noch " + left + " bis zur Prämie" : " · Prämie bereit");
     $("pvGoal").textContent = goal + " Stempel = 1 Prämie";
+    const redeem = $("pvRedeem");
+    redeem.textContent = left ? "Prämie einlösen · noch " + left + (left === 1 ? " Stempel" : " Stempel") : "Prämie einlösen";
+    redeem.classList.toggle("ready", left === 0);
+    /* Zielgruppe exakt: Nachricht nur, wenn diese Gruppe sie bekommt;
+       Winback nur fuer die gewaehlte Winback-Gruppe. Beides kann zusammen sichtbar sein. */
+    const bcText = $("fBroadcast").value.trim();
+    const bcVisible = !!bcText && ($("fBcHome").checked || $("fBcCard").checked) &&
+      (broadcastAudience === "all" || broadcastAudience === audience);
     const banner = $("pvBanner"); banner.replaceChildren();
-    if (audience === "all") {
-      const t = $("fBroadcast").value.trim();
-      if (t && ($("fBcHome").checked || $("fBcCard").checked)) { banner.textContent = t; banner.className = "banner broadcast"; }
-      else banner.className = "banner broadcast hidden";
-    } else {
-      const active = $("fWbActive").checked && audience === winbackAudience;
-      const title = $("fWbTitle").value.trim();
-      const text = $("fWbText").value.trim();
-      if (active && (title || text)) {
-        banner.appendChild(el("div", "bt", title || "Wir haben dich vermisst!"));
-        banner.appendChild(el("div", null, text));
-        banner.className = "banner winback";
-      } else banner.className = "banner winback hidden";
-    }
+    if (bcVisible) { banner.textContent = bcText; banner.className = "banner broadcast"; }
+    else banner.className = "banner broadcast hidden";
+    const wbTitle = $("fWbTitle").value.trim(), wbText = $("fWbText").value.trim();
+    const wbVisible = $("fWbActive").checked && audience === winbackAudience && !!(wbTitle || wbText);
+    const banner2 = $("pvBanner2"); banner2.replaceChildren();
+    if (wbVisible) {
+      banner2.appendChild(el("div", "bt", wbTitle || "Wir haben dich vermisst!"));
+      banner2.appendChild(el("div", null, wbText));
+      banner2.className = "banner winback";
+    } else banner2.className = "banner winback hidden";
     previewPremium();
     syncWinbackUi();
     scheduleFlyer();
     const n = audienceCount();
-    $("audienceInfo").textContent = (n == null ? "" : "Aktuell " + n + " Karten in dieser Zielgruppe (" + audienceLabel(audience) + "). ") +
-      (audience === "all" ? "Sie sehen die Nachricht (je nach Schalter auf Startseite/Karte)."
-        : audience === winbackAudience ? "Sie sehen das Winback-Angebot auf ihrer Karte, sobald sie sie öffnen."
-        : "Für Winback ist aktuell „" + audienceLabel(winbackAudience) + "“ ausgewählt. Diese Zielgruppe sieht das Winback-Angebot erst, wenn du sie oben auswählst und speicherst.");
+    const sees = [];
+    if (bcVisible) sees.push("die Nachricht");
+    if (wbVisible) sees.push("das Winback-Angebot");
+    $("audienceInfo").textContent =
+      "Zielgruppe: " + audienceLabel(audience) +
+      (audience === "all" ? " – alle Kunden mit Karte." : " – Kunden, die " + audienceLabel(audience).replace(" weg","") + " nicht da waren.") +
+      (n == null ? "" : " Aktuell " + n + " Karten.") +
+      (sees.length ? " Sie sehen " + sees.join(" und ") + " auf ihrer Karte." :
+        " Sie sehen gerade keine Nachricht auf ihrer Karte.") +
+      (audience !== "all" && audience !== winbackAudience && $("fWbActive").checked ?
+        " Winback ist für „" + audienceLabel(winbackAudience) + "“ eingestellt." : "");
   }
   F.forEach(id => { const n=$(id); if(n) n.addEventListener("input", preview); });
+  ["fLogoUrl","fPhotoUrl"].forEach(id => { const n=$(id); if(n) n.addEventListener("input", preview); });
+  $("logoUrlClear").addEventListener("click", () => { $("fLogoUrl").value = ""; preview(); });
+  $("photoUrlClear").addEventListener("click", () => { $("fPhotoUrl").value = ""; preview(); });
   $("broadcastAudience").addEventListener("click", e => {
     const b = e.target.closest("[data-broadcast-aud]"); if (!b) return;
     broadcastAudience = b.dataset.broadcastAud; audience = broadcastAudience; preview();
@@ -2071,8 +2149,8 @@ function initPage3D() {
   }
   function validatePremium() {
     const p = premiumPayloadFromForm();
-    if (p.logo_url && !safeImageUrl(p.logo_url)) return "Logo-URL muss eine https-Supabase-Storage-URL sein.";
-    if (p.photo_url && !safeImageUrl(p.photo_url)) return "Foto-URL muss eine https-Supabase-Storage-URL sein.";
+    if (p.logo_url && !safeShopImageUrl(p.logo_url)) return "Logo-URL muss eine sichere https-Supabase-Storage-URL sein (…supabase.co/storage/v1/object/…).";
+    if (p.photo_url && !safeShopImageUrl(p.photo_url)) return "Foto-URL muss eine sichere https-Supabase-Storage-URL sein (…supabase.co/storage/v1/object/…).";
     if (p.instagram && !instagramUrl(p.instagram)) return "Instagram bitte als @name oder instagram.com-URL angeben.";
     if (p.phone && !phoneHref(p.phone)) return "Telefonnummer bitte gültig angeben.";
     if ($("fOpeningHours")?.value.trim() && p.opening_hours == null) return "Öffnungszeiten bitte je Zeile wie „Montag 09:00-18:00“ angeben.";
@@ -2386,15 +2464,6 @@ function initPage3D() {
     const alt = el("p", "small", "Karte 0001 · QR an der Kasse zeigen");
     alt.style.textAlign = "center"; alt.style.color = "rgba(255,255,255,.75)";
     card.appendChild(alt);
-    const back = el("div", "small");
-    back.style.borderTop = "1px solid rgba(255,255,255,.25)";
-    back.style.paddingTop = "10px"; back.style.lineHeight = "1.55";
-    const contact = [d.address, d.phone, d.instagram].filter(Boolean).join(" · ");
-    back.textContent = "Rückseite: Benachrichtigungen („" + d.status + "“) · Dein Laden: " +
-      [d.brand, contact || d.slogan].filter(Boolean).join(" · ") +
-      " · Prämie: " + [d.reward, d.offerText].filter(Boolean).join(" – ") +
-      " · So geht's: QR an der Kasse zeigen, Stempel sammeln, Prämie einlösen.";
-    card.appendChild(back);
     container.appendChild(card);
   }
   function renderWalletPreview() {
@@ -2908,7 +2977,7 @@ function qrEncode(text) {
     document.querySelectorAll("#themeMode .seg").forEach(n =>
       n.setAttribute("aria-pressed", String(n.dataset.mode === selectedMode)));
   }
-  function syncThemeEditor() { buildThemeGrid(); }
+  function syncThemeEditor() { buildThemeGrid(); if (typeof buildFlyerThemeGrid === "function") buildFlyerThemeGrid(); }
   $("themeMode").addEventListener("click", e => {
     const b = e.target.closest("[data-mode]"); if (!b) return;
     selectedMode = b.dataset.mode; syncThemeEditor(); preview();
@@ -2923,6 +2992,54 @@ function qrEncode(text) {
     clearTimeout(flyerTimer);
     flyerTimer = setTimeout(drawFlyer, 90);
   }
+  const FLYER_TEXT_IDS = ["flyerHeadline","flyerSubtext","flyerCta","flyerFooter"];
+  try {
+    const saved = JSON.parse(localStorage.getItem("azo_flyer_text_" + SHOP) || "{}");
+    for (const id of FLYER_TEXT_IDS) if ($(id) && saved[id]) $(id).value = saved[id];
+  } catch (_) {}
+  function saveFlyerText() {
+    try {
+      const o = {}; for (const id of FLYER_TEXT_IDS) o[id] = $(id).value;
+      localStorage.setItem("azo_flyer_text_" + SHOP, JSON.stringify(o));
+    } catch (_) {}
+  }
+  for (const id of FLYER_TEXT_IDS) {
+    const n = $(id); if (n) n.addEventListener("input", () => { saveFlyerText(); scheduleFlyer(); });
+  }
+  $("flyerTextReset").addEventListener("click", () => {
+    for (const id of FLYER_TEXT_IDS) $(id).value = "";
+    saveFlyerText(); scheduleFlyer();
+    setStatus("flyerStatus", "Flyer-Text zurückgesetzt.", "ok");
+  });
+  function buildFlyerThemeGrid() {
+    const grid = $("flyerThemeGrid"); if (!grid) return;
+    grid.replaceChildren();
+    for (const id of THEME_IDS) {
+      const t = resolveTheme(id, selectedMode), k = t.tokens;
+      const b = el("button", "themeopt"); b.type = "button";
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", String(id === selectedTheme));
+      b.setAttribute("aria-label", "Flyer-Farbwelt " + t.name);
+      const mini = el("div", "minicard");
+      mini.style.background = "linear-gradient(155deg," + k.panel2 + "," + k.bg + ")";
+      mini.style.borderColor = k.brand; mini.style.color = k.text;
+      const crown = crownSvg("mc-crown"); crown.style.color = k.brandText;
+      mini.appendChild(crown);
+      const l1 = el("div", "mc-line"); l1.style.background = k.text; l1.style.width = "72%";
+      mini.appendChild(l1);
+      b.appendChild(mini);
+      b.appendChild(el("span", "tname", t.name));
+      b.addEventListener("click", () => { selectedTheme = id; syncThemeEditor(); buildFlyerThemeGrid(); preview(); });
+      grid.appendChild(b);
+    }
+    document.querySelectorAll("#flyerThemeMode .seg").forEach(n =>
+      n.setAttribute("aria-pressed", String(n.dataset.fmode === selectedMode)));
+  }
+  $("flyerThemeMode").addEventListener("click", e => {
+    const b = e.target.closest("[data-fmode]"); if (!b) return;
+    selectedMode = b.dataset.fmode; syncThemeEditor(); buildFlyerThemeGrid(); preview();
+  });
+  buildFlyerThemeGrid();
   function rr(ctx, x, y, w, h, r) {
     ctx.beginPath();
     ctx.moveTo(x + r, y);
@@ -2963,6 +3080,8 @@ function qrEncode(text) {
     for (const x of [20, 32, 44]) { ctx.beginPath(); ctx.arc(x, 37, 2.1, 0, Math.PI * 2); ctx.fill(); }
     ctx.restore();
   }
+  const azoLogoImg = new Image(); azoLogoImg.src = "azo-logo.svg";
+  azoLogoImg.onload = () => { try { drawFlyer(); } catch (_) {} };
   function drawFlyer() {
     const canvas = $("flyerCanvas"); if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -2971,8 +3090,10 @@ function qrEncode(text) {
     const SANS = 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
     const brand = $("fBrand").value.trim() || "Unser Laden";
     const slogan = $("fSlogan").value.trim();
-    const offerTitle = $("fOfferTitle").value.trim() || "Stempel sammeln, Prämie sichern";
-    const offerText = $("fOfferText").value.trim();
+    const offerTitle = ($("flyerHeadline")?.value.trim()) || $("fOfferTitle").value.trim() || "Stempel sammeln, Prämie sichern";
+    const offerText = ($("flyerSubtext")?.value.trim()) || $("fOfferText").value.trim();
+    const flyerCta = ($("flyerCta")?.value.trim()) || "QR-Code scannen & Stempel sammeln";
+    const flyerFooter = ($("flyerFooter")?.value.trim()) || "Ohne App · Ohne Konto";
     const goal = Math.max(1, Math.min(50, Number($("fGoal").value) || 10));
     const url = flyerUrl();
     /* Hintergrund + Guilloché + Reflex */
@@ -2997,8 +3118,13 @@ function qrEncode(text) {
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
     const metal = ctx.createLinearGradient(0, 90, 0, 360);
     metal.addColorStop(0, k.brand2); metal.addColorStop(1, k.brand);
-    drawCrownCanvas(ctx, FLYER_W / 2, 238, 310, metal);
-    let y = 452;
+    if (azoLogoImg.complete && azoLogoImg.naturalWidth) {
+      ctx.save(); ctx.beginPath(); ctx.roundRect(FLYER_W / 2 - 170, 96, 340, 340, 42); ctx.clip();
+      ctx.drawImage(azoLogoImg, FLYER_W / 2 - 170, 96, 340, 340); ctx.restore();
+      ctx.strokeStyle = k.brand; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.roundRect(FLYER_W / 2 - 170, 96, 340, 340, 42); ctx.stroke();
+    } else drawCrownCanvas(ctx, FLYER_W / 2, 238, 310, metal);
+    let y = 512;
     const namePx = fitFont(ctx, brand, "700", SERIF, 118, 58, 1420);
     ctx.fillStyle = k.text;
     const nameLines = wrapLines(ctx, brand, 1420, 2);
@@ -3066,12 +3192,19 @@ function qrEncode(text) {
           if (qr.modules[rowI][colI])
             ctx.fillRect(qx + (colI + 4) * cell, qy + (rowI + 4) * cell, cell, cell);
     } catch (e) { console.error(e); }
-    let fy = qrTop + cardSize + 72;
+    let fy = qrTop + cardSize + 66;
+    ctx.fillStyle = k.brandText;
+    fitFont(ctx, "Dahinter: deine Stempelkarte bei " + brand, "800", SANS, 56, 38, 1460);
+    ctx.fillText("Dahinter: deine Stempelkarte bei " + brand, FLYER_W / 2, fy);
+    fy += 64;
+    ctx.fillStyle = k.muted; ctx.font = "600 46px " + SANS;
+    ctx.fillText("Scannen · ersten Stempel sichern · " + goal + " Stempel = 1 Prämie", FLYER_W / 2, fy);
+    fy += 76;
     ctx.fillStyle = k.text; ctx.font = "700 62px " + SANS;
-    ctx.fillText("QR-Code scannen & Stempel sammeln", FLYER_W / 2, fy);
+    fitFont(ctx, flyerCta, "700", SANS, 62, 36, 1420); ctx.fillText(flyerCta, FLYER_W / 2, fy);
     fy += 82;
     ctx.fillStyle = k.brandText; ctx.font = "800 72px " + SANS;
-    ctx.fillText("Ohne App · Ohne Konto", FLYER_W / 2, fy);
+    fitFont(ctx, flyerFooter, "800", SANS, 72, 40, 1420); ctx.fillText(flyerFooter, FLYER_W / 2, fy);
     fy += 78;
     ctx.fillStyle = k.text;
     fitFont(ctx, flyerDisplayUrl(), "700", SANS, 48, 36, 1420);
@@ -3203,15 +3336,18 @@ function qrEncode(text) {
   }
   async function auditUnlock() {
     const pin = $("auditPin").value.trim();
-    const r = row(await rpc("studio_audit_unlock", { p_tenant_slug: SHOP, p_pin: pin }));
+    const code = $("auditCode") ? $("auditCode").value : "";
+    const r = row(await rpc("studio_audit_unlock", { p_tenant_slug: SHOP, p_pin: pin, p_code: code || null }));
     if (!r) throw new Error("AUDIT_UNLOCK_FAILED");
     if (r.status === "pin_not_set") throw new Error("AUDIT_PIN_NOT_SET");
     if (r.status === "invalid_pin") throw new Error("INVALID_AUDIT_PIN");
+    if (r.status === "code_not_set") throw new Error("AUDIT_CODE_NOT_SET");
+    if (r.status === "invalid_code") throw new Error("AUDIT_CODE_INVALID");
     if (r.status === "locked") throw new Error("AUDIT_LOCKED");
     if (!r.audit_token) throw new Error("AUDIT_UNLOCK_FAILED");
     auditToken = r.audit_token;
     auditTokenExpires = r.expires_at ? new Date(r.expires_at).getTime() : Date.now() + 9 * 60000;
-    $("auditPin").value = ""; /* PIN nicht im Formular stehen lassen */
+    $("auditPin").value = ""; if ($("auditCode")) $("auditCode").value = ""; /* PIN/Code nicht stehen lassen */
     return r;
   }
   async function auditCall(name, extra) {
@@ -3388,7 +3524,9 @@ function qrEncode(text) {
     if (m.includes("FORBIDDEN_AUDIT_ROLE")) return "Das darf nur der Admin sehen.";
     if (m.includes("AUDIT_PIN_NOT_SET")) return "Noch keine PIN gesetzt. Setze unten zuerst eine PIN.";
     if (m.includes("FORBIDDEN_AUDIT") || m.includes("FORBIDDEN_CHEF")) return "Audit ist nur für den Admin.";
-    if (m.includes("AUDIT_PIN_REQUIRED")) return "Bitte PIN eingeben und auf Anzeigen tippen.";
+    if (m.includes("AUDIT_CODE_NOT_SET")) return "Noch kein Zusatzcode gesetzt. Setze ihn unten selbst – erst dann wird das Audit gezeigt.";
+    if (m.includes("AUDIT_CODE_INVALID") || m.includes("AUDIT_CODE_REQUIRED")) return "Zusatzcode fehlt oder ist falsch. Audit wird erst nach dem Zusatzcode gezeigt.";
+    if (m.includes("AUDIT_PIN_REQUIRED")) return "Bitte PIN und Zusatzcode eingeben und auf Anzeigen tippen.";
     return friendly(err);
   }
   const auditClearMessage = st => ({
@@ -3499,6 +3637,33 @@ function qrEncode(text) {
     } catch (err) {
       logAuditFailure("staff_pin_change_failed", "studio", "0000", err);
       setStatus("staffPinStatus", friendly(err), "err");
+    }
+  });
+  $("myPinForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const oldPin=$("myPinOld").value.trim(), newPin=$("myPinNew").value.trim(), newPin2=$("myPinNew2").value.trim();
+    if(newPin!==newPin2){ setStatus("myPinStatus","Die neue PIN stimmt nicht überein. Bitte zweimal gleich eingeben.","err"); return; }
+    if(newPin===oldPin){ setStatus("myPinStatus","Die neue PIN muss anders sein als die alte.","err"); return; }
+    try {
+      const res = await rpc("change_my_staff_pin", { p_tenant_slug: SHOP, p_old_pin: oldPin, p_new_pin: newPin });
+      const status = typeof res==="string" ? res : ((row(res)||{}).change_my_staff_pin || "");
+      if(status==="ok"){
+        $("myPinOld").value=""; $("myPinNew").value=""; $("myPinNew2").value="";
+        setStatus("myPinStatus","Deine PIN ist gewechselt. Ab jetzt gilt nur noch die neue PIN.","ok");
+      } else if(status==="invalid_old_pin"){
+        setStatus("myPinStatus","Alte PIN ist falsch. Bitte prüfen und erneut versuchen.","err");
+      } else if(status==="pin_not_set"){
+        setStatus("myPinStatus","Du hast noch keine PIN. Der Admin setzt deine erste PIN, danach kannst du sie hier selbst wechseln.","err");
+      } else if(status==="locked"){
+        setStatus("myPinStatus","Zu viele falsche Versuche. Bitte 15 Minuten warten.","err");
+      } else if(status==="same_pin"){
+        setStatus("myPinStatus","Die neue PIN muss anders sein als die alte.","err");
+      } else {
+        setStatus("myPinStatus","Neue PIN muss aus 4–8 Ziffern bestehen.","err");
+      }
+    } catch (err) {
+      logAuditFailure("staff_pin_change_failed", "studio", "0000", err);
+      setStatus("myPinStatus", friendly(err), "err");
     }
   });
   $("auditPinForm").addEventListener("submit", async e => {
@@ -3666,9 +3831,11 @@ const quietTxt = "feste Ruhezeit 22:00–10:00 Uhr (Europe/Berlin)";
     if (!pushData) { setStatus(guardStatus, "Push-Status lädt noch – bitte kurz warten und erneut tippen.", "err"); loadPush(); return; }
     if (!pushConfigEnabled || !pushData.push_enabled) { setStatus(guardStatus, "Push ist für diesen Shop noch nicht aktiv – Versand-Server/Shop-Einstellung prüfen. Es wurde nichts gesendet.", "err"); return; }
     if (pushData.in_quiet_hours) { setStatus(guardStatus, "Gerade ist feste Ruhezeit 22–10 Uhr – kein Versand und kein Nachsenden. Morgen ab 10 Uhr wieder möglich.", "err"); return; }
-    if (audience === "all" && pushData.campaign_all_today) { setStatus(guardStatus, "Tageslimit erreicht: Heute wurde schon eine Alle-Push gesendet (max. 1/Tag). Winback geht heute noch, falls noch nicht gesendet.", "err"); return; }
+    const overrideCode = $("pushOverrideCode") ? $("pushOverrideCode").value : "";
+    const limitHit = audience === "all" ? !!pushData.campaign_all_today : !!pushData.campaign_winback_today;
+    if (audience === "all" && pushData.campaign_all_today && !overrideCode) { setStatus(guardStatus, "Tageslimit erreicht: Heute wurde schon eine Alle-Push gesendet (max. 1/Tag). Weitere Push nur mit deinem Sondercode oben.", "err"); return; }
     if (audience !== "all" && !pushData.winback_active) { setStatus(guardStatus, "Winback ist aus – erst unter Nachricht & Winback aktivieren. Es wurde nichts gesendet und kein Tageslimit verbraucht.", "err"); return; }
-    if (audience !== "all" && pushData.campaign_winback_today) { setStatus(guardStatus, "Tageslimit erreicht: Heute wurde schon eine Winback-Push gesendet (max. 1/Tag). Alle geht heute noch, falls noch nicht gesendet.", "err"); return; }
+    if (audience !== "all" && pushData.campaign_winback_today && !overrideCode) { setStatus(guardStatus, "Tageslimit erreicht: Heute wurde schon eine Winback-Push gesendet (max. 1/Tag). Weitere Push nur mit deinem Sondercode oben.", "err"); return; }
     const isAll = audience === "all";
     const title = (isAll ? $("pushAllTitle") : $("pushTitle")).value.trim();
     const text = (isAll ? $("pushAllText") : $("pushText")).value.trim();
@@ -3677,14 +3844,15 @@ const quietTxt = "feste Ruhezeit 22:00–10:00 Uhr (Europe/Berlin)";
     if (err) { setStatus(statusId, err, "err"); return; }
     const sendable = isAll ? pushData.audience_all_sendable
       : (pushData["audience_" + pushStage + "_sendable"] ?? 0);
-    if (!sendable) { setStatus(statusId, "Keine Empfänger in dieser Zielgruppe mit aktivierten Benachrichtigungen – es wurde nichts gesendet und kein Tageslimit verbraucht.", "err"); return; }
+    if (!sendable && !(limitHit && overrideCode)) { setStatus(statusId, "Keine Empfänger in dieser Zielgruppe mit aktivierten Benachrichtigungen – es wurde nichts gesendet und kein Tageslimit verbraucht.", "err"); return; }
     const label = isAll ? "Push an alle (ohne Winback-Kunden)"
       : "Winback-Push " + audienceLabel(pushStage);
     const ok = await askConfirm({
       title: label + " senden?",
       text: "„" + title + "“ – " + text + "\n\nEmpfänger: " + sendable +
-        " Kunden mit aktivierten Benachrichtigungen. Das ist die eine " +
-        (isAll ? "Alle" : "Winback") + "-Kampagne von heute (max. 1 pro Tag, pro Kunde max. 1 Nachricht).",
+        " Kunden mit aktivierten Benachrichtigungen." +
+        (limitHit && overrideCode ? " Tageslimit wird mit deinem Sondercode umgangen." :
+          " Das ist die eine " + (isAll ? "Alle" : "Winback") + "-Kampagne von heute (max. 1 pro Tag, pro Kunde max. 1 Nachricht)."),
       confirmLabel: "Jetzt senden"
     });
     if (!ok) return;
@@ -3693,8 +3861,10 @@ const quietTxt = "feste Ruhezeit 22:00–10:00 Uhr (Europe/Berlin)";
     try {
       const created = row(await rpc("studio_push_create_campaign", {
         p_tenant_slug: SHOP, p_audience: audience, p_title: title, p_body: text,
-        p_idempotency_key: (crypto.randomUUID ? crypto.randomUUID() : null)
+        p_idempotency_key: (crypto.randomUUID ? crypto.randomUUID() : null),
+        p_override_code: overrideCode || null
       }));
+      if ($("pushOverrideCode")) $("pushOverrideCode").value = "";
       if (!created) throw new Error("no campaign");
       if (created.status !== "queued") {
         /* Serverseitig blockiert (Tageslimit/Ruhezeit/…): ehrlich anzeigen. */
@@ -3777,18 +3947,18 @@ const quietTxt = "feste Ruhezeit 22:00–10:00 Uhr (Europe/Berlin)";
   function applyRoleView(){
     const chef = !!window.AZO_IS_CHEF;
     document.querySelectorAll("[data-studio-target]").forEach(b=>{
-      if(!chef && !["zahlen","flyer"].includes(b.dataset.studioTarget)) b.classList.add("hidden");
+      if(!chef && !["flyer","pin"].includes(b.dataset.studioTarget)) b.classList.add("hidden");
     });
     if(!chef){
       const nav=$("studioNav");
       if(nav && !$("staffViewNote")){
         const p=document.createElement("p"); p.id="staffViewNote"; p.className="muted small";
-        p.textContent="Mitarbeiter-Ansicht: Zahlen und Flyer. Audit, PINs und Einstellungen sind nur für den Admin.";
+        p.textContent="Mitarbeiter-Ansicht: Flyer und deine eigene PIN. Audit, fremde PINs und Einstellungen sind nur für den Admin.";
         nav.after(p);
       }
-      try{localStorage.setItem("azo_studio_area_"+SHOP,"zahlen")}catch(_){}
+      try{localStorage.setItem("azo_studio_area_"+SHOP,"pin")}catch(_){}
       const ps=$("pushSection"); if(ps) ps.classList.add("hidden");
-      document.querySelectorAll("[data-studio-area]").forEach(n=>{ if(!["zahlen","flyer"].includes(n.dataset.studioArea)) n.classList.add("hidden"); });
+      document.querySelectorAll("[data-studio-area]").forEach(n=>{ if(!["flyer","pin"].includes(n.dataset.studioArea)) n.classList.add("hidden"); });
     }
   }
   async function loadEmailRoles(){
