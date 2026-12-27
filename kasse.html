@@ -13,7 +13,7 @@
    iOS liest das Manifest beim "Zum Home-Bildschirm" u.U. bevor spaeteres JS
    laeuft; die generische Manifest-URL startete sonst ohne ?shop. */
 (function(){try{
-  var V="128",valid=function(s){return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(s||"")?s:null};
+  var V="129",valid=function(s){return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(s||"")?s:null};
   var shop=valid((new URLSearchParams(location.search).get("shop")||"").trim().toLowerCase());
   if(!shop){var cards=[],hints=[];
     for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||"",m;
@@ -456,12 +456,12 @@ if (SHOP) {
      keine neue Karte): Home-Start und Teilen zeigen immer den Laden. */
   try {
     if (!params.get("shop")) {
-      const q = new URLSearchParams(params); q.set("shop", SHOP); q.set("v", "128");
+      const q = new URLSearchParams(params); q.set("shop", SHOP); q.set("v", "129");
       history.replaceState(null, "", location.pathname + "?" + q.toString());
     }
   } catch (_) {}
 }
-const APP_VERSION = "128";
+const APP_VERSION = "129";
 (function installShopManifest(){
   if (!SHOP) return;
   try {

@@ -13,7 +13,7 @@
    iOS liest das Manifest beim "Zum Home-Bildschirm" u.U. bevor spaeteres JS
    laeuft; die generische Manifest-URL startete sonst ohne ?shop. */
 (function(){try{
-  var V="128",valid=function(s){return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(s||"")?s:null};
+  var V="129",valid=function(s){return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(s||"")?s:null};
   var shop=valid((new URLSearchParams(location.search).get("shop")||"").trim().toLowerCase());
   if(!shop){var cards=[],hints=[];
     for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||"",m;
@@ -98,7 +98,13 @@ footer a{color:var(--muted)}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:18px}
 .step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
 .step b{color:var(--brand-text);font-size:1.3rem;display:block;margin-bottom:6px}
-.phone{max-width:330px;margin:0 auto;border:10px solid color-mix(in srgb,var(--text) 22%,var(--panel));border-radius:38px;padding:22px 18px;background:radial-gradient(400px 220px at 50% 0,color-mix(in srgb,var(--brand) 25%,transparent),transparent),#101016;text-align:center;min-height:480px}
+.phone{max-width:330px;margin:0 auto;border:10px solid color-mix(in srgb,var(--text) 22%,var(--panel));border-radius:38px;padding:22px 18px;background:radial-gradient(400px 220px at 50% 0,color-mix(in srgb,var(--brand) 28%,transparent),transparent),linear-gradient(165deg,var(--panel2),var(--bg));color:var(--text);text-align:center;min-height:480px;box-shadow:inset 0 0 0 1px var(--line),0 24px 54px var(--shadow)}
+.phone .pv-photo{width:100%;height:130px;object-fit:cover;border-radius:20px;border:1px solid var(--line);margin-bottom:12px}
+.phone .pv-logo{width:74px;height:74px;object-fit:contain;border-radius:20px;border:1px solid var(--brand);background:var(--panel);padding:6px;margin:0 auto 8px;display:block}
+.phone .pv-meta{letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;color:var(--brand-text);font-weight:800;margin-top:10px}
+.phone .pv-redeem{width:100%;margin-top:14px;padding:13px;border-radius:14px;border:1px solid #ff8a8a;background:linear-gradient(145deg,#7a1d1d,#b3261e);color:#fff;font:inherit;font-weight:850;opacity:.92}
+.phone .pv-redeem.ready{border-color:#5fd68a;background:linear-gradient(145deg,#146c2e,#1f9d4d);box-shadow:0 0 22px rgba(95,214,138,.55)}
+.themeopt[aria-checked="true"] .tname::after{content:" ✓";color:var(--brand-text)}
 .phone .slot{width:40px;height:40px}
 .modalback{position:fixed;inset:0;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:18px;z-index:50}
 .modal{background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:24px;max-width:440px;width:100%}
@@ -350,7 +356,6 @@ main#app .brandbar h1.bn{margin:0;white-space:normal;overflow-wrap:normal;word-b
 
   <div id="studio" class="hidden">
     <nav class="studio-nav" id="studioNav" aria-label="Studio-Bereiche">
-      <button type="button" data-studio-target="zahlen">Zahlen</button>
       <button type="button" data-studio-target="angebot">Angebot &amp; Auftritt</button>
       <button type="button" data-studio-target="nachricht">Nachricht &amp; Winback</button>
       <button type="button" data-studio-target="ladenprofil">Ladenprofil</button>
@@ -358,13 +363,8 @@ main#app .brandbar h1.bn{margin:0;white-space:normal;overflow-wrap:normal;word-b
       <button type="button" data-studio-target="flyer">Flyer</button>
       <button type="button" data-studio-target="push">Push</button>
       <button type="button" data-studio-target="kontrolle">Kontrolle</button>
+      <button type="button" data-studio-target="pin">Meine PIN</button>
     </nav>
-    <section class="card" data-studio-area="zahlen" id="customersKasseCard">
-      <h2>Zahlen auf einen Blick</h2>
-      <p class="muted">✓ Die Zahlen stehen jetzt direkt in der Kasse unter dem Login, bei den Karten – kein Suchen mehr im Studio.</p>
-      <a class="btn primary" id="openKasseBtn" href="kasse.html">Kasse öffnen</a>
-    </section>
-
     <div class="grid grid2" style="align-items:start">    <div class="grid grid2" style="align-items:start">
       <form id="settingsForm" class="card" style="margin:0">
         <h2>Angebot &amp; Auftritt</h2>
@@ -411,8 +411,13 @@ main#app .brandbar h1.bn{margin:0;white-space:normal;overflow-wrap:normal;word-b
 
         <h2 style="margin-top:28px">Ladenprofil</h2>
         <p class="muted small">Logo/Foto nur als Supabase-Storage-URL (https). Profil erscheint auf Startseite und Kundenkarte.</p>
-        <label for="fLogoUrl">Logo-URL (Supabase Storage)</label><input id="fLogoUrl" type="url" maxlength="500" placeholder="https://…supabase.co/storage/…">
-        <label for="fPhotoUrl">Foto-URL (Supabase Storage)</label><input id="fPhotoUrl" type="url" maxlength="500" placeholder="https://…supabase.co/storage/…">
+        <label for="fLogoUrl">Logo-URL (Supabase Storage)</label><input id="fLogoUrl" type="url" maxlength="500" placeholder="https://…supabase.co/storage/v1/object/…" autocomplete="off">
+        <p class="status" id="logoUrlStatus" aria-live="polite"></p>
+        <button class="btn small ghost" id="logoUrlClear" type="button">Logo entfernen</button>
+        <label for="fPhotoUrl">Foto-URL (Supabase Storage)</label><input id="fPhotoUrl" type="url" maxlength="500" placeholder="https://…supabase.co/storage/v1/object/…" autocomplete="off">
+        <p class="status" id="photoUrlStatus" aria-live="polite"></p>
+        <button class="btn small ghost" id="photoUrlClear" type="button">Foto entfernen</button>
+        <p class="muted small">Nur sichere https-Links aus deinem Supabase-Speicher. Die Vorschau rechts zeigt Logo und Foto sofort – gespeichert wird mit „Einstellungen speichern“.</p>
         <label for="fAddress">Adresse (für Route)</label><input id="fAddress" maxlength="240" placeholder="Straße Nr., PLZ Ort">
         <div class="field-grid">
           <div><label for="fPhone">Telefon (Anrufen)</label><input id="fPhone" type="tel" maxlength="40" placeholder="+49 …"></div>
@@ -425,7 +430,7 @@ main#app .brandbar h1.bn{margin:0;white-space:normal;overflow-wrap:normal;word-b
         <label class="check"><input type="checkbox" id="fReferralActive"> Empfehlung aktiv</label>
         <h2 style="margin-top:28px">Wallet</h2>
         <p class="muted" id="walletProviderStatus" aria-live="polite">Wallet noch nicht aktiv</p>
-        <p class="muted small">Vorschau = exakt die Felder des echten Passes (Free): Farbe als Preset, Stempel-Kronen, Prämie, Status, Kartennummer, QR und Rückseite mit Benachrichtigung. Eigenes Logo/Bild/exakte Farbe geht im Free-Plan nicht (Pro) – wird hier nicht vorgetäuscht. API-Schlüssel nur in Server-Secrets.</p>
+        <p class="muted small">Vorschau = exakt die Felder des echten Passes (Free): Farbe als Preset, Stempel-Kronen, Prämie, Status, Kartennummer und QR. Die Rückseite bleibt ohne Text. Eigenes Logo/Bild/exakte Farbe geht im Free-Plan nicht (Pro) – wird hier nicht vorgetäuscht. API-Schlüssel nur in Server-Secrets.</p>
         <label class="check"><input type="checkbox" id="fWalletActive" disabled> Wallet für Kunden anbieten</label>
         <h3 style="margin-top:22px">Vorschau</h3>
         <h3 style="margin-top:22px">Live-Vorschau</h3>
@@ -455,15 +460,20 @@ main#app .brandbar h1.bn{margin:0;white-space:normal;overflow-wrap:normal;word-b
           <p class="muted" id="audienceInfo" style="line-height:1.55"></p>
           <div class="phone" data-tilt aria-label="Live-Handyvorschau">
             <div class="logo" style="margin:0 auto 8px"><svg class="crown" viewBox="0 0 64 56" aria-hidden="true"><path d="M4 42 L3 17 L15 29 L20 13 L27 27 L32 9 L37 27 L44 13 L49 29 L61 17 L60 42 Q32 49 4 42 Z" fill="currentColor"/><path d="M7 45.5 Q32 51.5 57 45.5 L57 49.5 Q32 55.5 7 49.5 Z" fill="currentColor"/><circle cx="3" cy="14" r="3.1" fill="currentColor"/><circle cx="20" cy="10" r="3.1" fill="currentColor"/><circle cx="32" cy="6" r="3.1" fill="currentColor"/><circle cx="44" cy="10" r="3.1" fill="currentColor"/><circle cx="61" cy="14" r="3.1" fill="currentColor"/><circle cx="20" cy="37" r="2.1" fill="#000" opacity=".26"/><circle cx="32" cy="37" r="2.1" fill="#000" opacity=".26"/><circle cx="44" cy="37" r="2.1" fill="#000" opacity=".26"/></svg></div>
+            <img class="pv-photo hidden" id="pvPhoto" alt="Foto deines Ladens">
+            <img class="pv-logo hidden" id="pvLogo" alt="Logo deines Ladens">
             <div class="bn" id="pvBrand" style="font-weight:800"></div>
             <div class="bs muted small" id="pvSlogan"></div>
             <div id="pvBanner" class="banner broadcast hidden" style="text-align:left"></div>
+            <div id="pvBanner2" class="banner winback hidden" style="text-align:left"></div>
             <h3 id="pvOffer" style="margin-top:16px"></h3>
             <p class="muted small" id="pvOfferText"></p>
+            <p class="pv-meta" id="pvMeta"></p>
             <div class="stamps" id="pvStamps" role="img"></div>
             <p class="small muted" id="pvGoal"></p>
+            <button class="pv-redeem" id="pvRedeem" type="button" disabled></button>
           </div>
-          <p class="small muted" id="previewNote">Vorschau: „Alle“ zeigt die Nachricht, die Tagesbereiche zeigen Winback. Wer es wirklich sieht, entscheidet der Server anhand der letzten Aktivität.</p>
+          <p class="small muted" id="previewNote">Live-Vorschau exakt wie auf der Kundenkarte: Farbwelt, Ladenname, Prämie und Stempel ändern sich sofort mit. Oben die Zielgruppe wählen – du siehst genau, was diese Kunden sehen.</p>
         </section>
 
       </div>
@@ -472,10 +482,26 @@ main#app .brandbar h1.bn{margin:0;white-space:normal;overflow-wrap:normal;word-b
 
     <section class="card gold">
       <h2>Flyer</h2>
-      <p class="muted">Flyer mit QR-Code für neue Kunden.</p>
+      <p class="muted">Flyer mit QR-Code für neue Kunden. Farbwelt und Text hier ändern – die Vorschau zeigt es sofort live.</p>
+      <label id="flyerThemeLabel">Farbwelt für den Flyer</label>
+      <div class="theme-grid" id="flyerThemeGrid" role="radiogroup" aria-labelledby="flyerThemeLabel"></div>
+      <div class="segments" id="flyerThemeMode" role="group" aria-label="Flyer Hell, Dunkel oder Automatisch">
+        <button class="seg" type="button" data-fmode="light" aria-pressed="false">Hell</button>
+        <button class="seg" type="button" data-fmode="dark" aria-pressed="true">Dunkel</button>
+        <button class="seg" type="button" data-fmode="auto" aria-pressed="false">Automatisch</button>
+      </div>
       <div class="flyer-wrap">
         <canvas id="flyerCanvas" width="1748" height="2480" role="img" aria-label="Live-Vorschau des A5-Flyers mit QR-Code"></canvas>
         <div>
+          <label for="flyerHeadline">Überschrift auf dem Flyer</label>
+          <input id="flyerHeadline" maxlength="90" placeholder="Leer = Prämien-Titel von oben">
+          <label for="flyerSubtext">Text darunter</label>
+          <textarea id="flyerSubtext" maxlength="220" placeholder="Leer = Prämien-Text von oben"></textarea>
+          <label for="flyerCta">Text unter dem QR-Code</label>
+          <input id="flyerCta" maxlength="70" placeholder="QR-Code scannen &amp; Stempel sammeln">
+          <label for="flyerFooter">Große Zeile darunter</label>
+          <input id="flyerFooter" maxlength="50" placeholder="Ohne App · Ohne Konto">
+          <button class="btn small ghost" id="flyerTextReset" type="button">Flyer-Text zurücksetzen</button>
           <label for="flyerLink">Link für neue Kunden (QR-Ziel: Startseite)</label>
           <input id="flyerLink" readonly>
           <div class="flyer-actions">
@@ -494,13 +520,15 @@ main#app .brandbar h1.bn{margin:0;white-space:normal;overflow-wrap:normal;word-b
     <section class="card" id="pushSection">
       <h2>Push</h2>
       <p class="muted" id="pushHeadlineStatus" aria-live="polite">Push-Status wird geladen …</p>
-      <p class="muted small" style="line-height:1.55"><b>Admin:</b> Du kannst hier jederzeit eine Push an <b>Alle</b> (ohne Winback-Kunden) oder an <b>Winback</b> (3–7 / 8–14 / 15–30 Tage weg) vorbereiten und senden. Server-Regeln: max. 1 Alle- + 1 Winback-Kampagne pro Tag, max. 1 Push pro Kunde/Tag, feste Ruhezeit 22–10 Uhr. Ist eine Regel erreicht, sagt dir die Seite klar warum – es wird nichts heimlich doppelt oder nachts gesendet.</p>
+      <p class="muted small" style="line-height:1.55"><b>Admin:</b> Du kannst hier jederzeit eine Push an <b>Alle</b> (ohne Winback-Kunden) oder an <b>Winback</b> (3–7 / 8–14 / 15–30 Tage weg) vorbereiten und senden. Server-Regeln: max. 1 Alle- + 1 Winback-Kampagne pro Tag, max. 1 Push pro Kunde/Tag, feste Ruhezeit 22–10 Uhr. Ist das Tageslimit erreicht, geht eine weitere Push nur mit deinem Sondercode (dein Zusatzcode, den du selbst unter Kontrolle setzt). Ruhezeit und Opt-in gelten immer.</p>
       <label>Push-Zielgruppe</label>
       <div class="segments" id="pushMode" role="group" aria-label="Push an Alle oder Winback">
         <button class="seg" type="button" data-push-mode="all" aria-pressed="true">Alle</button>
         <button class="seg" type="button" data-push-mode="winback" aria-pressed="false">Winback</button>
       </div>
       <p class="status" id="pushSetupStatus" aria-live="polite">Push-Status wird geladen …</p>
+      <label for="pushOverrideCode">Sondercode (nur nötig, wenn das Tageslimit schon erreicht ist)</label>
+      <input id="pushOverrideCode" type="password" autocomplete="off" placeholder="Dein Zusatzcode">
       <div class="card" style="margin:12px 0">
         <h3>Push-Einstellungen (nur Admin)</h3>
         <label class="check"><input type="checkbox" id="pushEnabledToggle"> Push für diesen Shop aktiv</label>
@@ -549,9 +577,24 @@ main#app .brandbar h1.bn{margin:0;white-space:normal;overflow-wrap:normal;word-b
 
 
 
+    <section class="card" data-studio-area="pin" id="myPinSection">
+      <h2>Meine PIN wechseln</h2>
+      <p class="muted small" style="line-height:1.55">Deine erste PIN setzt der Admin. Danach kannst du sie hier selbst wechseln: alte PIN eingeben, neue PIN wählen – fertig. Das geht nur für deine eigene PIN.</p>
+      <form id="myPinForm">
+        <label for="myPinOld">Alte PIN</label>
+        <input id="myPinOld" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required autocomplete="current-password">
+        <label for="myPinNew">Neue PIN (4–8 Ziffern)</label>
+        <input id="myPinNew" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required autocomplete="new-password">
+        <label for="myPinNew2">Neue PIN wiederholen</label>
+        <input id="myPinNew2" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required autocomplete="new-password">
+        <button class="btn primary" type="submit" style="margin-top:14px;width:100%">PIN wechseln</button>
+      </form>
+      <p class="status" id="myPinStatus" aria-live="polite"></p>
+    </section>
+
     <section class="card" id="rolesSection">
       <h2>Mitarbeiter &amp; Rollen (nur Admin)</h2>
-      <p class="muted small" style="line-height:1.55">Einfach E-Mail eintragen – fertig. <b>Admin:</b> Shop@azo.de, z. B. foodlover@azo.de (nur für diesen Shop). <b>Mitarbeiter:</b> Mitarbeiter@DeinLaden.de. Mitarbeiter darf alles Alltägliche (Kasse, Scan, +1/−1, Einlösen, Gäste), aber <b>kein Audit</b>, kein endgültiges Löschen, keine PINs/Einstellungen. Die Person registriert sich danach selbst mit genau dieser E-Mail und bestätigt sie – erst dann gilt die Rolle. Kein Konto wird hier angelegt.</p>
+      <p class="muted small" style="line-height:1.55">Einfach E-Mail eintragen – fertig. <b>Admin:</b> Shop@azo.de, z. B. foodlover@azo.de (nur für diesen Shop). <b>Mitarbeiter:</b> Mitarbeiter@DeinLaden.de. Mitarbeiter darf alles Alltägliche (Kasse, Scan, +1/−1, Einlösen, Gäste), aber <b>kein Audit</b>, kein endgültiges Löschen, keine fremden PINs/Einstellungen. Seine eigene PIN kann er selbst wechseln (Bereich „Meine PIN“). Die Person registriert sich danach selbst mit genau dieser E-Mail und bestätigt sie – erst dann gilt die Rolle. Kein Konto wird hier angelegt.</p>
       <form id="emailRoleForm">
         <label for="erEmail">E-Mail</label>
         <input id="erEmail" type="email" placeholder="Mitarbeiter@DeinLaden.de" autocomplete="off" required>
@@ -559,7 +602,7 @@ main#app .brandbar h1.bn{margin:0;white-space:normal;overflow-wrap:normal;word-b
         <input id="erName" type="text" maxlength="60" autocomplete="off">
         <label for="erRole">Rolle</label>
         <select id="erRole"><option value="staff">Mitarbeiter</option><option value="owner">Admin</option></select>
-        <label for="erPin">Mitarbeiter-PIN (optional, 4–8 Ziffern, setzt nur der Admin)</label>
+        <label for="erPin">Erste Mitarbeiter-PIN (optional, 4–8 Ziffern, setzt der Admin – danach selbst wechselbar)</label>
         <input id="erPin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" autocomplete="new-password">
         <button class="btn primary" type="submit" style="margin-top:14px;width:100%">E-Mail freischalten</button>
       </form>
@@ -570,7 +613,7 @@ main#app .brandbar h1.bn{margin:0;white-space:normal;overflow-wrap:normal;word-b
     <div class="grid grid2" style="align-items:start;margin-top:16px">
       <section class="card" style="margin:0">
         <h2>Meine Admin-PIN</h2>
-        <p class="muted small">Nur der Admin setzt PINs: hier deine eigene, oben bei „Mitarbeiter &amp; Rollen“ die PIN jedes Mitarbeiters. Endgültiges Löschen geht nur als Admin mit PIN.</p>
+        <p class="muted small">Hier deine eigene Admin-PIN. Die erste PIN jedes Mitarbeiters setzt du oben bei „Mitarbeiter &amp; Rollen“ – danach kann er sie selbst wechseln. Endgültiges Löschen geht nur als Admin mit PIN.</p>
         <form id="staffPinForm">
           <label for="staffPin">Neue PIN (4–12 Ziffern)</label>
           <input id="staffPin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required autocomplete="new-password">
@@ -584,7 +627,7 @@ main#app .brandbar h1.bn{margin:0;white-space:normal;overflow-wrap:normal;word-b
 
     <section class="card">
       <h2>Audit – Wer hat was gemacht?</h2>
-      <p class="muted small" style="line-height:1.55">Hier siehst du in einfachen Sätzen, <b>wer</b> <b>was</b> gemacht hat und <b>wann</b>. Nur du als Admin kannst das sehen. Einträge lassen sich nicht ändern oder heimlich löschen. Tippe auf einen Eintrag für mehr.</p>
+      <p class="muted small" style="line-height:1.55">Hier siehst du in einfachen Sätzen, <b>wer</b> <b>was</b> gemacht hat und <b>wann</b>. Nur du als Admin kannst das sehen – erst nach deiner Admin-PIN <b>und</b> deinem Zusatzcode. Einträge lassen sich nicht ändern oder heimlich löschen. Tippe auf einen Eintrag für mehr.</p>
       <div class="audit-quick" id="auditQuick" role="group" aria-label="Schnellfilter">
         <button type="button" data-quick="alle" aria-pressed="true">Alle</button>
         <button type="button" data-quick="heute" aria-pressed="false">Heute</button>
@@ -599,6 +642,8 @@ main#app .brandbar h1.bn{margin:0;white-space:normal;overflow-wrap:normal;word-b
         <div class="audit-filters">
           <div><label for="auditPin">Deine Admin-PIN</label>
           <input id="auditPin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN eingeben"></div>
+          <div><label for="auditCode">Dein Zusatzcode</label>
+          <input id="auditCode" type="password" autocomplete="off" placeholder="Zusatzcode eingeben"></div>
           <div><label for="auditActor">Wer?</label>
           <input id="auditActor" type="search" placeholder="Name oder E-Mail" autocomplete="off"></div>
           <div><label for="auditSearch">Suche</label>
@@ -633,8 +678,8 @@ main#app .brandbar h1.bn{margin:0;white-space:normal;overflow-wrap:normal;word-b
           <button class="btn" type="submit" style="margin-top:14px;width:100%">Audit-PIN speichern</button>
         </form>
       </details>
-      <details style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">Alles leeren (nur mit Zusatzcode)</summary>
-        <p class="muted small" style="line-height:1.55">Einzelne Einträge löschen geht nicht. Alles leeren geht nur mit deiner Admin-PIN und dem Zusatzcode. Danach bleibt ein Eintrag stehen: wer wann alles geleert hat.</p>
+      <details style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">Zusatzcode setzen / ändern · Alles leeren</summary>
+        <p class="muted small" style="line-height:1.55">Den Zusatzcode setzt nur du als Admin selbst – er wird nirgends im Klartext gespeichert. Ohne Zusatzcode wird das Audit nicht gezeigt. Einzelne Einträge löschen geht nicht. Alles leeren geht nur mit deiner Admin-PIN und dem Zusatzcode. Danach bleibt ein Eintrag stehen: wer wann alles geleert hat.</p>
         <p class="status" id="auditClearStatus" aria-live="polite">Zusatzcode-Status wird geprüft …</p>
         <form id="auditClearSetupForm">
           <label for="auditClearSetupPin">Audit-PIN</label>
@@ -744,12 +789,12 @@ if (SHOP) {
      keine neue Karte): Home-Start und Teilen zeigen immer den Laden. */
   try {
     if (!params.get("shop")) {
-      const q = new URLSearchParams(params); q.set("shop", SHOP); q.set("v", "128");
+      const q = new URLSearchParams(params); q.set("shop", SHOP); q.set("v", "129");
       history.replaceState(null, "", location.pathname + "?" + q.toString());
     }
   } catch (_) {}
 }
-const APP_VERSION = "128";
+const APP_VERSION = "129";
 (function installShopManifest(){
   if (!SHOP) return;
   try {
@@ -891,10 +936,6 @@ function bindFooter() {
     form.dataset.areaWrapped="1";
   }
   const assign=(el,area)=>{if(el)el.dataset.studioArea=area};
-  assign(document.getElementById("zahlenCard"),"zahlen");
-  assign(document.getElementById("premiumDashboard"),"zahlen");
-  assign(document.getElementById("monthlyReportSection"),"zahlen");
-  assign(document.getElementById("dataSection"),"zahlen");
   
   [...studio.querySelectorAll("section")].forEach(sec=>{
     if(sec.dataset.studioArea) return;
@@ -905,12 +946,12 @@ function bindFooter() {
     else if(h.includes("Mitarbeiter")) assign(sec,"kontrolle");
     else if(h.includes("Admin-PIN")) assign(sec,"kontrolle");
     else if(h.includes("Audit")) assign(sec,"kontrolle");
-    else assign(sec,"zahlen");
+    else assign(sec,"kontrolle");
   });
   if(form) form.dataset.studioArea="angebot nachricht ladenprofil wallet";
-  const valid=["zahlen","angebot","nachricht","ladenprofil","wallet","flyer","push","kontrolle"]; const legacyArea={overview:"zahlen",design:"angebot",customers:"zahlen",messages:"nachricht",stats:"zahlen",audit:"kontrolle",settings:"angebot"};
+  const valid=["angebot","nachricht","ladenprofil","wallet","flyer","push","kontrolle","pin"]; const legacyArea={overview:"angebot",design:"angebot",customers:"angebot",messages:"nachricht",stats:"angebot",zahlen:"angebot",audit:"kontrolle",settings:"angebot"};
   function show(area,scroll=true){
-    area=legacyArea[area]||area; if(!valid.includes(area)) area="zahlen";
+    area=legacyArea[area]||area; if(!valid.includes(area)) area="angebot";
     studio.querySelectorAll("[data-studio-area]").forEach(el=>{
       const areas=el.dataset.studioArea.split(/\s+/);
       el.classList.toggle("studio-hidden",!areas.includes(area));
@@ -920,7 +961,7 @@ function bindFooter() {
     if(scroll) document.getElementById("studioNav")?.scrollIntoView({behavior:"smooth",block:"start"});
   }
   document.querySelectorAll("[data-studio-target]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.studioTarget)));
-  let initial="zahlen";
+  let initial="angebot";
   try{initial=localStorage.getItem("azo_studio_area_"+SHOP)||initial}catch(_){}
   const hash=(location.hash.match(/studio=([a-z]+)/)||[])[1]; if(hash) initial=hash;
   show(initial,false);
@@ -1218,6 +1259,17 @@ function safeImageUrl(v) {
   const host = new URL(u).hostname.toLowerCase();
   /* CSP erlaubt nur eigene/Supabase-Bilder (kein Tracking ueber Fremd-URLs). */
   return host === location.hostname || host.endsWith(".supabase.co") ? u : null;
+}
+function safeShopImageUrl(v) {
+  const s = String(v || "").trim();
+  if (!s || s.length > 500) return null;
+  try {
+    const u = new URL(s);
+    if (u.protocol !== "https:" || u.username || u.password) return null;
+    if (!/^[a-z0-9-]+\.supabase\.co$/i.test(u.hostname)) return null;
+    if (!u.pathname.startsWith("/storage/v1/object/")) return null;
+    return u.toString();
+  } catch (_) { return null; }
 }
 function instagramUrl(v) {
   const s = String(v || "").trim();
@@ -1728,7 +1780,7 @@ function initPage3D() {
   }
   function syncWinbackUi() {
     syncAudienceButtons();
-    $("previewNote").textContent = "Vorschau: „Alle“ zeigt die Nachricht, die Tagesbereiche zeigen Winback. Wer es wirklich sieht, entscheidet der Server anhand der letzten Aktivität.";
+    $("previewNote").textContent = "Live-Vorschau exakt wie auf der Kundenkarte: Farbwelt, Ladenname, Prämie und Stempel ändern sich sofort mit. Oben die Zielgruppe wählen – du siehst genau, was diese Kunden sehen.";
     setStatus("wbHint", "", "");
     return "";
   }
@@ -1758,38 +1810,64 @@ function initPage3D() {
   }
   function preview() {
     const goal = Math.max(1, Math.min(50, Number($("fGoal").value) || 10));
-    const _device=deviceTheme(); applyTheme(_device?_device.id:selectedTheme,_device?_device.mode:selectedMode);
+    /* Vorschau exakt: gewaehlte Shop-Farbwelt zeigen, nicht die persoenliche Geraete-Farbe. */
+    applyTheme(selectedTheme, selectedMode);
+    const logoUrl = safeShopImageUrl($("fLogoUrl").value), photoUrl = safeShopImageUrl($("fPhotoUrl").value);
+    const pvLogo = $("pvLogo"), pvPhoto = $("pvPhoto");
+    if (logoUrl) { if (pvLogo.src !== logoUrl) pvLogo.src = logoUrl; pvLogo.classList.remove("hidden"); }
+    else { pvLogo.removeAttribute("src"); pvLogo.classList.add("hidden"); }
+    if (photoUrl) { if (pvPhoto.src !== photoUrl) pvPhoto.src = photoUrl; pvPhoto.classList.remove("hidden"); }
+    else { pvPhoto.removeAttribute("src"); pvPhoto.classList.add("hidden"); }
+    setStatus("logoUrlStatus", !$("fLogoUrl").value.trim() ? "" : logoUrl ? "✓ Logo-URL ist sicher und wird in der Vorschau gezeigt." : "✗ Nur https-Links aus deinem Supabase-Speicher (…supabase.co/storage/v1/object/…).", logoUrl ? "ok" : "err");
+    setStatus("photoUrlStatus", !$("fPhotoUrl").value.trim() ? "" : photoUrl ? "✓ Foto-URL ist sicher und wird in der Vorschau gezeigt." : "✗ Nur https-Links aus deinem Supabase-Speicher (…supabase.co/storage/v1/object/…).", photoUrl ? "ok" : "err");
     $("pvBrand").textContent = $("fBrand").value || "Ladenname";
     $("pvSlogan").textContent = $("fSlogan").value;
     $("pvOffer").textContent = $("fOfferTitle").value || "Prämie";
     $("pvOfferText").textContent = $("fOfferText").value;
-    renderStamps($("pvStamps"), Math.min(3, goal), goal);
+    const example = goal >= 10 ? 7 : Math.max(0, goal - 3);
+    const left = Math.max(0, goal - example);
+    renderStamps($("pvStamps"), example, goal);
+    $("pvMeta").textContent = "Karte 0001 · " + example + "/" + goal + (left ? " · Noch " + left + " bis zur Prämie" : " · Prämie bereit");
     $("pvGoal").textContent = goal + " Stempel = 1 Prämie";
+    const redeem = $("pvRedeem");
+    redeem.textContent = left ? "Prämie einlösen · noch " + left + (left === 1 ? " Stempel" : " Stempel") : "Prämie einlösen";
+    redeem.classList.toggle("ready", left === 0);
+    /* Zielgruppe exakt: Nachricht nur, wenn diese Gruppe sie bekommt;
+       Winback nur fuer die gewaehlte Winback-Gruppe. Beides kann zusammen sichtbar sein. */
+    const bcText = $("fBroadcast").value.trim();
+    const bcVisible = !!bcText && ($("fBcHome").checked || $("fBcCard").checked) &&
+      (broadcastAudience === "all" || broadcastAudience === audience);
     const banner = $("pvBanner"); banner.replaceChildren();
-    if (audience === "all") {
-      const t = $("fBroadcast").value.trim();
-      if (t && ($("fBcHome").checked || $("fBcCard").checked)) { banner.textContent = t; banner.className = "banner broadcast"; }
-      else banner.className = "banner broadcast hidden";
-    } else {
-      const active = $("fWbActive").checked && audience === winbackAudience;
-      const title = $("fWbTitle").value.trim();
-      const text = $("fWbText").value.trim();
-      if (active && (title || text)) {
-        banner.appendChild(el("div", "bt", title || "Wir haben dich vermisst!"));
-        banner.appendChild(el("div", null, text));
-        banner.className = "banner winback";
-      } else banner.className = "banner winback hidden";
-    }
+    if (bcVisible) { banner.textContent = bcText; banner.className = "banner broadcast"; }
+    else banner.className = "banner broadcast hidden";
+    const wbTitle = $("fWbTitle").value.trim(), wbText = $("fWbText").value.trim();
+    const wbVisible = $("fWbActive").checked && audience === winbackAudience && !!(wbTitle || wbText);
+    const banner2 = $("pvBanner2"); banner2.replaceChildren();
+    if (wbVisible) {
+      banner2.appendChild(el("div", "bt", wbTitle || "Wir haben dich vermisst!"));
+      banner2.appendChild(el("div", null, wbText));
+      banner2.className = "banner winback";
+    } else banner2.className = "banner winback hidden";
     previewPremium();
     syncWinbackUi();
     scheduleFlyer();
     const n = audienceCount();
-    $("audienceInfo").textContent = (n == null ? "" : "Aktuell " + n + " Karten in dieser Zielgruppe (" + audienceLabel(audience) + "). ") +
-      (audience === "all" ? "Sie sehen die Nachricht (je nach Schalter auf Startseite/Karte)."
-        : audience === winbackAudience ? "Sie sehen das Winback-Angebot auf ihrer Karte, sobald sie sie öffnen."
-        : "Für Winback ist aktuell „" + audienceLabel(winbackAudience) + "“ ausgewählt. Diese Zielgruppe sieht das Winback-Angebot erst, wenn du sie oben auswählst und speicherst.");
+    const sees = [];
+    if (bcVisible) sees.push("die Nachricht");
+    if (wbVisible) sees.push("das Winback-Angebot");
+    $("audienceInfo").textContent =
+      "Zielgruppe: " + audienceLabel(audience) +
+      (audience === "all" ? " – alle Kunden mit Karte." : " – Kunden, die " + audienceLabel(audience).replace(" weg","") + " nicht da waren.") +
+      (n == null ? "" : " Aktuell " + n + " Karten.") +
+      (sees.length ? " Sie sehen " + sees.join(" und ") + " auf ihrer Karte." :
+        " Sie sehen gerade keine Nachricht auf ihrer Karte.") +
+      (audience !== "all" && audience !== winbackAudience && $("fWbActive").checked ?
+        " Winback ist für „" + audienceLabel(winbackAudience) + "“ eingestellt." : "");
   }
   F.forEach(id => { const n=$(id); if(n) n.addEventListener("input", preview); });
+  ["fLogoUrl","fPhotoUrl"].forEach(id => { const n=$(id); if(n) n.addEventListener("input", preview); });
+  $("logoUrlClear").addEventListener("click", () => { $("fLogoUrl").value = ""; preview(); });
+  $("photoUrlClear").addEventListener("click", () => { $("fPhotoUrl").value = ""; preview(); });
   $("broadcastAudience").addEventListener("click", e => {
     const b = e.target.closest("[data-broadcast-aud]"); if (!b) return;
     broadcastAudience = b.dataset.broadcastAud; audience = broadcastAudience; preview();
@@ -2071,8 +2149,8 @@ function initPage3D() {
   }
   function validatePremium() {
     const p = premiumPayloadFromForm();
-    if (p.logo_url && !safeImageUrl(p.logo_url)) return "Logo-URL muss eine https-Supabase-Storage-URL sein.";
-    if (p.photo_url && !safeImageUrl(p.photo_url)) return "Foto-URL muss eine https-Supabase-Storage-URL sein.";
+    if (p.logo_url && !safeShopImageUrl(p.logo_url)) return "Logo-URL muss eine sichere https-Supabase-Storage-URL sein (…supabase.co/storage/v1/object/…).";
+    if (p.photo_url && !safeShopImageUrl(p.photo_url)) return "Foto-URL muss eine sichere https-Supabase-Storage-URL sein (…supabase.co/storage/v1/object/…).";
     if (p.instagram && !instagramUrl(p.instagram)) return "Instagram bitte als @name oder instagram.com-URL angeben.";
     if (p.phone && !phoneHref(p.phone)) return "Telefonnummer bitte gültig angeben.";
     if ($("fOpeningHours")?.value.trim() && p.opening_hours == null) return "Öffnungszeiten bitte je Zeile wie „Montag 09:00-18:00“ angeben.";
@@ -2386,15 +2464,6 @@ function initPage3D() {
     const alt = el("p", "small", "Karte 0001 · QR an der Kasse zeigen");
     alt.style.textAlign = "center"; alt.style.color = "rgba(255,255,255,.75)";
     card.appendChild(alt);
-    const back = el("div", "small");
-    back.style.borderTop = "1px solid rgba(255,255,255,.25)";
-    back.style.paddingTop = "10px"; back.style.lineHeight = "1.55";
-    const contact = [d.address, d.phone, d.instagram].filter(Boolean).join(" · ");
-    back.textContent = "Rückseite: Benachrichtigungen („" + d.status + "“) · Dein Laden: " +
-      [d.brand, contact || d.slogan].filter(Boolean).join(" · ") +
-      " · Prämie: " + [d.reward, d.offerText].filter(Boolean).join(" – ") +
-      " · So geht's: QR an der Kasse zeigen, Stempel sammeln, Prämie einlösen.";
-    card.appendChild(back);
     container.appendChild(card);
   }
   function renderWalletPreview() {
@@ -2908,7 +2977,7 @@ function qrEncode(text) {
     document.querySelectorAll("#themeMode .seg").forEach(n =>
       n.setAttribute("aria-pressed", String(n.dataset.mode === selectedMode)));
   }
-  function syncThemeEditor() { buildThemeGrid(); }
+  function syncThemeEditor() { buildThemeGrid(); if (typeof buildFlyerThemeGrid === "function") buildFlyerThemeGrid(); }
   $("themeMode").addEventListener("click", e => {
     const b = e.target.closest("[data-mode]"); if (!b) return;
     selectedMode = b.dataset.mode; syncThemeEditor(); preview();
@@ -2923,6 +2992,54 @@ function qrEncode(text) {
     clearTimeout(flyerTimer);
     flyerTimer = setTimeout(drawFlyer, 90);
   }
+  const FLYER_TEXT_IDS = ["flyerHeadline","flyerSubtext","flyerCta","flyerFooter"];
+  try {
+    const saved = JSON.parse(localStorage.getItem("azo_flyer_text_" + SHOP) || "{}");
+    for (const id of FLYER_TEXT_IDS) if ($(id) && saved[id]) $(id).value = saved[id];
+  } catch (_) {}
+  function saveFlyerText() {
+    try {
+      const o = {}; for (const id of FLYER_TEXT_IDS) o[id] = $(id).value;
+      localStorage.setItem("azo_flyer_text_" + SHOP, JSON.stringify(o));
+    } catch (_) {}
+  }
+  for (const id of FLYER_TEXT_IDS) {
+    const n = $(id); if (n) n.addEventListener("input", () => { saveFlyerText(); scheduleFlyer(); });
+  }
+  $("flyerTextReset").addEventListener("click", () => {
+    for (const id of FLYER_TEXT_IDS) $(id).value = "";
+    saveFlyerText(); scheduleFlyer();
+    setStatus("flyerStatus", "Flyer-Text zurückgesetzt.", "ok");
+  });
+  function buildFlyerThemeGrid() {
+    const grid = $("flyerThemeGrid"); if (!grid) return;
+    grid.replaceChildren();
+    for (const id of THEME_IDS) {
+      const t = resolveTheme(id, selectedMode), k = t.tokens;
+      const b = el("button", "themeopt"); b.type = "button";
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", String(id === selectedTheme));
+      b.setAttribute("aria-label", "Flyer-Farbwelt " + t.name);
+      const mini = el("div", "minicard");
+      mini.style.background = "linear-gradient(155deg," + k.panel2 + "," + k.bg + ")";
+      mini.style.borderColor = k.brand; mini.style.color = k.text;
+      const crown = crownSvg("mc-crown"); crown.style.color = k.brandText;
+      mini.appendChild(crown);
+      const l1 = el("div", "mc-line"); l1.style.background = k.text; l1.style.width = "72%";
+      mini.appendChild(l1);
+      b.appendChild(mini);
+      b.appendChild(el("span", "tname", t.name));
+      b.addEventListener("click", () => { selectedTheme = id; syncThemeEditor(); buildFlyerThemeGrid(); preview(); });
+      grid.appendChild(b);
+    }
+    document.querySelectorAll("#flyerThemeMode .seg").forEach(n =>
+      n.setAttribute("aria-pressed", String(n.dataset.fmode === selectedMode)));
+  }
+  $("flyerThemeMode").addEventListener("click", e => {
+    const b = e.target.closest("[data-fmode]"); if (!b) return;
+    selectedMode = b.dataset.fmode; syncThemeEditor(); buildFlyerThemeGrid(); preview();
+  });
+  buildFlyerThemeGrid();
   function rr(ctx, x, y, w, h, r) {
     ctx.beginPath();
     ctx.moveTo(x + r, y);
@@ -2971,8 +3088,10 @@ function qrEncode(text) {
     const SANS = 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
     const brand = $("fBrand").value.trim() || "Unser Laden";
     const slogan = $("fSlogan").value.trim();
-    const offerTitle = $("fOfferTitle").value.trim() || "Stempel sammeln, Prämie sichern";
-    const offerText = $("fOfferText").value.trim();
+    const offerTitle = ($("flyerHeadline")?.value.trim()) || $("fOfferTitle").value.trim() || "Stempel sammeln, Prämie sichern";
+    const offerText = ($("flyerSubtext")?.value.trim()) || $("fOfferText").value.trim();
+    const flyerCta = ($("flyerCta")?.value.trim()) || "QR-Code scannen & Stempel sammeln";
+    const flyerFooter = ($("flyerFooter")?.value.trim()) || "Ohne App · Ohne Konto";
     const goal = Math.max(1, Math.min(50, Number($("fGoal").value) || 10));
     const url = flyerUrl();
     /* Hintergrund + Guilloché + Reflex */
@@ -3068,10 +3187,10 @@ function qrEncode(text) {
     } catch (e) { console.error(e); }
     let fy = qrTop + cardSize + 72;
     ctx.fillStyle = k.text; ctx.font = "700 62px " + SANS;
-    ctx.fillText("QR-Code scannen & Stempel sammeln", FLYER_W / 2, fy);
+    fitFont(ctx, flyerCta, "700", SANS, 62, 36, 1420); ctx.fillText(flyerCta, FLYER_W / 2, fy);
     fy += 82;
     ctx.fillStyle = k.brandText; ctx.font = "800 72px " + SANS;
-    ctx.fillText("Ohne App · Ohne Konto", FLYER_W / 2, fy);
+    fitFont(ctx, flyerFooter, "800", SANS, 72, 40, 1420); ctx.fillText(flyerFooter, FLYER_W / 2, fy);
     fy += 78;
     ctx.fillStyle = k.text;
     fitFont(ctx, flyerDisplayUrl(), "700", SANS, 48, 36, 1420);
@@ -3203,15 +3322,18 @@ function qrEncode(text) {
   }
   async function auditUnlock() {
     const pin = $("auditPin").value.trim();
-    const r = row(await rpc("studio_audit_unlock", { p_tenant_slug: SHOP, p_pin: pin }));
+    const code = $("auditCode") ? $("auditCode").value : "";
+    const r = row(await rpc("studio_audit_unlock", { p_tenant_slug: SHOP, p_pin: pin, p_code: code || null }));
     if (!r) throw new Error("AUDIT_UNLOCK_FAILED");
     if (r.status === "pin_not_set") throw new Error("AUDIT_PIN_NOT_SET");
     if (r.status === "invalid_pin") throw new Error("INVALID_AUDIT_PIN");
+    if (r.status === "code_not_set") throw new Error("AUDIT_CODE_NOT_SET");
+    if (r.status === "invalid_code") throw new Error("AUDIT_CODE_INVALID");
     if (r.status === "locked") throw new Error("AUDIT_LOCKED");
     if (!r.audit_token) throw new Error("AUDIT_UNLOCK_FAILED");
     auditToken = r.audit_token;
     auditTokenExpires = r.expires_at ? new Date(r.expires_at).getTime() : Date.now() + 9 * 60000;
-    $("auditPin").value = ""; /* PIN nicht im Formular stehen lassen */
+    $("auditPin").value = ""; if ($("auditCode")) $("auditCode").value = ""; /* PIN/Code nicht stehen lassen */
     return r;
   }
   async function auditCall(name, extra) {
@@ -3388,7 +3510,9 @@ function qrEncode(text) {
     if (m.includes("FORBIDDEN_AUDIT_ROLE")) return "Das darf nur der Admin sehen.";
     if (m.includes("AUDIT_PIN_NOT_SET")) return "Noch keine PIN gesetzt. Setze unten zuerst eine PIN.";
     if (m.includes("FORBIDDEN_AUDIT") || m.includes("FORBIDDEN_CHEF")) return "Audit ist nur für den Admin.";
-    if (m.includes("AUDIT_PIN_REQUIRED")) return "Bitte PIN eingeben und auf Anzeigen tippen.";
+    if (m.includes("AUDIT_CODE_NOT_SET")) return "Noch kein Zusatzcode gesetzt. Setze ihn unten selbst – erst dann wird das Audit gezeigt.";
+    if (m.includes("AUDIT_CODE_INVALID") || m.includes("AUDIT_CODE_REQUIRED")) return "Zusatzcode fehlt oder ist falsch. Audit wird erst nach dem Zusatzcode gezeigt.";
+    if (m.includes("AUDIT_PIN_REQUIRED")) return "Bitte PIN und Zusatzcode eingeben und auf Anzeigen tippen.";
     return friendly(err);
   }
   const auditClearMessage = st => ({
@@ -3499,6 +3623,33 @@ function qrEncode(text) {
     } catch (err) {
       logAuditFailure("staff_pin_change_failed", "studio", "0000", err);
       setStatus("staffPinStatus", friendly(err), "err");
+    }
+  });
+  $("myPinForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const oldPin=$("myPinOld").value.trim(), newPin=$("myPinNew").value.trim(), newPin2=$("myPinNew2").value.trim();
+    if(newPin!==newPin2){ setStatus("myPinStatus","Die neue PIN stimmt nicht überein. Bitte zweimal gleich eingeben.","err"); return; }
+    if(newPin===oldPin){ setStatus("myPinStatus","Die neue PIN muss anders sein als die alte.","err"); return; }
+    try {
+      const res = await rpc("change_my_staff_pin", { p_tenant_slug: SHOP, p_old_pin: oldPin, p_new_pin: newPin });
+      const status = typeof res==="string" ? res : ((row(res)||{}).change_my_staff_pin || "");
+      if(status==="ok"){
+        $("myPinOld").value=""; $("myPinNew").value=""; $("myPinNew2").value="";
+        setStatus("myPinStatus","Deine PIN ist gewechselt. Ab jetzt gilt nur noch die neue PIN.","ok");
+      } else if(status==="invalid_old_pin"){
+        setStatus("myPinStatus","Alte PIN ist falsch. Bitte prüfen und erneut versuchen.","err");
+      } else if(status==="pin_not_set"){
+        setStatus("myPinStatus","Du hast noch keine PIN. Der Admin setzt deine erste PIN, danach kannst du sie hier selbst wechseln.","err");
+      } else if(status==="locked"){
+        setStatus("myPinStatus","Zu viele falsche Versuche. Bitte 15 Minuten warten.","err");
+      } else if(status==="same_pin"){
+        setStatus("myPinStatus","Die neue PIN muss anders sein als die alte.","err");
+      } else {
+        setStatus("myPinStatus","Neue PIN muss aus 4–8 Ziffern bestehen.","err");
+      }
+    } catch (err) {
+      logAuditFailure("staff_pin_change_failed", "studio", "0000", err);
+      setStatus("myPinStatus", friendly(err), "err");
     }
   });
   $("auditPinForm").addEventListener("submit", async e => {
@@ -3666,9 +3817,11 @@ const quietTxt = "feste Ruhezeit 22:00–10:00 Uhr (Europe/Berlin)";
     if (!pushData) { setStatus(guardStatus, "Push-Status lädt noch – bitte kurz warten und erneut tippen.", "err"); loadPush(); return; }
     if (!pushConfigEnabled || !pushData.push_enabled) { setStatus(guardStatus, "Push ist für diesen Shop noch nicht aktiv – Versand-Server/Shop-Einstellung prüfen. Es wurde nichts gesendet.", "err"); return; }
     if (pushData.in_quiet_hours) { setStatus(guardStatus, "Gerade ist feste Ruhezeit 22–10 Uhr – kein Versand und kein Nachsenden. Morgen ab 10 Uhr wieder möglich.", "err"); return; }
-    if (audience === "all" && pushData.campaign_all_today) { setStatus(guardStatus, "Tageslimit erreicht: Heute wurde schon eine Alle-Push gesendet (max. 1/Tag). Winback geht heute noch, falls noch nicht gesendet.", "err"); return; }
+    const overrideCode = $("pushOverrideCode") ? $("pushOverrideCode").value : "";
+    const limitHit = audience === "all" ? !!pushData.campaign_all_today : !!pushData.campaign_winback_today;
+    if (audience === "all" && pushData.campaign_all_today && !overrideCode) { setStatus(guardStatus, "Tageslimit erreicht: Heute wurde schon eine Alle-Push gesendet (max. 1/Tag). Weitere Push nur mit deinem Sondercode oben.", "err"); return; }
     if (audience !== "all" && !pushData.winback_active) { setStatus(guardStatus, "Winback ist aus – erst unter Nachricht & Winback aktivieren. Es wurde nichts gesendet und kein Tageslimit verbraucht.", "err"); return; }
-    if (audience !== "all" && pushData.campaign_winback_today) { setStatus(guardStatus, "Tageslimit erreicht: Heute wurde schon eine Winback-Push gesendet (max. 1/Tag). Alle geht heute noch, falls noch nicht gesendet.", "err"); return; }
+    if (audience !== "all" && pushData.campaign_winback_today && !overrideCode) { setStatus(guardStatus, "Tageslimit erreicht: Heute wurde schon eine Winback-Push gesendet (max. 1/Tag). Weitere Push nur mit deinem Sondercode oben.", "err"); return; }
     const isAll = audience === "all";
     const title = (isAll ? $("pushAllTitle") : $("pushTitle")).value.trim();
     const text = (isAll ? $("pushAllText") : $("pushText")).value.trim();
@@ -3677,14 +3830,15 @@ const quietTxt = "feste Ruhezeit 22:00–10:00 Uhr (Europe/Berlin)";
     if (err) { setStatus(statusId, err, "err"); return; }
     const sendable = isAll ? pushData.audience_all_sendable
       : (pushData["audience_" + pushStage + "_sendable"] ?? 0);
-    if (!sendable) { setStatus(statusId, "Keine Empfänger in dieser Zielgruppe mit aktivierten Benachrichtigungen – es wurde nichts gesendet und kein Tageslimit verbraucht.", "err"); return; }
+    if (!sendable && !(limitHit && overrideCode)) { setStatus(statusId, "Keine Empfänger in dieser Zielgruppe mit aktivierten Benachrichtigungen – es wurde nichts gesendet und kein Tageslimit verbraucht.", "err"); return; }
     const label = isAll ? "Push an alle (ohne Winback-Kunden)"
       : "Winback-Push " + audienceLabel(pushStage);
     const ok = await askConfirm({
       title: label + " senden?",
       text: "„" + title + "“ – " + text + "\n\nEmpfänger: " + sendable +
-        " Kunden mit aktivierten Benachrichtigungen. Das ist die eine " +
-        (isAll ? "Alle" : "Winback") + "-Kampagne von heute (max. 1 pro Tag, pro Kunde max. 1 Nachricht).",
+        " Kunden mit aktivierten Benachrichtigungen." +
+        (limitHit && overrideCode ? " Tageslimit wird mit deinem Sondercode umgangen." :
+          " Das ist die eine " + (isAll ? "Alle" : "Winback") + "-Kampagne von heute (max. 1 pro Tag, pro Kunde max. 1 Nachricht)."),
       confirmLabel: "Jetzt senden"
     });
     if (!ok) return;
@@ -3693,8 +3847,10 @@ const quietTxt = "feste Ruhezeit 22:00–10:00 Uhr (Europe/Berlin)";
     try {
       const created = row(await rpc("studio_push_create_campaign", {
         p_tenant_slug: SHOP, p_audience: audience, p_title: title, p_body: text,
-        p_idempotency_key: (crypto.randomUUID ? crypto.randomUUID() : null)
+        p_idempotency_key: (crypto.randomUUID ? crypto.randomUUID() : null),
+        p_override_code: overrideCode || null
       }));
+      if ($("pushOverrideCode")) $("pushOverrideCode").value = "";
       if (!created) throw new Error("no campaign");
       if (created.status !== "queued") {
         /* Serverseitig blockiert (Tageslimit/Ruhezeit/…): ehrlich anzeigen. */
@@ -3777,18 +3933,18 @@ const quietTxt = "feste Ruhezeit 22:00–10:00 Uhr (Europe/Berlin)";
   function applyRoleView(){
     const chef = !!window.AZO_IS_CHEF;
     document.querySelectorAll("[data-studio-target]").forEach(b=>{
-      if(!chef && !["zahlen","flyer"].includes(b.dataset.studioTarget)) b.classList.add("hidden");
+      if(!chef && !["flyer","pin"].includes(b.dataset.studioTarget)) b.classList.add("hidden");
     });
     if(!chef){
       const nav=$("studioNav");
       if(nav && !$("staffViewNote")){
         const p=document.createElement("p"); p.id="staffViewNote"; p.className="muted small";
-        p.textContent="Mitarbeiter-Ansicht: Zahlen und Flyer. Audit, PINs und Einstellungen sind nur für den Admin.";
+        p.textContent="Mitarbeiter-Ansicht: Flyer und deine eigene PIN. Audit, fremde PINs und Einstellungen sind nur für den Admin.";
         nav.after(p);
       }
-      try{localStorage.setItem("azo_studio_area_"+SHOP,"zahlen")}catch(_){}
+      try{localStorage.setItem("azo_studio_area_"+SHOP,"pin")}catch(_){}
       const ps=$("pushSection"); if(ps) ps.classList.add("hidden");
-      document.querySelectorAll("[data-studio-area]").forEach(n=>{ if(!["zahlen","flyer"].includes(n.dataset.studioArea)) n.classList.add("hidden"); });
+      document.querySelectorAll("[data-studio-area]").forEach(n=>{ if(!["flyer","pin"].includes(n.dataset.studioArea)) n.classList.add("hidden"); });
     }
   }
   async function loadEmailRoles(){
