@@ -8,9 +8,9 @@
 <meta name="description" content="Stempel buchen an der Kasse.">
 <meta name="theme-color" content="#0b0b0f">
 <title>Kasse – Stempelkarte</title>
-<link rel="manifest" href="manifest.webmanifest?v=111">
-<link rel="icon" href="icon.svg?v=111" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg?v=111">
+<link rel="manifest" href="manifest.webmanifest?v=112">
+<link rel="icon" href="icon.svg?v=112" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=112">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -210,6 +210,7 @@ html.js-3d [data-tilt]{transition:transform .18s ease-out,opacity .55s ease}
 .themeopt{display:flex;gap:10px;align-items:center;text-align:left;padding:10px;border-radius:14px;border:1px solid var(--line);background:var(--field);color:var(--text);cursor:pointer;font:inherit}
 .themeopt[aria-checked="true"]{border-color:var(--brand);box-shadow:0 0 0 2px color-mix(in srgb,var(--brand) 45%,transparent)}
 .minicard{width:54px;height:36px;border-radius:8px;flex:0 0 auto;border:1px solid var(--line)}
+body{font-size:17px}.btn{min-height:52px;font-size:1rem}.studio-nav button{font-size:1rem;padding:13px 16px}.brandbar .bn{font-size:1.25rem;overflow-wrap:anywhere}input,textarea,select{font-size:1rem!important;min-height:52px}h2{font-size:1.45rem}
 </style>
 </head>
 <body>
@@ -253,8 +254,8 @@ html.js-3d [data-tilt]{transition:transform .18s ease-out,opacity .55s ease}
         <button class="seg" type="button" data-segment="new_30d" aria-pressed="false">Neu (30 Tage)</button>
         <button class="seg" type="button" data-segment="active_30d" aria-pressed="false">Aktiv (30 Tage)</button>
         <button class="seg" type="button" data-segment="near_reward" aria-pressed="false">Fast Prämie</button>
-        <button class="seg" type="button" data-segment="vip_status" aria-pressed="false">Gold / VIP</button>
-        <button class="seg" type="button" data-segment="birthday_soon" aria-pressed="false">Geburtstag bald</button>
+        
+        
         <button class="seg" type="button" data-segment="inactive_14" aria-pressed="false" id="segStage1">3+ Tage weg</button>
         <button class="seg" type="button" data-segment="inactive_30" aria-pressed="false" id="segStage2">15+ Tage weg</button>
         <button class="seg" type="button" data-segment="trash" aria-pressed="false">Papierkorb</button>
@@ -288,7 +289,6 @@ html.js-3d [data-tilt]{transition:transform .18s ease-out,opacity .55s ease}
       <p class="status" id="bookStatus" aria-live="polite"></p>
       <p class="status" id="walletDispatchStatus" aria-live="polite"></p>
       <div class="inline-actions">
-        <button class="btn small" id="walletDispatchRetryBtn" type="button" hidden>Wallet-Dispatch erneut versuchen</button>
       </div>
     </section>
   </div>
@@ -337,14 +337,15 @@ const params = new URLSearchParams(sanitizeUrlSearch(location.search, PAGE_PARAM
 })();
 const slugRaw = (params.get("shop") || "").trim().toLowerCase();
 const SHOP = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(slugRaw) ? slugRaw : null;
-const APP_VERSION = "111";
+const APP_VERSION = "112";
 (function installShopManifest(){
   if (!SHOP) return;
   try {
     const start = new URL("karte.html?shop=" + encodeURIComponent(SHOP) + "&v=" + APP_VERSION, location.href).toString();
     const manifest = {name:"AZO Stempelkarte",short_name:"Stempelkarte",description:"Digitale Stempelkarte ohne App und ohne Konto.",lang:"de",display:"standalone",display_override:["standalone","minimal-ui"],orientation:"portrait",scope:new URL("./",location.href).toString(),id:start,start_url:start,background_color:"#120d0a",theme_color:"#120d0a",icons:[{src:new URL("icon.svg?v="+APP_VERSION,location.href).toString(),sizes:"any",type:"image/svg+xml",purpose:"any maskable"}]};
     const link=document.querySelector('link[rel="manifest"]');
-    if(link) link.href=URL.createObjectURL(new Blob([JSON.stringify(manifest)],{type:"application/manifest+json"}));
+    const known=["azo","food-lover","hausmeisterservice-il"].includes(SHOP);
+    if(link) link.href=known ? ("manifest-"+SHOP+".webmanifest?v="+APP_VERSION) : URL.createObjectURL(new Blob([JSON.stringify(manifest)],{type:"application/manifest+json"}));
   } catch (_) {}
 })();
 let sb = null;
@@ -378,52 +379,10 @@ async function rpc(name, args) {
    Apple/Google kann trotzdem Minuten dauern. */
 let walletDispatchRetry = null;
 function walletDispatchNow(cardNumber, reason) {
-  if (!sb || !SHOP) return;
-  const btn = $("walletDispatchRetryBtn");
-  setStatus("walletDispatchStatus", "Wallet-Pass wird sofort aktualisiert …");
-  (async () => {
-    try {
-      const { data } = await sb.auth.getSession();
-      const token = data && data.session && data.session.access_token;
-      if (!token) throw new Error("no_session");
-      const res = await fetch(SUPABASE_URL + "/functions/v1/azo-wallet/dispatch-now", {
-        method: "POST",
-        headers: { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + token,
-                   "Content-Type": "application/json" },
-        body: JSON.stringify({ tenant_slug: SHOP,
-          card_number: cardNumber || null, reason: reason || "booking",
-          idempotency_key: (crypto.randomUUID ? crypto.randomUUID() : null) })
-      });
-      const payload = await res.json().catch(() => null);
-      if (!res.ok) {
-        const e = new Error((payload && (payload.error || payload.message)) ||
-                            ("http_" + res.status));
-        e.status = res.status; throw e;
-      }
-      const sent = payload && (payload.sent ?? payload.dispatched ??
-                    payload.processed);
-      const rest = Number(payload && payload.failed || 0) +
-                   Number(payload && payload.deferred || 0);
-      setStatus("walletDispatchStatus",
-        "Wallet-Dispatch ausgelöst" +
-        (sent != null ? ": " + sent + " Pass-Update(s) an Provider gesendet" : "") +
-        (rest > 0 ? " · " + rest + " fehlgeschlagen/zurückgestellt (Retry/Cron holt nach)" : "") +
-        ". Geräte-Aktualisierung kann Minuten dauern.",
-        rest > 0 ? "err" : "ok");
-      if (btn) btn.hidden = true;
-      walletDispatchRetry = null;
-    } catch (e) {
-      setStatus("walletDispatchStatus",
-        (e && e.status === 404
-          ? "Wallet-Dispatch-Endpunkt noch nicht live – Update liegt in der Outbox und wird per Cron nachgeholt."
-          : "Wallet-Sofort-Versand fehlgeschlagen – Update liegt in der Outbox und wird per Retry/Cron nachgeholt.") +
-        " Die Buchung ist gespeichert.", "err");
-      if (btn) btn.hidden = false;
-      walletDispatchRetry = () => walletDispatchNow(cardNumber, reason);
-    }
-  })();
+  /* Wallet ist noch nicht aktiv: keine technischen Meldungen an der Kasse. */
+  const st=$("walletDispatchStatus"); if(st) st.textContent="";
 }
-/* Fehler-Audit (best effort): Fach-RPCs, die serverseitig abbrechen, koennen
+/* Fehler-Audit/* Fehler-Audit (best effort): Fach-RPCs, die serverseitig abbrechen, koennen
    ihren Fehler nicht selbst loggen (Rollback). Nur Staff-Aktionen, nur
    Fehlercode (nie PIN/Token/Textinhalte). Vor 002 (Funktion fehlt) still. */
 function auditErrorCode(err) {
@@ -834,7 +793,7 @@ function seasonalEdition(src, now) {
     return { id: "custom", label: name, text: pText(src.seasonal_edition_text || src.seasonal_text, 240) };
   if (mode === "custom") return null;
   const m = now.getMonth() + 1;
-  if (m === 12 || m <= 2) return { id: "winter", label: "Winter-Edition", text: "Unsere Karte im ruhigen Winterkleid." };
+  if (m === 12 || m <= 2) return { id: "winter", label: "", text: "Unsere Karte im ruhigen Winterkleid." };
   if (m <= 5) return { id: "spring", label: "Frühlings-Edition", text: "Unsere Karte im frischen Frühlingskleid." };
   if (m <= 8) return { id: "summer", label: "Sommer-Edition", text: "Unsere Karte im hellen Sommerkleid." };
   return { id: "autumn", label: "Herbst-Edition", text: "Unsere Karte im warmen Herbstkleid." };
@@ -1100,7 +1059,7 @@ function renderLineChart(box, series) {
   const rows = Array.isArray(series) ? series.filter(r => r && typeof r === "object") : [];
   if (!rows.length) {
     box.appendChild(el("p", "muted small",
-      "Verlaufskurve erscheint, sobald das Premium-Dashboard Daten liefert (DB-Update)."));
+      "Verlaufskurve erscheint, sobald das  Daten liefert (DB-Update)."));
     return;
   }
   const fields = [
@@ -1352,8 +1311,8 @@ function initPage3D() {
     const memberSince = fmtMemberSince(c.member_since || c.created_at);
     $("detailPremium").textContent = [
       memberSince ? "Mitglied seit " + memberSince : "",
-      c.birthday_day && c.birthday_month ? "Geburtstag: " + c.birthday_day + "." + c.birthday_month + "." : "",
-      c.birthday_reward_available ? "Geburtstagsüberraschung bereit" : "",
+      
+      
       tier.nextLabel ? "Noch " + tier.remaining + " bis " + tier.nextLabel : "Höchster Status"
     ].filter(Boolean).join(" · ");
     renderStamps($("detailStamps"), s, goal);
@@ -1368,7 +1327,7 @@ function initPage3D() {
     $("detail").scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
-  $("walletDispatchRetryBtn").addEventListener("click", () => {
+  if($("walletDispatchRetryBtn")) if($("walletDispatchRetryBtn")) $("walletDispatchRetryBtn").addEventListener("click", () => {
     if (walletDispatchRetry) walletDispatchRetry();
   });
 

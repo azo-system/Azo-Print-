@@ -8,9 +8,9 @@
 <meta name="description" content="Laden, Angebot und Nachrichten verwalten.">
 <meta name="theme-color" content="#0b0b0f">
 <title>Studio – Stempelkarte</title>
-<link rel="manifest" href="manifest.webmanifest?v=111">
-<link rel="icon" href="icon.svg?v=111" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg?v=111">
+<link rel="manifest" href="manifest.webmanifest?v=112">
+<link rel="icon" href="icon.svg?v=112" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=112">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -270,6 +270,7 @@ input:disabled,select:disabled,textarea:disabled{opacity:.5}
 .themeopt{display:flex;gap:10px;align-items:center;text-align:left;padding:10px;border-radius:14px;border:1px solid var(--line);background:var(--field);color:var(--text);cursor:pointer;font:inherit}
 .themeopt[aria-checked="true"]{border-color:var(--brand);box-shadow:0 0 0 2px color-mix(in srgb,var(--brand) 45%,transparent)}
 .minicard{width:54px;height:36px;border-radius:8px;flex:0 0 auto;border:1px solid var(--line)}
+body{font-size:17px}.btn{min-height:52px;font-size:1rem}.studio-nav button{font-size:1rem;padding:13px 16px}.brandbar .bn{font-size:1.25rem;overflow-wrap:anywhere}input,textarea,select{font-size:1rem!important;min-height:52px}h2{font-size:1.45rem}
 </style>
 </head>
 <body>
@@ -313,88 +314,20 @@ input:disabled,select:disabled,textarea:disabled{opacity:.5}
       <button type="button" data-studio-target="angebot">Angebot &amp; Auftritt</button>
       <button type="button" data-studio-target="nachricht">Nachricht &amp; Winback</button>
       <button type="button" data-studio-target="ladenprofil">Ladenprofil</button>
-      <button type="button" data-studio-target="wallet">Wallet (optional)</button>
+      <button type="button" data-studio-target="wallet">Wallet</button>
       <button type="button" data-studio-target="flyer">Flyer</button>
       <button type="button" data-studio-target="push">Push</button>
-      <button type="button" data-studio-target="kontrolle">Kontrolle / Audit</button>
+      <button type="button" data-studio-target="kontrolle">Kontrolle</button>
     </nav>
     <section class="card" data-studio-area="zahlen" id="customersKasseCard">
       <h2>Zahlen auf einen Blick</h2>
-      <p class="muted" style="line-height:1.55">Stempel geben, korrigieren, Prämien einlösen und Karten verwalten machst du in der Kasse. Kundendaten exportierst/importierst du darunter als CSV.</p>
+      <p class="muted">Die wichtigsten Zahlen. Stempel gibst du in der Kasse.</p>
       <a class="btn primary" id="openKasseBtn" href="kasse.html">Kasse öffnen</a>
     </section>
     <section class="card" id="zahlenCard"><h2>Karten &amp; Stempel</h2><div class="stats" id="stats"></div>
       <p class="status" id="statsStatus" aria-live="polite"></p></section>
 
-    <section class="card gold" id="premiumDashboard">
-      <h2>Premium-Dashboard</h2>
-      <div class="field-grid">
-        <div><label for="dashPeriod">Zeitraum</label>
-          <select id="dashPeriod">
-            <option value="7">Letzte 7 Tage</option>
-            <option value="30" selected>Letzte 30 Tage</option>
-            <option value="90">Letzte 90 Tage</option>
-          </select></div>
-        <div><label for="dashReloadBtn">Aktualisieren</label>
-          <button class="btn" id="dashReloadBtn" type="button" style="width:100%">Dashboard laden</button></div>
-      </div>
-      <h3 style="margin-top:20px">Heute</h3>
-      <div class="stats" id="todayStats"></div>
-      <h3 style="margin-top:22px">Verlauf</h3>
-      <div id="dashChart"></div>
-      <div class="grid grid2" style="align-items:start;margin-top:18px">
-        <div><h3>Beste Wochentage</h3><div id="bestWeekdays"></div></div>
-        <div><h3>Beste Uhrzeiten</h3><div id="bestHours"></div></div>
-      </div>
-      <h3 style="margin-top:22px">Winback-Erfolg</h3>
-      <div class="stats" id="winbackStats"></div>
-      <p class="muted small" id="winbackRateText" style="line-height:1.55"></p>
-      <h3 style="margin-top:22px">Kundensegmente</h3>
-      <p class="muted small">Segment antippen für Definition und Export. Zielgruppen für Push/Aktionen entscheidet der Server anhand derselben Regeln.</p>
-      <div class="segment-grid" id="segmentGrid" role="group" aria-label="Kundensegmente"></div>
-      <p class="muted small" id="segmentInfo" aria-live="polite" style="line-height:1.55"></p>
-      <div class="inline-actions">
-        <button class="btn small" id="segmentExportBtn" type="button">Segment als CSV exportieren</button>
-      </div>
-      <h3 style="margin-top:24px">Kampagnen-Wirkung</h3>
-      <div class="table-scroll" id="campaignImpact"></div>
-      <p class="status" id="dashStatus" aria-live="polite"></p>
-    </section>
-
-    <section class="card" id="monthlyReportSection">
-      <h2>Monatsbericht</h2>
-      <p class="muted small">Kompakter Monatsüberblick für den Laden – als CSV oder Druck/PDF. Rückkehrer und Winback-Erfolg werden gemessen, kein Umsatz versprochen.</p>
-      <div class="field-grid">
-        <div><label for="reportMonth">Monat</label><input id="reportMonth" type="month"></div>
-        <div><label for="reportLoadBtn">Bericht laden</label>
-          <button class="btn" id="reportLoadBtn" type="button" style="width:100%">Monatsbericht laden</button></div>
-      </div>
-      <div id="monthlyReport" style="margin-top:14px"></div>
-      <div class="inline-actions no-print">
-        <button class="btn small" id="reportCsvBtn" type="button" disabled>Bericht als CSV</button>
-        <button class="btn small ghost" id="reportPrintBtn" type="button" disabled>Drucken / PDF</button>
-      </div>
-      <p class="status" id="reportStatus" aria-live="polite"></p>
-    </section>
-
-    <section class="card" id="dataSection">
-      <h2>Kunden-CSV: Export &amp; Import</h2>
-      <p class="muted small" style="line-height:1.55">Export enthält keine Owner-Tokens oder PINs. Import legt Karten serverseitig an (Nummern-Recycling bleibt Sache des Servers); bestehende Karten werden übersprungen, nichts wird gelöscht.</p>
-      <div class="inline-actions">
-        <button class="btn" id="exportCustomersBtn" type="button">Kunden als CSV exportieren</button>
-        <button class="btn ghost" id="exportSummaryBtn" type="button">Kennzahlen als CSV</button>
-        <button class="btn ghost" id="importTemplateBtn" type="button">Import-Vorlage</button>
-      </div>
-      <label for="importFile">CSV-Datei für Import (Spalten: holder_name;stamps;birthday_day;birthday_month)</label>
-      <input id="importFile" type="file" accept=".csv,text/csv">
-      <div id="importPreview" style="margin-top:12px"></div>
-      <div class="inline-actions">
-        <button class="btn primary" id="importBtn" type="button" disabled style="width:auto">Import serverseitig ausführen</button>
-      </div>
-      <p class="status" id="dataStatus" aria-live="polite"></p>
-    </section>
-
-    <div class="grid grid2" style="align-items:start">
+    <div class="grid grid2" style="align-items:start">    <div class="grid grid2" style="align-items:start">
       <form id="settingsForm" class="card" style="margin:0">
         <h2>Angebot &amp; Auftritt</h2>
         <label for="fBrand">Ladenname</label><input id="fBrand" maxlength="80" required>
@@ -449,137 +382,14 @@ input:disabled,select:disabled,textarea:disabled{opacity:.5}
         </div>
         <label for="fOpeningHours">Öffnungszeiten (eine Zeile pro Tag, z. B. „Montag 09:00-18:00“ oder „Sonntag geschlossen“)</label>
         <textarea id="fOpeningHours" maxlength="700" placeholder="Montag 09:00-18:00&#10;Dienstag 09:00-18:00&#10;Sonntag geschlossen"></textarea>
-        <label for="fProfileActionTitle">Aktuelle Aktion im Profil: Titel</label><input id="fProfileActionTitle" maxlength="120">
-        <label for="fProfileActionText">Aktuelle Aktion im Profil: Text</label><textarea id="fProfileActionText" maxlength="400"></textarea>
-
-        <h2 style="margin-top:28px">Aktion / Doppelstempel</h2>
-        <label class="check"><input type="checkbox" id="fCampaignActive"> Aktion aktiv (Buchung vervielfacht der Server)</label>
-        <label for="fCampaignTitle">Aktions-Titel</label><input id="fCampaignTitle" maxlength="120" placeholder="z. B. Doppelstempel-Wochenende">
-        <label for="fCampaignText">Aktions-Text</label><textarea id="fCampaignText" maxlength="400"></textarea>
-        <div class="field-grid">
-          <div><label for="fCampaignMultiplier">Stempel-Faktor (1–5)</label>
-            <input id="fCampaignMultiplier" type="number" min="1" max="5" step="1" value="2"></div>
-          <div><label for="fCampaignSegment">Zielsegment</label>
-            <select id="fCampaignSegment">
-              <option value="all">Alle Kunden</option>
-              <option value="new_30d">Neu (30 Tage)</option>
-              <option value="active_30d">Aktiv (30 Tage)</option>
-              <option value="near_reward">Fast Prämie</option>
-              <option value="ready">Prämie bereit</option>
-              <option value="winback_stage1">Winback 3–7 Tage weg</option>
-              <option value="winback_stage2">Winback 15–30 Tage weg</option>
-              <option value="vip_status">Gold / VIP</option>
-              <option value="birthday_soon">Geburtstag bald</option>
-            </select></div>
-          <div><label for="fCampaignStart">Start</label><input id="fCampaignStart" type="datetime-local"></div>
-          <div><label for="fCampaignEnd">Ende</label><input id="fCampaignEnd" type="datetime-local"></div>
-        </div>
-
-        <h2 style="margin-top:28px">Erinnerung vor Prämie, Empfehlung, Geburtstag</h2>
-        <label class="check"><input type="checkbox" id="fNearActive" checked> Erinnerung kurz vor Prämie aktiv</label>
-        <div class="field-grid">
-          <div><label for="fNearThreshold">Erinnern ab „noch X Stempel“ (1–10)</label>
-            <input id="fNearThreshold" type="number" min="1" max="10" step="1" value="2"></div>
-          <div><label for="fNearDays">Frühestens nach X Tagen ohne Besuch</label>
-            <input id="fNearDays" type="number" min="1" max="60" step="1" value="7"></div>
-        </div>
-        <label for="fNearText">Erinnerungs-Text (optional)</label><textarea id="fNearText" maxlength="300"></textarea>
-        <label class="check"><input type="checkbox" id="fReferralActive" checked> Empfehlungsbonus aktiv</label>
-        <div class="field-grid">
-          <div><label for="fReferralOwn">Bonus für einladende Person</label>
-            <input id="fReferralOwn" type="number" value="1" readonly aria-readonly="true"></div>
-          <div><label for="fReferralFriend">Bonus für empfohlene Person</label>
-            <input id="fReferralFriend" type="number" value="0" readonly aria-readonly="true"></div>
-        </div>
-        <p class="muted small">So läuft es: Die empfohlene Person erstellt ihre Karte und bekommt den normalen ersten Stempel, aber keinen Zusatzbonus. Erst wenn die Kasse auf dieser Karte den ersten echten Stempel bucht, erhält die einladende Person +1 Bonus. Eigen-Empfehlung und Mehrfachnutzung blockiert der Server.</p>
-        <label class="check"><input type="checkbox" id="fBirthdayActive"> Geburtstagsüberraschung aktiv (Kunden geben freiwillig nur Tag/Monat an)</label>
-        <label for="fBirthdayText">Geburtstags-Text</label><textarea id="fBirthdayText" maxlength="300" placeholder="z. B. An deinem Geburtstag wartet eine Überraschung an der Kasse."></textarea>
-        <div class="field-grid">
-          <div><label for="fBirthdayBonus">Geburtstags-Bonus (Stempel, 0 = Überraschung an der Kasse)</label>
-            <input id="fBirthdayBonus" type="number" min="0" max="10" step="1" value="1"></div>
-          <div><label for="fBirthdayWindow">Einlösefenster (Tage rund um Geburtstag)</label>
-            <input id="fBirthdayWindow" type="number" min="0" max="30" step="1" value="7"></div>
-        </div>
-
-        <h2 style="margin-top:28px">Status-Level &amp; Saison-Edition</h2>
-        <div class="field-grid">
-          <div><label for="fTierSilver">Silber ab Stempeln gesamt</label>
-            <input id="fTierSilver" type="number" min="1" max="10000" step="1" value="20"></div>
-          <div><label for="fTierGold">Gold ab Stempeln gesamt</label>
-            <input id="fTierGold" type="number" min="2" max="20000" step="1" value="50"></div>
-          <div><label for="fTierVip">VIP ab Stempeln gesamt</label>
-            <input id="fTierVip" type="number" min="3" max="50000" step="1" value="100"></div>
-          <div><label for="fSeasonMode">Saison-Edition</label>
-            <select id="fSeasonMode">
-              <option value="auto">Automatisch (Jahreszeit)</option>
-              <option value="off">Aus</option>
-              <option value="custom">Eigene Edition</option>
-            </select></div>
-        </div>
-        <label for="fSeasonName">Eigene Edition: Name</label><input id="fSeasonName" maxlength="80" placeholder="z. B. Jubiläums-Edition">
-        <label for="fSeasonText">Eigene Edition: Text</label><textarea id="fSeasonText" maxlength="240"></textarea>
-        <div class="field-grid">
-          <div><label for="fSeasonStart">Edition Start</label><input id="fSeasonStart" type="date"></div>
-          <div><label for="fSeasonEnd">Edition Ende</label><input id="fSeasonEnd" type="date"></div>
-        </div>
-
-        <h2 style="margin-top:28px">Wallet-Editor (Apple &amp; Google)</h2>
-        <p class="muted small" style="line-height:1.55">Design der Elite-Karte für Apple Wallet und Google Wallet – soweit die Anbieter es erlauben: Farbwelt, Krone, Stempel als Kronen, Shopname mit ’s, Prämie, Kartennummer und Status. <span class="pill" id="walletPlanBadge">Plan: Free</span></p>
-        <label class="check"><input type="checkbox" id="fWalletActive" disabled> Wallet für Kunden anbieten (nur aktivierbar, wenn der Provider serverseitig freigegeben ist)</label>
-        <p class="muted small" id="walletProviderStatus" aria-live="polite">Provider-Status wird geprüft …</p>
-        <p class="muted small">API-Schlüssel gehören ausschließlich in Server-Secrets, nie hierher. Ohne freigegebenen Provider sehen Kunden ehrlich „noch nicht aktiv“ und keinen Button. Es wird kein Pro-Abo gekauft: Free nutzt Farb-Preset + Felder, Pro-Felder (eigene Farbe, Logo, Strip-Bild) wirken nur bei serverseitig gesetztem Pro-Plan.</p>
-
-        <label class="check"><input type="checkbox" id="fWalletFollow" checked> Farbwelt der Kundenkarte übernehmen</label>
-        <label id="walletThemeLabel">Wallet-Farbwelt</label>
-        <div class="theme-grid" id="walletThemeGrid" role="radiogroup" aria-labelledby="walletThemeLabel"></div>
-        <div class="segments" id="walletThemeMode" role="group" aria-label="Wallet Hell, Dunkel oder Automatisch">
-          <button class="seg" type="button" data-wmode="light" aria-pressed="false">Hell</button>
-          <button class="seg" type="button" data-wmode="dark" aria-pressed="true">Dunkel</button>
-          <button class="seg" type="button" data-wmode="auto" aria-pressed="false">Automatisch</button>
-        </div>
-        <label for="fWalletPreset">Farb-Preset im Pass (Free)</label>
-        <select id="fWalletPreset">
-          <option value="">Automatisch aus Farbwelt</option>
-          <option value="dark">Dark</option>
-          <option value="green">Grün</option>
-          <option value="blue">Blau</option>
-          <option value="purple">Lila</option>
-          <option value="red">Rot</option>
-          <option value="orange">Orange</option>
-        </select>
-        <p class="muted small">Apple/Google lassen im Free-Plan nur diese festen Presets zu – die Vorschau zeigt die Elite-Farbwelt, der echte Pass trägt das Preset als ehrliche Annäherung.</p>
-
-        <div class="field-grid">
-          <div><label for="fWalletHeadline">Kopfzeile (leer = ♛ Ladenname’s Stempelkarte)</label><input id="fWalletHeadline" maxlength="80"></div>
-          <div><label for="fWalletReward">Prämien-Text (leer = Prämien-Titel oben)</label><input id="fWalletReward" maxlength="120"></div>
-        </div>
-        <label for="fWalletFooter">Fußzeile im Pass (optional)</label>
-        <input id="fWalletFooter" maxlength="240">
-        <div class="field-grid">
-          <label class="check"><input type="checkbox" id="fWalletShowStamps" checked> Stempelstand anzeigen</label>
-          <label class="check"><input type="checkbox" id="fWalletShowReward" checked> Prämie anzeigen</label>
-          <label class="check"><input type="checkbox" id="fWalletShowNumber" checked> Kartennummer anzeigen</label>
-          <label class="check"><input type="checkbox" id="fWalletShowStatus" checked> Status anzeigen</label>
-          <label class="check"><input type="checkbox" id="fWalletShowLevel" checked> Level anzeigen (z. B. Stammgast)</label>
-        </div>
-        <label for="fWalletStripStyle">Stempel im Strip-/Hero-Bereich</label>
-        <select id="fWalletStripStyle">
-          <option value="crowns">Kronen (gefüllt = gesammelt)</option>
-          <option value="dots">Punkte</option>
-          <option value="none">Ausblenden</option>
-        </select>
-
-        <h3 style="margin-top:22px">Pro-Felder (nur bei Pro-Plan wirksam)</h3>
-        <p class="muted small" id="walletProNote">Free-Plan: Logo-, Strip- und Icon-URL sowie eigene Farbe werden gespeichert, aber nicht an den Pass gesendet.</p>
-        <label for="fWalletLogoUrl">Logo-URL (https, Pro)</label><input id="fWalletLogoUrl" type="url" maxlength="500" placeholder="https://…/logo.png">
-        <label for="fWalletStripUrl">Strip-/Hero-Bild-URL (https, Pro)</label><input id="fWalletStripUrl" type="url" maxlength="500" placeholder="https://…/strip.png">
-        <label for="fWalletIconUrl">Icon-URL (https, Pro)</label><input id="fWalletIconUrl" type="url" maxlength="500" placeholder="https://…/icon.png">
-        <label for="fWalletProColor">Eigene Passfarbe (Pro, z. B. #190a10)</label><input id="fWalletProColor" maxlength="7" placeholder="#190a10">
-        <div class="inline-actions">
-          <button class="btn small ghost" id="walletStripDownloadBtn" type="button">Strip-Bild als SVG herunterladen (Vorlage zum Hosten)</button>
-        </div>
-        <p class="muted small">Das Strip-Bild wird deterministisch aus Farbwelt und Beispiel-Stempelstand erzeugt. Für den echten Pass muss es als PNG unter einer öffentlichen https-URL gehostet und oben eingetragen werden – es wird keine URL erfunden.</p>
-
+        <h2 style="margin-top:28px">Empfehlung</h2>
+        <p class="muted">Bonus erst, wenn die empfohlene Person ihren ersten echten Stempel an der Kasse bekommt. Dann erhält die einladende Person +1.</p>
+        <label class="check"><input type="checkbox" id="fReferralActive"> Empfehlung aktiv</label>
+        <h2 style="margin-top:28px">Wallet</h2>
+        <p class="muted" id="walletProviderStatus" aria-live="polite">Wallet noch nicht aktiv</p>
+        <p class="muted small">API-Schlüssel nur in Server-Secrets.</p>
+        <label class="check"><input type="checkbox" id="fWalletActive" disabled> Wallet für Kunden anbieten</label>
+        <h3 style="margin-top:22px">Vorschau</h3>
         <h3 style="margin-top:22px">Live-Vorschau</h3>
         <div class="wallet-previews">
           <div><p class="muted small">Apple Wallet</p><div id="walletPreviewApple"></div></div>
@@ -588,21 +398,9 @@ input:disabled,select:disabled,textarea:disabled{opacity:.5}
         <p class="muted small" id="walletPreviewNote" aria-live="polite"></p>
 
         <div class="inline-actions">
-          <button class="btn" id="walletSaveBtn" type="button">Wallet-Design speichern &amp; Pässe aktualisieren</button>
+          <button class="btn" id="walletSaveBtn" type="button">Wallet speichern</button>
         </div>
         <p class="status" id="walletDesignStatus" aria-live="polite"></p>
-        <p class="muted small" style="line-height:1.55">Speichern reiht für jeden aktiven Pass ein stilles Update ein (keine Benachrichtigung an Kunden), pending Pässe bekommen den neuen Stand beim Erstellen. Jedes aktive Update ist eine Provider-Operation und zählt gegen das Free-Kontingent – die genaue Zahl steht nach dem Speichern hier.</p>
-
-        <h3 style="margin-top:22px">Sync-Status</h3>
-        <div class="stats wallet-sync-tiles" id="walletSyncTiles"></div>
-        <p class="status" id="walletSyncStatus" aria-live="polite">Sync-Status wird geladen …</p>
-        <p class="status" id="walletDispatchStatus" aria-live="polite"></p>
-        <div class="inline-actions">
-          <button class="btn small" id="walletDispatchRetryBtn" type="button" hidden>Wallet-Dispatch erneut versuchen</button>
-          <button class="btn small ghost" id="walletSyncReloadBtn" type="button">Sync-Status aktualisieren</button>
-        </div>
-        <p class="muted small" style="line-height:1.55">Nach Buchungen an der Kasse und nach dem Speichern hier wird der Versand sofort ausgelöst (dispatch-now), nicht nur per Cron. Schlägt der Sofort-Versand fehl, bleibt das Update in der Outbox und wird per Retry/Cron nachgeholt – die Buchung selbst ist davon nie betroffen.</p>
-
         <button class="btn primary" id="saveBtn" type="submit" style="margin-top:22px">Einstellungen speichern</button>
         <p class="status" id="settingsStatus" aria-live="polite"></p>
       </form>
@@ -622,8 +420,6 @@ input:disabled,select:disabled,textarea:disabled{opacity:.5}
             <div class="bn" id="pvBrand" style="font-weight:800"></div>
             <div class="bs muted small" id="pvSlogan"></div>
             <div id="pvBanner" class="banner broadcast hidden" style="text-align:left"></div>
-            <p><span class="season-pill hidden" id="pvSeason"></span></p>
-            <div id="pvCampaign" class="banner campaign hidden" style="text-align:left"></div>
             <h3 id="pvOffer" style="margin-top:16px"></h3>
             <p class="muted small" id="pvOfferText"></p>
             <div class="stamps" id="pvStamps" role="img"></div>
@@ -637,24 +433,19 @@ input:disabled,select:disabled,textarea:disabled{opacity:.5}
 
 
     <section class="card gold">
-      <h2>Kunden-Flyer · DIN A5 Hochformat</h2>
-      <p class="muted small">Premium-Flyer in deiner Farbwelt mit großem QR-Code auf die Startseite deines Ladens. Der QR-Code wird lokal im Browser erzeugt – keine Daten an Dritte. Ladenname, Prämie, Slogan und Farbwelt kommen aus den Einstellungen oben (Live-Vorschau).</p>
+      <h2>Flyer</h2>
+      <p class="muted">Flyer mit QR-Code für neue Kunden.</p>
       <div class="flyer-wrap">
         <canvas id="flyerCanvas" width="1748" height="2480" role="img" aria-label="Live-Vorschau des A5-Flyers mit QR-Code"></canvas>
         <div>
           <label for="flyerLink">Link für neue Kunden (QR-Ziel: Startseite)</label>
           <input id="flyerLink" readonly>
           <div class="flyer-actions">
-            <button class="btn primary" id="downloadPngBtn" type="button">Flyer herunterladen (PNG, A5)</button>
-            <button class="btn" id="shareFlyerBtn" type="button">Flyer weiterleiten / teilen</button>
-            <button class="btn" id="printFlyerBtn" type="button">Drucken / als PDF speichern (A5)</button>
-            <button class="btn small" id="copyLinkBtn" type="button">Link kopieren</button>
-            <button class="btn small" id="copyFlyerBtn" type="button">Flyer-Text kopieren</button>
-            <button class="btn small ghost" id="downloadFlyerBtn" type="button">Flyer als Textdatei</button>
+            <button class="btn primary" id="downloadPngBtn" type="button">Flyer herunterladen</button>
+            <button class="btn" id="shareFlyerBtn" type="button">Flyer teilen</button>
           </div>
           <p class="muted" id="flyerReadable" style="font-weight:700;line-height:1.5">Ohne App · Ohne Konto<br><span id="flyerReadableUrl"></span></p>
           <p class="status" id="flyerStatus" aria-live="polite"></p>
-          <p class="muted small">Druck-Tipp: PNG ist druckfertig (1748×2480 px). Beim Browser-Druck DIN A5, Hochformat, „Hintergrundgrafiken“ an und Ränder „Keine“ wählen.</p>
         </div>
       </div>
     </section>
@@ -663,8 +454,8 @@ input:disabled,select:disabled,textarea:disabled{opacity:.5}
          Winback-Kampagne/Shop/Tag und max. 1 Push/Karte/Tag, Europe/Berlin)
          erzwingt der Server; hier nur Zaehler/Vorschau/Bestaetigung/Ergebnis. -->
     <section class="card" id="pushSection">
-      <h2>Benachrichtigungen (Push)</h2>
-      <p class="muted small" style="line-height:1.55">Kunden aktivieren Benachrichtigungen freiwillig auf ihrer Karte (iPhone: nur in der installierten Karte ab iOS 16.4; Android/Samsung: Chrome). Pro Tag ist höchstens <strong>1 Push an alle</strong> und <strong>1 Winback-Push</strong> möglich – und pro Kunde höchstens 1 Nachricht insgesamt. „Alle“ lässt aktuelle Winback-Kunden aus. Feste Ruhezeit: <strong>22:00–10:00 Uhr</strong> (Europe/Berlin), nicht änderbar; dann wird nicht gesendet und nichts nachgesendet.</p>
+      <h2>Push</h2>
+      <p class="muted">Push noch nicht aktiv</p>
       <label>Push-Zielgruppe</label>
       <div class="segments" id="pushMode" role="group" aria-label="Push an Alle oder Winback">
         <button class="seg" type="button" data-push-mode="all" aria-pressed="true">Alle</button>
@@ -674,7 +465,7 @@ input:disabled,select:disabled,textarea:disabled{opacity:.5}
 
       <div class="grid grid2" style="align-items:start">
         <div class="card" style="margin:0">
-          <h3>1 · Push an alle senden</h3>
+          <h3>An alle</h3>
           <p class="muted small" id="pushAllCount" style="line-height:1.55">Empfänger werden gezählt …</p>
           <label for="pushAllTitle">Titel</label>
           <input id="pushAllTitle" maxlength="80" placeholder="z. B. Neu bei uns!">
@@ -687,7 +478,7 @@ input:disabled,select:disabled,textarea:disabled{opacity:.5}
         </div>
 
         <div class="card" style="margin:0">
-          <h3>2 · Push an Winback senden</h3>
+          <h3>Winback</h3>
           <label>Winback-Zielgruppe</label>
           <div class="segments" id="pushAudience" role="group" aria-label="Winback-Zielgruppe">
             <button class="seg" type="button" data-push-aud="winback_3_7" aria-pressed="true">3–7 Tage weg</button>
@@ -706,17 +497,8 @@ input:disabled,select:disabled,textarea:disabled{opacity:.5}
         </div>
       </div>
 
-      <h3 style="margin-top:24px">Automatischer Winback &amp; Ruhezeiten</h3>
-      <label class="check"><input type="checkbox" id="pushEnabledToggle" checked> Push für diesen Shop aktiviert</label>
-      <label class="check"><input type="checkbox" id="pushAutoToggle"> Winback-Push automatisch senden (1× pro Tag, zählt als die eine Winback-Kampagne des Tages)</label>
-      <p class="muted small"><strong>Feste Ruhezeit: 22:00–10:00 Uhr</strong> (Europe/Berlin). Sie kann nicht geändert werden und wird vom Server durchgesetzt.</p>
-      <div hidden aria-hidden="true"><input id="pushQuietStart" type="time" value="22:00"><input id="pushQuietEnd" type="time" value="10:00"></div>
-      <button class="btn" id="pushSettingsBtn" type="button" disabled style="margin-top:14px">Push-Einstellungen speichern</button>
-      <p class="status" id="pushSettingsStatus" aria-live="polite"></p>
-
-      <h3 style="margin-top:24px">Letzte Push-Kampagnen</h3>
-      <div id="pushRecent"><p class="muted small">Noch keine Kampagnen.</p></div>
     </section>
+
 
     <div class="grid grid2" style="align-items:start;margin-top:16px">
       <section class="card" style="margin:0">
@@ -766,7 +548,6 @@ input:disabled,select:disabled,textarea:disabled{opacity:.5}
       <div id="logs"></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
         <button class="btn small hidden" id="auditMoreBtn" type="button">Mehr anzeigen</button>
-        <button class="btn small" id="auditCsvBtn" type="button" disabled>Als CSV exportieren</button>
       </div>
       <details style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">Audit-PIN setzen / ändern</summary>
         <form id="auditPinForm">
@@ -847,14 +628,15 @@ const params = new URLSearchParams(sanitizeUrlSearch(location.search, PAGE_PARAM
 })();
 const slugRaw = (params.get("shop") || "").trim().toLowerCase();
 const SHOP = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(slugRaw) ? slugRaw : null;
-const APP_VERSION = "111";
+const APP_VERSION = "112";
 (function installShopManifest(){
   if (!SHOP) return;
   try {
     const start = new URL("karte.html?shop=" + encodeURIComponent(SHOP) + "&v=" + APP_VERSION, location.href).toString();
     const manifest = {name:"AZO Stempelkarte",short_name:"Stempelkarte",description:"Digitale Stempelkarte ohne App und ohne Konto.",lang:"de",display:"standalone",display_override:["standalone","minimal-ui"],orientation:"portrait",scope:new URL("./",location.href).toString(),id:start,start_url:start,background_color:"#120d0a",theme_color:"#120d0a",icons:[{src:new URL("icon.svg?v="+APP_VERSION,location.href).toString(),sizes:"any",type:"image/svg+xml",purpose:"any maskable"}]};
     const link=document.querySelector('link[rel="manifest"]');
-    if(link) link.href=URL.createObjectURL(new Blob([JSON.stringify(manifest)],{type:"application/manifest+json"}));
+    const known=["azo","food-lover","hausmeisterservice-il"].includes(SHOP);
+    if(link) link.href=known ? ("manifest-"+SHOP+".webmanifest?v="+APP_VERSION) : URL.createObjectURL(new Blob([JSON.stringify(manifest)],{type:"application/manifest+json"}));
   } catch (_) {}
 })();
 let sb = null;
@@ -947,10 +729,8 @@ function bindFooter() {
       "Angebot & Auftritt":"angebot",
       "Nachricht & Winback":"nachricht",
       "Ladenprofil":"ladenprofil",
-      "Aktion / Doppelstempel":"angebot",
-      "Erinnerung vor Prämie, Empfehlung, Geburtstag":"angebot",
-      "Status-Level & Saison-Edition":"angebot",
-      "Wallet-Editor (Apple & Google)":"wallet"
+      "Empfehlung":"angebot",
+      "Wallet":"wallet"
     };
     let current=null;
     [...form.childNodes].forEach(node=>{
@@ -974,12 +754,13 @@ function bindFooter() {
   assign(document.getElementById("premiumDashboard"),"zahlen");
   assign(document.getElementById("monthlyReportSection"),"zahlen");
   assign(document.getElementById("dataSection"),"zahlen");
-  assign(document.getElementById("pushSection"),"push");
+  
   [...studio.querySelectorAll("section")].forEach(sec=>{
     if(sec.dataset.studioArea) return;
     const h=(sec.querySelector("h2")?.textContent||"").trim();
     if(h.includes("Zielgruppe")) assign(sec,"angebot nachricht");
-    else if(h.includes("Kunden-Flyer")) assign(sec,"flyer");
+    else if(h.includes("Flyer")) assign(sec,"flyer");
+    else if(h==="Push") assign(sec,"push");
     else if(h.includes("Mitarbeiter-PIN")) assign(sec,"kontrolle");
     else if(h.includes("Audit")) assign(sec,"kontrolle");
     else assign(sec,"zahlen");
@@ -1360,7 +1141,7 @@ function seasonalEdition(src, now) {
     return { id: "custom", label: name, text: pText(src.seasonal_edition_text || src.seasonal_text, 240) };
   if (mode === "custom") return null;
   const m = now.getMonth() + 1;
-  if (m === 12 || m <= 2) return { id: "winter", label: "Winter-Edition", text: "Unsere Karte im ruhigen Winterkleid." };
+  if (m === 12 || m <= 2) return { id: "winter", label: "", text: "Unsere Karte im ruhigen Winterkleid." };
   if (m <= 5) return { id: "spring", label: "Frühlings-Edition", text: "Unsere Karte im frischen Frühlingskleid." };
   if (m <= 8) return { id: "summer", label: "Sommer-Edition", text: "Unsere Karte im hellen Sommerkleid." };
   return { id: "autumn", label: "Herbst-Edition", text: "Unsere Karte im warmen Herbstkleid." };
@@ -1626,7 +1407,7 @@ function renderLineChart(box, series) {
   const rows = Array.isArray(series) ? series.filter(r => r && typeof r === "object") : [];
   if (!rows.length) {
     box.appendChild(el("p", "muted small",
-      "Verlaufskurve erscheint, sobald das Premium-Dashboard Daten liefert (DB-Update)."));
+      "Verlaufskurve erscheint, sobald das  Daten liefert (DB-Update)."));
     return;
   }
   const fields = [
@@ -1882,7 +1663,7 @@ function initPage3D() {
         : audience === winbackAudience ? "Sie sehen das Winback-Angebot auf ihrer Karte, sobald sie sie öffnen."
         : "Für Winback ist aktuell „" + audienceLabel(winbackAudience) + "“ ausgewählt. Diese Zielgruppe sieht das Winback-Angebot erst, wenn du sie oben auswählst und speicherst.");
   }
-  F.forEach(id => $(id).addEventListener("input", preview));
+  F.forEach(id => { const n=$(id); if(n) n.addEventListener("input", preview); });
   $("broadcastAudience").addEventListener("click", e => {
     const b = e.target.closest("[data-broadcast-aud]"); if (!b) return;
     broadcastAudience = b.dataset.broadcastAud; audience = broadcastAudience; preview();
@@ -1963,7 +1744,7 @@ function initPage3D() {
     }
     return counts;
   }
-  function renderSegments(src) {
+  function renderSegments(src) { if (!$("segmentGrid")) return;
     const counts = segmentCounts(src);
     const grid = $("segmentGrid"); grid.replaceChildren();
     for (const seg of SEGMENTS) {
@@ -2025,7 +1806,7 @@ function initPage3D() {
     }
     table.appendChild(tbody); box.appendChild(table);
   }
-  function renderDashboard(d, stats) {
+  function renderDashboard(d, stats) { if (!$("todayStats")) return;
     const src = Object.assign({}, stats || {}, d || {});
     statTiles($("todayStats"), [
       [pInt(src.stamps_today, null), "Stempel heute"],
@@ -2057,7 +1838,7 @@ function initPage3D() {
     renderSegments(src);
     renderCampaignImpact(src.campaigns || src.campaign_impact);
   }
-  async function loadPremiumDashboard(stats) {
+  async function loadPremiumDashboard(stats) { if (!$("dashPeriod")) return;
     if (stats) lastStats = stats;
     const days = Number($("dashPeriod").value) || 30;
     const res = await optionalRpc("studio_premium_dashboard", { p_tenant_slug: SHOP, p_days: days });
@@ -2102,18 +1883,18 @@ function initPage3D() {
   function fillPremium(s) {
     if (!s || typeof s !== "object") return;
     premiumSettings = Object.assign({}, premiumSettings || {}, s);
-    const set = (id, v) => { if (v != null) $(id).value = v; };
-    const check = (id, v, fallback) => { $(id).checked = v == null ? !!fallback : !!v; };
+    const set = (id, v) => { const n=$(id); if (n && v != null) n.value = v; };
+    const check = (id, v, fallback) => { const n=$(id); if(n) n.checked = v == null ? !!fallback : !!v; };
     set("fLogoUrl", s.logo_url || ""); set("fPhotoUrl", s.photo_url || s.cover_url || "");
     set("fAddress", s.address || ""); set("fPhone", s.phone || "");
     set("fInstagram", s.instagram || s.instagram_url || "");
-    if (s.opening_hours != null) $("fOpeningHours").value = openingHoursToText(s.opening_hours);
+    if (s.opening_hours != null && $("fOpeningHours")) $("fOpeningHours").value = openingHoursToText(s.opening_hours);
     set("fProfileActionTitle", s.profile_action_title || "");
     set("fProfileActionText", s.profile_action_text || "");
     check("fCampaignActive", s.campaign_active ?? s.double_stamps_active, false);
     set("fCampaignTitle", s.campaign_title || ""); set("fCampaignText", s.campaign_text || "");
     set("fCampaignMultiplier", s.campaign_multiplier ?? s.stamp_multiplier ?? 2);
-    if (s.campaign_segment) $("fCampaignSegment").value = s.campaign_segment;
+    
     set("fCampaignStart", toLocalInput(s.campaign_starts_at));
     set("fCampaignEnd", toLocalInput(s.campaign_ends_at));
     check("fNearActive", s.near_reward_enabled, true);
@@ -2130,65 +1911,37 @@ function initPage3D() {
     set("fTierSilver", s.tier_silver_at ?? 20);
     set("fTierGold", s.tier_gold_at ?? 50);
     set("fTierVip", s.tier_vip_at ?? 100);
-    if (s.seasonal_mode) $("fSeasonMode").value = s.seasonal_mode;
+    
     set("fSeasonName", s.seasonal_edition_name || s.seasonal_name || "");
     set("fSeasonText", s.seasonal_edition_text || s.seasonal_text || "");
     set("fSeasonStart", s.seasonal_starts_at ? String(s.seasonal_starts_at).slice(0, 10) : "");
     set("fSeasonEnd", s.seasonal_ends_at ? String(s.seasonal_ends_at).slice(0, 10) : "");
     check("fWalletActive", s.wallet_enabled, false);
-    if (!walletDesign) $("walletProviderStatus").textContent = s.wallet_provider_configured === true
-      ? "Provider serverseitig konfiguriert" +
-        (s.wallet_installed_count != null ? " · Installierte Pässe: " + s.wallet_installed_count : "") +
-        (s.wallet_sync_errors != null ? " · Sync-Fehler: " + s.wallet_sync_errors : "") +
-        (s.wallet_outbox_pending ? " · Sync ausstehend: " + s.wallet_outbox_pending : "") +
-        (s.wallet_plan ? " · Plan: " + s.wallet_plan : "") + "."
-      : "Provider noch nicht konfiguriert – Kunden sehen keinen Wallet-Button, nur den ehrlichen Status „noch nicht aktiv“.";
-    previewPremium();
+    if (!walletDesign) $("walletProviderStatus").textContent = s.wallet_provider_configured === true && s.wallet_enabled === true ? "Wallet aktiv" : "Wallet noch nicht aktiv";
+    previewPremium();    previewPremium();
   }
   async function loadPremiumSettings() {
     const res = await optionalRpc("studio_get_premium_settings", { p_tenant_slug: SHOP });
     if (res.ok && row(res.data)) fillPremium(row(res.data));
     else if (res.missing && !(premiumSettings && premiumSettings.wallet_provider_configured != null))
-      $("walletProviderStatus").textContent =
-        "Provider noch nicht konfiguriert – Kunden sehen keinen Wallet-Button, nur den ehrlichen Status „noch nicht aktiv“.";
+      $("walletProviderStatus").textContent = "Wallet noch nicht aktiv";
   }
   function premiumPayloadFromForm() {
+    const val=id=>{const n=$(id);return n?n.value.trim():""};
     return {
-      logo_url: $("fLogoUrl").value.trim() || null,
-      photo_url: $("fPhotoUrl").value.trim() || null,
-      address: $("fAddress").value.trim() || null,
-      phone: $("fPhone").value.trim() || null,
-      instagram: $("fInstagram").value.trim() || null,
-      opening_hours: openingHoursFromText($("fOpeningHours").value),
-      profile_action_title: $("fProfileActionTitle").value.trim() || null,
-      profile_action_text: $("fProfileActionText").value.trim() || null,
-      campaign_active: $("fCampaignActive").checked,
-      campaign_title: $("fCampaignTitle").value.trim() || null,
-      campaign_text: $("fCampaignText").value.trim() || null,
-      campaign_multiplier: Number($("fCampaignMultiplier").value) || 1,
-      campaign_segment: $("fCampaignSegment").value,
-      campaign_starts_at: $("fCampaignStart").value ? new Date($("fCampaignStart").value).toISOString() : null,
-      campaign_ends_at: $("fCampaignEnd").value ? new Date($("fCampaignEnd").value).toISOString() : null,
-      near_reward_enabled: $("fNearActive").checked,
-      near_reward_threshold: Number($("fNearThreshold").value) || 2,
-      near_reward_inactive_days: Number($("fNearDays").value) || 7,
-      near_reward_text: $("fNearText").value.trim() || null,
-      referral_enabled: $("fReferralActive").checked,
-      referral_bonus_referrer: Number($("fReferralOwn").value) || 0,
-      referral_bonus_friend: Number($("fReferralFriend").value) || 0,
-      birthday_enabled: $("fBirthdayActive").checked,
-      birthday_reward_text: $("fBirthdayText").value.trim() || null,
-      birthday_bonus_stamps: Number($("fBirthdayBonus").value) || 0,
-      birthday_window_days: Number($("fBirthdayWindow").value) || 0,
-      tier_silver_at: Number($("fTierSilver").value) || 20,
-      tier_gold_at: Number($("fTierGold").value) || 50,
-      tier_vip_at: Number($("fTierVip").value) || 100,
-      seasonal_mode: $("fSeasonMode").value,
-      seasonal_edition_name: $("fSeasonName").value.trim() || null,
-      seasonal_edition_text: $("fSeasonText").value.trim() || null,
-      seasonal_starts_at: $("fSeasonStart").value || null,
-      seasonal_ends_at: $("fSeasonEnd").value || null,
-      wallet_enabled: $("fWalletActive").checked
+      logo_url: val("fLogoUrl") || null, photo_url: val("fPhotoUrl") || null,
+      address: val("fAddress") || null, phone: val("fPhone") || null,
+      instagram: val("fInstagram") || null,
+      opening_hours: openingHoursFromText(val("fOpeningHours")),
+      profile_action_title: null, profile_action_text: null,
+      campaign_active: false, campaign_title: null, campaign_text: null,
+      campaign_multiplier: 1, campaign_segment: "all", campaign_starts_at: null, campaign_ends_at: null,
+      near_reward_enabled: false, near_reward_threshold: 2, near_reward_inactive_days: 7, near_reward_text: null,
+      referral_enabled: !!$("fReferralActive")?.checked, referral_bonus_referrer: 1, referral_bonus_friend: 0,
+      birthday_enabled: false, birthday_reward_text: null, birthday_bonus_stamps: 0, birthday_window_days: 0,
+      tier_silver_at: premiumSettings?.tier_silver_at || 20, tier_gold_at: premiumSettings?.tier_gold_at || 50, tier_vip_at: premiumSettings?.tier_vip_at || 100,
+      seasonal_mode: "off", seasonal_edition_name: null, seasonal_edition_text: null, seasonal_starts_at: null, seasonal_ends_at: null,
+      wallet_enabled: !!$("fWalletActive")?.checked
     };
   }
   function validatePremium() {
@@ -2197,20 +1950,7 @@ function initPage3D() {
     if (p.photo_url && !safeImageUrl(p.photo_url)) return "Foto-URL muss eine https-Supabase-Storage-URL sein.";
     if (p.instagram && !instagramUrl(p.instagram)) return "Instagram bitte als @name oder instagram.com-URL angeben.";
     if (p.phone && !phoneHref(p.phone)) return "Telefonnummer bitte gültig angeben.";
-    if ($("fOpeningHours").value.trim() && p.opening_hours == null)
-      return "Öffnungszeiten bitte je Zeile wie „Montag 09:00-18:00“ oder „Sonntag geschlossen“ angeben.";
-    if (!(p.campaign_multiplier >= 1 && p.campaign_multiplier <= 5))
-      return "Stempel-Faktor bitte zwischen 1 und 5 wählen.";
-    if (p.campaign_starts_at && p.campaign_ends_at && p.campaign_ends_at <= p.campaign_starts_at)
-      return "Aktions-Ende muss nach dem Start liegen.";
-    if (!(p.near_reward_threshold >= 1 && p.near_reward_threshold <= 10))
-      return "Erinnerungs-Schwelle bitte zwischen 1 und 10 wählen.";
-    if (!(p.tier_silver_at > 0 && p.tier_gold_at > p.tier_silver_at && p.tier_vip_at > p.tier_gold_at))
-      return "Status-Level müssen aufsteigen: Silber < Gold < VIP.";
-    if (p.seasonal_mode === "custom" && !p.seasonal_edition_name)
-      return "Für die eigene Saison-Edition bitte einen Namen angeben.";
-    if (p.seasonal_starts_at && p.seasonal_ends_at && p.seasonal_ends_at < p.seasonal_starts_at)
-      return "Editions-Ende darf nicht vor dem Start liegen.";
+    if ($("fOpeningHours")?.value.trim() && p.opening_hours == null) return "Öffnungszeiten bitte je Zeile wie „Montag 09:00-18:00“ angeben.";
     return "";
   }
   async function savePremiumSettings() {
@@ -2220,14 +1960,10 @@ function initPage3D() {
     const res = await optionalRpc("studio_update_premium_settings", args);
     if (res.ok) { premiumSettings = Object.assign({}, premiumSettings || {}, payload); return ""; }
     if (res.missing)
-      return "Premium-Einstellungen (Profil, Aktion, Empfehlung, Geburtstag, Status-Level, Saison, Wallet-Schalter) werden serverseitig erst nach dem Datenbank-Update dauerhaft übernommen.";
+      return "Einstellungen konnten noch nicht gespeichert werden.";
     throw res.error;
   }
-  function previewPremium() {
-    const p = premiumPayloadFromForm();
-    applySeason(null, $("pvSeason"), p);
-    renderCampaignBanner($("pvCampaign"), p);
-  }
+  function previewPremium() {}
   /* Monatsbericht */
   function reportRows(d) {
     const src = d || {};
@@ -2308,39 +2044,39 @@ function initPage3D() {
     } else { setStatus("dataStatus", "Keine Kundendaten zum Exportieren.", "err"); return; }
     setStatus("dataStatus", "Kunden-CSV exportiert (ohne Tokens/PINs).", "ok");
   }
-  function bindPremiumStudio() {
-    $("dashPeriod").addEventListener("change", () => loadPremiumDashboard());
-    $("dashReloadBtn").addEventListener("click", () => loadPremiumDashboard());
-    $("segmentExportBtn").addEventListener("click", async () => {
+  function bindPremiumStudio() { if (!$("dashPeriod")) { renderSegments(null); return; }
+    if($("dashPeriod")) $("dashPeriod").addEventListener("change", () => loadPremiumDashboard());
+    if($("dashReloadBtn")) $("dashReloadBtn").addEventListener("click", () => loadPremiumDashboard());
+    if($("segmentExportBtn")) $("segmentExportBtn").addEventListener("click", async () => {
       try { await exportCustomers(selectedSegment); }
       catch (e) { setStatus("dataStatus", friendly(e), "err"); }
     });
-    $("reportLoadBtn").addEventListener("click", loadMonthlyReport);
-    $("reportCsvBtn").addEventListener("click", () => {
+    if($("reportLoadBtn")) $("reportLoadBtn").addEventListener("click", loadMonthlyReport);
+    if($("reportCsvBtn")) $("reportCsvBtn").addEventListener("click", () => {
       if (!monthlyData) return;
       downloadCsv("monatsbericht-" + SHOP + "-" + ($("reportMonth").value || "monat") + ".csv",
         [["Kennzahl", "Wert"], ...reportRows(monthlyData)]);
     });
-    $("reportPrintBtn").addEventListener("click", () => {
+    if($("reportPrintBtn")) $("reportPrintBtn").addEventListener("click", () => {
       document.body.classList.add("printing-report");
       window.print();
       setTimeout(() => document.body.classList.remove("printing-report"), 600);
     });
-    $("exportCustomersBtn").addEventListener("click", async () => {
+    if($("exportCustomersBtn")) $("exportCustomersBtn").addEventListener("click", async () => {
       try { await exportCustomers("all"); }
       catch (e) { setStatus("dataStatus", friendly(e), "err"); }
     });
-    $("exportSummaryBtn").addEventListener("click", () => {
+    if($("exportSummaryBtn")) $("exportSummaryBtn").addEventListener("click", () => {
       const src = Object.assign({}, lastStats || {}, dashboardData || {});
       const rows = [["Kennzahl", "Wert"],
         ...Object.entries(src).filter(([, v]) => v == null || ["string", "number", "boolean"].includes(typeof v))];
       downloadCsv("kennzahlen-" + SHOP + ".csv", rows);
       setStatus("dataStatus", "Kennzahlen-CSV exportiert.", "ok");
     });
-    $("importTemplateBtn").addEventListener("click", () =>
+    if($("importTemplateBtn")) $("importTemplateBtn").addEventListener("click", () =>
       downloadCsv("import-vorlage-" + SHOP + ".csv",
         [["holder_name", "stamps", "birthday_day", "birthday_month"], ["Max Beispiel", 3, 14, 5]]));
-    $("importFile").addEventListener("change", async e => {
+    if($("importFile")) $("importFile").addEventListener("change", async e => {
       const file = e.target.files && e.target.files[0];
       importRows = []; $("importBtn").disabled = true;
       const box = $("importPreview"); box.replaceChildren();
@@ -2384,7 +2120,7 @@ function initPage3D() {
         setStatus("dataStatus", "", "");
       } catch (err) { setStatus("dataStatus", "CSV konnte nicht gelesen werden.", "err"); }
     });
-    $("importBtn").addEventListener("click", async () => {
+    if($("importBtn")) $("importBtn").addEventListener("click", async () => {
       if (!importRows.length) return;
       const ok = await askConfirm({ title: "Kunden importieren?",
         text: importRows.length + " Karten werden serverseitig angelegt. Bestehende Karten werden übersprungen, nichts wird gelöscht.",
@@ -2461,44 +2197,21 @@ function initPage3D() {
     } catch (e) { return { ok: false, error: "network" }; }
   }
   async function walletDispatchUi(reason, cardNumber) {
-    const btn = $("walletDispatchRetryBtn");
-    setStatus("walletDispatchStatus", "Wallet-Update wird sofort gesendet …");
-    const r = await walletDispatchRequest(reason, cardNumber);
-    if (r.ok) {
-      const p = r.payload || {};
-      const sent = p.sent ?? p.dispatched ?? p.processed;
-      const rest = Number(p.failed || 0) + Number(p.deferred || 0);
-      setStatus("walletDispatchStatus",
-        "Wallet-Dispatch ausgelöst" +
-        (sent != null ? ": " + sent + " Pass-Update(s) an Provider gesendet" : "") +
-        (rest > 0 ? " · " + rest + " fehlgeschlagen/zurückgestellt (Retry/Cron holt nach)" : "") +
-        ". Geräte-Aktualisierung (Apple/Google) kann Minuten dauern.",
-        rest > 0 ? "err" : "ok");
-      btn.hidden = true; walletDispatchRetry = null;
-    } else {
-      setStatus("walletDispatchStatus",
-        (r.status === 404
-          ? "Wallet-Dispatch-Endpunkt noch nicht live – Update liegt in der Outbox und wird nachgeholt, sobald Dispatch/Cron live ist."
-          : "Sofort-Versand fehlgeschlagen (" + r.error + ") – Update liegt in der Outbox und wird per Retry/Cron nachgeholt.") +
-        " Buchung/Einstellungen sind gespeichert.", "err");
-      btn.hidden = false;
-      walletDispatchRetry = () => walletDispatchUi(reason, cardNumber);
-    }
-    loadWalletSyncStatus();
-    return r;
+    const st=$("walletDispatchStatus"); if(st) st.textContent="";
+    return {ok:false,error:"wallet_not_active"};
   }
   function walletPreviewData() {
-    const follow = $("fWalletFollow").checked;
+    const follow = true;
     const themeId = follow ? selectedTheme : walletTheme;
     const mode = follow ? selectedMode : walletMode;
     const t = resolveTheme(themeId, mode), k = t.tokens;
     const goal = Math.max(1, Math.min(50, Number($("fGoal").value) || 10));
     const stamps = goal === 10 ? 7 : Math.max(0, Math.min(goal, Math.round(goal * 0.7)));
-    const preset = $("fWalletPreset").value || walletPresetFor(themeId, t.variant);
+    const preset = walletPresetFor(themeId, t.variant);
     return { themeId, mode, variant: t.variant, tokens: k, goal, stamps, preset,
-      headline: $("fWalletHeadline").value.trim() || ("♛ " + walletShopDisplay() + " Stempelkarte"),
-      reward: $("fWalletReward").value.trim() || $("fOfferTitle").value.trim() || "Prämie",
-      footer: $("fWalletFooter").value.trim(),
+      headline: "♛ " + walletShopDisplay() + " Stempelkarte",
+      reward: $("fOfferTitle").value.trim() || "Prämie",
+      footer: "",
       status: stamps >= goal ? "Prämie bereit!"
         : (goal - stamps === 1 ? "Noch 1 Stempel bis zur Prämie"
            : "Noch " + (goal - stamps) + " Stempel bis zur Prämie") };
@@ -2516,7 +2229,7 @@ function initPage3D() {
     head.appendChild(crown);
     head.appendChild(el("span", null, d.headline));
     card.appendChild(head);
-    if ($("fWalletShowStamps").checked && $("fWalletStripStyle").value !== "none") {
+    if (true) {
       const strip = el("div", "wp-strip");
       strip.style.background = k.bg; strip.style.color = k.brandText;
       const rowEl = el("div", "wp-crowns");
@@ -2528,9 +2241,8 @@ function initPage3D() {
         if (i < d.stamps) {
           coin.style.background = "radial-gradient(circle at 35% 30%," + k.brand2 + "," + k.brand + ")";
           coin.style.color = k.onBrand; coin.style.borderStyle = "solid";
-          if ($("fWalletStripStyle").value === "crowns") coin.appendChild(crownSvg("crown"));
-          else coin.textContent = "●";
-        } else coin.style.color = k.muted;
+          coin.appendChild(crownSvg("crown"));
+        } else { coin.textContent = "●"; coin.style.color = k.muted; }
         rowEl.appendChild(coin);
       }
       strip.appendChild(rowEl);
@@ -2541,11 +2253,11 @@ function initPage3D() {
       const f = el("div"); f.appendChild(el("small", null, label));
       f.appendChild(el("b", null, value)); fields.appendChild(f);
     };
-    if ($("fWalletShowStamps").checked) addField("Stempel", d.stamps + "/" + d.goal);
-    if ($("fWalletShowReward").checked) addField("Prämie", d.reward);
-    if ($("fWalletShowNumber").checked) addField("Kartennummer", "0001");
-    if ($("fWalletShowStatus").checked) addField("Status", d.status);
-    if ($("fWalletShowLevel").checked) addField("Level", "Stammgast");
+    if (true) addField("Stempel", d.stamps + "/" + d.goal);
+    if (true) addField("Prämie", d.reward);
+    if (true) addField("Kartennummer", "0001");
+    if (true) addField("Status", d.status);
+    
     card.appendChild(fields);
     if (d.footer) {
       const foot = el("p", "small", d.footer); foot.style.color = k.muted;
@@ -2560,15 +2272,7 @@ function initPage3D() {
     const d = walletPreviewData();
     renderWalletPass($("walletPreviewApple"), "apple", d);
     renderWalletPass($("walletPreviewGoogle"), "google", d);
-    const plan = walletDesign && walletDesign.wallet_plan === "pro" ? "pro" : "free";
-    $("walletPreviewNote").textContent =
-      "Beispiel mit " + d.stamps + " von " + d.goal + " Stempeln, Farbwelt " +
-      THEMES[d.themeId].name + " (" + (d.variant === "light" ? "Hell" : "Dunkel") + "). " +
-      (plan === "pro"
-        ? "Pro-Plan: eigene Farbe, Logo und Strip-Bild werden mitgesendet."
-        : "Free-Plan: der echte Pass trägt das Farb-Preset „" +
-          (WALLET_PRESET_LABEL[d.preset] || d.preset) +
-          "“ plus Felder und Kronen-Glyphen – kein Verlauf, kein Logo, kein Strip-Bild.");
+    $("walletPreviewNote").textContent = "Beispiel: " + d.stamps + " von " + d.goal + " Stempeln.";
     document.querySelectorAll("#walletThemeMode .seg").forEach(n =>
       n.setAttribute("aria-pressed", String(n.dataset.wmode === walletMode)));
     buildWalletThemeGrid();
@@ -2576,7 +2280,7 @@ function initPage3D() {
   function buildWalletThemeGrid() {
     const grid = $("walletThemeGrid"); if (!grid) return;
     grid.replaceChildren();
-    const follow = $("fWalletFollow").checked;
+    const follow = true;
     for (const id of THEME_IDS) {
       const t = resolveTheme(id, follow ? selectedMode : walletMode), k = t.tokens;
       const b = el("button", "themeopt"); b.type = "button";
@@ -2604,32 +2308,9 @@ function initPage3D() {
     const approved = d.provider_approved === true;
     $("fWalletActive").checked = !!d.wallet_enabled;
     $("fWalletActive").disabled = !approved;
-    $("walletPlanBadge").textContent =
-      "Plan: " + (d.wallet_plan === "pro" ? "Pro" : "Free");
-    $("walletProviderStatus").textContent = approved
-      ? "Provider freigegeben" + (d.wallet_enabled
-          ? " – Wallet ist für Kunden aktiv." : " – Wallet ist deaktiviert.")
-      : "Provider noch nicht freigegeben – Kunden sehen keinen Wallet-Button, nur den ehrlichen Status „noch nicht aktiv“. Aktivieren ist erst nach Freigabe möglich.";
-    $("walletProNote").textContent = d.wallet_plan === "pro"
-      ? "Pro-Plan aktiv: Logo-, Strip- und Icon-URL sowie eigene Farbe werden an den Pass gesendet."
-      : "Free-Plan: Logo-, Strip- und Icon-URL sowie eigene Farbe werden gespeichert, aber nicht an den Pass gesendet.";
-    $("fWalletFollow").checked = d.follow_shop_theme !== false;
+    $("walletProviderStatus").textContent = approved && d.wallet_enabled ? "Wallet aktiv" : "Wallet noch nicht aktiv";
     walletTheme = THEMES[d.theme_id] ? d.theme_id : "obsidian-champagne";
-    walletMode = ["light", "dark", "auto"].includes(d.theme_mode) ? d.theme_mode : "dark";
-    $("fWalletPreset").value = d.color_preset_override || "";
-    $("fWalletHeadline").value = d.headline_text || "";
-    $("fWalletReward").value = d.reward_text || "";
-    $("fWalletFooter").value = d.footer_text || "";
-    $("fWalletShowStamps").checked = d.show_stamps !== false;
-    $("fWalletShowReward").checked = d.show_reward !== false;
-    $("fWalletShowNumber").checked = d.show_card_number !== false;
-    $("fWalletShowStatus").checked = d.show_status !== false;
-    $("fWalletShowLevel").checked = d.show_level !== false;
-    $("fWalletStripStyle").value = d.strip_style || "crowns";
-    $("fWalletLogoUrl").value = d.logo_url || "";
-    $("fWalletStripUrl").value = d.strip_url || "";
-    $("fWalletIconUrl").value = d.icon_url || "";
-    $("fWalletProColor").value = d.pro_color || "";
+    walletMode = ["light","dark","auto"].includes(d.theme_mode) ? d.theme_mode : "dark";
     $("walletSaveBtn").disabled = false;
     renderWalletPreview();
   }
@@ -2639,14 +2320,12 @@ function initPage3D() {
     else {
       walletDesign = null;
       $("walletSaveBtn").disabled = true;
-      setStatus("walletDesignStatus", res.missing
-        ? "Wallet-Editor wird serverseitig gerade eingerichtet (Datenbank-Update ausstehend) – Vorschau zeigt den Entwurf, Speichern erst nach Aktivierung."
-        : friendly(res.error), res.missing ? "" : "err");
+      setStatus("walletDesignStatus", "Wallet noch nicht aktiv", "");
       renderWalletPreview();
     }
     loadWalletSyncStatus();
   }
-  async function loadWalletSyncStatus() {
+  async function loadWalletSyncStatus() { return;
     const res = await optionalRpc("studio_wallet_sync_status", { p_tenant_slug: SHOP });
     const box = $("walletSyncTiles");
     if (!res.ok || !row(res.data)) {
@@ -2679,25 +2358,11 @@ function initPage3D() {
       Number(d.outbox_failed || 0) > 0 ? "err" : "");
   }
   function walletPatchFromForm() {
-    return {
-      follow_shop_theme: $("fWalletFollow").checked,
-      theme_id: walletTheme, theme_mode: walletMode,
-      color_preset: $("fWalletPreset").value || "",
-      headline_text: $("fWalletHeadline").value.trim(),
-      reward_text: $("fWalletReward").value.trim(),
-      footer_text: $("fWalletFooter").value.trim(),
-      show_stamps: $("fWalletShowStamps").checked,
-      show_reward: $("fWalletShowReward").checked,
-      show_card_number: $("fWalletShowNumber").checked,
-      show_status: $("fWalletShowStatus").checked,
-      show_level: $("fWalletShowLevel").checked,
-      strip_style: $("fWalletStripStyle").value,
-      logo_url: $("fWalletLogoUrl").value.trim(),
-      strip_url: $("fWalletStripUrl").value.trim(),
-      icon_url: $("fWalletIconUrl").value.trim(),
-      pro_color: $("fWalletProColor").value.trim(),
-      wallet_enabled: $("fWalletActive").checked
-    };
+    return { follow_shop_theme:true, theme_id:selectedTheme, theme_mode:selectedMode,
+      color_preset:"", headline_text:"", reward_text:"", footer_text:"",
+      show_stamps:true, show_reward:true, show_card_number:true, show_status:true, show_level:false,
+      strip_style:"crowns", logo_url:"", strip_url:"", icon_url:"", pro_color:"",
+      wallet_enabled: !!$("fWalletActive")?.checked };
   }
   async function saveWalletDesign() {
     const patch = walletPatchFromForm();
@@ -2716,16 +2381,7 @@ function initPage3D() {
     try {
       const d = row(await rpc("studio_update_wallet_design",
         { p_tenant_slug: SHOP, p_patch: patch })) || {};
-      setStatus("walletDesignStatus",
-        "Gespeichert (Design-Version " + (d.design_version ?? "–") + "). " +
-        (d.sync_note || "") + " Aktive Pässe: " + (d.passes_active ?? 0) +
-        ", pending: " + (d.passes_pending ?? 0) +
-        ", stille Updates eingereiht: " + (d.updates_queued ?? 0) +
-        ", Create-Snapshots aufgefrischt: " + (d.creates_refreshed ?? 0) +
-        ". Provider-Operationen (Schätzung): " +
-        (d.provider_operations_estimate ?? 0) +
-        " – zählt gegen das Free-Kontingent, keine Benachrichtigung an Kunden.",
-        "ok");
+      setStatus("walletDesignStatus", "Wallet gespeichert.", "ok");
       await loadWalletDesign();
       if (Number(d.updates_queued || 0) > 0 || Number(d.creates_refreshed || 0) > 0)
         walletDispatchUi("design", null);
@@ -2734,7 +2390,7 @@ function initPage3D() {
       const m = String(e && e.message || "");
       setStatus("walletDesignStatus",
         m.includes("WALLET_NOT_APPROVED")
-          ? "Wallet kann erst aktiviert werden, wenn der Provider serverseitig freigegeben ist."
+          ? "Wallet noch nicht aktiv."
           : friendly(e), "err");
     } finally { $("walletSaveBtn").disabled = false; }
   }
@@ -2751,7 +2407,7 @@ function initPage3D() {
       coins.push('<circle cx="' + cx + '" cy="' + cy + '" r="44" fill="' +
         (filled ? k.brand : "none") + '" stroke="' + k.brand +
         '" stroke-width="3"' + (filled ? "" : ' stroke-dasharray="7 7"') + "/>");
-      if (filled && $("fWalletStripStyle").value === "crowns")
+      if (filled)
         coins.push('<g transform="translate(' + (cx - 28) + "," + (cy - 24) +
           ') scale(0.875)" fill="' + k.onBrand + '"><path d="' + CROWN_PATH +
           '"/><path d="' + CROWN_BAND + '"/></g>');
@@ -2767,30 +2423,8 @@ function initPage3D() {
       " · " + esc(d.reward) + "</text></svg>";
   }
   function bindWalletEditor() {
-    ["fWalletFollow", "fWalletPreset", "fWalletHeadline", "fWalletReward",
-     "fWalletFooter", "fWalletShowStamps", "fWalletShowReward",
-     "fWalletShowNumber", "fWalletShowStatus", "fWalletShowLevel",
-     "fWalletStripStyle", "fBrand", "fOfferTitle", "fGoal"]
-      .forEach(id => $(id).addEventListener("input", renderWalletPreview));
-    $("walletThemeMode").addEventListener("click", e => {
-      const b = e.target.closest("[data-wmode]"); if (!b) return;
-      walletMode = b.dataset.wmode; renderWalletPreview();
-    });
-    $("walletSaveBtn").addEventListener("click", saveWalletDesign);
-    $("walletSyncReloadBtn").addEventListener("click", loadWalletSyncStatus);
-    $("walletDispatchRetryBtn").addEventListener("click", () => {
-      if (walletDispatchRetry) walletDispatchRetry();
-    });
-    $("walletStripDownloadBtn").addEventListener("click", () => {
-      const a = el("a");
-      a.href = URL.createObjectURL(new Blob([walletStripSvg()],
-        { type: "image/svg+xml" }));
-      a.download = "wallet-strip-" + SHOP + ".svg"; a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-      setStatus("walletDesignStatus",
-        "Strip-SVG heruntergeladen (Beispiel-Stempelstand). Für den echten Pass als PNG hosten und die https-URL oben eintragen (nur Pro wirksam).", "");
-    });
-    renderWalletPreview();
+    ["fBrand","fOfferTitle","fGoal"].forEach(id=>$(id)?.addEventListener("input",renderWalletPreview));
+    $("walletSaveBtn")?.addEventListener("click",saveWalletDesign);
   }
   bindWalletEditor();
 
@@ -2870,9 +2504,9 @@ function initPage3D() {
     try { await navigator.clipboard.writeText(t); setStatus("flyerStatus", okMsg, "ok"); if (onOk) onOk(); }
     catch (_) { setStatus("flyerStatus", "Kopieren nicht möglich – bitte Text manuell markieren.", "err"); }
   }
-  $("copyLinkBtn").addEventListener("click", () => copyText(flyerUrl(), "Link kopiert.", () => logFlyer("link")));
-  $("copyFlyerBtn").addEventListener("click", () => copyText(flyerText(), "Flyer-Text kopiert.", () => logFlyer("text")));
-  $("downloadFlyerBtn").addEventListener("click", () => {
+  if($("copyLinkBtn")) $("copyLinkBtn").addEventListener("click", () => copyText(flyerUrl(), "Link kopiert.", () => logFlyer("link")));
+  if($("copyFlyerBtn")) $("copyFlyerBtn").addEventListener("click", () => copyText(flyerText(), "Flyer-Text kopiert.", () => logFlyer("text")));
+  if($("downloadFlyerBtn")) $("downloadFlyerBtn").addEventListener("click", () => {
     const a = el("a"); a.href = URL.createObjectURL(new Blob([flyerText()], { type: "text/plain;charset=utf-8" }));
     a.download = "flyer-" + SHOP + ".txt"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     logFlyer("text");
@@ -3358,7 +2992,7 @@ function qrEncode(text) {
     $("flyerPrintImg").src = $("flyerCanvas").toDataURL("image/png");
   }
   window.addEventListener("beforeprint", prepareFlyerPrint);
-  $("printFlyerBtn").addEventListener("click", () => {
+  if($("printFlyerBtn")) $("printFlyerBtn").addEventListener("click", () => {
     prepareFlyerPrint(); logFlyer("print");
     setStatus("flyerStatus", "Im Druckdialog: DIN A5, Hochformat, „Hintergrundgrafiken“ aktivieren, Ränder „Keine“ – oder als PDF speichern.", "ok");
     setTimeout(() => window.print(), 60);
@@ -3468,7 +3102,7 @@ function qrEncode(text) {
       ? auditRows.length + " von " + auditTotal + " Einträgen geladen (serverseitig gefiltert)" +
         (summary ? " — " + summary : "")
       : "";
-    $("auditCsvBtn").disabled = !auditLoaded;
+    if($("auditCsvBtn")) $("auditCsvBtn").disabled = !auditLoaded;
     for (const r of auditRows) {
       const item = el("div", "logitem");
       item.setAttribute("role", "button"); item.tabIndex = 0;
@@ -3602,7 +3236,7 @@ function qrEncode(text) {
     try { await loadAudit(true); }
     catch (err) { setStatus("auditStatus", auditFriendly(err), "err"); }
   });
-  $("auditCsvBtn").addEventListener("click", async () => {
+  if($("auditCsvBtn")) if($("auditCsvBtn")) $("auditCsvBtn").addEventListener("click", async () => {
     try {
       const csv = await auditCall("export_audit_logs_csv", { p_limit: 10000 });
       const text = typeof csv === "string" ? csv : String((row(csv) || {}).export_audit_logs_csv || "");
@@ -3685,10 +3319,10 @@ function qrEncode(text) {
     const allBtn = $("pushAllSendBtn"), wbBtn = $("pushSendBtn");
     if (!d) {
       setStatus("pushSetupStatus",
-        "Push wird gerade eingerichtet (Datenbank-Update fehlt noch) – Versand ist noch nicht möglich.", "err");
-      allBtn.disabled = true; wbBtn.disabled = true; $("pushSettingsBtn").disabled = true;
-      $("pushAllCount").textContent = "Empfängerzahl erst nach dem Datenbank-Update verfügbar.";
-      $("pushWinbackCount").textContent = "Empfängerzahl erst nach dem Datenbank-Update verfügbar.";
+        "Push noch nicht aktiv", "err");
+      allBtn.disabled = true; wbBtn.disabled = true; if($("pushSettingsBtn")) $("pushSettingsBtn").disabled = true;
+      $("pushAllCount").textContent = "Push noch nicht aktiv";
+      $("pushWinbackCount").textContent = "Push noch nicht aktiv";
       return;
     }
     const quiet = !!d.in_quiet_hours;
@@ -3722,13 +3356,13 @@ const quietTxt = "feste Ruhezeit 22:00–10:00 Uhr (Europe/Berlin)";
     allBtn.disabled = baseOff || !!d.campaign_all_today;
 wbBtn.disabled = baseOff || !!d.campaign_winback_today || !d.winback_active;
     $("pushSettingsBtn").disabled = pushSending;
-    $("pushAutoToggle").checked = !!d.auto_winback_enabled;
+    if($("pushAutoToggle")) $("pushAutoToggle").checked = !!d.auto_winback_enabled;
     $("pushEnabledToggle").checked = !!d.push_enabled;
 $("pushQuietStart").value = "22:00"; $("pushQuietEnd").value = "10:00";
     prefillPushTexts();
   }
   async function loadPushRecent() {
-    const box = $("pushRecent");
+    const box = $("pushRecent"); if(!box) return;
     try {
       const rows = await rpc("studio_push_recent_campaigns",
         { p_tenant_slug: SHOP, p_limit: 10 }) || [];
@@ -3860,12 +3494,12 @@ $("pushQuietStart").value = "22:00"; $("pushQuietEnd").value = "10:00";
     $(id).addEventListener("input", () => { pushAllDirty = true; refreshPushPreviews(); }));
   ["pushTitle", "pushText"].forEach(id =>
     $(id).addEventListener("input", () => { pushWinbackDirty = true; refreshPushPreviews(); }));
-  $("pushSettingsBtn").addEventListener("click", async () => {
+  if($("pushSettingsBtn")) $("pushSettingsBtn").addEventListener("click", async () => {
     $("pushSettingsBtn").disabled = true;
     try {
       await rpc("studio_push_update_settings", {
         p_tenant_slug: SHOP, p_push_enabled: $("pushEnabledToggle").checked,
-        p_auto_winback_enabled: $("pushAutoToggle").checked,
+        p_auto_winback_enabled: !!$("pushAutoToggle")?.checked,
         p_quiet_start: "22:00",
         p_quiet_end: "10:00"
       });
