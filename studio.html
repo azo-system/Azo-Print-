@@ -13,7 +13,7 @@
    iOS liest das Manifest beim "Zum Home-Bildschirm" u.U. bevor spaeteres JS
    laeuft; die generische Manifest-URL startete sonst ohne ?shop. */
 (function(){try{
-  var V="127",valid=function(s){return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(s||"")?s:null};
+  var V="128",valid=function(s){return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(s||"")?s:null};
   var shop=valid((new URLSearchParams(location.search).get("shop")||"").trim().toLowerCase());
   if(!shop){var cards=[],hints=[];
     for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||"",m;
@@ -157,7 +157,12 @@ h1{letter-spacing:.01em}
   #flyerPrint{display:block!important}
   #flyerPrint img{width:148mm;height:210mm;display:block;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
-/* Audit */
+/* Audit v128: einfach verständlich */
+.audit-quick{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.audit-quick button{border:1px solid var(--line);background:var(--field);color:var(--text);border-radius:999px;padding:9px 15px;font:inherit;font-weight:650;cursor:pointer}
+.audit-quick button[aria-pressed="true"]{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#1a1206;border-color:transparent}
+.audit-sentence{font-size:1.02rem;line-height:1.5}
+.audit-sentence b{color:var(--brand-text)}
 .audit-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;align-items:end}
 .audit-filters label{margin-top:0}
 .logitem{cursor:pointer}
@@ -578,31 +583,39 @@ main#app .brandbar h1.bn{margin:0;white-space:normal;overflow-wrap:normal;word-b
     </div>
 
     <section class="card">
-      <h2>Audit-Protokoll</h2>
-      <p class="muted small">Einträge können hier nicht normal gelöscht oder geändert werden. Gelöschte Karten bleiben hier dauerhaft mit wer, wie, wo, was und wann sichtbar. Zeile antippen für alle Details (wer, wie, wo, was, wann – Zeit Europe/Berlin). Nach Eingabe der Audit-PIN bleibt das Protokoll 10 Minuten entsperrt.</p>
+      <h2>Audit – Wer hat was gemacht?</h2>
+      <p class="muted small" style="line-height:1.55">Hier siehst du in einfachen Sätzen, <b>wer</b> <b>was</b> gemacht hat und <b>wann</b>. Nur du als Admin kannst das sehen. Einträge lassen sich nicht ändern oder heimlich löschen. Tippe auf einen Eintrag für mehr.</p>
+      <div class="audit-quick" id="auditQuick" role="group" aria-label="Schnellfilter">
+        <button type="button" data-quick="alle" aria-pressed="true">Alle</button>
+        <button type="button" data-quick="heute" aria-pressed="false">Heute</button>
+        <button type="button" data-quick="stempel" aria-pressed="false">Stempel</button>
+        <button type="button" data-quick="praemien" aria-pressed="false">Prämien</button>
+        <button type="button" data-quick="geloescht" aria-pressed="false">Gelöscht</button>
+        <button type="button" data-quick="einstellungen" aria-pressed="false">Einstellungen</button>
+        <button type="button" data-quick="mitarbeiter" aria-pressed="false">Mitarbeiter</button>
+        <button type="button" data-quick="push" aria-pressed="false">Push</button>
+      </div>
       <form id="auditForm">
         <div class="audit-filters">
-          <div><label for="auditPin">Audit-PIN (Pflicht, nur Admin)</label>
-          <input id="auditPin" type="password" inputmode="numeric" autocomplete="off"></div>
-          <div><label for="auditActor">Mitarbeiter</label>
-          <input id="auditActor" type="search" placeholder="Name, E-Mail oder Rolle" autocomplete="off"></div>
+          <div><label for="auditPin">Deine Admin-PIN</label>
+          <input id="auditPin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN eingeben"></div>
+          <div><label for="auditActor">Wer?</label>
+          <input id="auditActor" type="search" placeholder="Name oder E-Mail" autocomplete="off"></div>
           <div><label for="auditSearch">Suche</label>
-          <input id="auditSearch" type="search" placeholder="Name, Aktion, Notiz …" autocomplete="off"></div>
-          <div><label for="auditAction">Aktion</label>
-          <select id="auditAction"><option value="">Alle Aktionen</option></select></div>
-          <div><label for="auditArea">Bereich</label>
-          <select id="auditArea"><option value="">Alle Bereiche</option>
-            <option value="kasse">Kasse</option><option value="studio">Studio</option>
-            <option value="karte">Kundenkarte</option><option value="push">Push</option>
-            <option value="onboarding">Onboarding</option><option value="system">System</option>
+          <input id="auditSearch" type="search" placeholder="z. B. Kundenname" autocomplete="off"></div>
+          <div><label for="auditAction">Was ist passiert?</label>
+          <select id="auditAction"><option value="">Alles</option></select></div>
+          <div><label for="auditArea">Wo?</label>
+          <select id="auditArea"><option value="">Überall</option>
+            <option value="kasse">An der Kasse</option><option value="studio">Im Studio</option>
+            <option value="karte">Auf der Kundenkarte</option><option value="push">Per Push</option>
+            <option value="onboarding">Beim Anlegen</option><option value="system">Automatisch</option>
           </select></div>
-          <div><label for="auditCard">Kartennummer</label>
+          <div><label for="auditCard">Karte Nr.</label>
           <input id="auditCard" inputmode="numeric" placeholder="z. B. 12" autocomplete="off"></div>
           <div><label for="auditFrom">Von</label><input id="auditFrom" type="date"></div>
           <div><label for="auditTo">Bis</label><input id="auditTo" type="date"></div>
-          <div><label for="auditLimit">Einträge pro Seite</label>
-          <select id="auditLimit"><option>50</option><option selected>100</option><option>200</option></select></div>
-          <button class="btn" type="submit">Protokoll laden</button>
+          <button class="btn" type="submit">Anzeigen</button>
         </div>
       </form>
       <p class="status" id="auditStatus" aria-live="polite"></p>
@@ -611,7 +624,7 @@ main#app .brandbar h1.bn{margin:0;white-space:normal;overflow-wrap:normal;word-b
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
         <button class="btn small hidden" id="auditMoreBtn" type="button">Mehr anzeigen</button>
       </div>
-      <details style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">Audit-PIN setzen / ändern</summary>
+      <details style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">Admin-PIN setzen / ändern</summary>
         <form id="auditPinForm">
           <label for="auditPinCurrent">Aktuelle PIN (leer, wenn noch keine)</label>
           <input id="auditPinCurrent" type="password" inputmode="numeric" autocomplete="off">
@@ -620,8 +633,8 @@ main#app .brandbar h1.bn{margin:0;white-space:normal;overflow-wrap:normal;word-b
           <button class="btn" type="submit" style="margin-top:14px;width:100%">Audit-PIN speichern</button>
         </form>
       </details>
-      <details style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">Audit-Protokoll vollständig leeren (nur mit Zusatzcode)</summary>
-        <p class="muted small" style="line-height:1.55">Normal löschen geht nicht. Vollständig leeren geht nur als Inhaber/Admin mit Audit-PIN und dem separat gesetzten Zusatzcode. Danach bleibt dauerhaft ein Eintrag stehen, wer wann wie viele Einträge geleert hat. Dieser Eintrag kann nicht geleert werden.</p>
+      <details style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">Alles leeren (nur mit Zusatzcode)</summary>
+        <p class="muted small" style="line-height:1.55">Einzelne Einträge löschen geht nicht. Alles leeren geht nur mit deiner Admin-PIN und dem Zusatzcode. Danach bleibt ein Eintrag stehen: wer wann alles geleert hat.</p>
         <p class="status" id="auditClearStatus" aria-live="polite">Zusatzcode-Status wird geprüft …</p>
         <form id="auditClearSetupForm">
           <label for="auditClearSetupPin">Audit-PIN</label>
@@ -632,7 +645,7 @@ main#app .brandbar h1.bn{margin:0;white-space:normal;overflow-wrap:normal;word-b
           <input id="auditClearNewCode" type="password" autocomplete="new-password">
           <label for="auditClearConfirmCode">Zusatzcode wiederholen</label>
           <input id="auditClearConfirmCode" type="password" autocomplete="new-password">
-          <button class="btn" type="submit" style="margin-top:14px;width:100%">Zusatzcode sicher speichern</button>
+          <button class="btn" type="submit" style="margin-top:14px;width:100%">Zusatzcode speichern</button>
         </form>
         <form id="auditClearForm" style="margin-top:22px">
           <label for="auditClearPin">Audit-PIN zum Leeren</label>
@@ -731,12 +744,12 @@ if (SHOP) {
      keine neue Karte): Home-Start und Teilen zeigen immer den Laden. */
   try {
     if (!params.get("shop")) {
-      const q = new URLSearchParams(params); q.set("shop", SHOP); q.set("v", "127");
+      const q = new URLSearchParams(params); q.set("shop", SHOP); q.set("v", "128");
       history.replaceState(null, "", location.pathname + "?" + q.toString());
     }
   } catch (_) {}
 }
-const APP_VERSION = "127";
+const APP_VERSION = "128";
 (function installShopManifest(){
   if (!SHOP) return;
   try {
@@ -3149,13 +3162,11 @@ function qrEncode(text) {
     "push_campaign_blocked","push_campaign_sent","push_settings_changed"];
   const AUDIT_AREAS = { kasse: "Kasse", studio: "Studio", karte: "Kundenkarte",
     push: "Push", onboarding: "Onboarding", system: "System" };
-  const AUDIT_FIELDS = [["created_at_berlin","Zeit (Europe/Berlin)"],["actor_name","Mitarbeiter"],
-    ["actor_email","E-Mail"],["actor_role","Rolle"],["action","Aktion"],["area","Bereich"],
-    ["page","Seite"],["card_number","Karte"],["holder_name","Kunde"],["generation","Generation"],
-    ["delta","Delta"],["details","Details"],["old_value","Alt"],["new_value","Neu"],
-    ["result","Ergebnis"],["error_code","Fehlercode"],["source_channel","Quelle"],
-    ["device_class","Gerät"],["browser_family","Browser"],["os_family","System"],
-    ["tenant_name","Shop"],["id","Eintrag-ID"]];
+  const AUDIT_ROLE = { owner: "Admin", admin: "Admin", chef: "Admin", manager: "Admin",
+    staff: "Mitarbeiter", mitarbeiter: "Mitarbeiter", customer: "Kunde", kunde: "Kunde",
+    system: "System", guest: "Gast" };
+  const AUDIT_WHERE = { kasse: "an der Kasse", studio: "im Studio", karte: "auf der Kundenkarte",
+    push: "per Push", onboarding: "beim Anlegen des Ladens", system: "automatisch" };
   let auditRows = [], auditTotal = 0, auditOffset = 0, auditLoaded = false;
   let auditToken = null, auditTokenExpires = 0;
   const auditLabel = a => AUDIT_LABELS[a] ||
@@ -3165,6 +3176,7 @@ function qrEncode(text) {
       const o = el("option", null, a === "purge" ? "Endgültig gelöscht (alle Arten)" : auditLabel(a));
       o.value = a; sel.appendChild(o);
     } }
+  let auditQuick = "alle";
   function auditFilterParams() {
     const from = $("auditFrom").value, to = $("auditTo").value;
     let toIso = null;
@@ -3178,6 +3190,16 @@ function qrEncode(text) {
       p_to: toIso,
       p_search: $("auditSearch").value.trim() || null
     };
+  }
+  function auditParams() {
+    const p = auditFilterParams();
+    if (auditQuick === "stempel" && !p.p_action && !p.p_search) p.p_search = "stamp";
+    if (auditQuick === "praemien" && !p.p_action) p.p_action = "reward_redeemed";
+    if (auditQuick === "geloescht" && !p.p_action) p.p_action = "purge";
+    if (auditQuick === "einstellungen" && !p.p_area) p.p_area = "studio";
+    if (auditQuick === "mitarbeiter" && !p.p_search) p.p_search = "staff";
+    if (auditQuick === "push" && !p.p_area) p.p_area = "push";
+    return p;
   }
   async function auditUnlock() {
     const pin = $("auditPin").value.trim();
@@ -3196,56 +3218,140 @@ function qrEncode(text) {
     if (!auditToken || Date.now() > auditTokenExpires - 15000) await auditUnlock();
     try {
       return await rpc(name, Object.assign(
-        { p_tenant_slug: SHOP, p_audit_token: auditToken }, auditFilterParams(), extra));
+        { p_tenant_slug: SHOP, p_audit_token: auditToken }, auditParams(), extra));
     } catch (err) {
       if (!String(err && err.message || "").includes("AUDIT_PIN_REQUIRED_OR_INVALID")) throw err;
       auditToken = null; await auditUnlock(); /* Token abgelaufen: einmal neu entsperren */
       return rpc(name, Object.assign(
-        { p_tenant_slug: SHOP, p_audit_token: auditToken }, auditFilterParams(), extra));
+        { p_tenant_slug: SHOP, p_audit_token: auditToken }, auditParams(), extra));
     }
   }
   function auditWhenBerlin(r) {
     const v = String(r.created_at_berlin || "");
     const m = v.match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2})/);
-    return m ? m[3] + "." + m[2] + "." + m[1] + ", " + m[4] + " Uhr" : fmtDate(r.created_at);
+    if (!m) return fmtDate(r.created_at);
+    const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
+    const yest = new Date(Date.now() - 86400000).toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
+    const day = m[1] + "-" + m[2] + "-" + m[3];
+    if (day === today) return "Heute, " + m[4] + " Uhr";
+    if (day === yest) return "Gestern, " + m[4] + " Uhr";
+    return m[3] + "." + m[2] + "." + m[1] + ", " + m[4] + " Uhr";
+  }
+  const auditClean = v => {
+    if (v == null) return "";
+    if (typeof v === "object") {
+      const vals = Object.values(v).filter(x => typeof x === "string" || typeof x === "number");
+      v = vals.length === 1 ? String(vals[0]) : "";
+    }
+    v = String(v).trim();
+    if (!v || v.length > 90 || /[_={}\[\]<>]/.test(v)) return "";
+    return v;
+  };
+  function auditWho(r) {
+    const role = AUDIT_ROLE[String(r.actor_role || "").toLowerCase()] || "";
+    const name = auditClean(r.actor_name);
+    if (name) return role && !name.toLowerCase().includes(role.toLowerCase()) ? name + " (" + role + ")" : name;
+    if (r.actor_email) return String(r.actor_email) + (role ? " (" + role + ")" : "");
+    if (role) return role === "System" ? "Das System" : "Ein " + role;
+    return "Jemand";
+  }
+  function auditCardText(r) {
+    const nr = r.card_number && r.card_number !== "0000" ? "Karte Nr. " + r.card_number : "";
+    const holder = auditClean(r.holder_name);
+    if (nr && holder) return nr + " von " + holder;
+    return nr || (holder ? "die Karte von " + holder : "");
+  }
+  function auditSentence(r) {
+    const who = auditWho(r), card = auditCardText(r);
+    const alt = auditClean(r.old_value), neu = auditClean(r.new_value);
+    const change = alt && neu ? ": „" + alt + "“ → „" + neu + "“" : neu ? ": „" + neu + "“" : "";
+    const A = {
+      stamp_plus: "hat einen Stempel vergeben" + (card ? " an " + card : ""),
+      plus: "hat einen Stempel vergeben" + (card ? " an " + card : ""),
+      "+1 Stempel": "hat einen Stempel vergeben" + (card ? " an " + card : ""),
+      stamp_minus: "hat einen Stempel entfernt" + (card ? " von " + card : ""),
+      minus: "hat einen Stempel entfernt" + (card ? " von " + card : ""),
+      "-1 Stempel": "hat einen Stempel entfernt" + (card ? " von " + card : ""),
+      reward_redeemed: "hat eine Prämie eingelöst" + (card ? " für " + card : ""),
+      redeem: "hat eine Prämie eingelöst" + (card ? " für " + card : ""),
+      undo: "hat die letzte Buchung rückgängig gemacht" + (card ? " (" + card + ")" : ""),
+      card_created: "hat eine neue Karte erstellt" + (card ? " (" + card + ")" : ""),
+      holder_name_changed: "hat den Namen geändert" + (card ? " auf " + card : "") + change,
+      card_soft_deleted: "hat " + (card || "eine Karte") + " in den Papierkorb gelegt",
+      card_restored: "hat " + (card || "eine Karte") + " aus dem Papierkorb zurückgeholt",
+      card_purged: "hat " + (card || "eine Karte") + " endgültig gelöscht",
+      card_purged_number_freed: "hat " + (card || "eine Karte") + " endgültig gelöscht – die Nummer ist wieder frei",
+      trash_expired_purged: "hat eine alte Karte aus dem Papierkorb endgültig gelöscht" + (card ? " (" + card + ")" : ""),
+      cards_mass_purged: "hat alle Karten endgültig gelöscht",
+      brand_name_changed: "hat den Ladennamen geändert" + change,
+      offer_changed: "hat die Prämie geändert" + change,
+      slogan_changed: "hat den Slogan geändert" + change,
+      broadcast_changed: "hat die Nachricht an alle Kunden geändert" + change,
+      winback_changed: "hat die Winback-Nachricht geändert" + change,
+      stamp_goal_changed: "hat geändert, wie viele Stempel man für die Prämie braucht" + change,
+      theme_changed: "hat die Farbe geändert" + change,
+      wallet_design_updated: "hat das Wallet-Design geändert",
+      flyer_generated: "hat einen Flyer erstellt",
+      staff_added: "hat einen Mitarbeiter hinzugefügt" + change,
+      staff_role_changed: "hat eine Mitarbeiter-Rolle geändert" + change,
+      staff_removed: "hat einen Mitarbeiter entfernt" + change,
+      staff_name_changed: "hat einen Mitarbeiternamen geändert" + change,
+      staff_pin_changed: "hat eine Mitarbeiter-PIN geändert",
+      audit_pin_changed: "hat die Admin-PIN geändert",
+      audit_cleared: "hat das ganze Audit geleert",
+      audit_clear_denied: "wollte das Audit leeren – wurde blockiert",
+      audit_clear_code_set: "hat den Zusatzcode gesetzt",
+      audit_clear_code_changed: "hat den Zusatzcode geändert",
+      tenant_created: "hat den Laden angelegt",
+      winback_seen: "hat die Winback-Nachricht gesehen" + (card ? " (" + card + ")" : ""),
+      push_opt_in: "hat Push-Nachrichten erlaubt" + (card ? " (" + card + ")" : ""),
+      push_opt_out: "hat Push-Nachrichten ausgeschaltet" + (card ? " (" + card + ")" : ""),
+      push_campaign_created: "hat eine Push-Nachricht vorbereitet",
+      push_campaign_blocked: "wollte eine Push-Nachricht senden – wurde blockiert",
+      push_campaign_sent: "hat eine Push-Nachricht gesendet",
+      push_settings_changed: "hat die Push-Einstellungen geändert",
+      settings_update_failed: "konnte Einstellungen nicht speichern",
+      push_send_failed: "konnte eine Push-Nachricht nicht senden"
+    };
+    let what = A[r.action];
+    if (!what) {
+      if (String(r.action || "").endsWith("_denied")) what = "wollte etwas löschen oder ändern – wurde blockiert";
+      else if (String(r.action || "").endsWith("_failed")) what = "etwas hat nicht geklappt";
+      else what = "hat etwas gemacht (" + auditLabel(r.action) + ")";
+    }
+    if (r.result === "denied" && !what.includes("blockiert")) what += " – wurde blockiert";
+    else if (r.result && r.result !== "success" && !what.includes("nicht")) what += " – hat nicht geklappt";
+    return who + " " + what + ".";
   }
   function renderAudit() {
     const box = $("logs"); box.replaceChildren();
     const counts = {};
     for (const r of auditRows) counts[r.action] = (counts[r.action] || 0) + 1;
-    const summary = Object.entries(counts).sort((a, b) => b[1] - a[1])
+    const summary = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 5)
       .map(([a, n]) => auditLabel(a) + ": " + n).join(" · ");
     $("auditSummary").textContent = auditLoaded
-      ? auditRows.length + " von " + auditTotal + " Einträgen geladen (serverseitig gefiltert)" +
-        (summary ? " — " + summary : "")
+      ? auditRows.length + " von " + auditTotal + " Einträgen" + (summary ? " — " + summary : "")
       : "";
     if($("auditCsvBtn")) $("auditCsvBtn").disabled = !auditLoaded;
     for (const r of auditRows) {
       const item = el("div", "logitem");
       item.setAttribute("role", "button"); item.tabIndex = 0;
       item.setAttribute("aria-expanded", "false");
-      const head = el("div", "loghead");
-      head.appendChild(el("strong", null, auditLabel(r.action) +
-        (r.card_number && r.card_number !== "0000" ? " · Karte Nr. " + r.card_number : "") +
-        (r.holder_name ? " · " + r.holder_name : "")));
-      if (r.delta) head.appendChild(el("span", "pill", (Number(r.delta) > 0 ? "+" : "") + r.delta));
-      if (r.result && r.result !== "success")
-        head.appendChild(el("span", "pill", r.result === "denied" ? "blockiert" : "Fehler"));
-      item.appendChild(head);
-      const who = [r.actor_name, r.actor_email, r.actor_role].filter(Boolean).join(" · ");
-      const sub = [auditWhenBerlin(r), who, AUDIT_AREAS[r.area] || r.area, r.details]
-        .filter(Boolean).join(" · ");
+      item.appendChild(el("div", "audit-sentence", auditSentence(r)));
+      const where = AUDIT_WHERE[r.area] || "";
+      const sub = [auditWhenBerlin(r), where ? "Wo: " + where : ""].filter(Boolean).join(" · ");
       item.appendChild(el("div", "muted small", sub));
       const detail = el("div", "audit-detail hidden");
       const dl = el("dl");
-      for (const [key, label] of AUDIT_FIELDS) {
-        const v = r[key];
-        if (v == null || v === "" || (typeof v === "object" && !Object.keys(v).length)) continue;
+      const rows = [["Wer", auditWho(r)], ["Was", auditSentence(r).replace(/^.*? /, "")],
+        ["Wann", auditWhenBerlin(r)], ["Wo", where || "—"],
+        ["Karte", auditCardText(r)], ["E-Mail", r.actor_name ? String(r.actor_email || "") : ""],
+        ["Vorher", auditClean(r.old_value)], ["Jetzt", auditClean(r.new_value)],
+        ["Notiz", auditClean(r.details)]];
+      for (const [label, v] of rows) {
+        if (!v) continue;
         dl.appendChild(el("dt", null, label));
-        dl.appendChild(el("dd", null,
-          key === "action" ? auditLabel(v) + " (" + v + ")" :
-          key === "area" ? (AUDIT_AREAS[v] || v) :
-          typeof v === "object" ? JSON.stringify(v, null, 2) : String(v)));
+        dl.appendChild(el("dd", null, v));
       }
       detail.appendChild(dl);
       const toggle = () => {
@@ -3259,11 +3365,11 @@ function qrEncode(text) {
       box.append(item, detail);
     }
     if (auditLoaded && !auditRows.length)
-      box.appendChild(el("p", "muted", "Keine Einträge für diese Filter."));
+      box.appendChild(el("p", "muted", "Nichts gefunden. Versuch einen anderen Filter."));
     $("auditMoreBtn").classList.toggle("hidden", auditRows.length >= auditTotal);
   }
   async function loadAudit(append) {
-    const limit = Math.max(1, Math.min(200, Number($("auditLimit").value) || 100));
+    const limit = 100;
     if (!append) { auditOffset = 0; auditRows = []; }
     const data = await auditCall("list_audit_logs", { p_limit: limit, p_offset: auditOffset });
     const rows = Array.isArray(data) ? data : (data ? [data] : []);
@@ -3277,12 +3383,12 @@ function qrEncode(text) {
   }
   function auditFriendly(err) {
     const m = String(err && err.message || "");
-    if (m.includes("INVALID_AUDIT_PIN")) return "Audit-PIN ist falsch. Bitte erneut versuchen.";
-    if (m.includes("AUDIT_LOCKED")) return "Zu viele falsche Audit-PIN-Versuche – bitte 15 Minuten warten.";
-    if (m.includes("FORBIDDEN_AUDIT_ROLE")) return "Das Protokoll dürfen nur Inhaber, Admins und Manager lesen.";
-    if (m.includes("AUDIT_PIN_NOT_SET")) return "Noch keine Audit-PIN gesetzt. Bitte unten als Admin eine Audit-PIN setzen, dann Protokoll laden.";
+    if (m.includes("INVALID_AUDIT_PIN")) return "PIN ist falsch. Bitte nochmal versuchen.";
+    if (m.includes("AUDIT_LOCKED")) return "Zu viele falsche Versuche – bitte 15 Minuten warten.";
+    if (m.includes("FORBIDDEN_AUDIT_ROLE")) return "Das darf nur der Admin sehen.";
+    if (m.includes("AUDIT_PIN_NOT_SET")) return "Noch keine PIN gesetzt. Setze unten zuerst eine PIN.";
     if (m.includes("FORBIDDEN_AUDIT") || m.includes("FORBIDDEN_CHEF")) return "Audit ist nur für den Admin.";
-    if (m.includes("AUDIT_PIN_REQUIRED")) return "Bitte Audit-PIN eingeben und Protokoll laden.";
+    if (m.includes("AUDIT_PIN_REQUIRED")) return "Bitte PIN eingeben und auf Anzeigen tippen.";
     return friendly(err);
   }
   const auditClearMessage = st => ({
@@ -3297,8 +3403,8 @@ function qrEncode(text) {
     try {
       const r = row(await rpc("studio_audit_clear_status", { p_tenant_slug: SHOP })) || {};
       setStatus("auditClearStatus", r.code_set
-        ? "Zusatzcode ist sicher gesetzt (nur Hash auf dem Server)." + (r.audit_pin_set ? "" : " Audit-PIN fehlt noch.")
-        : "Zusatzcode ist noch nicht gesetzt. Inhaber setzt ihn hier einmal; er wird nur als Hash gespeichert.",
+        ? "Zusatzcode ist gesetzt." + (r.audit_pin_set ? "" : " Audit-PIN fehlt noch.")
+        : "Zusatzcode ist noch nicht gesetzt. Setze ihn hier einmal.",
         r.code_set && r.audit_pin_set ? "ok" : "err");
     } catch (_) { setStatus("auditClearStatus", "Zusatzcode-Status erst nach Datenbank-Update verfügbar.", "err"); }
   }
@@ -3311,7 +3417,7 @@ function qrEncode(text) {
         p_current_code: $("auditClearCurrentCode").value || null })) || {};
       $("auditClearSetupPin").value = ""; $("auditClearCurrentCode").value = "";
       $("auditClearNewCode").value = ""; $("auditClearConfirmCode").value = "";
-      setStatus("auditClearStatus", r.status === "ok" ? "Zusatzcode sicher gespeichert (nur Hash)." : auditClearMessage(r.status), r.status === "ok" ? "ok" : "err");
+      setStatus("auditClearStatus", r.status === "ok" ? "Zusatzcode gespeichert." : auditClearMessage(r.status), r.status === "ok" ? "ok" : "err");
       loadAuditClearStatus();
     } catch (err) { setStatus("auditClearStatus", friendly(err), "err"); }
   });
@@ -3339,7 +3445,7 @@ function qrEncode(text) {
     catch (err) { setStatus("auditStatus", auditFriendly(err), "err"); }
   });
   let auditFilterTimer = null;
-  for (const id of ["auditActor","auditSearch","auditAction","auditArea","auditCard","auditFrom","auditTo","auditLimit"]) {
+  for (const id of ["auditActor","auditSearch","auditAction","auditArea","auditCard","auditFrom","auditTo"]) {
     const onFilter = () => {
       if (!auditLoaded) return;
       clearTimeout(auditFilterTimer);
@@ -3350,6 +3456,24 @@ function qrEncode(text) {
     };
     $(id).addEventListener("input", onFilter);
     $(id).addEventListener("change", onFilter);
+  }
+  for (const btn of document.querySelectorAll("#auditQuick button")) {
+    btn.addEventListener("click", async () => {
+      auditQuick = btn.dataset.quick;
+      for (const b of document.querySelectorAll("#auditQuick button"))
+        b.setAttribute("aria-pressed", String(b === btn));
+      if (auditQuick === "alle") {
+        for (const id of ["auditActor","auditSearch","auditCard","auditFrom","auditTo"]) $(id).value = "";
+        $("auditAction").value = ""; $("auditArea").value = "";
+      }
+      if (auditQuick === "heute") {
+        const t = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
+        $("auditFrom").value = t; $("auditTo").value = t;
+      }
+      if (!auditLoaded) return;
+      try { await loadAudit(false); }
+      catch (err) { setStatus("auditStatus", auditFriendly(err), "err"); }
+    });
   }
   $("auditMoreBtn").addEventListener("click", async () => {
     try { await loadAudit(true); }
@@ -3382,7 +3506,7 @@ function qrEncode(text) {
     try {
       await rpc("set_or_change_audit_pin", { p_tenant_slug: SHOP, p_current_pin: $("auditPinCurrent").value.trim(), p_new_pin: $("auditPinNew").value.trim() });
       $("auditPinCurrent").value = ""; $("auditPinNew").value = "";
-      setStatus("auditStatus", "Audit-PIN gespeichert.", "ok");
+      setStatus("auditStatus", "PIN gespeichert.", "ok");
     } catch (err) {
       logAuditFailure("audit_pin_change_failed", "studio", "0000", err);
       setStatus("auditStatus", friendly(err), "err");
