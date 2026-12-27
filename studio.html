@@ -9,11 +9,11 @@
 <meta name="theme-color" content="#0b0b0f">
 <title>Studio – Stempelkarte</title>
 <script>
-/* v124: Manifest SOFORT (synchron im Head) auf den richtigen Shop setzen.
+/* v125: Manifest SOFORT (synchron im Head) auf den richtigen Shop setzen.
    iOS liest das Manifest beim "Zum Home-Bildschirm" u.U. bevor spaeteres JS
    laeuft; die generische Manifest-URL startete sonst ohne ?shop. */
 (function(){try{
-  var V="124",valid=function(s){return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(s||"")?s:null};
+  var V="125",valid=function(s){return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(s||"")?s:null};
   var shop=valid((new URLSearchParams(location.search).get("shop")||"").trim().toLowerCase());
   if(!shop){var cards=[],hints=[];
     for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||"",m;
@@ -286,7 +286,7 @@ input:disabled,select:disabled,textarea:disabled{opacity:.5}
 .minicard{width:54px;height:36px;border-radius:8px;flex:0 0 auto;border:1px solid var(--line)}
 body{font-size:17px}.btn{min-height:52px;font-size:1rem}.studio-nav button{font-size:1rem;padding:13px 16px}.brandbar .bn{font-size:1.25rem;overflow-wrap:anywhere}input,textarea,select{font-size:1rem!important;min-height:52px}h2{font-size:1.45rem}
 
-/* ===== v124: klare Rollen-Struktur, Premium Emerald/Gold ===== */
+/* ===== v125: klare Rollen-Struktur, Premium Emerald/Gold ===== */
 .role-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
 .role-nav a{display:block;text-decoration:none;text-align:center;padding:14px 8px;border-radius:18px;color:#f7efe3;
  background:linear-gradient(165deg,#0b3d2e,#04150f);border:1px solid color-mix(in srgb,var(--brand) 55%,transparent);
@@ -312,7 +312,7 @@ body{font-size:17px}.btn{min-height:52px;font-size:1rem}.studio-nav button{font-
 <nav class="role-nav" aria-label="Bereich wählen">
 <a href="karte.html" data-role-link="karte"><b>👑 Kunde</b><span>Meine Karte &amp; Stempel</span></a>
 <a href="kasse.html" data-role-link="kasse"><b>🧾 Mitarbeiter</b><span>Kasse: scannen &amp; stempeln</span></a>
-<a href="studio.html" data-role-link="studio" aria-current="page"><b>✓ ♛ Chef</b><span>Studio: alles einstellen</span></a>
+<a href="studio.html" data-role-link="studio" aria-current="page"><b>✓ ♛ Admin</b><span>Studio: alles einstellen</span></a>
 </nav>
     <button class="btn small ghost hidden" id="logoutBtn" type="button" style="margin-left:auto">Abmelden</button></div>
 
@@ -325,7 +325,7 @@ body{font-size:17px}.btn{min-height:52px;font-size:1rem}.studio-nav button{font-
     <button class="btn primary" id="loginBtn" type="submit" style="margin-top:18px">Anmelden</button>
     
     <button class="btn ghost" id="registerBtn" type="button" style="margin-top:10px;width:100%">Erstes Mal hier? Konto mit dieser E-Mail erstellen</button>
-    <p class="muted small">Mitarbeiter: Genau die E-Mail nutzen, die der Chef eingetragen hat (z. B. mitarbeiter1@azo.de). Danach E-Mail bestätigen und anmelden.</p>
+    <p class="muted small">Mitarbeiter: Genau die E-Mail nutzen, die der Admin eingetragen hat (z. B. Mitarbeiter@DeinLaden.de). Danach E-Mail bestätigen und anmelden.</p>
     <p class="status" id="loginStatus" aria-live="polite"></p>
   </form>
 
@@ -486,7 +486,7 @@ body{font-size:17px}.btn{min-height:52px;font-size:1rem}.studio-nav button{font-
     <section class="card" id="pushSection">
       <h2>Push</h2>
       <p class="muted" id="pushHeadlineStatus" aria-live="polite">Push-Status wird geladen …</p>
-      <p class="muted small" style="line-height:1.55"><b>Chef/Admin:</b> Du kannst hier jederzeit eine Push an <b>Alle</b> (ohne Winback-Kunden) oder an <b>Winback</b> (3–7 / 8–14 / 15–30 Tage weg) vorbereiten und senden. Server-Regeln: max. 1 Alle- + 1 Winback-Kampagne pro Tag, max. 1 Push pro Kunde/Tag, feste Ruhezeit 22–10 Uhr. Ist eine Regel erreicht, sagt dir die Seite klar warum – es wird nichts heimlich doppelt oder nachts gesendet.</p>
+      <p class="muted small" style="line-height:1.55"><b>Admin:</b> Du kannst hier jederzeit eine Push an <b>Alle</b> (ohne Winback-Kunden) oder an <b>Winback</b> (3–7 / 8–14 / 15–30 Tage weg) vorbereiten und senden. Server-Regeln: max. 1 Alle- + 1 Winback-Kampagne pro Tag, max. 1 Push pro Kunde/Tag, feste Ruhezeit 22–10 Uhr. Ist eine Regel erreicht, sagt dir die Seite klar warum – es wird nichts heimlich doppelt oder nachts gesendet.</p>
       <label>Push-Zielgruppe</label>
       <div class="segments" id="pushMode" role="group" aria-label="Push an Alle oder Winback">
         <button class="seg" type="button" data-push-mode="all" aria-pressed="true">Alle</button>
@@ -494,7 +494,7 @@ body{font-size:17px}.btn{min-height:52px;font-size:1rem}.studio-nav button{font-
       </div>
       <p class="status" id="pushSetupStatus" aria-live="polite">Push-Status wird geladen …</p>
       <div class="card" style="margin:12px 0">
-        <h3>Push-Einstellungen (nur Chef)</h3>
+        <h3>Push-Einstellungen (nur Admin)</h3>
         <label class="check"><input type="checkbox" id="pushEnabledToggle"> Push für diesen Shop aktiv</label>
         <label class="check"><input type="checkbox" id="pushAutoToggle"> Winback automatisch senden (kann das Winback-Tageslimit belegen)</label>
         <p class="muted small">Feste Ruhezeit: 22–10 Uhr (Europe/Berlin), kein Nachsenden.</p>
@@ -542,16 +542,16 @@ body{font-size:17px}.btn{min-height:52px;font-size:1rem}.studio-nav button{font-
 
 
     <section class="card" id="rolesSection">
-      <h2>Mitarbeiter &amp; Rollen (nur Chef)</h2>
-      <p class="muted small" style="line-height:1.55">Einfach E-Mail eintragen – fertig. <b>Chef/Admin:</b> Shop@azo.de, z. B. foodlover@azo.de (nur für diesen Shop). <b>Mitarbeiter:</b> mitarbeiter1@azo.de, mitarbeiter2@azo.de, 3, 4 … Mitarbeiter darf alles Alltägliche (Kasse, Scan, +1/−1, Einlösen, Gäste), aber <b>kein Audit</b>, kein endgültiges Löschen, keine PINs/Einstellungen. Die Person registriert sich danach selbst mit genau dieser E-Mail und bestätigt sie – erst dann gilt die Rolle. Kein Konto wird hier angelegt.</p>
+      <h2>Mitarbeiter &amp; Rollen (nur Admin)</h2>
+      <p class="muted small" style="line-height:1.55">Einfach E-Mail eintragen – fertig. <b>Admin:</b> Shop@azo.de, z. B. foodlover@azo.de (nur für diesen Shop). <b>Mitarbeiter:</b> Mitarbeiter@DeinLaden.de. Mitarbeiter darf alles Alltägliche (Kasse, Scan, +1/−1, Einlösen, Gäste), aber <b>kein Audit</b>, kein endgültiges Löschen, keine PINs/Einstellungen. Die Person registriert sich danach selbst mit genau dieser E-Mail und bestätigt sie – erst dann gilt die Rolle. Kein Konto wird hier angelegt.</p>
       <form id="emailRoleForm">
         <label for="erEmail">E-Mail</label>
-        <input id="erEmail" type="email" placeholder="mitarbeiter1@azo.de" autocomplete="off" required>
+        <input id="erEmail" type="email" placeholder="Mitarbeiter@DeinLaden.de" autocomplete="off" required>
         <label for="erName">Name (optional)</label>
         <input id="erName" type="text" maxlength="60" autocomplete="off">
         <label for="erRole">Rolle</label>
-        <select id="erRole"><option value="staff">Mitarbeiter</option><option value="owner">Chef</option></select>
-        <label for="erPin">Mitarbeiter-PIN (optional, 4–8 Ziffern, setzt nur der Chef)</label>
+        <select id="erRole"><option value="staff">Mitarbeiter</option><option value="owner">Admin</option></select>
+        <label for="erPin">Mitarbeiter-PIN (optional, 4–8 Ziffern, setzt nur der Admin)</label>
         <input id="erPin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" autocomplete="new-password">
         <button class="btn primary" type="submit" style="margin-top:14px;width:100%">E-Mail freischalten</button>
       </form>
@@ -561,8 +561,8 @@ body{font-size:17px}.btn{min-height:52px;font-size:1rem}.studio-nav button{font-
 
     <div class="grid grid2" style="align-items:start;margin-top:16px">
       <section class="card" style="margin:0">
-        <h2>Meine Chef-PIN</h2>
-        <p class="muted small">Nur der Chef setzt PINs: hier deine eigene, oben bei „Mitarbeiter &amp; Rollen“ die PIN jedes Mitarbeiters. Endgültiges Löschen geht nur als Chef mit PIN.</p>
+        <h2>Meine Admin-PIN</h2>
+        <p class="muted small">Nur der Admin setzt PINs: hier deine eigene, oben bei „Mitarbeiter &amp; Rollen“ die PIN jedes Mitarbeiters. Endgültiges Löschen geht nur als Admin mit PIN.</p>
         <form id="staffPinForm">
           <label for="staffPin">Neue PIN (4–12 Ziffern)</label>
           <input id="staffPin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required autocomplete="new-password">
@@ -579,7 +579,7 @@ body{font-size:17px}.btn{min-height:52px;font-size:1rem}.studio-nav button{font-
       <p class="muted small">Einträge können hier nicht normal gelöscht oder geändert werden. Gelöschte Karten bleiben hier dauerhaft mit wer, wie, wo, was und wann sichtbar. Zeile antippen für alle Details (wer, wie, wo, was, wann – Zeit Europe/Berlin). Nach Eingabe der Audit-PIN bleibt das Protokoll 10 Minuten entsperrt.</p>
       <form id="auditForm">
         <div class="audit-filters">
-          <div><label for="auditPin">Audit-PIN (Pflicht, nur Chef)</label>
+          <div><label for="auditPin">Audit-PIN (Pflicht, nur Admin)</label>
           <input id="auditPin" type="password" inputmode="numeric" autocomplete="off"></div>
           <div><label for="auditActor">Mitarbeiter</label>
           <input id="auditActor" type="search" placeholder="Name, E-Mail oder Rolle" autocomplete="off"></div>
@@ -686,7 +686,7 @@ const params = new URLSearchParams(sanitizeUrlSearch(location.search, PAGE_PARAM
   }
 })();
 const slugRaw = (params.get("shop") || "").trim().toLowerCase();
-/* v124 Home/PWA-Recovery: iOS startet die Home-App oft mit der generischen
+/* v125 Home/PWA-Recovery: iOS startet die Home-App oft mit der generischen
    Manifest-URL (ohne ?shop) und mit vom Safari getrenntem Speicher.
    Reihenfolge: URL > einzige eigene Karte > PWA-Shop > letzter Shop >
    Cookie (nur Slug) > eindeutiger Geraete-Hinweis. Der Shop allein gibt
@@ -728,12 +728,12 @@ if (SHOP) {
      keine neue Karte): Home-Start und Teilen zeigen immer den Laden. */
   try {
     if (!params.get("shop")) {
-      const q = new URLSearchParams(params); q.set("shop", SHOP); q.set("v", "124");
+      const q = new URLSearchParams(params); q.set("shop", SHOP); q.set("v", "125");
       history.replaceState(null, "", location.pathname + "?" + q.toString());
     }
   } catch (_) {}
 }
-const APP_VERSION = "124";
+const APP_VERSION = "125";
 (function installShopManifest(){
   if (!SHOP) return;
   try {
@@ -751,10 +751,10 @@ function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.
 function row(d) { return Array.isArray(d) ? (d[0] ?? null) : (d ?? null); }
 function friendly(e) {
   const m = String(e && e.message || e || "").toLowerCase();
-  if (m.includes("mitarbeiter_email_must_be_staff")) return "mitarbeiterN@azo.de ist immer Mitarbeiter, nicht Chef.";
+  if (m.includes("mitarbeiter_email_must_be_staff")) return "Mitarbeiter@DeinLaden.de ist immer Mitarbeiter, nicht Admin.";
   if (m.includes("shop_email_belongs_to_other_shop")) return "Diese Shop-E-Mail gehört zu einem anderen Laden.";
-  if (m.includes("shop_email_must_be_chef")) return "Die Shop-E-Mail ist der Chef, kein Mitarbeiter.";
-  if (m.includes("forbidden_chef") || m.includes("forbidden_audit")) return "Nur für den Chef.";
+  if (m.includes("shop_email_must_be_chef")) return "Die Shop-E-Mail ist der Admin, kein Mitarbeiter.";
+  if (m.includes("forbidden_chef") || m.includes("forbidden_audit")) return "Nur für den Admin.";
   if (m.includes("invalid login") || m.includes("invalid credentials")) return "E-Mail oder Passwort ist falsch.";
   if (m.includes("pin")) return "PIN fehlt oder ist falsch. Bitte prüfen und erneut versuchen.";
   if (m.includes("permission") || m.includes("access") || m.includes("not authorized") || m.includes("forbidden")) return "Kein Zugriff für dieses Konto bei diesem Laden.";
@@ -802,7 +802,7 @@ function showError(title, msg) {
 function showApp() { $("loader").classList.add("hidden"); $("errorView").classList.add("hidden"); $("app").classList.remove("hidden"); }
 function requireShop() {
   if (SHOP) return true;
-  /* v124: keine Sackgasse mehr. Alter Home-Icon-Start ohne Shop und ohne
+  /* v125: keine Sackgasse mehr. Alter Home-Icon-Start ohne Shop und ohne
      gespeicherte Daten (iOS trennt Safari-/PWA-Speicher): Laden waehlen,
      danach oeffnet sich die Karte (ggf. per Uebertragungscode laden).
      Die Auswahl allein gibt keinen Kartenzugriff. */
@@ -887,7 +887,7 @@ function bindFooter() {
     else if(h.includes("Flyer")) assign(sec,"flyer");
     else if(h==="Push") assign(sec,"push");
     else if(h.includes("Mitarbeiter")) assign(sec,"kontrolle");
-    else if(h.includes("Chef-PIN")) assign(sec,"kontrolle");
+    else if(h.includes("Admin-PIN")) assign(sec,"kontrolle");
     else if(h.includes("Audit")) assign(sec,"kontrolle");
     else assign(sec,"zahlen");
   });
@@ -2275,7 +2275,7 @@ function initPage3D() {
   const WALLET_PRESET_LABEL = { dark: "Dark", green: "Grün", blue: "Blau",
     purple: "Lila", red: "Rot", orange: "Orange" };
   function walletPresetFor(themeId, mode) {
-    if (themeId === "ivory-emerald") return "dark"; // v124 knallgruen vermieden
+    if (themeId === "ivory-emerald") return "dark"; // v125 knallgruen vermieden
     if (themeId === "midnight-sapphire") return "blue";
     if (themeId === "bordeaux-rose") return "red";
     if (themeId === "pearl-amethyst") return "purple";
@@ -3277,8 +3277,8 @@ function qrEncode(text) {
     if (m.includes("INVALID_AUDIT_PIN")) return "Audit-PIN ist falsch. Bitte erneut versuchen.";
     if (m.includes("AUDIT_LOCKED")) return "Zu viele falsche Audit-PIN-Versuche – bitte 15 Minuten warten.";
     if (m.includes("FORBIDDEN_AUDIT_ROLE")) return "Das Protokoll dürfen nur Inhaber, Admins und Manager lesen.";
-    if (m.includes("AUDIT_PIN_NOT_SET")) return "Noch keine Audit-PIN gesetzt. Bitte unten als Chef eine Audit-PIN setzen, dann Protokoll laden.";
-    if (m.includes("FORBIDDEN_AUDIT") || m.includes("FORBIDDEN_CHEF")) return "Audit ist nur für den Chef.";
+    if (m.includes("AUDIT_PIN_NOT_SET")) return "Noch keine Audit-PIN gesetzt. Bitte unten als Admin eine Audit-PIN setzen, dann Protokoll laden.";
+    if (m.includes("FORBIDDEN_AUDIT") || m.includes("FORBIDDEN_CHEF")) return "Audit ist nur für den Admin.";
     if (m.includes("AUDIT_PIN_REQUIRED")) return "Bitte Audit-PIN eingeben und Protokoll laden.";
     return friendly(err);
   }
@@ -3471,7 +3471,7 @@ const quietTxt = "feste Ruhezeit 22:00–10:00 Uhr (Europe/Berlin)";
       (!d.winback_active ? " Winback ist in Nachricht & Winback nicht aktiv." : "") +
       (d.campaign_winback_today ? " Heute bereits eine Winback-Push gesendet – Tageslimit erreicht (max. 1/Tag)." : "");
 
-    // v124: Admin sieht beide Sendewege immer und kann sie immer anklicken.
+    // v125: Admin sieht beide Sendewege immer und kann sie immer anklicken.
     // Tageslimit/Ruhezeit/Winback-Aktiv entscheidet ehrlich der Server bzw.
     // die klare Statusmeldung beim Klick (kein grauer Button ohne Grund).
     allBtn.disabled = !window.AZO_IS_CHEF || pushSending;
@@ -3646,7 +3646,7 @@ const quietTxt = "feste Ruhezeit 22:00–10:00 Uhr (Europe/Berlin)";
   refreshPushPreviews();
 
 
-  /* ---- v124 Rollen: UI versteckt, Server erzwingt ---- */
+  /* ---- v125 Rollen: UI versteckt, Server erzwingt ---- */
   function applyRoleView(){
     const chef = !!window.AZO_IS_CHEF;
     document.querySelectorAll("[data-studio-target]").forEach(b=>{
@@ -3656,7 +3656,7 @@ const quietTxt = "feste Ruhezeit 22:00–10:00 Uhr (Europe/Berlin)";
       const nav=$("studioNav");
       if(nav && !$("staffViewNote")){
         const p=document.createElement("p"); p.id="staffViewNote"; p.className="muted small";
-        p.textContent="Mitarbeiter-Ansicht: Zahlen und Flyer. Audit, PINs und Einstellungen sind nur für den Chef.";
+        p.textContent="Mitarbeiter-Ansicht: Zahlen und Flyer. Audit, PINs und Einstellungen sind nur für den Admin.";
         nav.after(p);
       }
       try{localStorage.setItem("azo_studio_area_"+SHOP,"zahlen")}catch(_){}
@@ -3669,11 +3669,11 @@ const quietTxt = "feste Ruhezeit 22:00–10:00 Uhr (Europe/Berlin)";
     try{
       const rows=await rpc("studio_list_email_roles",{p_tenant_slug:SHOP});
       box.replaceChildren();
-      if(!rows||!rows.length){box.appendChild(el("p","muted small","Noch keine E-Mail eingetragen. Beispiel: mitarbeiter1@azo.de als Mitarbeiter."));return;}
+      if(!rows||!rows.length){box.appendChild(el("p","muted small","Noch keine E-Mail eingetragen. Beispiel: Mitarbeiter@DeinLaden.de als Mitarbeiter."));return;}
       for(const r of rows){
         const line=el("div","card"); line.style.margin="10px 0"; line.style.padding="14px";
         line.appendChild(el("p",null,(r.display_name?r.display_name+" · ":"")+r.email));
-        line.appendChild(el("p","muted small",(r.role==="owner"?"Chef":"Mitarbeiter")+" · "+(r.registered?"registriert ✓":"noch nicht registriert")+" · PIN "+(r.pin_set?"gesetzt ✓":"nicht gesetzt")));
+        line.appendChild(el("p","muted small",(r.role==="owner"?"Admin":"Mitarbeiter")+" · "+(r.registered?"registriert ✓":"noch nicht registriert")+" · PIN "+(r.pin_set?"gesetzt ✓":"nicht gesetzt")));
         const pinBtn=el("button","btn small","PIN setzen/ändern"); pinBtn.type="button";
         pinBtn.addEventListener("click",async()=>{
           const pin=prompt("Neue PIN für "+r.email+" (4–8 Ziffern, leer = PIN entfernen)");
@@ -3716,7 +3716,7 @@ const quietTxt = "feste Ruhezeit 22:00–10:00 Uhr (Europe/Berlin)";
     let ok = false; window.AZO_IS_CHEF = false;
     try { const r = row(await rpc("azo_my_role", { p_tenant_slug: SHOP }));
       ok = !!(r && r.role); window.AZO_IS_CHEF = !!(r && r.is_chef);
-      if (ok) $("staffLine").textContent = (session.user.email || "") + (window.AZO_IS_CHEF ? " · Chef" : " · Mitarbeiter");
+      if (ok) $("staffLine").textContent = (session.user.email || "") + (window.AZO_IS_CHEF ? " · Admin" : " · Mitarbeiter");
     } catch (_) { ok = false; }
     showApp();
     if (!ok) { $("obSlug").value = SHOP; $("onboardForm").classList.remove("hidden"); return; }

@@ -9,11 +9,11 @@
 <meta name="theme-color" content="#0b0b0f">
 <title>Kasse – Stempelkarte</title>
 <script>
-/* v124: Manifest SOFORT (synchron im Head) auf den richtigen Shop setzen.
+/* v125: Manifest SOFORT (synchron im Head) auf den richtigen Shop setzen.
    iOS liest das Manifest beim "Zum Home-Bildschirm" u.U. bevor spaeteres JS
    laeuft; die generische Manifest-URL startete sonst ohne ?shop. */
 (function(){try{
-  var V="124",valid=function(s){return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(s||"")?s:null};
+  var V="125",valid=function(s){return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(s||"")?s:null};
   var shop=valid((new URLSearchParams(location.search).get("shop")||"").trim().toLowerCase());
   if(!shop){var cards=[],hints=[];
     for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||"",m;
@@ -227,7 +227,7 @@ html.js-3d [data-tilt]{transition:transform .18s ease-out,opacity .55s ease}
 .minicard{width:54px;height:36px;border-radius:8px;flex:0 0 auto;border:1px solid var(--line)}
 body{font-size:17px}.btn{min-height:52px;font-size:1rem}.studio-nav button{font-size:1rem;padding:13px 16px}.brandbar .bn{font-size:1.25rem;overflow-wrap:anywhere}input,textarea,select{font-size:1rem!important;min-height:52px}h2{font-size:1.45rem}
 
-/* ===== v124 Kassen-Scanner ===== */
+/* ===== v125 Kassen-Scanner ===== */
 .scan-card{text-align:center}
 #scanVideo{width:100%;max-height:52vh;object-fit:cover;border-radius:18px;background:#000;
  border:2px solid color-mix(in srgb,var(--brand) 55%,transparent)}
@@ -238,7 +238,7 @@ body{font-size:17px}.btn{min-height:52px;font-size:1rem}.studio-nav button{font-
 .scan-manual{display:flex;gap:8px;margin-top:12px}
 .scan-manual input{flex:1}
 
-/* ===== v124: klare Rollen-Struktur, Premium Emerald/Gold ===== */
+/* ===== v125: klare Rollen-Struktur, Premium Emerald/Gold ===== */
 .role-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
 .role-nav a{display:block;text-decoration:none;text-align:center;padding:14px 8px;border-radius:18px;color:#f7efe3;
  background:linear-gradient(165deg,#0b3d2e,#04150f);border:1px solid color-mix(in srgb,var(--brand) 55%,transparent);
@@ -270,7 +270,7 @@ body{font-size:17px}.btn{min-height:52px;font-size:1rem}.studio-nav button{font-
 <nav class="role-nav" aria-label="Bereich wählen">
 <a href="karte.html" data-role-link="karte"><b>👑 Kunde</b><span>Meine Karte &amp; Stempel</span></a>
 <a href="kasse.html" data-role-link="kasse" aria-current="page"><b>✓ 🧾 Mitarbeiter</b><span>Kasse: scannen &amp; stempeln</span></a>
-<a href="studio.html" data-role-link="studio"><b>♛ Chef</b><span>Studio: alles einstellen</span></a>
+<a href="studio.html" data-role-link="studio"><b>♛ Admin</b><span>Studio: alles einstellen</span></a>
 </nav>
     <button class="btn small ghost hidden" id="logoutBtn" type="button" style="margin-left:auto">Abmelden</button></div>
 
@@ -283,7 +283,7 @@ body{font-size:17px}.btn{min-height:52px;font-size:1rem}.studio-nav button{font-
     <button class="btn primary" id="loginBtn" type="submit" style="margin-top:18px">Anmelden</button>
     
     <button class="btn ghost" id="registerBtn" type="button" style="margin-top:10px;width:100%">Erstes Mal hier? Konto mit dieser E-Mail erstellen</button>
-    <p class="muted small">Mitarbeiter: Genau die E-Mail nutzen, die der Chef eingetragen hat (z. B. mitarbeiter1@azo.de). Danach E-Mail bestätigen und anmelden.</p>
+    <p class="muted small">Mitarbeiter: Genau die E-Mail nutzen, die der Admin eingetragen hat (z. B. Mitarbeiter@DeinLaden.de). Danach E-Mail bestätigen und anmelden.</p>
     <p class="status" id="loginStatus" aria-live="polite"></p>
   </form>
 
@@ -411,7 +411,7 @@ const params = new URLSearchParams(sanitizeUrlSearch(location.search, PAGE_PARAM
   }
 })();
 const slugRaw = (params.get("shop") || "").trim().toLowerCase();
-/* v124 Home/PWA-Recovery: iOS startet die Home-App oft mit der generischen
+/* v125 Home/PWA-Recovery: iOS startet die Home-App oft mit der generischen
    Manifest-URL (ohne ?shop) und mit vom Safari getrenntem Speicher.
    Reihenfolge: URL > einzige eigene Karte > PWA-Shop > letzter Shop >
    Cookie (nur Slug) > eindeutiger Geraete-Hinweis. Der Shop allein gibt
@@ -453,12 +453,12 @@ if (SHOP) {
      keine neue Karte): Home-Start und Teilen zeigen immer den Laden. */
   try {
     if (!params.get("shop")) {
-      const q = new URLSearchParams(params); q.set("shop", SHOP); q.set("v", "124");
+      const q = new URLSearchParams(params); q.set("shop", SHOP); q.set("v", "125");
       history.replaceState(null, "", location.pathname + "?" + q.toString());
     }
   } catch (_) {}
 }
-const APP_VERSION = "124";
+const APP_VERSION = "125";
 (function installShopManifest(){
   if (!SHOP) return;
   try {
@@ -476,10 +476,10 @@ function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.
 function row(d) { return Array.isArray(d) ? (d[0] ?? null) : (d ?? null); }
 function friendly(e) {
   const m = String(e && e.message || e || "").toLowerCase();
-  if (m.includes("mitarbeiter_email_must_be_staff")) return "mitarbeiterN@azo.de ist immer Mitarbeiter, nicht Chef.";
+  if (m.includes("mitarbeiter_email_must_be_staff")) return "Mitarbeiter@DeinLaden.de ist immer Mitarbeiter, nicht Admin.";
   if (m.includes("shop_email_belongs_to_other_shop")) return "Diese Shop-E-Mail gehört zu einem anderen Laden.";
-  if (m.includes("shop_email_must_be_chef")) return "Die Shop-E-Mail ist der Chef, kein Mitarbeiter.";
-  if (m.includes("forbidden_chef") || m.includes("forbidden_audit")) return "Nur für den Chef.";
+  if (m.includes("shop_email_must_be_chef")) return "Die Shop-E-Mail ist der Admin, kein Mitarbeiter.";
+  if (m.includes("forbidden_chef") || m.includes("forbidden_audit")) return "Nur für den Admin.";
   if (m.includes("invalid login") || m.includes("invalid credentials")) return "E-Mail oder Passwort ist falsch.";
   if (m.includes("pin")) return "PIN fehlt, ist falsch oder noch nicht gesetzt. Bitte im Studio eine Mitarbeiter-PIN setzen und erneut versuchen.";
   if (m.includes("permission") || m.includes("access") || m.includes("not authorized") || m.includes("forbidden")) return "Kein Zugriff für dieses Konto bei diesem Laden.";
@@ -536,7 +536,7 @@ function showError(title, msg) {
 function showApp() { $("loader").classList.add("hidden"); $("errorView").classList.add("hidden"); $("app").classList.remove("hidden"); }
 function requireShop() {
   if (SHOP) return true;
-  /* v124: keine Sackgasse mehr. Alter Home-Icon-Start ohne Shop und ohne
+  /* v125: keine Sackgasse mehr. Alter Home-Icon-Start ohne Shop und ohne
      gespeicherte Daten (iOS trennt Safari-/PWA-Speicher): Laden waehlen,
      danach oeffnet sich die Karte (ggf. per Uebertragungscode laden).
      Die Auswahl allein gibt keinen Kartenzugriff. */
@@ -1518,7 +1518,7 @@ function initPage3D() {
   });
   $("deleteBtn").addEventListener("click", async () => {
     if (!selected || busy) return;
-    const ok = await askConfirm({ title: "In den Papierkorb?", text: "Karte Nr. " + selected.card_number + " wird deaktiviert, bleibt aber im Papierkorb wiederherstellbar. Die Nummer bleibt belegt. Das geht nur mit der PIN, die der Chef für dich gesetzt hat und wird dauerhaft im Audit angezeigt.", confirmLabel: "In Papierkorb", danger: true, pin: true, pinRequired: true });
+    const ok = await askConfirm({ title: "In den Papierkorb?", text: "Karte Nr. " + selected.card_number + " wird deaktiviert, bleibt aber im Papierkorb wiederherstellbar. Die Nummer bleibt belegt. Das geht nur mit der PIN, die der Admin für dich gesetzt hat und wird dauerhaft im Audit angezeigt.", confirmLabel: "In Papierkorb", danger: true, pin: true, pinRequired: true });
     if (!ok) return;
     setBusy(true);
     try {
@@ -1550,7 +1550,7 @@ function initPage3D() {
     if (!selected || busy) return;
     const ok = await askConfirm({
       title: "Endgültig löschen?",
-      text: "Karte Nr. " + selected.card_number + " wird unwiderruflich gelöscht. Das geht nur als Chef mit deiner PIN und wird dauerhaft im Audit angezeigt. Alle Stempel gehen verloren und die Nummer " + selected.card_number + " wird frei – der nächste neue Kunde erhält diese Nummer als komplett frische Karte.",
+      text: "Karte Nr. " + selected.card_number + " wird unwiderruflich gelöscht. Das geht nur als Admin mit deiner PIN und wird dauerhaft im Audit angezeigt. Alle Stempel gehen verloren und die Nummer " + selected.card_number + " wird frei – der nächste neue Kunde erhält diese Nummer als komplett frische Karte.",
       confirmLabel: "Endgültig löschen", danger: true, pin: true, pinRequired: true
     });
     if (!ok) return;
@@ -1602,7 +1602,7 @@ function initPage3D() {
     let ok = false; window.AZO_IS_CHEF = false;
     try { const r = row(await rpc("azo_my_role", { p_tenant_slug: SHOP }));
       ok = !!(r && r.role); window.AZO_IS_CHEF = !!(r && r.is_chef);
-      if (ok) $("staffLine").textContent = (session.user.email || "") + (window.AZO_IS_CHEF ? " · Chef" : " · Mitarbeiter");
+      if (ok) $("staffLine").textContent = (session.user.email || "") + (window.AZO_IS_CHEF ? " · Admin" : " · Mitarbeiter");
       $("purgeBtn").classList.toggle("hidden", !window.AZO_IS_CHEF);
     } catch (e) { ok = false; }
     showApp();
@@ -1652,7 +1652,7 @@ function initPage3D() {
     catch (e) { showError("Laden nicht gefunden", friendly(e)); return; }
     await checkSession();
   })();
-  /* ===== v124 Live-QR-Scanner: BarcodeDetector + jsQR-Fallback (Apache-2.0) ===== */
+  /* ===== v125 Live-QR-Scanner: BarcodeDetector + jsQR-Fallback (Apache-2.0) ===== */
   let scanStream = null, scanTimer = null, scanBusy = false, lastScan = "", lastScanAt = 0;
   function scanSetStatus(msg, kind) { setStatus("scanStatus", msg || "", kind || ""); }
   async function handleScanPayload(raw) {
@@ -1748,7 +1748,7 @@ function initPage3D() {
   });
   window.addEventListener("pagehide", stopScan);
 
-  /* ===== v124 Wiederherstellung: nur Personal bestaetigt ===== */
+  /* ===== v125 Wiederherstellung: nur Personal bestaetigt ===== */
   async function loadRecovery() {
     try {
       const data = await rpc("staff_list_recovery_requests", { p_tenant_slug: SHOP });
