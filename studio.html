@@ -8,9 +8,9 @@
 <meta name="description" content="Laden, Angebot und Nachrichten verwalten.">
 <meta name="theme-color" content="#0b0b0f">
 <title>Studio – Stempelkarte</title>
-<link rel="manifest" href="manifest.webmanifest?v=110">
-<link rel="icon" href="icon.svg?v=110" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg?v=110">
+<link rel="manifest" href="manifest.webmanifest?v=111">
+<link rel="icon" href="icon.svg?v=111" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg?v=111">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -283,7 +283,7 @@ input:disabled,select:disabled,textarea:disabled{opacity:.5}
 </main>
 
 <main id="app" class="wrap wide hidden">
-  <div class="brandbar"><div class="logo"><svg class="crown" viewBox="0 0 64 56" aria-hidden="true"><path d="M4 42 L3 17 L15 29 L20 13 L27 27 L32 9 L37 27 L44 13 L49 29 L61 17 L60 42 Q32 49 4 42 Z" fill="currentColor"/><path d="M7 45.5 Q32 51.5 57 45.5 L57 49.5 Q32 55.5 7 49.5 Z" fill="currentColor"/><circle cx="3" cy="14" r="3.1" fill="currentColor"/><circle cx="20" cy="10" r="3.1" fill="currentColor"/><circle cx="32" cy="6" r="3.1" fill="currentColor"/><circle cx="44" cy="10" r="3.1" fill="currentColor"/><circle cx="61" cy="14" r="3.1" fill="currentColor"/><circle cx="20" cy="37" r="2.1" fill="#000" opacity=".26"/><circle cx="32" cy="37" r="2.1" fill="#000" opacity=".26"/><circle cx="44" cy="37" r="2.1" fill="#000" opacity=".26"/></svg></div><div><div class="bn" id="brandName">Studio</div><div class="bs" id="staffLine"></div></div>
+  <div class="brandbar"><div class="logo"><svg class="crown" viewBox="0 0 64 56" aria-hidden="true"><path d="M4 42 L3 17 L15 29 L20 13 L27 27 L32 9 L37 27 L44 13 L49 29 L61 17 L60 42 Q32 49 4 42 Z" fill="currentColor"/><path d="M7 45.5 Q32 51.5 57 45.5 L57 49.5 Q32 55.5 7 49.5 Z" fill="currentColor"/><circle cx="3" cy="14" r="3.1" fill="currentColor"/><circle cx="20" cy="10" r="3.1" fill="currentColor"/><circle cx="32" cy="6" r="3.1" fill="currentColor"/><circle cx="44" cy="10" r="3.1" fill="currentColor"/><circle cx="61" cy="14" r="3.1" fill="currentColor"/><circle cx="20" cy="37" r="2.1" fill="#000" opacity=".26"/><circle cx="32" cy="37" r="2.1" fill="#000" opacity=".26"/><circle cx="44" cy="37" r="2.1" fill="#000" opacity=".26"/></svg></div><div><h1 class="bn" id="brandName" style="margin:0">Studio</h1><div class="bs" id="staffLine"></div></div>
     <button class="btn small ghost hidden" id="logoutBtn" type="button" style="margin-left:auto">Abmelden</button></div>
 
   <form id="loginForm" class="card gold hidden" style="max-width:460px;margin:30px auto">
@@ -847,7 +847,7 @@ const params = new URLSearchParams(sanitizeUrlSearch(location.search, PAGE_PARAM
 })();
 const slugRaw = (params.get("shop") || "").trim().toLowerCase();
 const SHOP = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(slugRaw) ? slugRaw : null;
-const APP_VERSION = "110";
+const APP_VERSION = "111";
 (function installShopManifest(){
   if (!SHOP) return;
   try {
