@@ -9,11 +9,11 @@
 <meta name="theme-color" content="#0b0b0f">
 <title>Meine Stempelkarte</title>
 <script>
-/* v125: Manifest SOFORT (synchron im Head) auf den richtigen Shop setzen.
+/* v126: Manifest SOFORT (synchron im Head) auf den richtigen Shop setzen.
    iOS liest das Manifest beim "Zum Home-Bildschirm" u.U. bevor spaeteres JS
    laeuft; die generische Manifest-URL startete sonst ohne ?shop. */
 (function(){try{
-  var V="125",valid=function(s){return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(s||"")?s:null};
+  var V="126",valid=function(s){return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(s||"")?s:null};
   var shop=valid((new URLSearchParams(location.search).get("shop")||"").trim().toLowerCase());
   if(!shop){var cards=[],hints=[];
     for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||"",m;
@@ -226,7 +226,7 @@ html.js-3d [data-tilt]{transition:transform .18s ease-out,opacity .55s ease}
 .minicard{width:54px;height:36px;border-radius:8px;flex:0 0 auto;border:1px solid var(--line)}
 body{font-size:17px}.btn{min-height:52px;font-size:1rem}.studio-nav button{font-size:1rem;padding:13px 16px}.brandbar .bn{font-size:1.25rem;overflow-wrap:anywhere}input,textarea,select{font-size:1rem!important;min-height:52px}h2{font-size:1.45rem}
 
-/* ===== v125 Premium-Karte: Emerald/Metall, Guilloche, Licht ===== */
+/* ===== v126 Premium-Karte: Emerald/Metall, Guilloche, Licht ===== */
 #vipCard{--glow:#c9a45c;border-radius:28px;padding:26px 22px 22px;text-align:center;
  background:
   radial-gradient(120% 90% at 50% -10%,color-mix(in srgb,var(--brand) 26%,transparent),transparent 55%),
@@ -281,7 +281,7 @@ body{font-size:17px}.btn{min-height:52px;font-size:1rem}.studio-nav button{font-
 @media (prefers-reduced-motion:reduce){#vipCard::after{animation:none}
  #vipCard,#vipCard .progress i{transition:none}}
 
-/* ===== v125: klare Rollen-Struktur, Premium Emerald/Gold ===== */
+/* ===== v126: klare Rollen-Struktur, Premium Emerald/Gold ===== */
 .role-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
 .role-nav a{display:block;text-decoration:none;text-align:center;padding:14px 8px;border-radius:18px;color:#f7efe3;
  background:linear-gradient(165deg,#0b3d2e,#04150f);border:1px solid color-mix(in srgb,var(--brand) 55%,transparent);
@@ -291,7 +291,7 @@ body{font-size:17px}.btn{min-height:52px;font-size:1rem}.studio-nav button{font-
 .role-nav a[aria-current="page"]{outline:2px solid var(--brand2);outline-offset:2px}
 @media(max-width:420px){.role-nav{gap:7px}.role-nav a{padding:12px 4px}.role-nav span{font-size:.72rem}}
 
-/* v125 Prämie-Button: rot solange nicht voll, grün leuchtend bei 10/10 */
+/* v126 Prämie-Button: rot solange nicht voll, grün leuchtend bei 10/10 */
 #rewardBtn{width:100%;max-width:340px;margin:14px auto 4px;font-weight:850;letter-spacing:.02em}
 #rewardBtn.locked{background:linear-gradient(180deg,#c0392b,#7b1d12);color:#fff;border:1px solid #ff8a7a;
  box-shadow:0 10px 26px rgba(192,57,43,.45),inset 0 1px 0 rgba(255,255,255,.35);cursor:not-allowed;opacity:.92}
@@ -481,7 +481,7 @@ const params = new URLSearchParams(sanitizeUrlSearch(location.search, PAGE_PARAM
   }
 })();
 const slugRaw = (params.get("shop") || "").trim().toLowerCase();
-/* v125 Home/PWA-Recovery: iOS startet die Home-App oft mit der generischen
+/* v126 Home/PWA-Recovery: iOS startet die Home-App oft mit der generischen
    Manifest-URL (ohne ?shop) und mit vom Safari getrenntem Speicher.
    Reihenfolge: URL > einzige eigene Karte > PWA-Shop > letzter Shop >
    Cookie (nur Slug) > eindeutiger Geraete-Hinweis. Der Shop allein gibt
@@ -523,12 +523,12 @@ if (SHOP) {
      keine neue Karte): Home-Start und Teilen zeigen immer den Laden. */
   try {
     if (!params.get("shop")) {
-      const q = new URLSearchParams(params); q.set("shop", SHOP); q.set("v", "125");
+      const q = new URLSearchParams(params); q.set("shop", SHOP); q.set("v", "126");
       history.replaceState(null, "", location.pathname + "?" + q.toString());
     }
   } catch (_) {}
 }
-const APP_VERSION = "125";
+const APP_VERSION = "126";
 (function installShopManifest(){
   if (!SHOP) return;
   try {
@@ -572,7 +572,7 @@ function showError(title, msg) {
 function showApp() { $("loader").classList.add("hidden"); $("errorView").classList.add("hidden"); $("app").classList.remove("hidden"); }
 function requireShop() {
   if (SHOP) return true;
-  /* v125: keine Sackgasse mehr. Alter Home-Icon-Start ohne Shop und ohne
+  /* v126: keine Sackgasse mehr. Alter Home-Icon-Start ohne Shop und ohne
      gespeicherte Daten (iOS trennt Safari-/PWA-Speicher): Laden waehlen,
      danach oeffnet sich die Karte (ggf. per Uebertragungscode laden).
      Die Auswahl allein gibt keinen Kartenzugriff. */
@@ -1405,7 +1405,7 @@ function initPage3D() {
     if (/[sxzß]$/i.test(n)) return n + "’";      /* z. B. James’ */
     return n + "’s";                             /* z. B. Food Lover’s */
   }
-  /* v125 Kartenkopf: gespeicherter Name ersetzt Shopname.
+  /* v126 Kartenkopf: gespeicherter Name ersetzt Shopname.
      Oben z. B. Test’s, direkt darunter der aktuelle Ladenname
      (aendert sich automatisch mit, wenn er im Studio geaendert wird). */
   function setCardHeader(holderName) {
@@ -2255,7 +2255,7 @@ function initPage3D() {
     showWelcome("");
     if (params.get("new") === "1") $("createBtn").click();
   })();
-  /* ===== v125 Live-Scan-QR (pseudonym, rotiert bei jedem Laden) ===== */
+  /* ===== v126 Live-Scan-QR (pseudonym, rotiert bei jedem Laden) ===== */
 const QR_ECC_PER_BLOCK_M = [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26];
 const QR_NUM_BLOCKS_M = [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5];
 function qrRawDataModules(ver) {
