@@ -1703,6 +1703,10 @@ function initPage3D() {
           /* Endgültig gelöschte/recycelte Karte: alter Token darf die
              ausdrückliche Neuanlage nicht blockieren. Kein Zugriff auf
              fremde Daten – es wird eine komplett frische Karte erstellt. */
+          if (/CLAIM_KEY_ALREADY_USED/i.test(String(e && e.message || e || ""))) {
+            clearSavedCard();
+            return await claimOnce(true);
+          }
           if (explicitReplace && isInvalidOwner(e)) {
             clearSavedCard();
             return await claimOnce(true);
