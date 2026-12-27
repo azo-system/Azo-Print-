@@ -1137,6 +1137,31 @@ function initPage3D() {
   renderStamps($("stampPreview"), 0, goal);
   $("progressText").textContent = "Sammle " + goal + " Stempel und löse deine Prämie ein.";
   showApp();
+  /* Realtime: Startseite/PWA ohne Reload aktualisieren (Design, Prämie,
+     eigener Stempelstand). Nur eigene Karte über Owner-Token-RPC. */
+  let homeRefreshInFlight = false;
+  async function refreshHome() {
+    if (homeRefreshInFlight || document.hidden) return;
+    homeRefreshInFlight = true;
+    try {
+      const fresh = await loadShop();
+      if (fresh) {
+        shop = fresh; applyBrand(shop);
+        $("brandName").textContent = shop.brand_name || "Stempelkarte";
+        $("slogan").textContent = shop.slogan || "";
+        $("offerTitle").textContent = shop.offer_title || "Stempel sammeln, Prämie sichern";
+        $("offerText").textContent = shop.offer_text || "";
+        $("goalPill").textContent = Math.max(1, Number(shop.stamp_goal) || 10) + " Stempel = 1 Prämie";
+        const b = $("broadcast");
+        if (shop.broadcast_home_active && String(shop.broadcast_text || "").trim()) {
+          b.textContent = shop.broadcast_text.trim(); b.classList.remove("hidden");
+        } else b.classList.add("hidden");
+      }
+    } catch (_) {}
+    try { await refreshHomeCard(); } catch (_) {}
+    finally { homeRefreshInFlight = false; }
+  }
+  async function refreshHomeCard() {
   /* Fortschritt nur, wenn auf diesem Gerät schon eine Karte für diesen Laden liegt */
   try {
     const saved = validSavedCard(JSON.parse(localStorage.getItem("azo_card_" + SHOP) || "null"), SHOP);
@@ -1172,6 +1197,13 @@ function initPage3D() {
       }
     }
   } catch (e) { console.error(e); /* Startseite bleibt ohne Fortschritt nutzbar */ }
+  }
+  await refreshHomeCard();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshHome(); });
+  window.addEventListener("focus", refreshHome);
+  window.addEventListener("pageshow", refreshHome);
+  window.addEventListener("online", refreshHome);
+  setInterval(refreshHome, 4000);
 })();
 
 </script>
