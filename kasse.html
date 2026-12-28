@@ -673,7 +673,7 @@ if (SHOP) {
     }
   } catch (_) {}
 }
-const APP_VERSION = "163";
+const APP_VERSION = "164";
 (function installShopManifest(){
   if (!SHOP) return;
   try {
@@ -1561,7 +1561,7 @@ function renderLineChart(box, series) {
     document.querySelectorAll(".rowitem").forEach(n => n.classList.toggle("sel", String(n.dataset.cardNumber||"") === String(c.card_number)));
     const goal = 10, s = Math.max(0, Number(c.stamps) || 0);
     $("detail").classList.remove("hidden");
-    $("detailPill").textContent = "Karten-Nr. " + c.card_number;
+    $("detailPill").textContent = "Karten-Nr. " + String(c.card_number).padStart(4, "0");
     $("detailName").textContent = c.holder_name || "Ohne Namen";
     $("detailMeta").textContent = "Eingelöste Prämien: " + (Number(c.redeemed_count) || 0) +
       " · Letzte Aktivität: " + fmtDate(c.last_activity_at) +
@@ -2002,8 +2002,8 @@ document.addEventListener("keydown",function(e){
     if(rem&&rem.textContent!==rt)rem.textContent=rt;
     var shop=txt("pvBrand")||txt("brandName")||"Dein Laden";
     card.querySelectorAll("[data-v138-shop]").forEach(function(e){if(e.textContent!==shop)e.textContent=shop});
-    var src=txt("cardNumberLine")+" "+txt("detailMeta")+" "+txt("detailName");
-    var m=src.match(/\b(\d{4})\b/), num=m?("Karten-Nr. "+m[1]):"Karten-Nr. 0001";
+    var src=txt("cardNumberLine")+" "+txt("detailPill");
+    var m=src.match(/(?:Karten-Nr\.|Nr\.)\s*(\d{1,4})\b/), num=m?("Karten-Nr. "+m[1].padStart(4,"0")):"Karten-Nr. 0001";
     card.querySelectorAll("[data-v138-number]").forEach(function(e){if(e.textContent!==num)e.textContent=num});
   }
   document.querySelectorAll("[data-v138-card]").forEach(function(card){
