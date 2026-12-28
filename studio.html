@@ -691,6 +691,7 @@ body{-webkit-overflow-scrolling:touch;overscroll-behavior-y:auto}
           <div><label for="fPhone">Telefon (Anrufen)</label><input id="fPhone" type="tel" maxlength="40" placeholder="+49 …"></div>
           <div><label for="fInstagram">Instagram (@name oder URL)</label><input id="fInstagram" maxlength="121" placeholder="@deinladen"></div>
         </div>
+        <label class="check"><input type="checkbox" id="fInstagramLine" checked> Instagram-Zeile auf Start + Karte anzeigen: INSTAGRAM:@azo_stempelkarte</label>
         <label for="fOpeningHours">Öffnungszeiten (eine Zeile pro Tag, z. B. „Montag 09:00-18:00“ oder „Sonntag geschlossen“)</label>
         <textarea id="fOpeningHours" maxlength="700" placeholder="Montag 09:00-18:00&#10;Dienstag 09:00-18:00&#10;Sonntag geschlossen"></textarea>
         
@@ -1091,7 +1092,7 @@ if (SHOP) {
     }
   } catch (_) {}
 }
-const APP_VERSION = "160";
+const APP_VERSION = "162";
 (function installShopManifest(){
   if (!SHOP) return;
   try {
@@ -2313,7 +2314,7 @@ function renderLineChart(box, series) {
     const check = (id, v, fallback) => { const n=$(id); if(n) n.checked = v == null ? !!fallback : !!v; };
     set("fLogoUrl", s.logo_url || ""); set("fPhotoUrl", s.photo_url || s.cover_url || "");
     set("fAddress", s.address || ""); set("fPhone", s.phone || "");
-    set("fInstagram", s.instagram || s.instagram_url || "");
+    set("fInstagram", s.instagram || s.instagram_url || ""); rpc("get_instagram_line_active",{p_tenant_slug:SHOP}).then(v=>{const n=$("fInstagramLine");if(n)n.checked=v!==false;}).catch(()=>{});
     if (s.opening_hours != null && $("fOpeningHours")) $("fOpeningHours").value = openingHoursToText(s.opening_hours);
     set("fProfileActionTitle", s.profile_action_title || "");
     set("fProfileActionText", s.profile_action_text || "");
@@ -2960,7 +2961,7 @@ function renderLineChart(box, series) {
         themeSaved = false;
         await rpc("studio_update_settings", payload);
       }
-      const premiumWarning = await savePremiumSettings();
+      const premiumWarning = await savePremiumSettings(); await rpc("studio_set_instagram_line_active",{p_tenant_slug:SHOP,p_active:!!$("fInstagramLine")?.checked});
       const s = row(await rpc("studio_get_settings", { p_tenant_slug: SHOP }));
       if (s) fill(s);
       const warnings = [!themeSaved
