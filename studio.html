@@ -2701,7 +2701,7 @@ function renderLineChart(box, series) {
     const hfv = el("b", null, d.stamps + "/" + d.goal); hfv.style.fontSize = "1.25rem";
     hf.append(hfl, hfv); head.appendChild(hf); card.appendChild(head);
     if (d.showStamps) {
-      const lab = el("p", "small", "♛ AZO STEMPELKARTE · GOLD");
+      const lab = el("p", "small", "♛ AZO STEMPELKARTE");
       lab.style.color = goldPass ? "rgba(36,26,8,.62)" : "rgba(255,255,255,.55)"; lab.style.margin = "26px 0 4px";
       lab.style.letterSpacing = ".04em"; card.appendChild(lab);
       const crowns = el("div", null, d.visual);
