@@ -99,6 +99,15 @@ footer{letter-spacing:.22em}
 .v138-card .slot.filled{border:1.5px solid #06231b!important;background:#06231b!important}
 .v138-card .slot .crown{color:#e8c877!important}
 </style>
+<style>/* v158 Ueberhang-Strich Fix */
+.v138-card,.phone.v138-card{overflow:hidden!important;box-sizing:border-box!important;max-width:100%!important}
+.v138-card::before{inset:7px!important;left:7px!important;right:7px!important;width:auto!important;max-width:calc(100% - 14px)!important;box-sizing:border-box!important}
+.v138-card::after{inset:11px!important;left:11px!important;right:11px!important;width:auto!important;max-width:calc(100% - 22px)!important;box-sizing:border-box!important}
+.v138-shop span::before,.v138-shop span::after{content:none!important}
+.v138-card .progress,.v138-progress{width:100%!important;max-width:100%!important;box-sizing:border-box!important;overflow:hidden!important}
+.v138-card .progress>i,.v138-progress i{max-width:100%!important;box-sizing:border-box!important}
+.v138-side,.v138-head,.v138-shop,.v138-brand{min-width:0!important;box-sizing:border-box!important}
+</style>
 </head>
 <body>
 <main class="wrap">
