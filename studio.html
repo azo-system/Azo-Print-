@@ -518,6 +518,14 @@ html{scroll-behavior:auto}
 .studio-nav{background:var(--panel)!important}
 .studio-savebar{background:var(--panel)!important}
 body{-webkit-overflow-scrolling:touch;overscroll-behavior-y:auto}
+
+/* goldene Karte, Rest dunkelgruen */
+.v138-card{color:#06231b!important;background:linear-gradient(155deg,#f6e3ac,#e8c877 38%,#d4af63 68%,#b98a3e)!important;border:1px solid #06231b!important}
+.v138-corner,.v138-brand,.v138-shop strong,.v138-count{color:#06231b!important}
+.v138-brand small,.v138-shop span,.v138-remain{color:#0b3d2c!important}
+.v138-card .slot{border:1.5px dashed rgba(6,35,27,.65)!important;background:rgba(255,255,255,.28)!important}
+.v138-card .slot.filled{border:1.5px solid #06231b!important;background:#06231b!important}
+.v138-card .slot .crown{color:#e8c877!important}
 </style>
 </head>
 <body>
@@ -614,7 +622,7 @@ body{-webkit-overflow-scrolling:touch;overscroll-behavior-y:auto}
           <div class="bs muted small" id="apvSlogan"></div>
           <h3 id="apvOffer" style="margin:12px 0 4px"></h3>
           <p class="muted small" id="apvOfferText" style="margin:0"></p>
-          <p class="pv-meta" id="apvMeta">Karte Nr. 1 · 7/10 · Noch 3 bis zur Prämie</p>
+          <p class="pv-meta" id="apvMeta">Karten-Nr. 0001 · 7/10 · Noch 3 bis zur Prämie</p>
           <div class="stamps" id="apvStamps" role="img" aria-label="Beispiel 7 von 10 Stempeln"></div>
           <p class="small muted" id="apvGoal">10 Stempel = 1 Prämie</p>
         </div>
@@ -730,7 +738,7 @@ body{-webkit-overflow-scrolling:touch;overscroll-behavior-y:auto}
             <button class="seg" type="button" data-aud="winback_15_30" aria-pressed="false">15–30 Tage weg</button>
           </div>
           <p class="muted" id="audienceInfo" style="line-height:1.55"></p>
-          <div class="phone v138-card" data-v138-card aria-label="Live-Handyvorschau"><span class="v138-corner tl" aria-hidden="true">❦</span><span class="v138-corner tr" aria-hidden="true">❦</span><span class="v138-corner bl" aria-hidden="true">❦</span><span class="v138-corner br" aria-hidden="true">❦</span><div class="v138-head"><div class="v138-brand"><span class="v138-crown" aria-hidden="true">♛</span><b>AZO</b><small>STEMPELKARTE</small></div><div class="v138-shop"><strong data-v138-shop>Dein Laden</strong><span data-v138-number>Karte Nr. 1</span></div></div>
+          <div class="phone v138-card" data-v138-card aria-label="Live-Handyvorschau"><span class="v138-corner tl" aria-hidden="true">❦</span><span class="v138-corner tr" aria-hidden="true">❦</span><span class="v138-corner bl" aria-hidden="true">❦</span><span class="v138-corner br" aria-hidden="true">❦</span><div class="v138-head"><div class="v138-brand"><span class="v138-crown" aria-hidden="true">♛</span><b>AZO</b><small>STEMPELKARTE</small></div><div class="v138-shop"><strong data-v138-shop>Dein Laden</strong><span data-v138-number>Karten-Nr. 0001</span></div></div>
             <div class="logo" style="margin:0 auto 8px"><img src="azo-logo.svg" alt="AZO Logo"></div>
             <img class="pv-photo hidden" id="pvPhoto" alt="Foto deines Ladens">
             <img class="pv-logo hidden" id="pvLogo" alt="Logo deines Ladens">
@@ -922,7 +930,7 @@ body{-webkit-overflow-scrolling:touch;overscroll-behavior-y:auto}
             <option value="karte">Auf der Kundenkarte</option><option value="push">Per Push</option>
             <option value="onboarding">Beim Anlegen</option><option value="system">Automatisch</option>
           </select></div>
-          <div><label for="auditCard">Karte Nr.</label>
+          <div><label for="auditCard">Karten-Nr.</label>
           <input id="auditCard" inputmode="numeric" placeholder="z. B. 12" autocomplete="off"></div>
           <div><label for="auditFrom">Von</label><input id="auditFrom" type="date"></div>
           <div><label for="auditTo">Bis</label><input id="auditTo" type="date"></div></div></details>
@@ -2008,7 +2016,7 @@ function renderLineChart(box, series) {
     const example = goal >= 10 ? 7 : Math.max(0, goal - 3);
     const left = Math.max(0, goal - example);
     renderStamps($("pvStamps"), example, goal);
-    $("pvMeta").textContent = "Karte Nr. 1 · " + example + "/" + goal + (left ? " · Noch " + left + " bis zur Prämie" : " · Prämie bereit");
+    $("pvMeta").textContent = "Karten-Nr. 0001 · " + example + "/" + goal + (left ? " · Noch " + left + " bis zur Prämie" : " · Prämie bereit");
     $("pvGoal").textContent = goal + " Stempel = 1 Prämie";
     const redeem = $("pvRedeem");
     redeem.textContent = left ? "Prämie einlösen · noch " + left + (left === 1 ? " Stempel" : " Stempel") : "Prämie einlösen";
@@ -2041,7 +2049,7 @@ function renderLineChart(box, series) {
     $("apvOffer").textContent = $("fOfferTitle").value || "Prämie";
     $("apvOfferText").textContent = $("fOfferText").value;
     renderStamps($("apvStamps"), 7, 10);
-    $("apvMeta").textContent = "Karte Nr. 1 · 7/10 · Noch 3 bis zur Prämie";
+    $("apvMeta").textContent = "Karten-Nr. 0001 · 7/10 · Noch 3 bis zur Prämie";
     $("apvGoal").textContent = "10 Stempel = 1 Prämie";
     const lpvLogo=$("lpvLogo"), lpvPhoto=$("lpvPhoto");
     if (logoUrl) { if (lpvLogo.src !== logoUrl) lpvLogo.src = logoUrl; lpvLogo.classList.remove("hidden"); } else { lpvLogo.removeAttribute("src"); lpvLogo.classList.add("hidden"); }
@@ -2695,7 +2703,7 @@ function renderLineChart(box, series) {
     if (!d.footer && !d.offerText) back.appendChild(el("b", null, "Noch leer – Rückseiten-Text oben eintragen."));
     container.appendChild(back);
   }
-  const WALLET_PRESETS = [["", "Auto", "linear-gradient(135deg,#171717,#1e3a8a)"], ["dark", "Luxus Gold", "linear-gradient(135deg,#f6e27a,#c9a45c 55%,#8a6a34)"], ["blue", "Saphir Blau", "#1e3a8a"], ["purple", "Amethyst Lila", "#581c87"], ["red", "Bordeaux Rot", "#7f1d1d"], ["orange", "Kupfer Orange", "#9a3412"], ["green", "Smaragd Grün", "#064e2b"]];
+  const WALLET_PRESETS = [["", "Auto", "linear-gradient(135deg,#171717,#1e3a8a)"], ["dark", "Luxus Gold", "linear-gradient(135deg,#f6e27a,#c9a45c 55%,#8a6a34)"], ["blue", "Saphir Blau", "#1e3a8a"], ["purple", "Amethyst Violett", "#581c87"], ["red", "Rubin Bordeaux", "#7f1d1d"], ["orange", "Kupfer Orange", "#9a3412"], ["green", "Emerald Grün", "#064e2b"]];
   function buildWalletPresetGrid() {
     const grid = $("walletPresetGrid"); if (!grid) return;
     grid.replaceChildren();
@@ -3471,7 +3479,7 @@ function qrEncode(text) {
     ctx.fillStyle="#06231b"; ctx.textAlign="left"; ctx.font="800 52px "+SANS;
     ctx.fillText("♛ AZO STEMPELKARTE",cardX+56,cardY+78);
     ctx.textAlign="right"; ctx.font="800 48px "+SANS;
-    ctx.fillText("Karte Nr. 1",cardX+cardW-56,cardY+78);
+    ctx.fillText("Karten-Nr. 0001",cardX+cardW-56,cardY+78);
     ctx.textAlign="center";
     const filled=7,gap=150,r=52;
     for(let i=0;i<10;i++){const rowI=i<5?0:1,col=i%5;
@@ -3658,7 +3666,7 @@ function qrEncode(text) {
     return "Jemand";
   }
   function auditCardText(r) {
-    const nr = r.card_number && r.card_number !== "0000" ? "Karte Nr. " + r.card_number : "";
+    const nr = r.card_number && r.card_number !== "0000" ? "Karten-Nr. " + r.card_number : "";
     const holder = auditClean(r.holder_name);
     if (nr && holder) return nr + " von " + holder;
     return nr || (holder ? "die Karte von " + holder : "");
@@ -4374,7 +4382,7 @@ document.addEventListener("keydown",function(e){
     var shop=txt("pvBrand")||txt("brandName")||"Dein Laden";
     card.querySelectorAll("[data-v138-shop]").forEach(function(e){if(e.textContent!==shop)e.textContent=shop});
     var src=txt("cardNumberLine")+" "+txt("detailMeta")+" "+txt("detailName");
-    var m=src.match(/\b(\d{4})\b/), num=m?("Karte "+m[1]):"Karte 0001";
+    var m=src.match(/\b(\d{4})\b/), num=m?("Karten-Nr. "+m[1]):"Karten-Nr. 0001";
     card.querySelectorAll("[data-v138-number]").forEach(function(e){if(e.textContent!==num)e.textContent=num});
   }
   document.querySelectorAll("[data-v138-card]").forEach(function(card){

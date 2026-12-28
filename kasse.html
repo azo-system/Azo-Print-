@@ -433,6 +433,14 @@ img,canvas,video{max-width:100%}
 }
 @media print{.v138-corner{display:none!important}.v138-card{box-shadow:none!important}}
 
+
+/* goldene Karte, Rest dunkelgruen */
+.v138-card{color:#06231b!important;background:linear-gradient(155deg,#f6e3ac,#e8c877 38%,#d4af63 68%,#b98a3e)!important;border:1px solid #06231b!important}
+.v138-corner,.v138-brand,.v138-shop strong,.v138-count{color:#06231b!important}
+.v138-brand small,.v138-shop span,.v138-remain{color:#0b3d2c!important}
+.v138-card .slot{border:1.5px dashed rgba(6,35,27,.65)!important;background:rgba(255,255,255,.28)!important}
+.v138-card .slot.filled{border:1.5px solid #06231b!important;background:#06231b!important}
+.v138-card .slot .crown{color:#e8c877!important}
 </style>
 </head>
 <body>
@@ -517,7 +525,7 @@ img,canvas,video{max-width:100%}
     </section>
 
     <section id="detail" class="card gold vip-card v138-card hidden" data-v138-card aria-label="Ausgewählte Kundenkarte"><span class="v138-corner tl" aria-hidden="true">❦</span><span class="v138-corner tr" aria-hidden="true">❦</span><span class="v138-corner bl" aria-hidden="true">❦</span><span class="v138-corner br" aria-hidden="true">❦</span>
-      <div style="text-align:center"><div class="v138-head"><div class="v138-brand"><span class="v138-crown" aria-hidden="true">♛</span><b>AZO</b><small>STEMPELKARTE</small></div><div class="v138-shop"><strong data-v138-shop>Dein Laden</strong><span data-v138-number>Karte 0001</span></div></div>
+      <div style="text-align:center"><div class="v138-head"><div class="v138-brand"><span class="v138-crown" aria-hidden="true">♛</span><b>AZO</b><small>STEMPELKARTE</small></div><div class="v138-shop"><strong data-v138-shop>Dein Laden</strong><span data-v138-number>Karten-Nr. 0001</span></div></div>
         <div class="pill" id="detailPill"></div>
         <h1 id="detailName" style="font-size:2rem;margin:.3em 0"></h1>
         <p class="muted" id="detailMeta"></p>
@@ -1500,7 +1508,7 @@ function renderLineChart(box, series) {
         b.type = "button"; b.dataset.cardNumber = c.card_number; if (busy) b.disabled = true;
         const left = el("span");
         left.appendChild(el("strong", null, c.holder_name || "Ohne Namen"));
-        left.appendChild(el("div", "muted small", "Karte Nr. " + c.card_number +
+        left.appendChild(el("div", "muted small", "Karten-Nr. " + c.card_number +
           (c.days_inactive != null ? " · " + c.days_inactive + " Tage inaktiv" : "") +
           (c.deleted_at ? " · im Papierkorb seit " + fmtDate(c.deleted_at) : "")));
         const right = el("span", "pill", (Number(c.stamps) || 0) + "/" + goal +
@@ -1525,7 +1533,7 @@ function renderLineChart(box, series) {
     document.querySelectorAll(".rowitem").forEach(n => n.classList.toggle("sel", String(n.dataset.cardNumber||"") === String(c.card_number)));
     const goal = 10, s = Math.max(0, Number(c.stamps) || 0);
     $("detail").classList.remove("hidden");
-    $("detailPill").textContent = "Karte Nr. " + c.card_number;
+    $("detailPill").textContent = "Karten-Nr. " + c.card_number;
     $("detailName").textContent = c.holder_name || "Ohne Namen";
     $("detailMeta").textContent = "Eingelöste Prämien: " + (Number(c.redeemed_count) || 0) +
       " · Letzte Aktivität: " + fmtDate(c.last_activity_at) +
@@ -1605,7 +1613,7 @@ function renderLineChart(box, series) {
       }
       await loadList(true);
       if (selected && String(selected.card_number) === String(cardNumber)) selectCard(selected);
-      setStatus("bookStatus", label + " für Karte Nr. " + cardNumber + ".", "ok");
+      setStatus("bookStatus", label + " für Karten-Nr. " + cardNumber + ".", "ok");
     } catch (e) {
       logAuditFailure(action === "plus" ? "stamp_plus_failed"
         : action === "minus" ? "stamp_minus_failed" : "reward_redeem_failed",
@@ -1618,22 +1626,22 @@ function renderLineChart(box, series) {
   $("addBtn").addEventListener("click", () => book("plus", null)); /* ein Tipp, kein Confirm */
   $("subBtn").addEventListener("click", async () => {
     if (!selected || busy) return;
-    const ok = await askConfirm({ title: "−1 Korrektur?", text: "Ein Stempel wird von Karte Nr. " + selected.card_number + " abgezogen.", confirmLabel: "−1 buchen", pin: true });
+    const ok = await askConfirm({ title: "−1 Korrektur?", text: "Ein Stempel wird von Karten-Nr. " + selected.card_number + " abgezogen.", confirmLabel: "−1 buchen", pin: true });
     if (ok) book("minus", ok.pin);
   });
   $("redeemBtn").addEventListener("click", async () => {
     if (!selected || busy) return;
-    const ok = await askConfirm({ title: "Prämie einlösen?", text: "Karte Nr. " + selected.card_number + " ist voll. Die Prämie wird eingelöst und die nächste Runde startet bei 0.", confirmLabel: "Einlösen", pin: true });
+    const ok = await askConfirm({ title: "Prämie einlösen?", text: "Karten-Nr. " + selected.card_number + " ist voll. Die Prämie wird eingelöst und die nächste Runde startet bei 0.", confirmLabel: "Einlösen", pin: true });
     if (ok) book("redeem", ok.pin);
   });
   $("deleteBtn").addEventListener("click", async () => {
     if (!selected || busy) return;
-    const ok = await askConfirm({ title: "In den Papierkorb?", text: "Karte Nr. " + selected.card_number + " wird deaktiviert, bleibt aber im Papierkorb wiederherstellbar. Die Nummer bleibt belegt. Das geht nur mit der PIN, die der Admin für dich gesetzt hat und wird dauerhaft im Audit angezeigt.", confirmLabel: "In Papierkorb", danger: true, pin: true, pinRequired: true });
+    const ok = await askConfirm({ title: "In den Papierkorb?", text: "Karten-Nr. " + selected.card_number + " wird deaktiviert, bleibt aber im Papierkorb wiederherstellbar. Die Nummer bleibt belegt. Das geht nur mit der PIN, die der Admin für dich gesetzt hat und wird dauerhaft im Audit angezeigt.", confirmLabel: "In Papierkorb", danger: true, pin: true, pinRequired: true });
     if (!ok) return;
     setBusy(true);
     try {
       const deleted = await rpc("staff_delete_card", { p_tenant_slug: SHOP, p_card_number: selected.card_number, p_staff_pin: ok.pin || null }); if (deleted !== true) throw new Error("INVALID_STAFF_PIN_OR_NOT_SET");
-      setStatus("bookStatus", "Karte Nr. " + selected.card_number + " liegt im Papierkorb.", "ok");
+      setStatus("bookStatus", "Karten-Nr. " + selected.card_number + " liegt im Papierkorb.", "ok");
       selected = null; $("detail").classList.add("hidden"); await loadList(true);
     } catch (e) {
       logAuditFailure("card_soft_delete_failed", "kasse", selected && selected.card_number, e);
@@ -1643,12 +1651,12 @@ function renderLineChart(box, series) {
   });
   $("restoreBtn").addEventListener("click", async () => {
     if (!selected || busy) return;
-    const ok = await askConfirm({ title: "Karte wiederherstellen?", text: "Karte Nr. " + selected.card_number + " wird mit ihrem Stempelstand wieder aktiv.", confirmLabel: "Wiederherstellen", pin: true, pinRequired: true });
+    const ok = await askConfirm({ title: "Karte wiederherstellen?", text: "Karten-Nr. " + selected.card_number + " wird mit ihrem Stempelstand wieder aktiv.", confirmLabel: "Wiederherstellen", pin: true, pinRequired: true });
     if (!ok) return;
     setBusy(true);
     try {
       const restored = await rpc("staff_restore_card", { p_tenant_slug: SHOP, p_card_number: selected.card_number, p_staff_pin: ok.pin || null }); if (restored !== true) throw new Error("INVALID_STAFF_PIN_OR_NOT_SET");
-      setStatus("bookStatus", "Karte Nr. " + selected.card_number + " ist wieder aktiv.", "ok");
+      setStatus("bookStatus", "Karten-Nr. " + selected.card_number + " ist wieder aktiv.", "ok");
       selected = null; $("detail").classList.add("hidden"); await loadList(true);
     } catch (e) {
       logAuditFailure("card_restore_failed", "kasse", selected && selected.card_number, e);
@@ -1660,14 +1668,14 @@ function renderLineChart(box, series) {
     if (!selected || busy) return;
     const ok = await askConfirm({
       title: "Endgültig löschen?",
-      text: "Karte Nr. " + selected.card_number + " wird unwiderruflich gelöscht. Das geht nur als Admin mit deiner PIN und wird dauerhaft im Audit angezeigt. Alle Stempel gehen verloren und die Nummer " + selected.card_number + " wird frei – der nächste neue Kunde erhält diese Nummer als komplett frische Karte.",
+      text: "Karten-Nr. " + selected.card_number + " wird unwiderruflich gelöscht. Das geht nur als Admin mit deiner PIN und wird dauerhaft im Audit angezeigt. Alle Stempel gehen verloren und die Nummer " + selected.card_number + " wird frei – der nächste neue Kunde erhält diese Nummer als komplett frische Karte.",
       confirmLabel: "Endgültig löschen", danger: true, pin: true, pinRequired: true
     });
     if (!ok) return;
     setBusy(true);
     try {
       const purged = await rpc("staff_purge_card", { p_tenant_slug: SHOP, p_card_number: selected.card_number, p_staff_pin: ok.pin || null }); if (purged !== true) throw new Error("INVALID_STAFF_PIN_OR_NOT_SET");
-      setStatus("bookStatus", "Karte Nr. " + selected.card_number + " endgültig gelöscht – Nummer ist wieder frei.", "ok");
+      setStatus("bookStatus", "Karten-Nr. " + selected.card_number + " endgültig gelöscht – Nummer ist wieder frei.", "ok");
       selected = null; $("detail").classList.add("hidden"); await loadList(true);
     } catch (e) {
       logAuditFailure("card_purge_failed", "kasse", selected && selected.card_number, e);
@@ -1773,7 +1781,7 @@ function renderLineChart(box, series) {
     lastScan = payload; lastScanAt = now;
     if (/^\d{1,6}$/.test(payload)) {           /* Kartennummer als Fallback */
       $("search").value = payload.padStart(4, "0");
-      scanSetStatus("Suche Karte Nr. " + payload.padStart(4, "0") + " …");
+      scanSetStatus("Suche Karten-Nr. " + payload.padStart(4, "0") + " …");
       stopScan(); loadList(true); loadRecovery(); return;
     }
     if (!/^AZO1:[a-z0-9-]+:[0-9a-f]{36}$/.test(payload)) {
@@ -1791,7 +1799,7 @@ function renderLineChart(box, series) {
       if (!r || !r.card_number) throw new Error("SCAN_CODE_INVALID");
       stopScan();
       if (navigator.vibrate && navigator.userActivation && navigator.userActivation.hasBeenActive) { try { navigator.vibrate(60); } catch (_) {} }
-      scanSetStatus("Gast gefunden: Karte Nr. " + r.card_number +
+      scanSetStatus("Gast gefunden: Karten-Nr. " + r.card_number +
         (r.holder_name ? " · " + r.holder_name : "") + " · " + r.stamps + "/10", "ok");
       selectCard(r);
     } catch (e) {
@@ -1894,7 +1902,7 @@ function renderLineChart(box, series) {
       for (const r of rows) {
         const div = el("div", "rowitem"); div.style.display = "block";
         div.appendChild(el("strong", null,
-          (r.holder_name || r.claimed_name || "Gast") + " · Karte Nr. " + r.card_number +
+          (r.holder_name || r.claimed_name || "Gast") + " · Karten-Nr. " + r.card_number +
           " · " + r.stamps + "/10" + " Stempel"));
         const sel = el("select"); sel.setAttribute("aria-label", "Beweis geprüft");
         for (const [v, t] of [["name_screenshot", "Name + Screenshot geprüft"],
@@ -1967,7 +1975,7 @@ document.addEventListener("keydown",function(e){
     var shop=txt("pvBrand")||txt("brandName")||"Dein Laden";
     card.querySelectorAll("[data-v138-shop]").forEach(function(e){if(e.textContent!==shop)e.textContent=shop});
     var src=txt("cardNumberLine")+" "+txt("detailMeta")+" "+txt("detailName");
-    var m=src.match(/\b(\d{4})\b/), num=m?("Karte "+m[1]):"Karte 0001";
+    var m=src.match(/\b(\d{4})\b/), num=m?("Karten-Nr. "+m[1]):"Karten-Nr. 0001";
     card.querySelectorAll("[data-v138-number]").forEach(function(e){if(e.textContent!==num)e.textContent=num});
   }
   document.querySelectorAll("[data-v138-card]").forEach(function(card){

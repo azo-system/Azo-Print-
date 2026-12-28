@@ -1558,7 +1558,7 @@ function renderLineChart(box, series) {
   }
   function renderPremium(c, offer, stamps, goalNow, redeemed) {
     const src = mergedSrc(offer);
-    $("cardNumberLine").textContent = "Karte Nr. " + String(c.card_number).padStart(4, "0");
+    $("cardNumberLine").textContent = "Karten-Nr. " + String(c.card_number).padStart(4, "0");
     const rb=$("rewardBtn"), readyNow=stamps>=goalNow;
     rb.classList.toggle("ready",readyNow); rb.classList.toggle("locked",!readyNow);
     rb.disabled=!readyNow; rb.setAttribute("aria-disabled",String(!readyNow));
@@ -1706,7 +1706,7 @@ function renderLineChart(box, series) {
     $("progressText").textContent = stamps >= goal ? "Deine Prämie ist bereit – zeig diese Karte an der Kasse." :
       remaining === 1 ? "Nur noch 1 Stempel bis zu deiner Prämie." :
       "Noch " + remaining + " Stempel bis zu deiner Prämie · " + stamps + " von " + goal;
-    $("cardMeta").textContent = "Karte Nr. " + c.card_number + " · Eingelöste Prämien: " + redeemed +
+    $("cardMeta").textContent = "Karten-Nr. " + c.card_number + " · Eingelöste Prämien: " + redeemed +
       (offer && offer.last_activity_at ? " · Letzte Aktivität: " + fmtDate(offer.last_activity_at) : "");
     /* Broadcast + Winback kommen ausschließlich serverseitig aus get_card_offer */
     const bc = $("broadcast");
@@ -1928,8 +1928,8 @@ function renderLineChart(box, series) {
       }
       render(c, null); await refreshOffer(true);
       setStatus("status", existed && !recovered
-        ? "Deine Karte Nr. " + String(c.card_number).padStart(4, "0") + " ist bereit."
-        : "Deine Karte Nr. " + String(c.card_number).padStart(4, "0") + " ist erstellt.", "ok");
+        ? "Deine Karten-Nr. " + String(c.card_number).padStart(4, "0") + " ist bereit."
+        : "Deine Karten-Nr. " + String(c.card_number).padStart(4, "0") + " ist erstellt.", "ok");
     }
     catch (e) { setStatus("status", friendly(e), "err"); }
     finally { btn.disabled = false; btn.textContent = oldText; }
@@ -2603,7 +2603,7 @@ function qrEncode(text) {
       drawScanQr(String(r.scan_payload));
     } catch (e) {
       scanQrFor = "";
-      $("scanSub").textContent = "QR-Code gerade nicht verfügbar – Karte Nr. an der Kasse nennen.";
+      $("scanSub").textContent = "QR-Code gerade nicht verfügbar – Karten-Nr. an der Kasse nennen.";
     }
   }
   (function(){ const vc = $("vipCrown"); if (vc) vc.appendChild(crownSvg("crown")); })();
