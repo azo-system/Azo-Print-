@@ -1483,7 +1483,7 @@ function renderLineChart(box, series) {
         $("progressText").textContent = s >= g ? "Deine Prämie ist bereit – zeig die Karte an der Kasse." :
           remaining === 1 ? "Nur noch 1 Stempel bis zu deiner Prämie." :
           "Noch " + remaining + " Stempel bis zu deiner Prämie · " + s + " von " + g;
-        $("ctaCard").textContent = "Meine Karte Nr. " + String(saved.card_number).padStart(4, "0") +
+        $("ctaCard").textContent = "Meine Karten-Nr. " + String(saved.card_number).padStart(4, "0") +
           " ansehen (" + s + "/" + g + ")";
         const lifetime = pInt(offer.total_stamps_lifetime ?? offer.lifetime_stamps ?? offer.total_stamps,
           (Number(offer.redeemed_count) || 0) * g + s);
