@@ -281,7 +281,7 @@ details.premium-details summary:focus-visible{outline:3px solid var(--brand-text
 .wallet-pass .wp-fields{display:grid;grid-template-columns:1fr auto auto;gap:10px 14px;margin-top:12px}
 .wallet-pass .wp-fields small{display:block;text-transform:uppercase;letter-spacing:.12em;font-size:.66rem;opacity:.75}
 .wallet-pass .wp-fields b{display:block;margin-top:2px;overflow-wrap:anywhere}
-.wallet-pass .wp-barcode{height:72px;width:72px;margin:14px auto 6px;border-radius:8px;background:repeating-conic-gradient(#111 0% 25%,#fff 0% 50%) 0 0/18px 18px;border:6px solid #fff}
+.wallet-pass .wp-barcode{width:104px;height:104px;margin:14px auto 6px;border-radius:14px;background:#fff;padding:8px;border:2px solid #d4af63;box-shadow:0 8px 22px rgba(0,0,0,.35)} .wallet-pass .wp-barcode svg{width:100%;height:100%;display:block} .wp-goldcard{background:linear-gradient(135deg,#f3d98b,#d4af63 45%,#b98a3e);color:#06231b;border:1.5px solid #f7e7b0;border-radius:14px;padding:12px 14px;margin:12px 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 24px rgba(0,0,0,.35)} .wp-goldcard .wp-goldhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900} .wp-nr{background:#06231b;color:#f3d98b;border:1px solid #d4af63;border-radius:999px;padding:3px 10px;font-size:.8rem;white-space:nowrap} .wp-goldcard .wp-crowns{margin-top:10px} .wp-goldcard .wp-coin{border-color:rgba(6,35,27,.55);color:#06231b;background:rgba(255,255,255,.18)} .wp-goldcard .wp-coin.filled{background:#06231b;color:#f3d98b;border-style:solid}
 .wallet-pass .wp-platform{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;opacity:.8;margin-bottom:10px}
 .wallet-sync-tiles{margin:12px 0}
 .wallet-presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px;margin:10px 0}
@@ -614,7 +614,7 @@ body{-webkit-overflow-scrolling:touch;overscroll-behavior-y:auto}
           <div class="bs muted small" id="apvSlogan"></div>
           <h3 id="apvOffer" style="margin:12px 0 4px"></h3>
           <p class="muted small" id="apvOfferText" style="margin:0"></p>
-          <p class="pv-meta" id="apvMeta">Karte 0001 · 7/10 · Noch 3 bis zur Prämie</p>
+          <p class="pv-meta" id="apvMeta">Karte Nr. 1 · 7/10 · Noch 3 bis zur Prämie</p>
           <div class="stamps" id="apvStamps" role="img" aria-label="Beispiel 7 von 10 Stempeln"></div>
           <p class="small muted" id="apvGoal">10 Stempel = 1 Prämie</p>
         </div>
@@ -730,7 +730,7 @@ body{-webkit-overflow-scrolling:touch;overscroll-behavior-y:auto}
             <button class="seg" type="button" data-aud="winback_15_30" aria-pressed="false">15–30 Tage weg</button>
           </div>
           <p class="muted" id="audienceInfo" style="line-height:1.55"></p>
-          <div class="phone v138-card" data-v138-card aria-label="Live-Handyvorschau"><span class="v138-corner tl" aria-hidden="true">❦</span><span class="v138-corner tr" aria-hidden="true">❦</span><span class="v138-corner bl" aria-hidden="true">❦</span><span class="v138-corner br" aria-hidden="true">❦</span><div class="v138-head"><div class="v138-brand"><span class="v138-crown" aria-hidden="true">♛</span><b>AZO</b><small>STEMPELKARTE</small></div><div class="v138-shop"><strong data-v138-shop>Dein Laden</strong><span data-v138-number>Karte 0001</span></div></div>
+          <div class="phone v138-card" data-v138-card aria-label="Live-Handyvorschau"><span class="v138-corner tl" aria-hidden="true">❦</span><span class="v138-corner tr" aria-hidden="true">❦</span><span class="v138-corner bl" aria-hidden="true">❦</span><span class="v138-corner br" aria-hidden="true">❦</span><div class="v138-head"><div class="v138-brand"><span class="v138-crown" aria-hidden="true">♛</span><b>AZO</b><small>STEMPELKARTE</small></div><div class="v138-shop"><strong data-v138-shop>Dein Laden</strong><span data-v138-number>Karte Nr. 1</span></div></div>
             <div class="logo" style="margin:0 auto 8px"><img src="azo-logo.svg" alt="AZO Logo"></div>
             <img class="pv-photo hidden" id="pvPhoto" alt="Foto deines Ladens">
             <img class="pv-logo hidden" id="pvLogo" alt="Logo deines Ladens">
@@ -2008,7 +2008,7 @@ function renderLineChart(box, series) {
     const example = goal >= 10 ? 7 : Math.max(0, goal - 3);
     const left = Math.max(0, goal - example);
     renderStamps($("pvStamps"), example, goal);
-    $("pvMeta").textContent = "Karte 0001 · " + example + "/" + goal + (left ? " · Noch " + left + " bis zur Prämie" : " · Prämie bereit");
+    $("pvMeta").textContent = "Karte Nr. 1 · " + example + "/" + goal + (left ? " · Noch " + left + " bis zur Prämie" : " · Prämie bereit");
     $("pvGoal").textContent = goal + " Stempel = 1 Prämie";
     const redeem = $("pvRedeem");
     redeem.textContent = left ? "Prämie einlösen · noch " + left + (left === 1 ? " Stempel" : " Stempel") : "Prämie einlösen";
@@ -2041,7 +2041,7 @@ function renderLineChart(box, series) {
     $("apvOffer").textContent = $("fOfferTitle").value || "Prämie";
     $("apvOfferText").textContent = $("fOfferText").value;
     renderStamps($("apvStamps"), 7, 10);
-    $("apvMeta").textContent = "Karte 0001 · 7/10 · Noch 3 bis zur Prämie";
+    $("apvMeta").textContent = "Karte Nr. 1 · 7/10 · Noch 3 bis zur Prämie";
     $("apvGoal").textContent = "10 Stempel = 1 Prämie";
     const lpvLogo=$("lpvLogo"), lpvPhoto=$("lpvPhoto");
     if (logoUrl) { if (lpvLogo.src !== logoUrl) lpvLogo.src = logoUrl; lpvLogo.classList.remove("hidden"); } else { lpvLogo.removeAttribute("src"); lpvLogo.classList.add("hidden"); }
@@ -2630,30 +2630,49 @@ function renderLineChart(box, series) {
         const g = f.repeat(stamps) + o.repeat(Math.max(0, goal - stamps));
         return goal === 10 ? g.slice(0,5) + "  " + g.slice(5) : g; })() };
   }
-  const WALLET_PRESET_BG = { dark:"#171717", green:"#0a8f3c", blue:"#1e3a8a",
-    purple:"#581c87", red:"#7f1d1d", orange:"#9a3412" };
+  const WALLET_PRESET_BG = { dark:"#06231b", green:"#064e2b", blue:"#16294d",
+    purple:"#3b1d52", red:"#571c1c", orange:"#5c2d12" };
+  function wpQrSvg() {
+    let seed = 42; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+    const n = 25, cell = 4; let rects = "";
+    const finder = (x, y) => '<rect x="'+x*cell+'" y="'+y*cell+'" width="'+7*cell+'" height="'+7*cell+'" rx="6" fill="#06231b"/><rect x="'+(x+1)*cell+'" y="'+(y+1)*cell+'" width="'+5*cell+'" height="'+5*cell+'" rx="4" fill="#fff"/><rect x="'+(x+2)*cell+'" y="'+(y+2)*cell+'" width="'+3*cell+'" height="'+3*cell+'" rx="3" fill="#06231b"/>';
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      if ((x < 8 && y < 8) || (x > n-9 && y < 8) || (x < 8 && y > n-9)) continue;
+      if (rnd() > .52) rects += '<rect x="'+x*cell+'" y="'+y*cell+'" width="'+cell+'" height="'+cell+'" rx="1.2" fill="#06231b"/>';
+    }
+    return '<svg viewBox="0 0 100 100" role="img" aria-label="QR-Code Beispiel">' + rects + finder(0,0) + finder(n-7,0) + finder(0,n-7) + '</svg>';
+  }
   function renderWalletPass(container, platform, d) {
     container.replaceChildren();
     const card = el("div", "wallet-pass" + (platform === "google" ? " google" : ""));
-    card.style.background = WALLET_PRESET_BG[d.preset] || WALLET_PRESET_BG.dark;
-    card.style.color = "#fff"; card.style.borderColor = "rgba(255,255,255,.35)";
+    card.style.background = "linear-gradient(160deg," + (WALLET_PRESET_BG[d.preset] || WALLET_PRESET_BG.dark) + ",#04120d)";
+    card.style.color = "#f7f0dc"; card.style.borderColor = "#d4af63";
     card.appendChild(el("div", "wp-platform",
-      (platform === "google" ? "Google Wallet" : "Apple Wallet") + " · Preset " + (WALLET_PRESET_LABEL[d.preset] || d.preset)));
+      (platform === "google" ? "Google Wallet" : "Apple Wallet") + " · " + (WALLET_PRESET_LABEL[d.preset] || d.preset)));
     const head = el("div", "wp-head");
     head.appendChild(el("span", null, d.headline));
     const hf = el("span", null, "Stempel " + d.stamps + "/" + d.goal);
-    hf.style.marginLeft = "auto"; hf.style.fontSize = ".85rem";
+    hf.style.marginLeft = "auto"; hf.style.fontSize = ".85rem"; hf.style.color = "#f3d98b";
     head.appendChild(hf);
     card.appendChild(head);
-    const strip = el("div", "wp-strip"); strip.hidden = !d.showStamps;
-    strip.style.background = "rgba(255,255,255,.10)"; strip.style.color = "#fff";
-    strip.appendChild(el("div", "small", "Stempel"));
-    const vis = el("div", null, d.visual);
-    vis.style.fontSize = "1.6rem"; vis.style.letterSpacing = ".18em";
-    vis.setAttribute("role", "img");
-    vis.setAttribute("aria-label", d.stamps + " von " + d.goal + " Stempeln (Beispiel)");
-    strip.appendChild(vis);
-    card.appendChild(strip);
+    const gold = el("div", "wp-goldcard"); gold.hidden = !d.showStamps;
+    const gh = el("div", "wp-goldhead");
+    gh.appendChild(el("span", null, "♛ AZO STEMPELKARTE"));
+    gh.appendChild(el("span", "wp-nr", "Karte Nr. 1"));
+    gold.appendChild(gh);
+    const crowns = el("div", "wp-crowns");
+    crowns.setAttribute("role", "img");
+    crowns.setAttribute("aria-label", d.stamps + " von " + d.goal + " Stempeln (Beispiel)");
+    for (let i = 0; i < d.goal; i++) {
+      const coin = el("span", "wp-coin" + (i < d.stamps ? " filled" : ""), d.stripStyle === "dots" ? "●" : "♛");
+      crowns.appendChild(coin);
+      if (i === 4) crowns.appendChild(el("span", null, ""));
+    }
+    gold.appendChild(crowns);
+    const gs = el("div", "small", d.stamps + "/" + d.goal + " · Noch " + (d.goal - d.stamps) + " bis zur Prämie");
+    gs.style.textAlign = "center"; gs.style.marginTop = "8px"; gs.style.fontWeight = "800";
+    gold.appendChild(gs);
+    card.appendChild(gold);
     const fields = el("div", "wp-fields");
     const addField = (label, value) => {
       const f = el("div"); f.appendChild(el("small", null, label));
@@ -2661,11 +2680,12 @@ function renderLineChart(box, series) {
     };
     if (d.showReward) addField("Prämie", (d.reward || (d.goal + " = Prämie")).slice(0, 24));
     if (d.showStatus) addField("Noch", d.stamps >= d.goal ? "Bereit" : String(d.goal - d.stamps));
-    if (d.showCard) addField("Karte", "0001"); else addField("Laden", d.brand.slice(0, 24));
+    if (d.showCard) addField("Karte", "Nr. 1"); else addField("Laden", d.brand.slice(0, 24));
     card.appendChild(fields);
-    card.appendChild(el("div", "wp-barcode"));
-    const alt = el("p", "small", "Karte 0001 · QR an der Kasse zeigen");
-    alt.style.textAlign = "center"; alt.style.color = "rgba(255,255,255,.75)";
+    const qr = el("div", "wp-barcode"); qr.innerHTML = wpQrSvg();
+    card.appendChild(qr);
+    const alt = el("p", "small", "Karte Nr. 1 · QR an der Kasse zeigen");
+    alt.style.textAlign = "center"; alt.style.color = "rgba(247,240,220,.8)";
     card.appendChild(alt);
     container.appendChild(card);
     const back = el("div", "wallet-back");
@@ -2675,7 +2695,7 @@ function renderLineChart(box, series) {
     if (!d.footer && !d.offerText) back.appendChild(el("b", null, "Noch leer – Rückseiten-Text oben eintragen."));
     container.appendChild(back);
   }
-  const WALLET_PRESETS = [["", "Auto", "linear-gradient(135deg,#171717,#1e3a8a)"], ["dark", "Luxus Schwarz", "#171717"], ["blue", "Saphir Blau", "#1e3a8a"], ["purple", "Amethyst Lila", "#581c87"], ["red", "Bordeaux Rot", "#7f1d1d"], ["orange", "Kupfer Orange", "#9a3412"], ["green", "Smaragd Grün", "#0a8f3c"]];
+  const WALLET_PRESETS = [["", "Auto", "linear-gradient(135deg,#171717,#1e3a8a)"], ["dark", "Luxus Schwarz", "#171717"], ["blue", "Saphir Blau", "#1e3a8a"], ["purple", "Amethyst Lila", "#581c87"], ["red", "Bordeaux Rot", "#7f1d1d"], ["orange", "Kupfer Orange", "#9a3412"], ["green", "Smaragd Grün", "#064e2b"]];
   function buildWalletPresetGrid() {
     const grid = $("walletPresetGrid"); if (!grid) return;
     grid.replaceChildren();
@@ -2693,7 +2713,7 @@ function renderLineChart(box, series) {
     const d = walletPreviewData();
     renderWalletPass($("walletPreviewApple"), "apple", d);
     renderWalletPass($("walletPreviewGoogle"), "google", d);
-    $("walletPreviewNote").textContent = "1:1-Felder wie im echten Free-Pass, Beispiel " + d.stamps + "/" + d.goal + ", Karte 0001. Bei neuem Stempel kommt die Wallet-Benachrichtigung: „" + d.status + "“. Bilder/Logo/exakte Farbe nur Pro – nicht enthalten.";
+    $("walletPreviewNote").textContent = "1:1-Felder wie im echten Free-Pass, Beispiel " + d.stamps + "/" + d.goal + ", Karte Nr. 1. Bei neuem Stempel kommt die Wallet-Benachrichtigung: „" + d.status + "“. Bilder/Logo/exakte Farbe nur Pro – nicht enthalten.";
     document.querySelectorAll("#walletStripStyle .seg").forEach(n =>
       n.setAttribute("aria-pressed", String(n.dataset.wstrip === walletStripStyle)));
     buildWalletPresetGrid();
