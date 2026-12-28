@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
     <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#eed9a4"/>
-      <stop offset="1" stop-color="#c9a45c"/>
+      <stop offset="0" stop-color="#f4f6f8"/>
+      <stop offset="1" stop-color="#aeb6c0"/>
     </linearGradient>
     <radialGradient id="bg" cx="0.5" cy="0.32" r="0.9">
-      <stop offset="0" stop-color="#261c15"/>
-      <stop offset="1" stop-color="#120d0a"/>
+      <stop offset="0" stop-color="#232529"/>
+      <stop offset="1" stop-color="#0a0a0b"/>
     </radialGradient>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <rect x="34" y="34" width="444" height="444" rx="92" fill="none" stroke="#c9a45c" stroke-width="7"/>
-  <rect x="56" y="56" width="400" height="400" rx="76" fill="none" stroke="#c9a45c" stroke-opacity="0.45" stroke-width="3"/>
+  <rect x="34" y="34" width="444" height="444" rx="92" fill="none" stroke="#aeb6c0" stroke-width="7"/>
+  <rect x="56" y="56" width="400" height="400" rx="76" fill="none" stroke="#aeb6c0" stroke-opacity="0.45" stroke-width="3"/>
   <g transform="translate(256 252) scale(5.6) translate(-32 -28)" fill="url(#metal)">
     <path d="M4 42 L3 17 L15 29 L20 13 L27 27 L32 9 L37 27 L44 13 L49 29 L61 17 L60 42 Q32 49 4 42 Z"/>
     <path d="M7 45.5 Q32 51.5 57 45.5 L57 49.5 Q32 55.5 7 49.5 Z"/>
