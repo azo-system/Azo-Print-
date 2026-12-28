@@ -278,7 +278,7 @@ details.premium-details summary:focus-visible{outline:3px solid var(--brand-text
 .wallet-pass .wp-crowns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .wallet-pass .wp-coin{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px dashed;box-shadow:inset 0 1px 2px rgba(255,255,255,.35),0 2px 5px rgba(0,0,0,.35)}
 .wallet-pass .wp-coin .crown{width:19px;height:17px;display:block}
-.wallet-pass .wp-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:12px}
+.wallet-pass .wp-fields{display:grid;grid-template-columns:1fr auto auto;gap:10px 14px;margin-top:12px}
 .wallet-pass .wp-fields small{display:block;text-transform:uppercase;letter-spacing:.12em;font-size:.66rem;opacity:.75}
 .wallet-pass .wp-fields b{display:block;margin-top:2px;overflow-wrap:anywhere}
 .wallet-pass .wp-barcode{height:72px;width:72px;margin:14px auto 6px;border-radius:8px;background:repeating-conic-gradient(#111 0% 25%,#fff 0% 50%) 0 0/18px 18px;border:6px solid #fff}
@@ -2468,12 +2468,12 @@ function renderLineChart(box, series) {
   const WALLET_PRESET_LABEL = { dark: "Dark", green: "Grün", blue: "Blau",
     purple: "Lila", red: "Rot", orange: "Orange" };
   function walletPresetFor(themeId, mode) {
-    if (themeId === "ivory-emerald") return "green"; // v130 heller
+    // v139: green/orange waren knallig (iPhone-Screenshot), dark ist
+    // die naechste Free-Naeherung ans v138-Luxus Schwarz-Gruen/Gold.
     if (themeId === "midnight-sapphire") return "blue";
     if (themeId === "bordeaux-rose") return "red";
     if (themeId === "pearl-amethyst") return "purple";
-    if (themeId === "graphite-copper") return "orange";
-    return "orange"; // v130 heller statt dark
+    return "dark"; // Emerald, Obsidian, Graphite
   }
   function walletShopDisplay() {
     const brand = ($("fBrand").value || "Laden").trim();
@@ -2526,7 +2526,7 @@ function renderLineChart(box, series) {
       address: ($("fAddress")?.value || "").trim(),
       phone: ($("fPhone")?.value || "").trim(),
       instagram: ($("fInstagram")?.value || "").trim(),
-      visual: (() => { const g = "♛".repeat(stamps) + "○".repeat(Math.max(0, goal - stamps)); return goal === 10 ? g.slice(0,5) + "  " + g.slice(5) : g; })() };
+      visual: (() => { const g = "♛".repeat(stamps) + "♔".repeat(Math.max(0, goal - stamps)); return goal === 10 ? g.slice(0,5) + "  " + g.slice(5) : g; })() };
   }
   const WALLET_PRESET_BG = { dark:"#171717", green:"#0a8f3c", blue:"#1e3a8a",
     purple:"#581c87", red:"#7f1d1d", orange:"#9a3412" };
@@ -2557,10 +2557,9 @@ function renderLineChart(box, series) {
       const f = el("div"); f.appendChild(el("small", null, label));
       f.appendChild(el("b", null, value)); fields.appendChild(f);
     };
-    addField("Prämie", d.reward);
-    addField("Status", d.status);
-    addField("Kartennummer", "0001");
-    addField("Dein Laden", [d.brand, d.slogan].filter(Boolean).join(" · "));
+    addField("Prämie", (d.reward || (d.goal + " = Prämie")).slice(0, 24));
+    addField("Noch", d.stamps >= d.goal ? "Bereit" : String(d.goal - d.stamps));
+    addField("Karte", "0001");
     card.appendChild(fields);
     card.appendChild(el("div", "wp-barcode"));
     const alt = el("p", "small", "Karte 0001 · QR an der Kasse zeigen");
