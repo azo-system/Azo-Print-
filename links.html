@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="AZO Stempelkarte – Instagram, TikTok und WhatsApp auf einen Blick. Digitale Stempelkarte ohne App und ohne Konto.">
-<meta name="theme-color" content="#07130f">
+<meta name="theme-color" content="#04120d">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AZO Stempelkarte">
 <meta property="og:description" content="Instagram, TikTok und WhatsApp auf einen Blick. Testmonat 0 €, danach 30 €/Monat.">
@@ -46,6 +46,22 @@ h1{font-size:34px;letter-spacing:.14em;margin-top:6px;background:linear-gradient
 .cta b{color:#f3dfa4}
 footer{margin-top:26px;font-size:12px;color:#8d8262;letter-spacing:.08em}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* v137: AZO Luxus-Uhren-Style, eigene Optik, keine fremde Marke */
+body{background:radial-gradient(120% 90% at 50% 0%,#0b3527 0%,#04120d 55%,#020a07 100%)}
+.wrap{max-width:450px}
+.crown{display:grid;place-items:center;width:84px;height:84px;margin:0 auto;border-radius:50%;font-size:42px;color:#f0dda6;background:radial-gradient(circle at 50% 42%,#0b3527,#04120d 72%);border:4px solid transparent;background-clip:padding-box;box-shadow:0 0 0 3px #c9a45c,0 0 0 6px rgba(201,164,92,.28),0 18px 42px rgba(0,0,0,.5);position:relative}
+.crown::before{content:"";position:absolute;inset:-9px;border-radius:50%;background:repeating-conic-gradient(from 0deg,#f0dda6 0deg 4deg,#c9a45c 4deg 8deg,#7a5c1e 8deg 12deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));pointer-events:none}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:40px;letter-spacing:.22em;margin-top:18px}
+.sub{letter-spacing:.38em;color:#ecd9a0}
+.card{position:relative;background:linear-gradient(150deg,#0b3527,#041c14 72%);border-color:rgba(201,164,92,.62);border-radius:22px;box-shadow:inset 0 1px 0 rgba(240,221,166,.35),0 22px 52px rgba(0,0,0,.5)}
+.card::before{content:"";position:absolute;left:22px;right:22px;top:0;height:3px;border-radius:0 0 99px 99px;background:repeating-linear-gradient(90deg,#f0dda6 0 2px,#c9a45c 2px 5px,transparent 5px 9px);opacity:.85}
+.card::after{content:"";position:absolute;inset:9px;border:1px solid rgba(201,164,92,.34);border-radius:15px;pointer-events:none}
+.btn{border-radius:999px;border-color:rgba(201,164,92,.5);background:rgba(8,32,25,.72)}
+.btn.main{background:linear-gradient(180deg,#f0dda6,#c9a45c 58%,#9a7a34);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 14px 30px rgba(201,164,92,.32)}
+.stamp{background:radial-gradient(circle at 35% 30%,#f7e7b0,#c9a45c 75%)}
+footer{letter-spacing:.22em}
+
 </style>
 </head>
 <body>
