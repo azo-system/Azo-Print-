@@ -1097,7 +1097,7 @@ if (SHOP) {
     }
   } catch (_) {}
 }
-const APP_VERSION = "165";
+const APP_VERSION = "168";
 (function installShopManifest(){
   if (!SHOP) return;
   try {
@@ -2596,16 +2596,19 @@ function renderLineChart(box, series) {
   let walletDesign = null, walletTheme = "obsidian-champagne", walletMode = "dark";
   let walletPresetOverride = "", walletStripStyle = "crowns";
   let walletDispatchRetry = null;
-  const WALLET_PRESET_LABEL = { dark: "Luxus Gold", green: "Emerald Grün", blue: "Saphir Blau",
-    purple: "Amethyst Violett", red: "Rubin Bordeaux", orange: "Kupfer Orange" };
+  const WALLET_PRESET_LABEL = { green: "Jade Türkis", blue: "Saphir Blau",
+    purple: "Amethyst Violett", red: "Rubin Bordeaux", orange: "Kupfer Orange",
+    dark: "Onyx Schwarz" };
   function walletPresetFor(themeId, mode) {
-    // v160: Karte bleibt dunkel wie iPhone-Screenshot; explizite
-    // Studio-Farbwahl gewinnt und aendert Vorschau + Pass.
+    // v168: Gold wurde auf dem Pass schwarz (Preset dark). Wallet
+    // bekommt stattdessen die neue Luxusfarbe Jade Tuerkis (Preset
+    // green, zeigt der Pass wirklich). Explizite Studio-Farbwahl
+    // gewinnt und aendert Vorschau + Pass, Apple = Android.
     if (themeId === "midnight-sapphire") return "blue";
     if (themeId === "bordeaux-rose") return "red";
     if (themeId === "pearl-amethyst") return "purple";
     if (themeId === "graphite-copper") return "orange";
-    return "dark"; // Luxus Gold + Emerald: dunkel wie Screenshot
+    return "green"; // Luxus Gold + Emerald: Jade Tuerkis statt Schwarz
   }
   function walletShopDisplay() {
     const brand = ($("fBrand").value || "Laden").trim();
@@ -2668,8 +2671,9 @@ function renderLineChart(box, series) {
         const g = f.repeat(stamps) + o.repeat(Math.max(0, goal - stamps));
         return goal === 10 ? g.slice(0,5) + "  " + g.slice(5) : g; })() };
   }
-  // v165: Luxus Gold normal (helles Gold), andere Presets wie bisher.
-  const WALLET_PRESET_BG = { dark:"linear-gradient(155deg,#f6e3ac,#e8c877 38%,#d4af63 68%,#b98a3e)", green:"#166534", blue:"#1e3a8a",
+  // v168: Vorschau = Pass-Farbwelt. Jade Tuerkis (green) ersetzt
+  // Gold, Onyx Schwarz (dark) ist ehrlich schwarz.
+  const WALLET_PRESET_BG = { green:"#0f766e", blue:"#1e3a8a", dark:"#171717",
     purple:"#581c87", red:"#7f1d1d", orange:"#9a3412" };
   function wpQrSvg() {
     let seed = 42; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
@@ -2682,13 +2686,13 @@ function renderLineChart(box, series) {
     return '<svg viewBox="0 0 100 100" role="img" aria-label="QR-Code Beispiel">' + rects + finder(0,0) + finder(n-7,0) + finder(0,n-7) + '</svg>';
   }
   function renderWalletPass(container, platform, d) {
-    // v165: Luxus Gold normal, Apple und Android gleich:
-    // goldene Karte, Kopf links, STEMPEL x/10 rechts, Kronen-Reihe,
+    // v168: Jade Tuerkis statt Gold, Apple und Android gleich:
+    // Kopf links, STEMPEL x/10 rechts, Kronen-Reihe,
     // Prämie/Noch/Karten-Nr., weisse QR-Box unten. Keine Goldkarte.
     container.replaceChildren();
     const card = el("div", "wallet-pass");
-    card.style.background = WALLET_PRESET_BG[d.preset] || WALLET_PRESET_BG.dark;
-    const goldPass = d.preset === "dark"; card.style.color = goldPass ? "#241a08" : "#fff"; card.style.border = goldPass ? "1px solid #8a6414" : "1px solid rgba(255,255,255,.18)";
+    card.style.background = WALLET_PRESET_BG[d.preset] || WALLET_PRESET_BG.green;
+    const goldPass = false; card.style.color = "#fff"; card.style.border = "1px solid rgba(255,255,255,.18)";
     card.style.borderRadius = "18px"; card.style.padding = "20px";
     const head = el("div", "wp-head");
     const hl = el("span", null, d.headline); hl.style.color = goldPass ? "rgba(36,26,8,.78)" : "rgba(255,255,255,.75)";
@@ -2737,7 +2741,7 @@ function renderLineChart(box, series) {
     if (!d.footer && !d.offerText) back.appendChild(el("b", null, "Noch leer – Rückseiten-Text oben eintragen."));
     container.appendChild(back);
   }
-  const WALLET_PRESETS = [["", "Auto", "linear-gradient(135deg,#171717,#1e3a8a)"], ["dark", "Luxus Gold", "linear-gradient(135deg,#f6e3ac,#d4af63 55%,#b98a3e)"], ["blue", "Saphir Blau", "#1e3a8a"], ["purple", "Amethyst Violett", "#581c87"], ["red", "Rubin Bordeaux", "#7f1d1d"], ["orange", "Kupfer Orange", "#9a3412"], ["green", "Emerald Grün", "#166534"]];
+  const WALLET_PRESETS = [["", "Auto", "linear-gradient(135deg,#0f766e,#1e3a8a)"], ["green", "Jade Türkis", "#0f766e"], ["blue", "Saphir Blau", "#1e3a8a"], ["purple", "Amethyst Violett", "#581c87"], ["red", "Rubin Bordeaux", "#7f1d1d"], ["orange", "Kupfer Orange", "#9a3412"], ["dark", "Onyx Schwarz", "#171717"]];
   function buildWalletPresetGrid() {
     const grid = $("walletPresetGrid"); if (!grid) return;
     grid.replaceChildren();
@@ -2755,7 +2759,7 @@ function renderLineChart(box, series) {
     const d = walletPreviewData();
     renderWalletPass($("walletPreviewApple"), "apple", d);
     renderWalletPass($("walletPreviewGoogle"), "google", d);
-    $("walletPreviewNote").textContent = "Vorschau: Luxus Gold normal, Apple und Android gleich. Ehrlich: WalletWallet Free kann die Farbe auf dem Handy dunkler zeigen. Farbe oben ändern + speichern ändert Vorschau und Pass. Beispiel " + d.stamps + "/" + d.goal + ", Karten-Nr. 0001.";
+    $("walletPreviewNote").textContent = "Vorschau: Jade Türkis statt Gold (Gold wurde auf dem Pass schwarz), Apple und Android gleicher Pass. Farbe oben ändern + speichern ändert Vorschau und Pass. Beispiel " + d.stamps + "/" + d.goal + ", Karten-Nr. 0001.";
     document.querySelectorAll("#walletStripStyle .seg").forEach(n =>
       n.setAttribute("aria-pressed", String(n.dataset.wstrip === walletStripStyle)));
     buildWalletPresetGrid();
