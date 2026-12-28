@@ -44,7 +44,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Stempelkarte">
 <style>
-:root{--bg:#120d0a;--panel:#1d1611;--panel2:#261c15;--field:#17110d;--text:#f7efe3;--muted:#cbb99f;--brand:#c9a45c;--brand2:#eed9a4;--brand-text:#eed9a4;--accent:#a37f42;--on-brand:#241a08;--line:rgba(238,217,164,.20);--ok:#5fd68a;--err:#ff8a8a;--danger-bg:#3a1414;--danger-text:#ffb4b4;--danger-line:#7a2b2b;--shadow:rgba(0,0,0,.5);--radius:20px;color-scheme:dark}
+:root{--bg:#e8c877;--panel:#f3d98b;--panel2:#e0bc62;--field:#f6e3ac;--text:#241a08;--muted:#5c4517;--brand:#d4af63;--brand2:#f6e3ac;--brand-text:#6b4a0f;--accent:#06231b;--on-brand:#241a08;--line:rgba(107,74,15,.35);--ok:#5fd68a;--err:#ff8a8a;--danger-bg:#3a1414;--danger-text:#ffb4b4;--danger-line:#7a2b2b;--shadow:rgba(0,0,0,.5);--radius:20px;color-scheme:dark}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 50% -10%,color-mix(in srgb,var(--brand) 22%,transparent),transparent 60%),var(--bg);color:var(--text);min-height:100vh}
 a{color:var(--brand-text)} .hidden{display:none!important}
@@ -752,12 +752,12 @@ if (SHOP) {
     }
   } catch (_) {}
 }
-const APP_VERSION = "164";
+const APP_VERSION = "165";
 (function installShopManifest(){
   if (!SHOP) return;
   try {
     const start = new URL("karte.html?shop=" + encodeURIComponent(SHOP) + "&v=" + APP_VERSION, location.href).toString();
-    const manifest = {name:"AZO Stempelkarte",short_name:"Stempelkarte",description:"Digitale Stempelkarte ohne App und ohne Konto.",lang:"de",display:"standalone",display_override:["standalone","minimal-ui"],orientation:"portrait",scope:new URL("./",location.href).toString(),id:start,start_url:start,background_color:"#120d0a",theme_color:"#120d0a",icons:[{src:new URL("icon.svg?v="+APP_VERSION,location.href).toString(),sizes:"any",type:"image/svg+xml",purpose:"any maskable"}]};
+    const manifest = {name:"AZO Stempelkarte",short_name:"Stempelkarte",description:"Digitale Stempelkarte ohne App und ohne Konto.",lang:"de",display:"standalone",display_override:["standalone","minimal-ui"],orientation:"portrait",scope:new URL("./",location.href).toString(),id:start,start_url:start,background_color:"#e8c877",theme_color:"#d4af63",icons:[{src:new URL("icon.svg?v="+APP_VERSION,location.href).toString(),sizes:"any",type:"image/svg+xml",purpose:"any maskable"}]};
     const link=document.querySelector('link[rel="manifest"]');
     const known=["azo","food-lover","hausmeisterservice-il"].includes(SHOP);
     if(link) link.href=known ? ("manifest-"+SHOP+".webmanifest?v="+APP_VERSION) : URL.createObjectURL(new Blob([JSON.stringify(manifest)],{type:"application/manifest+json"}));
@@ -849,7 +849,7 @@ function fmtDate(v) {
    brand_color ist nur noch Legacy-/Migrationsquelle. */
 const THEMES = {
   "obsidian-champagne": { name: "Luxus Gold",
-    dark:  { bg:"#120d0a", panel:"#1d1611", panel2:"#261c15", field:"#17110d", text:"#f7efe3", muted:"#cbb99f", brand:"#c9a45c", brand2:"#eed9a4", brandText:"#eed9a4", accent:"#a37f42", onBrand:"#241a08", line:"rgba(238,217,164,.20)" },
+    dark:  { bg:"#e8c877", panel:"#f3d98b", panel2:"#e0bc62", field:"#f6e3ac", text:"#241a08", muted:"#5c4517", brand:"#d4af63", brand2:"#f6e3ac", brandText:"#6b4a0f", accent:"#06231b", onBrand:"#241a08", line:"rgba(107,74,15,.35)" },
     light: { bg:"#f6efe4", panel:"#fffaf0", panel2:"#f1e5d0", field:"#fffdf7", text:"#2b1e10", muted:"#6f5a3e", brand:"#b08a42", brand2:"#e6cf96", brandText:"#7d5c22", accent:"#8a6a34", onBrand:"#241a08", line:"rgba(125,92,34,.28)" } },
   "ivory-emerald": { name: "Emerald Grün",
     dark:  { bg:"#04120d", panel:"#082019", panel2:"#0b2d21", field:"#061812", text:"#f5efe0", muted:"#b7c9bb", brand:"#c9a45c", brand2:"#f0dda6", brandText:"#ecd9a0", accent:"#1f7a5c", onBrand:"#1d1503", line:"rgba(236,217,160,.24)" },
