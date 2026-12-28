@@ -1,5 +1,5 @@
 {
-  "background_color": "#07130f",
+  "background_color": "#04120d",
   "description": "Digitale Stempelkarte ohne App und ohne Konto.",
   "display": "standalone",
   "display_override": [
@@ -32,6 +32,6 @@
   "orientation": "portrait",
   "scope": "./",
   "short_name": "Stempelkarte",
-  "start_url": "./karte.html?shop=hausmeisterservice-il&v=136",
-  "theme_color": "#07130f"
+  "start_url": "./karte.html?shop=hausmeisterservice-il&v=137",
+  "theme_color": "#04120d"
 }
