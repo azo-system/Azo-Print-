@@ -754,7 +754,7 @@ body{-webkit-overflow-scrolling:touch;overscroll-behavior-y:auto}
 
     <section class="card gold">
       <h2>DIN A5 Aufsteller</h2>
-      <p class="muted">Wie Tresen/Tisch: dunkle Farbwelt clean, Logo-Kreis, großer QR und Stempel 2×5. <b>Fest: ♛ AZO STEMPELKARTE und Stempelziel 10.</b> Alles andere veränderbar: Farbe, Ladenname, Slogan, Prämie, Text und QR-Link. Live-Vorschau = Download = Druck.</p>
+      <p class="muted">Erlebnis wie Tresen/Tisch V4: Luxus Gold führt, 6 satte Farbwelten, goldene Karte, schöner QR mit Krone und 3 Schritte. <b>Fest: ♛ AZO STEMPELKARTE und Stempelziel 10.</b> Alles andere veränderbar: Farbe, Ladenname, Slogan, Prämie, Text und QR-Link. Live-Vorschau = Download = Druck.</p>
       <label id="flyerThemeLabel">Farbwelt für den Flyer</label>
       <div class="theme-grid" id="flyerThemeGrid" role="radiogroup" aria-labelledby="flyerThemeLabel"></div>
       <div class="segments" id="flyerThemeMode" role="group" aria-label="Flyer Hell, Dunkel oder Automatisch">
@@ -3258,13 +3258,13 @@ function qrEncode(text) {
      Farbe nur Logo/Karte/Akzente Gold+Emerald, Farbwelten wählbar.
      Fest bleibt nur ♛ AZO STEMPELKARTE. Neuer Speicher-Key, damit
      die alte dunkle Standardeinstellung den neuen Standard nicht verdeckt. */
-  let flyerThemeId = "ivory-emerald", flyerMode = "dark";
+  let flyerThemeId = "obsidian-champagne", flyerMode = "dark"; /* v152 Luxus Gold Standard */
   try {
-    const ft = JSON.parse(localStorage.getItem("azo_flyer_theme_v148_" + SHOP) || "{}");
+    const ft = JSON.parse(localStorage.getItem("azo_flyer_theme_v152_" + SHOP) || "{}");
     if (THEMES[ft.id]) flyerThemeId = ft.id;
     if (["light","dark","auto"].includes(ft.mode)) flyerMode = ft.mode;
   } catch (_) {}
-  function saveFlyerTheme() { try { localStorage.setItem("azo_flyer_theme_v148_" + SHOP, JSON.stringify({ id: flyerThemeId, mode: flyerMode })); } catch (_) {} }
+  function saveFlyerTheme() { try { localStorage.setItem("azo_flyer_theme_v152_" + SHOP, JSON.stringify({ id: flyerThemeId, mode: flyerMode })); } catch (_) {} }
   const FLYER_SYNC = [["flyerBrand","fBrand"],["flyerSlogan","fSlogan"],["flyerOffer","fOfferTitle"]]; /* Stempelziel fest 10, kein Sync */
   function syncFlyerFields() {
     for (const [a,b] of FLYER_SYNC) { const n=$(a); if (n && document.activeElement !== n) n.value = $(b).value; }
@@ -3310,7 +3310,7 @@ function qrEncode(text) {
   $("flyerTextReset").addEventListener("click", () => {
     for (const id of FLYER_TEXT_IDS) $(id).value = "";
     saveFlyerText();
-    flyerThemeId = "ivory-emerald"; flyerMode = "dark"; saveFlyerTheme(); buildFlyerThemeGrid();
+    flyerThemeId = "obsidian-champagne"; flyerMode = "dark"; saveFlyerTheme(); buildFlyerThemeGrid();
     try { localStorage.removeItem("azo_flyer_link_" + SHOP); } catch (_) {}
     if ($("flyerLink")) $("flyerLink").value = flyerDefaultUrl();
     scheduleFlyer();
@@ -3324,7 +3324,7 @@ function qrEncode(text) {
       const b = el("button", "themeopt"); b.type = "button"; b.dataset.flyerTheme = id;
       b.setAttribute("role", "radio");
       b.setAttribute("aria-checked", String(id === flyerThemeId));
-      b.setAttribute("aria-label", "Flyer-Farbwelt " + (id === "ivory-emerald" ? "Ivory Emerald (Standard)" : t.name));
+      const FLYER_NAMES={"obsidian-champagne":"Luxus Gold","ivory-emerald":"Emerald","midnight-sapphire":"Saphir Blau","bordeaux-rose":"Rubin Bordeaux","pearl-amethyst":"Amethyst Violett","graphite-copper":"Kupfer Orange"}; b.setAttribute("aria-label", "Flyer-Farbwelt " + (FLYER_NAMES[id]||t.name));
       const mini = el("div", "minicard");
       mini.style.background = "linear-gradient(155deg," + k.panel2 + "," + k.bg + ")";
       mini.style.borderColor = k.brand; mini.style.color = k.text;
@@ -3333,7 +3333,7 @@ function qrEncode(text) {
       const l1 = el("div", "mc-line"); l1.style.background = k.text; l1.style.width = "72%";
       mini.appendChild(l1);
       b.appendChild(mini);
-      b.appendChild(el("span", "tname", id === "ivory-emerald" ? "Ivory Emerald" : t.name));
+      b.appendChild(el("span", "tname", FLYER_NAMES[id]||t.name));
       b.addEventListener("click", () => { flyerThemeId = id; saveFlyerTheme(); buildFlyerThemeGrid(); scheduleFlyer(); });
       grid.appendChild(b);
     }
@@ -3391,63 +3391,97 @@ function qrEncode(text) {
     const canvas = $("flyerCanvas"); if (!canvas) return;
     syncFlyerFields();
     const ctx = canvas.getContext("2d");
-    /* v149 exakt Tresen/Tisch V3: dunkle Farbwelt clean, Logo-Kreis,
-       Serif-Headline, großer QR, Stempel 2x5. Alle Varianten gleich. */
-    const t = resolveTheme(flyerThemeId, "dark"), k = t.tokens;
+    /* v152 Erlebnis V4: Luxus Gold, 6 satte Farbwelten klar getrennt,
+       goldene Karte quer, schoener QR (runde Module, Krone Mitte,
+       Goldrahmen, Scan-Ecken), 3 Schritte. Fest: AZO + Ziel 10. */
+    const PAL = {
+      "obsidian-champagne": ["#3a2405","#120d0a","#d4af63"],
+      "ivory-emerald": ["#065f46","#04120d","#34d399"],
+      "midnight-sapphire": ["#1d4ed8","#070d1f","#60a5fa"],
+      "bordeaux-rose": ["#9f1239","#190a10","#fb7185"],
+      "pearl-amethyst": ["#7c3aed","#140e20","#c084fc"],
+      "graphite-copper": ["#c2410c","#101114","#fb923c"]
+    };
+    const pal = PAL[flyerThemeId] || PAL["obsidian-champagne"];
     const SERIF = 'Georgia,"Times New Roman",serif';
     const SANS = 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
-    const goal = 10; /* fest */
+    const goal = 10;
     const rawBrand = $("fBrand").value.trim(), rawSlogan = $("fSlogan").value.trim();
     const norm = v => v.toLowerCase().replace(/\s+/g, " ").trim();
     const brand = (!rawBrand || ["azo","azo stempelkarte"].includes(norm(rawBrand))) ? "Dein Laden" : rawBrand;
     const slogan = (!rawSlogan || ["stempelkarte","azo","azo stempelkarte"].includes(norm(rawSlogan)) || norm(rawSlogan) === norm(brand)) ? "" : rawSlogan;
-    const headline = (($("flyerHeadline")?.value.trim()) || "10 Stempel = Prämie").replace(/\d+\s*Stempel/g, "10 Stempel"); /* Ziel fest 10 */
+    const headline = (($("flyerHeadline")?.value.trim()) || "Deine Prämie wartet auf dich.").replace(/\d+\s*Stempel/g, "10 Stempel");
     const subtext = ($("flyerSubtext")?.value.trim()) || "Ersten Stempel sofort sichern";
     const flyerCta = ($("flyerCta")?.value.trim()) || "EINFACH EINSCANNEN";
     const flyerFooter = ($("flyerFooter")?.value.trim()) || "iPhone & Samsung · Keine App nötig · Kein Konto";
     const url = flyerUrl(), W = FLYER_W, H = FLYER_H, CX = W / 2;
-    const bg = ctx.createLinearGradient(0,0,0,H);
-    bg.addColorStop(0,k.panel2); bg.addColorStop(.55,k.bg); bg.addColorStop(1,k.panel);
+    const bg = ctx.createLinearGradient(0,0,W,H);
+    bg.addColorStop(0,pal[0]); bg.addColorStop(.55,pal[1]); bg.addColorStop(1,pal[0]);
     ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
-    const metal = ctx.createLinearGradient(0,70,0,2410);
-    metal.addColorStop(0,k.brand2); metal.addColorStop(.5,k.brand); metal.addColorStop(1,k.brand2);
+    const glow = ctx.createRadialGradient(CX,1050,80,CX,1050,900);
+    glow.addColorStop(0,pal[2]+"55"); glow.addColorStop(1,"transparent");
+    ctx.fillStyle = glow; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle = "#f6e27a";
+    for (let i=0;i<70;i++){ const x=(i*263)%W, y=(i*389)%H; ctx.globalAlpha=.25+((i*7)%10)/18; ctx.beginPath(); ctx.arc(x,y,3+(i%3)*2,0,Math.PI*2); ctx.fill(); }
+    ctx.globalAlpha=1;
+    const gold = ctx.createLinearGradient(0,0,0,H);
+    gold.addColorStop(0,"#f6e27a"); gold.addColorStop(.5,"#d4af63"); gold.addColorStop(1,"#f6e27a");
     ctx.textAlign="center"; ctx.textBaseline="middle";
-    rr(ctx,54,54,W-108,H-108,18); ctx.strokeStyle=metal; ctx.lineWidth=3; ctx.stroke();
-    /* Logo-Kreis wie V3 */
-    const lg=ctx.createRadialGradient(CX-40,210,20,CX,250,150);
-    lg.addColorStop(0,"#14532d"); lg.addColorStop(1,"#04120d");
-    ctx.beginPath(); ctx.arc(CX,252,118,0,Math.PI*2); ctx.fillStyle=lg; ctx.fill();
-    ctx.strokeStyle=metal; ctx.lineWidth=4; ctx.stroke();
-    drawCrownCanvas(ctx,CX,222,118,metal);
-    ctx.fillStyle="#f0dda6"; ctx.font="700 62px "+SERIF; ctx.fillText("AZO",CX,300);
-    ctx.fillStyle=k.brandText; ctx.font="700 34px "+SANS;
-    try{ctx.letterSpacing="3px"}catch(_){}
-    ctx.fillText("AZO STEMPELKARTE",CX,428);
+    rr(ctx,44,44,W-88,H-88,36); ctx.strokeStyle=gold; ctx.lineWidth=5; ctx.stroke();
+    drawCrownCanvas(ctx,CX,168,150,gold);
+    ctx.fillStyle="#f6e27a"; ctx.font="700 40px "+SANS;
+    try{ctx.letterSpacing="4px"}catch(_){}
+    ctx.fillText("♛ AZO STEMPELKARTE",CX,292);
     try{ctx.letterSpacing="0px"}catch(_){}
-    ctx.fillStyle=k.text; fitFont(ctx,headline,"700",SERIF,104,52,1480); ctx.fillText(headline,CX,522);
-    ctx.fillStyle=k.brandText; fitFont(ctx,brand,"600",SANS,52,34,1400); ctx.fillText(brand,CX,606);
-    if(slogan){ctx.fillStyle=k.muted;ctx.font="500 42px "+SANS;ctx.fillText(slogan,CX,664);}
-    const qrSize=900,qrY=700,qrX=CX-qrSize/2;
-    rr(ctx,qrX,qrY,qrSize,qrSize,56);ctx.fillStyle="#ffffff";ctx.fill();
-    try{const qr=qrEncode(url),cell=Math.floor((qrSize-104)/(qr.size+8)),qrPx=cell*(qr.size+8),qx=CX-qrPx/2,qy=qrY+(qrSize-qrPx)/2;
-      ctx.fillStyle="#000";for(let r=0;r<qr.size;r++)for(let c=0;c<qr.size;c++)if(qr.modules[r][c])ctx.fillRect(qx+(c+4)*cell,qy+(r+4)*cell,cell,cell);
+    ctx.fillStyle="#fffaf0"; fitFont(ctx,headline,"700",SERIF,96,52,1500); ctx.fillText(headline,CX,392);
+    ctx.fillStyle="#f0dda6"; fitFont(ctx,brand,"700",SANS,56,34,1400); ctx.fillText(brand,CX,482);
+    if(slogan){ctx.fillStyle="rgba(255,250,240,.85)";ctx.font="500 42px "+SANS;ctx.fillText(slogan,CX,544);}
+    /* 3 Schritte */
+    const steps=["1  Scannen","2  Stempel sichern","3  Prämie holen"];
+    let sx=CX-660;
+    ctx.font="800 40px "+SANS;
+    for(const st of steps){ const w=ctx.measureText(st).width+64;
+      rr(ctx,sx,578,w,78,39); ctx.fillStyle="rgba(0,0,0,.42)"; ctx.fill(); ctx.strokeStyle=gold; ctx.lineWidth=3; ctx.stroke();
+      ctx.fillStyle="#fffaf0"; ctx.fillText(st,sx+w/2,619); sx+=w+28; }
+    /* Schoener QR */
+    const qrSize=780,qrY=752,qrX=CX-qrSize/2;
+    rr(ctx,qrX-26,qrY-26,qrSize+52,qrSize+52,64); ctx.strokeStyle=gold; ctx.lineWidth=10; ctx.stroke();
+    rr(ctx,qrX,qrY,qrSize,qrSize,56); ctx.fillStyle="#ffffff"; ctx.fill();
+    try{const qr=qrEncode(url),cell=Math.floor((qrSize-96)/(qr.size+8)),qrPx=cell*(qr.size+8),qx=CX-qrPx/2,qy=qrY+(qrSize-qrPx)/2;
+      ctx.fillStyle="#06231b";
+      for(let r=0;r<qr.size;r++)for(let c=0;c<qr.size;c++)if(qr.modules[r][c]){
+        const x=qx+(c+4)*cell,y=qy+(r+4)*cell,rad=Math.min(7,cell*.28);
+        rr(ctx,x+1,y+1,cell-2,cell-2,rad); ctx.fill(); }
+      ctx.beginPath(); ctx.arc(CX,qrY+qrSize/2,74,0,Math.PI*2); ctx.fillStyle="#ffffff"; ctx.fill();
+      ctx.strokeStyle=gold; ctx.lineWidth=6; ctx.stroke();
+      drawCrownCanvas(ctx,CX,qrY+qrSize/2-6,96,"#b08a42");
     }catch(e){console.error(e)}
-    ctx.fillStyle=k.text; fitFont(ctx,flyerCta,"800",SANS,66,40,1420);
-    try{ctx.letterSpacing="2px"}catch(_){}
-    ctx.fillText(flyerCta,CX,1718); try{ctx.letterSpacing="0px"}catch(_){}
-    ctx.fillStyle=k.brandText; fitFont(ctx,subtext,"600",SANS,48,32,1400); ctx.fillText(subtext,CX,1796);
-    ctx.fillStyle=k.text; fitFont(ctx,flyerFooter,"700",SANS,44,30,1480); ctx.fillText(flyerFooter,CX,1872);
-    /* Stempel 2 Reihen, Beispiel 7/10 */
-    const slots=Math.min(goal,10),filled=goal>=10?7:Math.max(0,goal-3),perRow=Math.ceil(slots/2),gap=128,r=42;
-    for(let i=0;i<slots;i++){const rowI=Math.floor(i/perRow),col=i%perRow,count=rowI===0?perRow:slots-perRow;
-      const x=CX-((count-1)*gap)/2+col*gap,y=1992+rowI*112;
+    /* Scan-Ecken */
+    ctx.strokeStyle="#f6e27a"; ctx.lineWidth=16; ctx.lineCap="round";
+    for(const [x,y,dx,dy] of [[qrX-58,qrY-58,1,1],[qrX+qrSize+58,qrY-58,-1,1],[qrX-58,qrY+qrSize+58,1,-1],[qrX+qrSize+58,qrY+qrSize+58,-1,-1]]){
+      ctx.beginPath(); ctx.moveTo(x+dx*110,y); ctx.lineTo(x,y); ctx.lineTo(x,y+dy*110); ctx.stroke(); }
+    ctx.fillStyle="#fffaf0"; fitFont(ctx,flyerCta,"800",SANS,68,40,1420); ctx.fillText(flyerCta,CX,1662);
+    ctx.fillStyle="#f0dda6"; fitFont(ctx,subtext,"600",SANS,48,32,1400); ctx.fillText(subtext,CX,1740);
+    /* Goldene Karte quer */
+    const cardX=174,cardY=1820,cardW=W-348,cardH=430;
+    const cg=ctx.createLinearGradient(cardX,cardY,cardX+cardW,cardY+cardH);
+    cg.addColorStop(0,"#f6e27a"); cg.addColorStop(.55,"#d4af63"); cg.addColorStop(1,"#b08a42");
+    rr(ctx,cardX,cardY,cardW,cardH,48); ctx.fillStyle=cg; ctx.fill();
+    ctx.strokeStyle="#06231b"; ctx.lineWidth=4; ctx.stroke();
+    ctx.fillStyle="#06231b"; ctx.textAlign="left"; ctx.font="800 52px "+SANS;
+    ctx.fillText("♛ AZO STEMPELKARTE",cardX+56,cardY+78);
+    ctx.textAlign="right"; ctx.font="800 48px "+SANS;
+    ctx.fillText("Karte Nr. 1",cardX+cardW-56,cardY+78);
+    ctx.textAlign="center";
+    const filled=7,gap=150,r=52;
+    for(let i=0;i<10;i++){const rowI=i<5?0:1,col=i%5;
+      const x=CX-((4)*gap)/2+col*gap,y=cardY+176+rowI*118;
       ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
-      if(i<filled){ctx.fillStyle=k.brand;ctx.fill();drawCrownCanvas(ctx,x,y-4,46,"#241a08");}
-      else{ctx.setLineDash([8,7]);ctx.strokeStyle=k.brandText;ctx.lineWidth=3;ctx.stroke();ctx.setLineDash([]);
-        ctx.fillStyle=k.brandText;ctx.font="700 34px "+SANS;ctx.fillText(String(i+1),x,y+2);}}
-    const left=Math.max(0,goal-filled);
-    ctx.fillStyle=k.brandText;ctx.font="700 42px "+SANS;
-    ctx.fillText("Karte 0001 · "+filled+"/"+goal+(left?" · Noch "+left+" bis zur Prämie":" · Prämie bereit"),CX,2268);
+      if(i<filled){ctx.fillStyle="#06231b";ctx.fill();drawCrownCanvas(ctx,x,y-4,58,"#f6e27a");}
+      else{ctx.setLineDash([9,8]);ctx.strokeStyle="#06231b";ctx.lineWidth=4;ctx.stroke();ctx.setLineDash([]);}}
+    ctx.fillStyle="#06231b";ctx.font="800 46px "+SANS;
+    ctx.fillText("7/10 · Noch 3 bis zur Prämie · 10 Stempel = Prämie",CX,cardY+cardH-46);
+    ctx.fillStyle="#fffaf0"; fitFont(ctx,flyerFooter,"700",SANS,44,30,1480); ctx.fillText(flyerFooter,CX,2336);
     const readable=$("flyerReadableUrl");if(readable)readable.textContent=flyerDisplayUrl();
     const linkInput=$("flyerLink");if(linkInput&&document.activeElement!==linkInput)linkInput.value=url;
   }
