@@ -21,7 +21,7 @@
    iOS liest das Manifest beim "Zum Home-Bildschirm" u.U. bevor spaeteres JS
    laeuft; die generische Manifest-URL startete sonst ohne ?shop. */
 (function(){try{
-  var V="159",valid=function(s){return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(s||"")?s:null};
+  var V="160",valid=function(s){return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(s||"")?s:null};
   var shop=valid((new URLSearchParams(location.search).get("shop")||"").trim().toLowerCase());
   if(!shop){var cards=[],hints=[];
     for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||"",m;
@@ -615,7 +615,7 @@ if (SHOP) {
     }
   } catch (_) {}
 }
-const APP_VERSION = "159";
+const APP_VERSION = "160";
 (function installShopManifest(){
   if (!SHOP) return;
   try {
@@ -1584,5 +1584,42 @@ document.addEventListener("keydown",function(e){
 })();
 </script>
 
+<style id="azo-collapse-css">
+.azo-collapse-head{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;user-select:none}
+.azo-collapse-head h2{font-size:1.05rem!important;margin:6px 0!important}
+.azo-collapse-btn{flex:0 0 auto;width:38px;height:38px;border-radius:999px;border:1px solid var(--line,#d4af63);background:linear-gradient(145deg,#f3d98b,#d4af63);color:#06231b;font-size:18px;font-weight:900;cursor:pointer;line-height:1}
+.azo-collapsed>.azo-collapse-body{display:none!important}
+.azo-collapsed{padding-top:10px!important;padding-bottom:10px!important}
+</style>
+<script id="azo-collapse-js">
+(function(){
+ function init(){
+  var heads=[].slice.call(document.querySelectorAll('main section.card > h2, main form.card > h2, main div.card > h2, #settingsForm > h2, #settingsForm div[data-studio-area] > h2'));
+  heads.forEach(function(h2,idx){
+   if(h2.closest('#loginForm,#onboardForm,#cardError,.vip-card')||h2.dataset.azoCollapse)return;
+   h2.dataset.azoCollapse='1';
+   var parent=h2.parentNode, body=document.createElement('div');body.className='azo-collapse-body';
+   var n=h2.nextSibling, nodes=[];
+   while(n){ if(n.nodeType===1&&n.tagName==='H2')break; nodes.push(n); n=n.nextSibling; }
+   if(!nodes.length)return;
+   nodes.forEach(function(x){body.appendChild(x)});
+   var sec=document.createElement('div');sec.className='azo-collapse-sec';parent.insertBefore(sec,h2);
+   var head=document.createElement('div');head.className='azo-collapse-head';sec.appendChild(head);head.appendChild(h2);sec.appendChild(body);
+   var btn=document.createElement('button');btn.type='button';btn.className='azo-collapse-btn';btn.setAttribute('aria-label','Bereich ein- oder ausklappen');
+   head.appendChild(btn);
+   var key='azo-collapse:'+location.pathname+':'+h2.textContent.trim();
+   var title=h2.textContent.trim();
+   var openDefault=/Alles an einem Ort|Angebot|Gast scannen|Kundenkarte finden/.test(title)||/\/(index|karte)\.html$/.test(location.pathname)||location.pathname.endsWith('/');
+   var saved=null;try{saved=localStorage.getItem(key)}catch(e){}
+   var open=saved===null?openDefault:saved==='1';
+   function render(){sec.classList.toggle('azo-collapsed',!open);btn.textContent=open?'▲':'▼';btn.setAttribute('aria-expanded',open?'true':'false');}
+   head.addEventListener('click',function(e){if(e.target.closest('a,input,select,textarea'))return;open=!open;try{localStorage.setItem(key,open?'1':'0')}catch(e){}render();});
+   render();
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+ setTimeout(init,800);
+})();
+</script>
 </body>
 </html>
