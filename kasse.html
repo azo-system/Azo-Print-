@@ -779,22 +779,22 @@ function fmtDate(v) {
    accent (Zweitfarbe), onBrand (Text auf Metall), line.
    brand_color ist nur noch Legacy-/Migrationsquelle. */
 const THEMES = {
-  "obsidian-champagne": { name: "Obsidian Champagne",
+  "obsidian-champagne": { name: "Luxus Gold",
     dark:  { bg:"#120d0a", panel:"#1d1611", panel2:"#261c15", field:"#17110d", text:"#f7efe3", muted:"#cbb99f", brand:"#c9a45c", brand2:"#eed9a4", brandText:"#eed9a4", accent:"#a37f42", onBrand:"#241a08", line:"rgba(238,217,164,.20)" },
     light: { bg:"#f6efe4", panel:"#fffaf0", panel2:"#f1e5d0", field:"#fffdf7", text:"#2b1e10", muted:"#6f5a3e", brand:"#b08a42", brand2:"#e6cf96", brandText:"#7d5c22", accent:"#8a6a34", onBrand:"#241a08", line:"rgba(125,92,34,.28)" } },
-  "ivory-emerald": { name: "Ivory Emerald",
+  "ivory-emerald": { name: "Emerald Grün",
     dark:  { bg:"#04120d", panel:"#082019", panel2:"#0b2d21", field:"#061812", text:"#f5efe0", muted:"#b7c9bb", brand:"#c9a45c", brand2:"#f0dda6", brandText:"#ecd9a0", accent:"#1f7a5c", onBrand:"#1d1503", line:"rgba(236,217,160,.24)" },
     light: { bg:"#f7f3e8", panel:"#fffdf6", panel2:"#e9f0e4", field:"#fffefa", text:"#123528", muted:"#476354", brand:"#b08d45", brand2:"#e0c98c", brandText:"#7a5c1e", accent:"#14684e", onBrand:"#1d1503", line:"rgba(20,104,78,.26)" } },
-  "midnight-sapphire": { name: "Midnight Sapphire",
+  "midnight-sapphire": { name: "Saphir Blau",
     dark:  { bg:"#070d1f", panel:"#0d1730", panel2:"#132141", field:"#0a1329", text:"#eef2fb", muted:"#aebbd6", brand:"#c7cede", brand2:"#f2f5fa", brandText:"#dbe4f5", accent:"#557fe0", onBrand:"#0a1236", line:"rgba(199,206,222,.22)" },
     light: { bg:"#eef1f8", panel:"#ffffff", panel2:"#dde6f5", field:"#fbfcfe", text:"#10203f", muted:"#47597a", brand:"#93a3bd", brand2:"#d7e0ef", brandText:"#42597e", accent:"#24498f", onBrand:"#0a1236", line:"rgba(36,73,143,.26)" } },
-  "bordeaux-rose": { name: "Bordeaux Rosé",
+  "bordeaux-rose": { name: "Rubin Bordeaux",
     dark:  { bg:"#190a10", panel:"#27111a", panel2:"#331826", field:"#200d15", text:"#fbeef1", muted:"#d3aebb", brand:"#d99a8a", brand2:"#f4c9b8", brandText:"#f4c9b8", accent:"#c04a63", onBrand:"#2a0f16", line:"rgba(244,201,184,.20)" },
     light: { bg:"#faf0ee", panel:"#fffafa", panel2:"#f3dedd", field:"#fffcfb", text:"#3d1420", muted:"#7a4a55", brand:"#c07a6b", brand2:"#efc4b4", brandText:"#8a4438", accent:"#7e2238", onBrand:"#2a0f16", line:"rgba(126,34,56,.26)" } },
-  "pearl-amethyst": { name: "Pearl Amethyst",
+  "pearl-amethyst": { name: "Amethyst Violett",
     dark:  { bg:"#140e20", panel:"#1f1733", panel2:"#2a2044", field:"#1a1239", text:"#f4effc", muted:"#c0b2da", brand:"#cbb7e8", brand2:"#efe6fb", brandText:"#e4d7f8", accent:"#9a6fd0", onBrand:"#221336", line:"rgba(203,183,232,.22)" },
     light: { bg:"#f6f1fa", panel:"#fffdfd", panel2:"#eadff5", field:"#fefbff", text:"#2d1b45", muted:"#5d4a7a", brand:"#a37fd1", brand2:"#d9c6f2", brandText:"#6d439e", accent:"#7b4bb7", onBrand:"#221336", line:"rgba(109,67,158,.26)" } },
-  "graphite-copper": { name: "Graphite Copper",
+  "graphite-copper": { name: "Kupfer Orange",
     dark:  { bg:"#101114", panel:"#1a1b1f", panel2:"#232429", field:"#151619", text:"#f2efe9", muted:"#bdb6aa", brand:"#c47b4a", brand2:"#eda978", brandText:"#eda978", accent:"#b57a45", onBrand:"#261207", line:"rgba(237,169,120,.20)" },
     light: { bg:"#f2f0ec", panel:"#fbfaf7", panel2:"#e6e1d8", field:"#fdfcf9", text:"#26221d", muted:"#5a5245", brand:"#bc7440", brand2:"#e8b083", brandText:"#84461f", accent:"#8a5a33", onBrand:"#261207", line:"rgba(132,70,31,.28)" } }
 };
@@ -879,7 +879,7 @@ function openDeviceThemePicker(){
     for(const id of THEME_IDS){const t=resolveTheme(id,chosen.mode),k=t.tokens;
       const b=el("button","themeopt");b.type="button";b.setAttribute("role","radio");
       b.setAttribute("aria-checked",String(id===chosen.id));b.dataset.deviceTheme=id;
-      const mini=el("span","minicard");mini.style.background="linear-gradient(135deg,"+k.panel2+","+k.bg+")";
+      const mini=el("span","minicard");mini.style.background="linear-gradient(135deg,"+k.accent+","+k.brand+" 58%,"+k.bg+")";
       mini.style.borderColor=k.brand;mini.style.boxShadow="inset 0 0 0 2px "+k.brand;
       const lab=el("span",null,THEMES[id].name);b.append(mini,lab);
       b.addEventListener("click",()=>{chosen.id=id;save();done();});grid.appendChild(b);}
