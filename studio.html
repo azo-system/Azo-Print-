@@ -2590,15 +2590,16 @@ function renderLineChart(box, series) {
   let walletDesign = null, walletTheme = "obsidian-champagne", walletMode = "dark";
   let walletPresetOverride = "", walletStripStyle = "crowns";
   let walletDispatchRetry = null;
-  const WALLET_PRESET_LABEL = { dark: "Luxus Gold", green: "Grün", blue: "Blau",
-    purple: "Lila", red: "Rot", orange: "Orange" };
+  const WALLET_PRESET_LABEL = { dark: "Luxus Gold (dunkel)", green: "Emerald Grün", blue: "Saphir Blau",
+    purple: "Amethyst Violett", red: "Rubin Bordeaux", orange: "Kupfer Orange" };
   function walletPresetFor(themeId, mode) {
-    // v139: green/orange waren knallig (iPhone-Screenshot), dark ist
-    // die naechste Free-Naeherung ans v138-Luxus Schwarz-Gruen/Gold.
+    // v160: Karte bleibt dunkel wie iPhone-Screenshot; explizite
+    // Studio-Farbwahl gewinnt und aendert Vorschau + Pass.
     if (themeId === "midnight-sapphire") return "blue";
     if (themeId === "bordeaux-rose") return "red";
     if (themeId === "pearl-amethyst") return "purple";
-    return "dark"; // Emerald, Obsidian, Graphite
+    if (themeId === "graphite-copper") return "orange";
+    return "dark"; // Luxus Gold + Emerald: dunkel wie Screenshot
   }
   function walletShopDisplay() {
     const brand = ($("fBrand").value || "Laden").trim();
@@ -2661,63 +2662,68 @@ function renderLineChart(box, series) {
         const g = f.repeat(stamps) + o.repeat(Math.max(0, goal - stamps));
         return goal === 10 ? g.slice(0,5) + "  " + g.slice(5) : g; })() };
   }
-  const WALLET_PRESET_BG = { dark:"#06231b", green:"#064e2b", blue:"#16294d",
-    purple:"#3b1d52", red:"#571c1c", orange:"#5c2d12" };
+  // v160: Vorschau exakt wie echter Pass (iPhone-Screenshot):
+  // dunkel grau/schwarz bei dark, sonst Preset-Farbe, weisse Schrift.
+  const WALLET_PRESET_BG = { dark:"#232326", green:"#166534", blue:"#1e3a8a",
+    purple:"#581c87", red:"#7f1d1d", orange:"#9a3412" };
   function wpQrSvg() {
     let seed = 42; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
     const n = 25, cell = 4; let rects = "";
-    const finder = (x, y) => '<rect x="'+x*cell+'" y="'+y*cell+'" width="'+7*cell+'" height="'+7*cell+'" rx="6" fill="#06231b"/><rect x="'+(x+1)*cell+'" y="'+(y+1)*cell+'" width="'+5*cell+'" height="'+5*cell+'" rx="4" fill="#fff"/><rect x="'+(x+2)*cell+'" y="'+(y+2)*cell+'" width="'+3*cell+'" height="'+3*cell+'" rx="3" fill="#06231b"/>';
+    const finder = (x, y) => '<rect x="'+x*cell+'" y="'+y*cell+'" width="'+7*cell+'" height="'+7*cell+'" rx="6" fill="#111"/><rect x="'+(x+1)*cell+'" y="'+(y+1)*cell+'" width="'+5*cell+'" height="'+5*cell+'" rx="4" fill="#fff"/><rect x="'+(x+2)*cell+'" y="'+(y+2)*cell+'" width="'+3*cell+'" height="'+3*cell+'" rx="3" fill="#111"/>';
     for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
       if ((x < 8 && y < 8) || (x > n-9 && y < 8) || (x < 8 && y > n-9)) continue;
-      if (rnd() > .52) rects += '<rect x="'+x*cell+'" y="'+y*cell+'" width="'+cell+'" height="'+cell+'" rx="1.2" fill="#06231b"/>';
+      if (rnd() > .52) rects += '<rect x="'+x*cell+'" y="'+y*cell+'" width="'+cell+'" height="'+cell+'" rx="1.2" fill="#111"/>';
     }
     return '<svg viewBox="0 0 100 100" role="img" aria-label="QR-Code Beispiel">' + rects + finder(0,0) + finder(n-7,0) + finder(0,n-7) + '</svg>';
   }
   function renderWalletPass(container, platform, d) {
+    // v160: exakt wie iPhone-Screenshot, Apple und Android gleich:
+    // dunkle Karte, Kopf links, STEMPEL x/10 rechts, Kronen-Reihe,
+    // Prämie/Noch/Karten-Nr., weisse QR-Box unten. Keine Goldkarte.
     container.replaceChildren();
-    const card = el("div", "wallet-pass" + (platform === "google" ? " google" : ""));
-    card.style.background = "linear-gradient(160deg," + (WALLET_PRESET_BG[d.preset] || WALLET_PRESET_BG.dark) + ",#04120d)";
-    card.style.color = "#f7f0dc"; card.style.borderColor = "#d4af63";
-    card.appendChild(el("div", "wp-platform",
-      (platform === "google" ? "Google Wallet" : "Apple Wallet") + " · " + (WALLET_PRESET_LABEL[d.preset] || d.preset)));
+    const card = el("div", "wallet-pass");
+    card.style.background = WALLET_PRESET_BG[d.preset] || WALLET_PRESET_BG.dark;
+    card.style.color = "#fff"; card.style.border = "1px solid rgba(255,255,255,.18)";
+    card.style.borderRadius = "18px"; card.style.padding = "20px";
     const head = el("div", "wp-head");
-    head.appendChild(el("span", null, d.headline));
-    const hf = el("span", null, "Stempel " + d.stamps + "/" + d.goal);
-    hf.style.marginLeft = "auto"; hf.style.fontSize = ".85rem"; hf.style.color = "#f3d98b";
-    head.appendChild(hf);
-    card.appendChild(head);
-    const gold = el("div", "wp-goldcard"); gold.hidden = !d.showStamps;
-    const gh = el("div", "wp-goldhead");
-    gh.appendChild(el("span", null, "♛ AZO STEMPELKARTE"));
-    gh.appendChild(el("span", "wp-nr", "Karten-Nr. 0001"));
-    gold.appendChild(gh);
-    const crowns = el("div", "wp-crowns");
-    crowns.setAttribute("role", "img");
-    crowns.setAttribute("aria-label", d.stamps + " von " + d.goal + " Stempeln (Beispiel)");
-    for (let i = 0; i < d.goal; i++) {
-      const coin = el("span", "wp-coin" + (i < d.stamps ? " filled" : ""), d.stripStyle === "dots" ? "●" : "♛");
-      crowns.appendChild(coin);
-      if (i === 4) crowns.appendChild(el("span", null, ""));
+    const hl = el("span", null, d.headline); hl.style.color = "rgba(255,255,255,.75)";
+    head.appendChild(hl);
+    const hf = el("span", null, "");
+    hf.style.marginLeft = "auto"; hf.style.textAlign = "right";
+    const hfl = el("small", null, "STEMPEL");
+    hfl.style.display = "block"; hfl.style.color = "rgba(255,255,255,.55)";
+    hfl.style.letterSpacing = ".08em"; hfl.style.fontSize = ".66rem";
+    const hfv = el("b", null, d.stamps + "/" + d.goal); hfv.style.fontSize = "1.25rem";
+    hf.append(hfl, hfv); head.appendChild(hf); card.appendChild(head);
+    if (d.showStamps) {
+      const lab = el("p", "small", "♛ AZO STEMPELKARTE · GOLD");
+      lab.style.color = "rgba(255,255,255,.55)"; lab.style.margin = "26px 0 4px";
+      lab.style.letterSpacing = ".04em"; card.appendChild(lab);
+      const crowns = el("div", null, d.visual);
+      crowns.setAttribute("role", "img");
+      crowns.setAttribute("aria-label", d.stamps + " von " + d.goal + " Stempeln (Beispiel)");
+      crowns.style.fontSize = "1.45rem"; crowns.style.letterSpacing = ".08em";
+      card.appendChild(crowns);
     }
-    gold.appendChild(crowns);
-    const gs = el("div", "small", d.stamps + "/" + d.goal + " · Noch " + (d.goal - d.stamps) + " bis zur Prämie");
-    gs.style.textAlign = "center"; gs.style.marginTop = "8px"; gs.style.fontWeight = "800";
-    gold.appendChild(gs);
-    card.appendChild(gold);
-    const fields = el("div", "wp-fields");
+    const fields = el("div", "wp-fields"); fields.style.marginTop = "34px";
     const addField = (label, value) => {
-      const f = el("div"); f.appendChild(el("small", null, label));
-      f.appendChild(el("b", null, value)); fields.appendChild(f);
+      const f = el("div"); const sm = el("small", null, label);
+      sm.style.color = "rgba(255,255,255,.55)"; f.appendChild(sm);
+      const b = el("b", null, value); b.style.fontSize = "1.05rem"; f.appendChild(b);
+      fields.appendChild(f);
     };
     if (d.showReward) addField("Prämie", (d.reward || (d.goal + " = Prämie")).slice(0, 24));
     if (d.showStatus) addField("Noch", d.stamps >= d.goal ? "Bereit" : String(d.goal - d.stamps));
     if (d.showCard) addField("Karten-Nr.", "0001"); else addField("Laden", d.brand.slice(0, 24));
     card.appendChild(fields);
     const qr = el("div", "wp-barcode"); qr.innerHTML = wpQrSvg();
-    card.appendChild(qr);
+    qr.style.width = "min(280px,88%)"; qr.style.height = "auto"; qr.style.aspectRatio = "1";
+    qr.style.margin = "64px auto 0"; qr.style.border = "0"; qr.style.borderRadius = "10px";
+    qr.style.padding = "14px 14px 4px"; qr.style.background = "#fff";
     const alt = el("p", "small", "Karten-Nr. 0001 · QR an der Kasse zeigen");
-    alt.style.textAlign = "center"; alt.style.color = "rgba(247,240,220,.8)";
-    card.appendChild(alt);
+    alt.style.textAlign = "center"; alt.style.color = "#111"; alt.style.margin = "6px 0 8px";
+    alt.style.whiteSpace = "nowrap"; alt.style.overflow = "hidden"; alt.style.textOverflow = "ellipsis";
+    qr.appendChild(alt); card.appendChild(qr);
     container.appendChild(card);
     const back = el("div", "wallet-back");
     back.appendChild(el("small", null, "Rückseite (Info)"));
@@ -2726,7 +2732,7 @@ function renderLineChart(box, series) {
     if (!d.footer && !d.offerText) back.appendChild(el("b", null, "Noch leer – Rückseiten-Text oben eintragen."));
     container.appendChild(back);
   }
-  const WALLET_PRESETS = [["", "Auto", "linear-gradient(135deg,#171717,#1e3a8a)"], ["dark", "Luxus Gold", "linear-gradient(135deg,#f6e27a,#c9a45c 55%,#8a6a34)"], ["blue", "Saphir Blau", "#1e3a8a"], ["purple", "Amethyst Violett", "#581c87"], ["red", "Rubin Bordeaux", "#7f1d1d"], ["orange", "Kupfer Orange", "#9a3412"], ["green", "Emerald Grün", "#064e2b"]];
+  const WALLET_PRESETS = [["", "Auto", "linear-gradient(135deg,#171717,#1e3a8a)"], ["dark", "Luxus Gold (dunkel)", "#232326"], ["blue", "Saphir Blau", "#1e3a8a"], ["purple", "Amethyst Violett", "#581c87"], ["red", "Rubin Bordeaux", "#7f1d1d"], ["orange", "Kupfer Orange", "#9a3412"], ["green", "Emerald Grün", "#166534"]];
   function buildWalletPresetGrid() {
     const grid = $("walletPresetGrid"); if (!grid) return;
     grid.replaceChildren();
@@ -2744,7 +2750,7 @@ function renderLineChart(box, series) {
     const d = walletPreviewData();
     renderWalletPass($("walletPreviewApple"), "apple", d);
     renderWalletPass($("walletPreviewGoogle"), "google", d);
-    $("walletPreviewNote").textContent = "Gleicher Free-Nenner Apple/Google: gleiche Felder, Reihenfolge, Karten-Nr. 0001, QR-Text. Goldkarte = Näherung wie Seite, Rest dunkelgrün Luxus Gold. Echter Pass: Free-Preset + Kronen, exakte Farbe/Bild/QR-Styling bestimmen Apple/Google bzw. Pro – keins besser. Beispiel " + d.stamps + "/" + d.goal + ".";
+    $("walletPreviewNote").textContent = "Vorschau exakt wie echter Pass: Apple und Android gleich, dunkel wie Screenshot. Farbe oben ändern + speichern ändert Vorschau und Pass. Beispiel " + d.stamps + "/" + d.goal + ", Karten-Nr. 0001.";
     document.querySelectorAll("#walletStripStyle .seg").forEach(n =>
       n.setAttribute("aria-pressed", String(n.dataset.wstrip === walletStripStyle)));
     buildWalletPresetGrid();
