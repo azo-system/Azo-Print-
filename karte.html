@@ -476,6 +476,23 @@ img,canvas,video{max-width:100%}
  .v138-brand b{font-size:1.35rem}.v138-brand .v138-crown{font-size:28px}.v138-shop strong{font-size:1.3rem}
 }
 @media print{.v138-corner{display:none!important}.v138-card{box-shadow:none!important}}
+/* ===== v152: goldene Karte auf dem Handy, Rest dunkelgruen ===== */
+.v138-card{color:#06231b!important;background:linear-gradient(155deg,#f6e3ac,#e8c877 38%,#d4af63 68%,#b98a3e)!important;border:1px solid #06231b!important;box-shadow:inset 0 0 0 1px rgba(6,35,27,.55),inset 0 1px 0 rgba(255,255,255,.65),0 26px 60px rgba(0,0,0,.55),0 0 34px rgba(212,175,99,.35)!important}
+.v138-card::before{border-color:rgba(6,35,27,.55)!important}
+.v138-card::after{border-color:rgba(6,35,27,.28)!important}
+.v138-corner{color:#06231b!important;text-shadow:none!important}
+.v138-brand,.v138-brand .v138-crown,.v138-shop strong,.v138-count{color:#06231b!important;text-shadow:none!important}
+.v138-brand small,.v138-shop span,.v138-remain,.v138-gift,.v138-gift small{color:#0b3d2c!important}
+.v138-shop span::before,.v138-shop span::after{color:#06231b!important}
+.v138-side{border-left-color:rgba(6,35,27,.45)!important}
+.v138-card .slot{border:1.5px dashed rgba(6,35,27,.65)!important;background:rgba(255,255,255,.28)!important;box-shadow:none!important}
+.v138-card .slot::after{color:rgba(6,35,27,.45)!important}
+.v138-card .slot.filled{border:1.5px solid #06231b!important;background:radial-gradient(circle at 50% 38%,#0b3d2c,#06231b 74%)!important}
+.v138-card .slot .crown{color:#e8c877!important}
+.v138-card .progress{background:rgba(6,35,27,.25)!important;border-color:rgba(6,35,27,.5)!important}
+.v138-card .progress>i{background:#06231b!important}
+#vipCard #holderLine,#vipCard #offerTitle,#vipCard #offerText,#vipCard #progressText,#vipCard #scanCap,#vipCard #scanSub,#vipCard #cardNumberLine,#vipCard #cardMeta{color:#06231b!important}
+
 
 </style>
 </head>
@@ -497,7 +514,7 @@ img,canvas,video{max-width:100%}
 <a href="studio.html" data-role-link="studio"><b>♛ Admin</b><span>Studio: alles einstellen</span></a>
 </nav>
 
-  <section id="welcome" class="card gold v138-card hidden" data-v138-card style="text-align:center"><span class="v138-corner tl" aria-hidden="true">❦</span><span class="v138-corner tr" aria-hidden="true">❦</span><span class="v138-corner bl" aria-hidden="true">❦</span><span class="v138-corner br" aria-hidden="true">❦</span><div class="v138-head"><div class="v138-brand"><span class="v138-crown" aria-hidden="true">♛</span><b>AZO</b><small>STEMPELKARTE</small></div><div class="v138-shop"><strong data-v138-shop>Dein Laden</strong><span data-v138-number>Karte 0001</span></div></div>
+  <section id="welcome" class="card gold v138-card hidden" data-v138-card style="text-align:center"><span class="v138-corner tl" aria-hidden="true">❦</span><span class="v138-corner tr" aria-hidden="true">❦</span><span class="v138-corner bl" aria-hidden="true">❦</span><span class="v138-corner br" aria-hidden="true">❦</span><div class="v138-head"><div class="v138-brand"><span class="v138-crown" aria-hidden="true">♛</span><b>AZO</b><small>STEMPELKARTE</small></div><div class="v138-shop"><strong data-v138-shop>Dein Laden</strong><span data-v138-number>Karte Nr. 1</span></div></div>
     <div class="eyebrow">Willkommen</div>
     <h1 id="welcomeTitle" style="font-size:2rem"></h1>
     <p class="lead" id="welcomeText"></p>
@@ -523,7 +540,7 @@ img,canvas,video{max-width:100%}
   <section id="cardView" class="hidden">
     <div id="winback" class="banner winback hidden" role="status"><div class="bt" id="winbackTitle"></div><div id="winbackText"></div></div>
     <div id="broadcast" class="banner broadcast hidden" role="status"></div>
-    <div class="card gold vip-card v138-card" id="vipCard" data-v138-card aria-label="Stempelkarte"><span class="v138-corner tl" aria-hidden="true">❦</span><span class="v138-corner tr" aria-hidden="true">❦</span><span class="v138-corner bl" aria-hidden="true">❦</span><span class="v138-corner br" aria-hidden="true">❦</span><div class="v138-head"><div class="v138-brand"><span class="v138-crown" aria-hidden="true">♛</span><b>AZO</b><small>STEMPELKARTE</small></div><div class="v138-shop"><strong data-v138-shop>Dein Laden</strong><span data-v138-number>Karte 0001</span></div></div>
+    <div class="card gold vip-card v138-card" id="vipCard" data-v138-card aria-label="Stempelkarte"><span class="v138-corner tl" aria-hidden="true">❦</span><span class="v138-corner tr" aria-hidden="true">❦</span><span class="v138-corner bl" aria-hidden="true">❦</span><span class="v138-corner br" aria-hidden="true">❦</span><div class="v138-head"><div class="v138-brand"><span class="v138-crown" aria-hidden="true">♛</span><b>AZO</b><small>STEMPELKARTE</small></div><div class="v138-shop"><strong data-v138-shop>Dein Laden</strong><span data-v138-number>Karte Nr. 1</span></div></div>
       <div class="vip-crown" id="vipCrown" aria-hidden="true"></div>
       <div class="eyebrow">AZO · Stempelkarte</div>
       <div id="holderLine">Meine Stempelkarte</div>
@@ -706,7 +723,7 @@ if (SHOP) {
     }
   } catch (_) {}
 }
-const APP_VERSION = "149";
+const APP_VERSION = "152";
 (function installShopManifest(){
   if (!SHOP) return;
   try {
@@ -2625,7 +2642,7 @@ document.addEventListener("keydown",function(e){
     var shop=txt("pvBrand")||txt("brandName")||"Dein Laden";
     card.querySelectorAll("[data-v138-shop]").forEach(function(e){if(e.textContent!==shop)e.textContent=shop});
     var src=txt("cardNumberLine")+" "+txt("detailMeta")+" "+txt("detailName");
-    var m=src.match(/\b(\d{4})\b/), num=m?("Karte "+m[1]):"Karte 0001";
+    var m=src.match(/\b(\d{4})\b/), num=m?("Karte Nr. "+parseInt(m[1],10)):"Karte Nr. 1";
     card.querySelectorAll("[data-v138-number]").forEach(function(e){if(e.textContent!==num)e.textContent=num});
   }
   document.querySelectorAll("[data-v138-card]").forEach(function(card){
