@@ -21,7 +21,7 @@
    iOS liest das Manifest beim "Zum Home-Bildschirm" u.U. bevor spaeteres JS
    laeuft; die generische Manifest-URL startete sonst ohne ?shop. */
 (function(){try{
-  var V="158",valid=function(s){return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(s||"")?s:null};
+  var V="159",valid=function(s){return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(s||"")?s:null};
   var shop=valid((new URLSearchParams(location.search).get("shop")||"").trim().toLowerCase());
   if(!shop){var cards=[],hints=[];
     for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||"",m;
@@ -504,6 +504,20 @@ img,canvas,video{max-width:100%}
 .v138-card .progress>i,.v138-progress i{max-width:100%!important;box-sizing:border-box!important}
 .v138-side,.v138-head,.v138-shop,.v138-brand{min-width:0!important;box-sizing:border-box!important}
 </style>
+<style>/* v159 Farbmenue mobile kleiner */
+@media(max-width:640px){
+.modal{padding:16px!important;max-height:calc(100dvh - 24px)!important;overflow:hidden!important}
+.modal h2{font-size:1.15rem!important;margin:0 0 4px!important}
+.modal>p.muted{font-size:.82rem!important;line-height:1.3!important;margin:0 0 8px!important}
+#deviceThemeGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;margin:6px 0!important}
+#deviceThemeGrid .themeopt{padding:7px!important;gap:7px!important;border-radius:11px!important;font-size:.82rem!important;line-height:1.15!important;min-height:44px!important}
+#deviceThemeGrid .minicard{width:34px!important;height:24px!important;border-radius:6px!important}
+#deviceThemeMode{margin:6px 0!important}
+#deviceThemeMode .seg{padding:8px 4px!important;font-size:.85rem!important;min-height:40px!important}
+.modal .btnrow{gap:8px!important;margin-top:8px!important}
+.modal .btnrow .btn{min-height:42px!important;padding:9px 12px!important;font-size:.9rem!important}
+}
+</style>
 </head>
 <body>
 <div id="loader" role="status"><div class="spin"></div><p>Wird geladen …</p></div>
@@ -732,7 +746,7 @@ if (SHOP) {
     }
   } catch (_) {}
 }
-const APP_VERSION = "158";
+const APP_VERSION = "159";
 (function installShopManifest(){
   if (!SHOP) return;
   try {
