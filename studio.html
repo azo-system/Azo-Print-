@@ -2559,7 +2559,7 @@ function renderLineChart(box, series) {
   let walletDesign = null, walletTheme = "obsidian-champagne", walletMode = "dark";
   let walletPresetOverride = "", walletStripStyle = "crowns";
   let walletDispatchRetry = null;
-  const WALLET_PRESET_LABEL = { dark: "Dark", green: "Grün", blue: "Blau",
+  const WALLET_PRESET_LABEL = { dark: "Luxus Gold", green: "Grün", blue: "Blau",
     purple: "Lila", red: "Rot", orange: "Orange" };
   function walletPresetFor(themeId, mode) {
     // v139: green/orange waren knallig (iPhone-Screenshot), dark ist
@@ -2695,7 +2695,7 @@ function renderLineChart(box, series) {
     if (!d.footer && !d.offerText) back.appendChild(el("b", null, "Noch leer – Rückseiten-Text oben eintragen."));
     container.appendChild(back);
   }
-  const WALLET_PRESETS = [["", "Auto", "linear-gradient(135deg,#171717,#1e3a8a)"], ["dark", "Luxus Schwarz", "#171717"], ["blue", "Saphir Blau", "#1e3a8a"], ["purple", "Amethyst Lila", "#581c87"], ["red", "Bordeaux Rot", "#7f1d1d"], ["orange", "Kupfer Orange", "#9a3412"], ["green", "Smaragd Grün", "#064e2b"]];
+  const WALLET_PRESETS = [["", "Auto", "linear-gradient(135deg,#171717,#1e3a8a)"], ["dark", "Luxus Gold", "linear-gradient(135deg,#f6e27a,#c9a45c 55%,#8a6a34)"], ["blue", "Saphir Blau", "#1e3a8a"], ["purple", "Amethyst Lila", "#581c87"], ["red", "Bordeaux Rot", "#7f1d1d"], ["orange", "Kupfer Orange", "#9a3412"], ["green", "Smaragd Grün", "#064e2b"]];
   function buildWalletPresetGrid() {
     const grid = $("walletPresetGrid"); if (!grid) return;
     grid.replaceChildren();
