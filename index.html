@@ -430,6 +430,7 @@ img,canvas,video{max-width:100%}
 #vipCard #holderLine,#vipCard #offerTitle,#vipCard #offerText,#vipCard #progressText,#vipCard #scanCap,#vipCard #scanSub,#vipCard #cardNumberLine,#vipCard #cardMeta{color:#06231b!important}
 
 
+.insta-line{display:block;text-align:center;margin:2px 0 12px;font-weight:800;letter-spacing:.08em;font-size:.82rem;color:var(--brand-text);text-decoration:none}.insta-line:hover{text-decoration:underline}
 </style>
 <style>/* v158 Ueberhang-Strich Fix */
 .v138-card,.phone.v138-card{overflow:hidden!important;box-sizing:border-box!important;max-width:100%!important}
@@ -481,7 +482,7 @@ img,canvas,video{max-width:100%}
   <div id="broadcast" class="banner broadcast hidden" role="status"></div>
   <section class="card gold vip-card v138-card v138-index" data-v138-card aria-label="Stempel-Fortschritt"><span class="v138-corner tl" aria-hidden="true">❦</span><span class="v138-corner tr" aria-hidden="true">❦</span><span class="v138-corner bl" aria-hidden="true">❦</span><span class="v138-corner br" aria-hidden="true">❦</span>
     <div style="text-align:center"><div class="v138-head"><div class="v138-brand"><span class="v138-crown" aria-hidden="true">♛</span><b>AZO</b><small>STEMPELKARTE</small></div><div class="v138-shop"><strong data-v138-shop>Dein Laden</strong><span data-v138-number>Karten-Nr. 0001</span></div></div>
-      <div class="card-toprow"><span class="pill" id="goalPill"></span></div>
+      <a class="insta-line" data-insta-line href="https://www.instagram.com/azo_stempelkarte/" target="_blank" rel="noopener">INSTAGRAM:@azo_stempelkarte</a><div class="card-toprow"><span class="pill" id="goalPill"></span></div>
       <div class="stamps" id="stampPreview" role="img"></div><div class="v138-side" aria-hidden="true"><div class="v138-count" data-v138-count>7/10</div><div class="v138-remain" data-v138-remain>Noch 3 bis zur Prämie</div><div class="v138-gift">🎁<small>PRÄMIE</small></div></div>
       <div class="progress" aria-hidden="true"><i id="progressBar" style="width:0%"></i></div>
       <p class="muted" id="progressText" style="margin:12px 0 18px"></p>
@@ -615,7 +616,7 @@ if (SHOP) {
     }
   } catch (_) {}
 }
-const APP_VERSION = "160";
+const APP_VERSION = "162";
 (function installShopManifest(){
   if (!SHOP) return;
   try {
@@ -678,6 +679,8 @@ function requireShop() {
   } catch (_) {}
   return false;
 }
+
+async function refreshInstaLine(){try{const v=await rpc("get_instagram_line_active",{p_tenant_slug:SHOP});document.querySelectorAll("[data-insta-line]").forEach(n=>n.classList.toggle("hidden",v===false));}catch(_){}}
 async function loadShop() {
   const shop = row(await rpc("get_public_shop", { p_tenant_slug: SHOP }));
   if (!shop) { const e = new Error("shop not found"); e.code = "SHOP_NOT_FOUND"; throw e; }
@@ -1412,7 +1415,7 @@ function renderLineChart(box, series) {
   if (params.has("ref")) { const u = new URL(location.href); u.searchParams.delete("ref"); history.replaceState(null, "", u.toString()); }
   
   
-  renderShopProfile($("shopProfile"), shop);
+  renderShopProfile($("shopProfile"), shop); refreshInstaLine();
   const hasSavedCard = !!validSavedCard((()=>{try{return JSON.parse(localStorage.getItem("azo_card_"+SHOP)||"null")}catch(_){return null}})(),SHOP);
   $("ctaCard").href = pageLink("karte.html", Object.assign({}, refCode ? { ref: refCode } : {}, hasSavedCard ? {} : { new: "1" }));
   if (!hasSavedCard) $("ctaCard").textContent = "Neue Stempelkarte erstellen";
@@ -1466,7 +1469,7 @@ function renderLineChart(box, series) {
     if (homeRefreshInFlight || document.hidden) return;
     homeRefreshInFlight = true;
     try {
-      const fresh = await loadShop();
+      refreshInstaLine(); const fresh = await loadShop();
       if (fresh) {
         shop = fresh; applyBrand(shop);
         $("brandName").textContent = shop.brand_name || "Stempelkarte";

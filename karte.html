@@ -494,6 +494,7 @@ img,canvas,video{max-width:100%}
 #vipCard #holderLine,#vipCard #offerTitle,#vipCard #offerText,#vipCard #progressText,#vipCard #scanCap,#vipCard #scanSub,#vipCard #cardNumberLine,#vipCard #cardMeta{color:#06231b!important}
 
 
+.insta-line{display:block;text-align:center;margin:2px 0 12px;font-weight:800;letter-spacing:.08em;font-size:.82rem;color:var(--brand-text);text-decoration:none}.insta-line:hover{text-decoration:underline}
 </style>
 <style>/* v158 Ueberhang-Strich Fix */
 .v138-card,.phone.v138-card{overflow:hidden!important;box-sizing:border-box!important;max-width:100%!important}
@@ -537,7 +538,7 @@ img,canvas,video{max-width:100%}
 <a href="studio.html" data-role-link="studio"><b>♛ Admin</b><span>Studio: alles einstellen</span></a>
 </nav>
 
-  <section id="welcome" class="card gold v138-card hidden" data-v138-card style="text-align:center"><span class="v138-corner tl" aria-hidden="true">❦</span><span class="v138-corner tr" aria-hidden="true">❦</span><span class="v138-corner bl" aria-hidden="true">❦</span><span class="v138-corner br" aria-hidden="true">❦</span><div class="v138-head"><div class="v138-brand"><span class="v138-crown" aria-hidden="true">♛</span><b>AZO</b><small>STEMPELKARTE</small></div><div class="v138-shop"><strong data-v138-shop>Dein Laden</strong><span data-v138-number>Karten-Nr. 0001</span></div></div>
+  <section id="welcome" class="card gold v138-card hidden" data-v138-card style="text-align:center"><span class="v138-corner tl" aria-hidden="true">❦</span><span class="v138-corner tr" aria-hidden="true">❦</span><span class="v138-corner bl" aria-hidden="true">❦</span><span class="v138-corner br" aria-hidden="true">❦</span><div class="v138-head"><div class="v138-brand"><span class="v138-crown" aria-hidden="true">♛</span><b>AZO</b><small>STEMPELKARTE</small></div><div class="v138-shop"><strong data-v138-shop>Dein Laden</strong><span data-v138-number>Karten-Nr. 0001</span></div></div><a class="insta-line" data-insta-line href="https://www.instagram.com/azo_stempelkarte/" target="_blank" rel="noopener">INSTAGRAM:@azo_stempelkarte</a>
     <div class="eyebrow">Willkommen</div>
     <h1 id="welcomeTitle" style="font-size:2rem"></h1>
     <p class="lead" id="welcomeText"></p>
@@ -563,7 +564,7 @@ img,canvas,video{max-width:100%}
   <section id="cardView" class="hidden">
     <div id="winback" class="banner winback hidden" role="status"><div class="bt" id="winbackTitle"></div><div id="winbackText"></div></div>
     <div id="broadcast" class="banner broadcast hidden" role="status"></div>
-    <div class="card gold vip-card v138-card" id="vipCard" data-v138-card aria-label="Stempelkarte"><span class="v138-corner tl" aria-hidden="true">❦</span><span class="v138-corner tr" aria-hidden="true">❦</span><span class="v138-corner bl" aria-hidden="true">❦</span><span class="v138-corner br" aria-hidden="true">❦</span><div class="v138-head"><div class="v138-brand"><span class="v138-crown" aria-hidden="true">♛</span><b>AZO</b><small>STEMPELKARTE</small></div><div class="v138-shop"><strong data-v138-shop>Dein Laden</strong><span data-v138-number>Karten-Nr. 0001</span></div></div>
+    <div class="card gold vip-card v138-card" id="vipCard" data-v138-card aria-label="Stempelkarte"><span class="v138-corner tl" aria-hidden="true">❦</span><span class="v138-corner tr" aria-hidden="true">❦</span><span class="v138-corner bl" aria-hidden="true">❦</span><span class="v138-corner br" aria-hidden="true">❦</span><div class="v138-head"><div class="v138-brand"><span class="v138-crown" aria-hidden="true">♛</span><b>AZO</b><small>STEMPELKARTE</small></div><div class="v138-shop"><strong data-v138-shop>Dein Laden</strong><span data-v138-number>Karten-Nr. 0001</span></div></div><a class="insta-line" data-insta-line href="https://www.instagram.com/azo_stempelkarte/" target="_blank" rel="noopener">INSTAGRAM:@azo_stempelkarte</a>
       <div class="vip-crown" id="vipCrown" aria-hidden="true"></div>
       <div class="eyebrow">AZO · Stempelkarte</div>
       <div id="holderLine">Meine Stempelkarte</div>
@@ -746,7 +747,7 @@ if (SHOP) {
     }
   } catch (_) {}
 }
-const APP_VERSION = "160";
+const APP_VERSION = "162";
 (function installShopManifest(){
   if (!SHOP) return;
   try {
@@ -809,6 +810,8 @@ function requireShop() {
   } catch (_) {}
   return false;
 }
+
+async function refreshInstaLine(){try{const v=await rpc("get_instagram_line_active",{p_tenant_slug:SHOP});document.querySelectorAll("[data-insta-line]").forEach(n=>n.classList.toggle("hidden",v===false));}catch(_){}}
 async function loadShop() {
   const shop = row(await rpc("get_public_shop", { p_tenant_slug: SHOP }));
   if (!shop) { const e = new Error("shop not found"); e.code = "SHOP_NOT_FOUND"; throw e; }
@@ -2345,7 +2348,7 @@ function renderLineChart(box, series) {
 
 
   (async function init() {
-    try { shop = await loadShop(); }
+    refreshInstaLine(); setInterval(()=>{if(!document.hidden)refreshInstaLine();},4000); try { shop = await loadShop(); }
     catch (e) { showError("Laden nicht gefunden", friendly(e)); return; }
     applyBrand(shop);
     /* Nur im Kartenkopf: Shop-/Kartenname mit Possessiv (z. B. Food Lover’s).
