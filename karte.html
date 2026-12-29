@@ -954,7 +954,7 @@ if (SHOP) {
     }
   } catch (_) {}
 }
-const APP_VERSION = "228";
+const APP_VERSION = "230";
 (function installShopManifest(){
   if (!SHOP) return;
   try {
@@ -2372,6 +2372,25 @@ function renderLineChart(box, series) {
       onYes: () => {}, onNo: () => {} });
     showPushToast(text, "err");
   }
+  function pushBlockedText() {
+    if (isIOSDevice && !isStandaloneApp())
+      return "Auf dem iPhone gehen Mitteilungen nur in der Karte vom Home-Bildschirm: 1. Teilen tippen. 2. \u201eZum Home-Bildschirm\u201c w\u00e4hlen. 3. Karte von dort \u00f6ffnen. 4. Hier aktivieren und Erlauben tippen. Ist sie schon auf dem Home-Bildschirm: Einstellungen \u2192 Mitteilungen \u2192 Stempelkarte \u2192 Mitteilungen erlauben.";
+    if (isIOSDevice)
+      return "Mitteilungen sind f\u00fcr diese App blockiert. So erlaubst du sie: Einstellungen \u2192 Mitteilungen \u2192 Stempelkarte \u2192 Mitteilungen erlauben. Danach hier auf \u201eErneut pr\u00fcfen\u201c tippen \u2013 dann wird \u201eMitteilung aktiv\u201c best\u00e4tigt.";
+    return "Mitteilungen sind f\u00fcr diese Website blockiert. So erlaubst du sie: Browser-Men\u00fc \u2192 Website-Einstellungen \u2192 Benachrichtigungen \u2192 Erlauben (Samsung Internet: Men\u00fc \u2192 Einstellungen \u2192 Websites und Downloads \u2192 Benachrichtigungen). Danach hier auf \u201eErneut pr\u00fcfen\u201c tippen \u2013 dann wird \u201eMitteilung aktiv\u201c best\u00e4tigt.";
+  }
+  function showPushBlocked() {
+    setPushUi("Mitteilungen aktivieren", false,
+      "Mitteilungen sind blockiert. Bitte in den Einstellungen f\u00fcr diese Website/App erlauben und dann erneut pr\u00fcfen.", "err", true);
+    showPushSheet({ title: "Mitteilungen sind blockiert", text: pushBlockedText(),
+      yesText: "Erneut pr\u00fcfen", noText: "Schlie\u00dfen",
+      onYes: () => {
+        if ("Notification" in window && Notification.permission !== "denied") { togglePush(); return; }
+        showPushToast("Noch blockiert. Bitte erst in den Einstellungen erlauben, dann erneut pr\u00fcfen.", "err");
+        showPushBlocked();
+      },
+      onNo: () => {} });
+  }
   function vapidKeyBytes(b64url) {
     const pad = "=".repeat((4 - b64url.length % 4) % 4);
     const raw = atob((b64url + pad).replace(/-/g, "+").replace(/_/g, "/"));
@@ -2431,7 +2450,7 @@ function renderLineChart(box, series) {
     }
     if (Notification.permission === "denied") {
       setPushUi("Mitteilungen aktivieren", false,
-        "Mitteilungen sind für diese Seite blockiert. Erlaube sie in den Handy-Einstellungen für diese Website/App und tippe dann hier erneut.", "err");
+        "Mitteilungen sind blockiert. Bitte in den Einstellungen für diese Website/App erlauben und dann hier erneut prüfen.", "err");
       return;
     }
     let sub = null;
@@ -2459,10 +2478,9 @@ function renderLineChart(box, series) {
       let perm = "default";
       try { perm = await Notification.requestPermission(); } catch (_) { perm = "default"; }
       if (perm !== "granted") {
+        if (perm === "denied") { showPushBlocked(); return; }
         setPushUi("Mitteilungen aktivieren", false,
-          perm === "denied"
-            ? "Mitteilungen sind blockiert. Erlaube sie in den Handy-Einstellungen und tippe dann hier erneut."
-            : "Nicht aktiviert – tippe erneut und erlaube Mitteilungen.", "err", true);
+          "Nicht aktiviert – tippe erneut und erlaube Mitteilungen.", "err", true);
         return;
       }
     }
@@ -2471,11 +2489,7 @@ function renderLineChart(box, series) {
         "Mitteilungen gehen auf diesem Gerät hier nicht. Bitte Mitteilungen in den Einstellungen erlauben oder einen anderen Browser nutzen.", "err", true);
       return;
     }
-    if (Notification.permission === "denied") {
-      setPushUi("Mitteilungen aktivieren", false,
-        "Mitteilungen sind blockiert. Erlaube sie in den Handy-Einstellungen für diese Website/App und tippe dann hier erneut.", "err", true);
-      return;
-    }
+    if (Notification.permission === "denied") { showPushBlocked(); return; }
     pushBusy = true; pushBtn.disabled = true;
     try {
       const sub = await currentSubscription();
@@ -2500,22 +2514,17 @@ function renderLineChart(box, series) {
       }
       const cfg = await loadPushConfig();
       if (!cfg.enabled || !cfg.vapid_public_key) throw new Error("push_not_configured");
-      const perm = await Notification.requestPermission();
-      if (perm !== "granted") {
-        setPushUi("Mitteilungen aktivieren", false,
-          perm === "denied"
-            ? "Benachrichtigungen sind blockiert. Bitte in den Einstellungen für diese Website erlauben."
-            : "Nicht aktiviert – du kannst es jederzeit erneut versuchen.", "err", true);
-        return;
-      }
+      if (Notification.permission !== "granted") { showPushBlocked(); return; }
       const reg = await pushRegistration();
       const newSub = await reg.pushManager.subscribe({
         userVisibleOnly: true,
         applicationServerKey: vapidKeyBytes(cfg.vapid_public_key)
       });
       await saveSubscription(newSub);
+      const check = await currentSubscription();
+      if (!check || Notification.permission !== "granted") throw new Error("push_not_confirmed");
       setPushUi("Benachrichtigungen deaktivieren", false,
-        "✓ Mitteilung aktiv. Du erhältst höchstens 1 Nachricht pro Tag. Deaktivieren geht jederzeit hier.", "ok", true);
+        "✓ Mitteilung aktiv – bestätigt. Du erhältst höchstens 1 Nachricht pro Tag. Deaktivieren geht jederzeit hier.", "ok", true);
     } catch (e) {
       console.error(e);
       setPushUi(pushBtn.textContent, false,
@@ -2532,6 +2541,7 @@ function renderLineChart(box, series) {
         onNo: () => showPushToast("Alles bleibt wie es ist: Benachrichtigungen bleiben aktiv.", "ok") });
       return;
     }
+    if ("Notification" in window && Notification.permission === "denied" && pushSupported()) { showPushBlocked(); return; }
     showPushSheet({ title: "🔔 Benachrichtigungen aktivieren?",
       text: "Dann bekommst du eine Nachricht, wenn ein Angebot auf dich wartet. Höchstens 1 Nachricht pro Tag, jederzeit deaktivierbar.",
       yesText: "Ja, aktivieren", noText: "Nein",
@@ -2551,18 +2561,19 @@ function renderLineChart(box, series) {
             "Dieser Browser kann keine Mitteilungen. Bitte Mitteilungen in den Einstellungen erlauben oder einen anderen Browser nutzen, zum Beispiel Chrome auf Samsung/Android.");
           return;
         }
-        if ("Notification" in window && Notification.permission === "denied") {
-          setPushUi("Benachrichtigungen aktivieren", false,
-            "Mitteilungen sind blockiert. Erlaube sie in den Handy-Einstellungen für diese Website/App und tippe dann hier erneut.", "err", true);
-          showPushNotice("Mitteilungen sind blockiert",
-            "Bitte erlaube Mitteilungen in den Handy-Einstellungen für diese Website/App und tippe danach hier erneut auf Aktivieren.");
-          return;
-        }
+        if ("Notification" in window && Notification.permission === "denied") { showPushBlocked(); return; }
         togglePush(); /* Ja-Tap loest sofort die System-Abfrage aus */
       },
       onNo: () => showPushToast("Okay, keine Benachrichtigungen. Du kannst sie jederzeit hier aktivieren.", "") });
   }
   if (pushBtn) pushBtn.addEventListener("click", onPushButton);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && card) refreshPushUi(); });
+  window.addEventListener("focus", () => { if (card) refreshPushUi(); });
+  try { if (navigator.permissions && navigator.permissions.query) {
+    navigator.permissions.query({ name: "notifications" }).then(st => {
+      st.onchange = () => { if (card) refreshPushUi(); };
+    }).catch(() => {});
+  } } catch (_) {}
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.addEventListener("message", e => {
       if (e.data && e.data.type === "azo-push-subscription-change") refreshPushUi();
