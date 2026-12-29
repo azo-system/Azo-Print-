@@ -727,6 +727,16 @@ label.check input[type=checkbox]{width:22px;height:22px;accent-color:var(--brand
 #vipCard #rewardBtn.ready{background:linear-gradient(180deg,#35e878,#0c8a3d)!important;color:#fff!important;border:1px solid #9dffbe!important;box-shadow:0 0 0 2px rgba(53,232,120,.6),0 0 38px rgba(46,230,107,.95),0 14px 34px rgba(0,0,0,.5)!important;cursor:pointer;animation:rewardBtnPulse 1.6s ease-in-out infinite}
 .reward-box h2{color:#3a2a05!important}.reward-box .lead{color:#4a3808!important}#v190RewardMsg{margin:12px auto 2px;max-width:340px;padding:14px 16px;border-radius:16px;border:1px solid #9dffbe;background:rgba(8,80,38,.88);color:#fff;font-weight:850;line-height:1.45;text-align:center;box-shadow:0 0 28px rgba(46,230,107,.55)}
 @media(prefers-reduced-motion:reduce){.v190-live .dot,#vipCard #rewardBtn.ready{animation:none}}
+</style><style id="azo-v221-css">
+/* AZO V221: linke Schattierung + bewegte 3D-Goldpunkte dauerhaft an + Logo oben/Stempel */
+#azoV221Shade{position:fixed;inset:0;pointer-events:none;z-index:9996;background:
+ radial-gradient(115% 85% at 0% 108%,rgba(24,12,0,.62) 0%,rgba(24,12,0,.34) 34%,transparent 62%),
+ radial-gradient(90% 70% at 108% 112%,rgba(24,12,0,.42) 0%,transparent 58%),
+ linear-gradient(200deg,transparent 55%,rgba(24,12,0,.30) 100%)}
+#azoV221Dots{position:fixed;inset:0;pointer-events:none;z-index:9997}
+.brandbar .logo img,.logo img,.v206-logo img,.v178-logo{transform:none!important;border-radius:50%;box-shadow:0 0 0 2px rgba(238,194,94,.85),0 0 26px rgba(238,194,94,.55)}
+.slot .stamp-logo,.wp-coin .stamp-logo,.v196-stamp img{transform:none!important;border-radius:50%}
+.slot.filled .stamp-logo,.wp-coin.filled .stamp-logo{opacity:1!important;filter:none!important}
 </style></head>
 <body>
 <div id="loader" role="status"><div class="spin"></div><p>Wird geladen …</p></div>
@@ -3704,5 +3714,27 @@ html[data-theme] .v138-card .muted,html[data-theme] .v138-card small,html[data-t
 .v196-stamp,.v178-gold .slot.filled,.v138-card .slot.filled{animation:v212drop .62s cubic-bezier(.2,.9,.3,1.25) both,v212ring .8s ease-out both}
 .v196-stamp:nth-child(2){animation-delay:.08s}.v196-stamp:nth-child(3){animation-delay:.16s}.v196-stamp:nth-child(4){animation-delay:.24s}.v196-stamp:nth-child(5){animation-delay:.32s}.v196-stamp:nth-child(6){animation-delay:.4s}.v196-stamp:nth-child(7){animation-delay:.48s}
 @media (prefers-reduced-motion:reduce){.v197-stage,.v197-stage::after,.v196-stamp,.slot.filled{animation:none!important}}
-</style></body>
+</style>
+<script id="azo-v221">
+(function(){if(window.__azoV221)return;window.__azoV221=1;
+var sh=document.createElement('div');sh.id='azoV221Shade';document.body.appendChild(sh);
+var c=document.createElement('canvas');c.id='azoV221Dots';document.body.appendChild(c);
+var x=c.getContext('2d'),W,H,D=[],N=90;
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+for(var i=0;i<N;i++)D.push({x:Math.random(),y:Math.random(),z:.25+Math.random()*.75,p:Math.random()*6.28,s:.4+Math.random()*.9});
+var t0=performance.now();
+function fr(t){var dt=Math.min(50,t-t0);t0=t;x.clearRect(0,0,W,H);
+ for(var i=0;i<N;i++){var d=D[i];d.y-=dt*0.000012*d.z*d.s;d.p+=dt*0.0006*d.s;
+  if(d.y<-0.02){d.y=1.02;d.x=Math.random()}
+  var px=(d.x+Math.sin(d.p)*0.012*d.z)*W,py=d.y*H,r=(0.8+2.6*d.z)*(1+0.25*Math.sin(d.p*2));
+  var g=x.createRadialGradient(px,py,0,px,py,r*3.2);
+  g.addColorStop(0,'rgba(255,238,175,'+(0.55+0.4*d.z)+')');
+  g.addColorStop(0.4,'rgba(238,194,94,'+(0.35*d.z)+')');
+  g.addColorStop(1,'rgba(238,194,94,0)');
+  x.fillStyle=g;x.beginPath();x.arc(px,py,r*3.2,0,6.29);x.fill();
+  x.fillStyle='rgba(255,246,210,'+(0.6+0.4*d.z)+')';x.beginPath();x.arc(px,py,r,0,6.29);x.fill();}
+ requestAnimationFrame(fr)}
+requestAnimationFrame(fr);})();
+</script>
+</body>
 </html>
