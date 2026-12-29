@@ -263,6 +263,8 @@ footer a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;b
  }
  function holderName(){
    var h=txt('holderInput'); if(h){savedHolder=poss(h);return savedHolder}
+   var hl=txt('holderLine').replace(/\s+Stempelkarte$/,''); if(hl&&hl!=='Meine'){savedHolder=poss(stripPoss(hl));return savedHolder}
+   var nv=txt('v190NameView').replace(/^Dein Name:\s*/,''); if(nv&&nv!=='Dein Name'){savedHolder=poss(stripPoss(nv));return savedHolder}
    if(/karte\.html$/.test(location.pathname)){
      var b=txt('brandName'),s=txt('slogan');
      if(b&&/['\u2019]s$/i.test(b)&&s&&stripPoss(b)!==s){savedHolder=b;return b}
@@ -291,10 +293,61 @@ footer a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;b
      if(bs)bs.style.display='none';
    }
  }
- sync();setInterval(sync,700);
+ sync();setInterval(sync,250);
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sync);
  setTimeout(sync,400);setTimeout(sync,1500);
 })();
 </script>
+
+<style id="v194-fix">
+/* V194: Screenshot-Fehler: Kontrast, Ecken-Glyphe raus, Kronen Gold wie Logo */
+.v138-corner{display:none!important}
+.v190-live{display:none!important}/* V194 Live raus */
+.v138-brand small,.v138-shop [data-v138-number],.v138-shop .v193-holder,.v138-shop span{color:var(--text)!important;opacity:.94}
+.v138-card .slot .crown,.slot .crown,.wp-coin .crown{color:#c9962e!important}
+html[data-theme-variant] body .v138-card .slot.filled .crown,html[data-theme-variant] body .slot.filled .crown,html[data-theme-variant] body .wp-coin.filled .crown{color:#eec25e!important;opacity:1!important;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6)) drop-shadow(0 0 6px rgba(238,194,94,.45))!important}
+html[data-theme-variant] body .v138-card .slot:not(.filled) .crown,html[data-theme-variant] body .slot:not(.filled) .crown,html[data-theme-variant] body .wp-coin:not(.filled) .crown{color:#c9962e!important;opacity:.34!important}
+.v138-card .slot.filled,.slot.filled{border-color:#eec25e!important}
+main{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
+footer{padding-bottom:calc(14px + env(safe-area-inset-bottom))!important}
+footer a,footer span{color:var(--text)!important;opacity:.92;text-decoration:none!important}
+</style>
+
+<style id="v196-einzigartig">
+/* V196: 12 Prinzipien -> 100% AZO eigen. OAK-Ruhe + lokale Waerme + Stempel-Moment + System + Motion. Kein fremdes Branding. */
+:root{--v196-gold:#eec25e;--v196-gold2:#b98a3e;--v196-cream:#f7f1e3;--v196-emerald:#0d3b2e}
+body{background-image:radial-gradient(circle at 50% -10%,rgba(238,194,94,.14),transparent 42%),radial-gradient(rgba(238,194,94,.055) 1px,transparent 1.4px)!important;background-size:auto,26px 26px!important}
+h1,h2,.bn,#offerTitle{font-family:Georgia,'Times New Roman',serif!important;letter-spacing:.01em}
+.eyebrow{letter-spacing:.28em!important;text-transform:uppercase}
+.logo img{transform:none!important}
+.btn.primary{position:relative;overflow:hidden}
+.btn.primary:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);animation:v196sweep 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes v196sweep{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.v138-card{box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px rgba(238,194,94,.25),0 0 42px rgba(238,194,94,.12)!important}
+.slot.filled .crown{animation:v196snap .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes v196snap{from{transform:scale(1.45);opacity:.2}to{transform:scale(1);opacity:1}}
+.v196-hero{margin:18px 0;padding:26px 18px 20px;text-align:center;border:1px solid rgba(238,194,94,.35);border-radius:24px;background:linear-gradient(180deg,rgba(13,59,46,.55),rgba(0,0,0,.25));box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.v196-hero h2{margin:0;font-size:clamp(1.9rem,8vw,2.7rem);line-height:1.05;color:var(--v196-cream)}
+.v196-hero h2 em{color:var(--v196-gold);font-style:normal}
+.v196-hero p{margin:12px 0 4px;font-weight:700;letter-spacing:.04em}
+.v196-crowns{display:flex;justify-content:center;gap:10px;margin:16px 0 6px}
+.v196-crowns span{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(238,194,94,.6);color:var(--v196-gold);font-size:22px;background:rgba(0,0,0,.3);animation:v196float 3.2s ease-in-out infinite}
+.v196-crowns span:nth-child(2){animation-delay:.4s}.v196-crowns span:nth-child(3){animation-delay:.8s}.v196-crowns span:nth-child(4){animation-delay:1.2s}.v196-crowns span:nth-child(5){animation-delay:1.6s}
+@keyframes v196float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.v196-stories{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.v196-stories span{padding:8px 12px;border-radius:999px;border:1px solid rgba(238,194,94,.4);font-size:.86rem;font-weight:700}
+.v196-stories b{color:var(--v196-gold)}
+:focus-visible{outline:3px solid var(--v196-gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.v196-crowns span,.btn.primary:after,.slot.filled .crown{animation:none!important}}
+</style>
+<script id="v196-einzigartig-js">(function(){try{
+var p=location.pathname;
+if(/index\.html$/.test(p)||p.endsWith('/')){
+ var hero=document.querySelector('.v138-index')||document.querySelector('.hero'); if(hero&&!document.querySelector('.v196-hero')){
+  var s=document.createElement('section');s.className='v196-hero';s.setAttribute('aria-label','AZO Geschichten');
+  s.innerHTML='<div class="v196-crowns" aria-hidden="true"><span>♛</span><span>♛</span><span>♛</span><span>♛</span><span>♛</span></div><h2>Stammgäste gehen <em>leise.</em></h2><p>Keine App. Kein Konto. Nur scannen.</p><div class="v196-stories"><span><b>1</b> Döner</span><span><b>2</b> Barber</span><span><b>3</b> Café</span><span><b>4</b> Bäckerei</span><span><b>5</b> Konditorei</span><span><b>6</b> Nägel / Lash</span><span><b>7</b> Übersicht</span></div>';
+  hero.before(s);
+ }}
+}catch(e){}})();</script>
 </body>
 </html>
