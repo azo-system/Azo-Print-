@@ -2673,9 +2673,17 @@ function renderLineChart(box, series) {
         const g = f.repeat(stamps) + o.repeat(Math.max(0, goal - stamps));
         return goal === 10 ? g.slice(0,5) + "  " + g.slice(5) : g; })() };
   }
-  // v171: Vorschau = echte Pass-Farbe. Onyx Platin (dark) ist
-  // ehrlich schwarz, Emerald (green) das gruene Free-Preset.
-  const WALLET_PRESET_BG = { green:"#0f766e", blue:"#1e3a8a", dark:"#171717",
+  // v171 Wallet-Fix: Vorschau-BG = Provider-Preset-Farbe, so
+  // ehrlich wie belegt. Provider-Doku nennt nur Preset-Namen
+  // (dark/blue/green/red/purple/orange), keine Hex-Werte.
+  // green = #0a8f3c: echtes knallgruenes Pass-Gruen (Screenshot-
+  // Befund v124, Vorschau-Wert v126-v148). Die alte Farbe war
+  // ein Rest aus v168 und zeigte eine falsche Farbe, das
+  // Preset 'green' selbst war immer gruen. dark = ehrlich
+  // schwarz (iPhone-Pass). blue/purple/red/orange = seit v126
+  // unveraenderte Naeherung an die Presets, Hex nicht vom
+  // Provider bestaetigt - Geraete-Sicht bleibt der Beweis.
+  const WALLET_PRESET_BG = { green:"#0a8f3c", blue:"#1e3a8a", dark:"#171717",
     purple:"#581c87", red:"#7f1d1d", orange:"#9a3412" };
   function wpQrSvg() {
     let seed = 42; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
@@ -2697,18 +2705,18 @@ function renderLineChart(box, series) {
     card.style.color = "#fff"; card.style.border = "1px solid rgba(255,255,255,.18)";
     card.style.borderRadius = "18px"; card.style.padding = "20px";
     const head = el("div", "wp-head");
-    const hl = el("span", null, d.headline); hl.style.color = "rgba(255,255,255,.75)";
+    const hl = el("span", null, d.headline); hl.style.color = "rgba(255,255,255,.95)";
     head.appendChild(hl);
     const hf = el("span", null, "");
     hf.style.marginLeft = "auto"; hf.style.textAlign = "right";
     const hfl = el("small", null, "STEMPEL");
-    hfl.style.display = "block"; hfl.style.color = "rgba(255,255,255,.55)";
+    hfl.style.display = "block"; hfl.style.color = "rgba(255,255,255,.88)";
     hfl.style.letterSpacing = ".08em"; hfl.style.fontSize = ".66rem";
     const hfv = el("b", null, d.stamps + "/" + d.goal); hfv.style.fontSize = "1.25rem";
     hf.append(hfl, hfv); head.appendChild(hf); card.appendChild(head);
     if (d.showStamps) {
       const lab = el("p", "small", "♛ AZO STEMPELKARTE");
-      lab.style.color = "rgba(255,255,255,.55)"; lab.style.margin = "26px 0 4px";
+      lab.style.color = "rgba(255,255,255,.88)"; lab.style.margin = "26px 0 4px";
       lab.style.letterSpacing = ".04em"; card.appendChild(lab);
       const crowns = el("div", null, d.visual);
       crowns.setAttribute("role", "img");
@@ -2719,7 +2727,7 @@ function renderLineChart(box, series) {
     const fields = el("div", "wp-fields"); fields.style.marginTop = "34px";
     const addField = (label, value) => {
       const f = el("div"); const sm = el("small", null, label);
-      sm.style.color = "rgba(255,255,255,.55)"; f.appendChild(sm);
+      sm.style.color = "rgba(255,255,255,.88)"; f.appendChild(sm);
       const b = el("b", null, value); b.style.fontSize = "1.05rem"; f.appendChild(b);
       fields.appendChild(f);
     };
@@ -2743,7 +2751,7 @@ function renderLineChart(box, series) {
     if (!d.footer && !d.offerText) back.appendChild(el("b", null, "Noch leer – Rückseiten-Text oben eintragen."));
     container.appendChild(back);
   }
-  const WALLET_PRESETS = [["", "Auto", "linear-gradient(135deg,#171717,#aeb6c0)"], ["dark", "Onyx Platin", "#171717"], ["green", "Emerald Grün", "#0f766e"], ["blue", "Saphir Blau", "#1e3a8a"], ["purple", "Amethyst Violett", "#581c87"], ["red", "Rubin Bordeaux", "#7f1d1d"], ["orange", "Kupfer Orange", "#9a3412"]];
+  const WALLET_PRESETS = [["", "Auto", "linear-gradient(135deg,#171717,#aeb6c0)"], ["dark", "Onyx Platin", "#171717"], ["green", "Emerald Grün", "#0a8f3c"], ["blue", "Saphir Blau", "#1e3a8a"], ["purple", "Amethyst Violett", "#581c87"], ["red", "Rubin Bordeaux", "#7f1d1d"], ["orange", "Kupfer Orange", "#9a3412"]];
   function buildWalletPresetGrid() {
     const grid = $("walletPresetGrid"); if (!grid) return;
     grid.replaceChildren();
@@ -2761,7 +2769,7 @@ function renderLineChart(box, series) {
     const d = walletPreviewData();
     renderWalletPass($("walletPreviewApple"), "apple", d);
     renderWalletPass($("walletPreviewGoogle"), "google", d);
-    $("walletPreviewNote").textContent = "Vorschau: " + (WALLET_PRESET_LABEL[d.preset] || "Onyx Platin") + ", Apple und Android gleicher Pass. Farbe oben ändern + speichern ändert Vorschau und Pass. Beispiel " + d.stamps + "/" + d.goal + ", Karten-Nr. 0001.";
+    $("walletPreviewNote").textContent = "Vorschau: " + (WALLET_PRESET_LABEL[d.preset] || "Onyx Platin") + ", Apple und Android gleicher Pass, Farbe wie auf dem Pass (Preset, angenähert). Farbe oben ändern + speichern ändert Vorschau und Pass. Beispiel " + d.stamps + "/" + d.goal + ", Karten-Nr. 0001.";
     document.querySelectorAll("#walletStripStyle .seg").forEach(n =>
       n.setAttribute("aria-pressed", String(n.dataset.wstrip === walletStripStyle)));
     buildWalletPresetGrid();
@@ -3286,7 +3294,7 @@ function qrEncode(text) {
       b.appendChild(mini);
       b.appendChild(el("span", "tname", t.name));
       b.appendChild(el("span", "tsub", THEME_SUB[id] + " · " + (t.variant === "light" ? "Hell" : "Dunkel")));
-      b.addEventListener("click", () => { selectedTheme = id; syncThemeEditor(); preview(); });
+      b.addEventListener("click", () => { selectedTheme = id; syncThemeEditor(); preview(); if (typeof renderWalletPreview === "function") renderWalletPreview(); });
       grid.appendChild(b);
     }
     document.querySelectorAll("#themeMode .seg").forEach(n =>
@@ -3295,7 +3303,7 @@ function qrEncode(text) {
   function syncThemeEditor() { buildThemeGrid(); if (typeof buildFlyerThemeGrid === "function") buildFlyerThemeGrid(); }
   $("themeMode").addEventListener("click", e => {
     const b = e.target.closest("[data-mode]"); if (!b) return;
-    selectedMode = b.dataset.mode; syncThemeEditor(); preview();
+    selectedMode = b.dataset.mode; syncThemeEditor(); preview(); if (typeof renderWalletPreview === "function") renderWalletPreview();
   });
   onThemeSchemeChange = () => { buildThemeGrid(); scheduleFlyer(); };
   buildThemeGrid();
