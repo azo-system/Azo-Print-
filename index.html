@@ -2363,15 +2363,14 @@ html[data-theme] .btn{border-color:rgba(243,217,130,.65)!important}
 html[data-theme] .v138-card,html[data-theme] .v178-gold{background:linear-gradient(155deg,#f7e3a1,#f3d982 38%,#dcb95e 72%,#c9a24b)!important;color:#2e2108!important}
 html[data-theme] .v138-card .muted,html[data-theme] .v138-card small,html[data-theme] .v178-gold .muted{color:#5c4517!important}
 </style>
-<style id="v209-foil-gyro">
-/* V210 Sync: 3D-Foil, gegenlaeufiger Schatten, Gyro nur nach Erlaubnis */
+<style id="v209-foil">
+/* V210 Sync: 3D-Foil, gegenlaeufiger Schatten */
 .v138-card{--foil-x:0;--foil-y:0}
 .v138-card.v209-live{animation:none!important;transition:transform .18s ease-out,box-shadow .18s ease-out;transform:perspective(950px) rotateY(calc(var(--foil-x)*4deg)) rotateX(calc(var(--foil-y)*-3deg));box-shadow:calc(var(--foil-x)*-22px) calc(26px + var(--foil-y)*-12px) 54px rgba(0,0,0,.5),0 0 0 1px rgba(238,194,94,.25),0 0 42px rgba(238,194,94,.12)!important}
 .v138-card.v209-live::before{background:radial-gradient(420px 240px at calc(50% + var(--foil-x)*38%) calc(18% + var(--foil-y)*30%),rgba(255,244,200,.34),rgba(238,194,94,.10) 45%,transparent 70%)!important}
-.v209-gyro-btn{display:block;margin:10px auto 0;max-width:100%}
-@media (prefers-reduced-motion:reduce){.v138-card.v209-live{animation:none!important;transform:none!important;transition:none!important}.v209-gyro-btn{display:none!important}}
+@media (prefers-reduced-motion:reduce){.v138-card.v209-live{animation:none!important;transform:none!important;transition:none!important}}
 </style>
-<script id="v209-foil-gyro-js">
+<script id="v209-foil-js">
 (function(){
  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(reduce)return;
@@ -2388,16 +2387,7 @@ html[data-theme] .v138-card .muted,html[data-theme] .v138-card small,html[data-t
    });
    card.addEventListener('pointerleave',clearFoil);
  });
- /* Gyro: Listener erst nach ausdruecklicher Erlaubnis (iOS requestPermission) */
- var gyroOn=false,baseBeta=null,baseGamma=null;
- function onOrient(e){
-   if(e.beta==null||e.gamma==null)return;
-   if(baseBeta==null){baseBeta=e.beta;baseGamma=e.gamma}
-   setFoil(Math.max(-1,Math.min(1,(e.gamma-baseGamma)/18)),Math.max(-1,Math.min(1,(e.beta-baseBeta)/18)));
- }
- var needsPerm=typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function';
- var hasGyro=typeof DeviceOrientationEvent!=='undefined';
- /* V224: kein 3D-Button, 3D bleibt dauerhaft an */
+ /* V224: kein 3D-Schalter, Karte bewegt sich nur mit 3D-Effekten */
 })();
 </script>
 <style id="v211-tausch">/* V212: Ladenname und Karten-Nr. tauschen Plaetze */
