@@ -5407,8 +5407,8 @@ var c=document.createElement('canvas');c.id='azoV221Dots';document.body.appendCh
 var x=c.getContext('2d'),W,H,D=[],N=90;
 function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
 for(var i=0;i<N;i++)D.push({x:Math.random(),y:Math.random(),z:.25+Math.random()*.75,p:Math.random()*6.28,s:.4+Math.random()*.9});
-var t0=performance.now();
-function fr(t){var dt=Math.min(50,t-t0);t0=t;x.clearRect(0,0,W,H);
+/* V227 Schnee: laeuft nur ohne Beruehrung, pausiert bei Touch/Pointer */var paused=false,activePtr={};function ptrOn(e){activePtr[e.pointerId||'touch']=1;paused=true}function ptrOff(e){delete activePtr[e.pointerId||'touch'];if(!Object.keys(activePtr).length)paused=false}addEventListener('pointerdown',ptrOn,{passive:true,capture:true});addEventListener('pointerup',ptrOff,{passive:true,capture:true});addEventListener('pointercancel',ptrOff,{passive:true,capture:true});addEventListener('touchstart',function(){paused=true},{passive:true,capture:true});addEventListener('touchend',function(e){if(!e.touches||!e.touches.length){activePtr={};paused=false}},{passive:true,capture:true});addEventListener('touchcancel',function(){activePtr={};paused=false},{passive:true,capture:true});window.__azoSnowPaused=function(){return paused};var t0=performance.now();
+function fr(t){var dt=paused?0:Math.min(50,t-t0);t0=t;x.clearRect(0,0,W,H);
  for(var i=0;i<N;i++){var d=D[i];d.y+=dt*0.000035*d.z*d.s;d.p+=dt*0.0006*d.s;
   if(d.y>1.02){d.y=-0.02;d.x=Math.random()}
   var px=(d.x+Math.sin(d.p)*0.02*d.z)*W,py=d.y*H,r=(0.8+2.6*d.z)*(1+0.25*Math.sin(d.p*2));
