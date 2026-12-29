@@ -10,18 +10,18 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="AZO Stempelkarte">
 <meta property="og:description" content="Digitale Stempelkarte ohne App und ohne Konto. QR scannen, Stempel sammeln, Prämie sichern.">
-<meta property="og:image" content="https://azo-system.github.io/Azo-Print-/azo-logo.svg">
+<meta property="og:image" content="https://azo-system.github.io/Azo-Print-/icon-512.png">
 <meta property="og:url" content="https://azo-system.github.io/Azo-Print-/studio.html">
 <link rel="canonical" href="https://azo-system.github.io/Azo-Print-/studio.html">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://azo-system.github.io/Azo-Print-/azo-logo.svg">
+<meta name="twitter:image" content="https://azo-system.github.io/Azo-Print-/icon-512.png">
 <title>Studio – Stempelkarte</title>
 <script>
 /* v127: Manifest SOFORT (synchron im Head) auf den richtigen Shop setzen.
    iOS liest das Manifest beim "Zum Home-Bildschirm" u.U. bevor spaeteres JS
    laeuft; die generische Manifest-URL startete sonst ohne ?shop. */
 (function(){try{
-  var V="172",valid=function(s){return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(s||"")?s:null};
+  var V="176",valid=function(s){return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(s||"")?s:null};
   var shop=valid((new URLSearchParams(location.search).get("shop")||"").trim().toLowerCase());
   if(!shop){var cards=[],hints=[];
     for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||"",m;
@@ -35,7 +35,7 @@
   l.href=known?("manifest-"+shop+".webmanifest?v="+V):("manifest.webmanifest?v="+V);
   document.currentScript.parentNode.appendChild(l);
   if(shop)window.__azoResolvedShop=shop;
-}catch(e){var l=document.createElement("link");l.rel="manifest";l.href="manifest.webmanifest?v=172";document.currentScript.parentNode.appendChild(l);}})();
+}catch(e){var l=document.createElement("link");l.rel="manifest";l.href="manifest.webmanifest?v=176";document.currentScript.parentNode.appendChild(l);}})();
 </script>
 <link rel="icon" type="image/svg+xml" href="azo-logo.svg">
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
@@ -354,6 +354,10 @@ body{background:var(--bg)!important}
 }
 @page flyer{size:A5 portrait;margin:0}
 #flyerPrint{page:flyer}
+  #flyerPrint.all6{display:grid!important;grid-template-columns:1fr 1fr;gap:4mm}
+  #flyerPrint.all6 img{width:100%;height:auto}
+  @page flyer6{size:A4 portrait;margin:8mm}
+  #flyerPrint.all6{page:flyer6}
 
 
 @media print{
@@ -598,6 +602,17 @@ body{-webkit-overflow-scrolling:touch;overscroll-behavior-y:auto}
     <p class="status" id="obStatus" aria-live="polite"></p>
   </form>
 
+  <form id="adminGateForm" class="card gold hidden" style="max-width:460px;margin:30px auto">
+    <h2>Admin-Bereich</h2>
+    <p class="muted" style="line-height:1.55">Einmal Admin-PIN + Sondercode eingeben. Danach bist du in dieser Sitzung drin – auch beim Audit wird kein Code mehr gefragt.</p>
+    <label for="adminGatePin">Admin-PIN</label>
+    <input id="adminGatePin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN eingeben">
+    <label for="adminGateCode">Sondercode</label>
+    <input id="adminGateCode" type="password" autocomplete="off" placeholder="Sondercode eingeben">
+    <button class="btn primary" id="adminGateBtn" type="submit" style="margin-top:18px">Admin-Bereich öffnen</button>
+    <p class="status" id="adminGateStatus" aria-live="polite"></p>
+  </form>
+
   <div id="studio" class="hidden">
     <button type="button" class="studio-menu-btn" id="studioMenuBtn" aria-expanded="false" aria-controls="studioNav"><span id="studioMenuLabel">☰ Bereiche · Übersicht</span><span class="chev" aria-hidden="true">▾</span></button>
     <nav class="studio-nav studio-nav-closed" id="studioNav" aria-label="Studio-Bereiche">
@@ -821,9 +836,16 @@ body{-webkit-overflow-scrolling:touch;overscroll-behavior-y:auto}
           <label for="flyerLink">QR-Link (genau dieser Link steckt im QR-Code, veränderbar)</label>
           <input id="flyerLink" inputmode="url" autocomplete="off">
           <button class="btn small ghost" id="flyerLinkReset" type="button">QR-Link auf meine Stempelkarte zurücksetzen</button>
+          <label>Druck-Modus</label>
+          <div class="segments" id="flyerPrintMode" role="group" aria-label="Flyer Druck-Modus">
+            <button class="seg" type="button" data-pmode="single" aria-pressed="true">Einzel A5</button>
+            <button class="seg" type="button" data-pmode="all6" aria-pressed="false">Alle 6 auf 1 Blatt</button>
+          </div>
           <div class="flyer-actions">
             <button class="btn primary" id="downloadPngBtn" type="button">A5-Aufsteller herunterladen</button>
             <button class="btn" id="shareFlyerBtn" type="button">Aufsteller teilen</button>
+            <button class="btn" id="printFlyerBtn" type="button">Flyer drucken / PDF</button>
+            <button class="btn ghost" id="downloadAll6Btn" type="button">Alle 6 Farben herunterladen</button>
           </div>
           <p class="muted" id="flyerReadable" style="font-weight:700;line-height:1.5">Der QR-Code führt direkt zu deiner digitalen Stempelkarte – ohne App, ohne Konto.<br>Ziel: <span id="flyerReadableUrl"></span></p>
           <p class="status" id="flyerStatus" aria-live="polite"></p>
@@ -930,7 +952,7 @@ body{-webkit-overflow-scrolling:touch;overscroll-behavior-y:auto}
 
     <section class="card">
       <h2>Audit – Wer hat was gemacht?</h2>
-      <p class="muted small" style="line-height:1.55">Ganz einfach: Admin-PIN + Zusatzcode eingeben, „Alles anzeigen“ tippen – fertig. Filter nur wenn du willst.</p>
+      <p class="muted small" style="line-height:1.55">Du bist als Admin drin. „Alles anzeigen“ tippen – fertig, kein Code mehr nötig. Filter nur wenn du willst.</p>
       <div class="audit-quick" id="auditQuick" role="group" aria-label="Schnellfilter">
         <button type="button" data-quick="alle" aria-pressed="true">Alle</button>
         <button type="button" data-quick="heute" aria-pressed="false">Heute</button>
@@ -1097,7 +1119,7 @@ if (SHOP) {
     }
   } catch (_) {}
 }
-const APP_VERSION = "172";
+const APP_VERSION = "176";
 (function installShopManifest(){
   if (!SHOP) return;
   try {
@@ -1177,7 +1199,7 @@ function requireShop() {
     box.style.cssText = "display:grid;gap:10px;margin-top:16px";
     [["azo","AZO"],["food-lover","Food Lover"],["hausmeisterservice-il","Hausmeisterservice IL"]].forEach(([slug,name]) => {
       const a = document.createElement("a"); a.className = "btn primary"; a.textContent = name;
-      a.href = "karte.html?shop=" + encodeURIComponent(slug) + "&v=172"; box.appendChild(a);
+      a.href = "karte.html?shop=" + encodeURIComponent(slug) + "&v=176"; box.appendChild(a);
     });
     const note = document.createElement("p"); note.className = "muted";
     note.textContent = "Anderer Laden? Bitte den QR-Code im Laden erneut scannen.";
@@ -1379,6 +1401,7 @@ function deviceTheme(){try{const v=JSON.parse(localStorage.getItem(deviceThemeKe
   if(v&&THEMES[v.id]&&["light","dark","auto"].includes(v.mode))return{id:v.id,mode:v.mode}}catch(_){}return null}
 function effectiveTheme(shop){return deviceTheme()||shopTheme(shop)}
 function openDeviceThemePicker(){
+  if(document.querySelector('[aria-label="Farbe auf diesem Gerät"]'))return; /* v173: nie doppelt */
   const current=deviceTheme()||shopTheme(window.__azoShop||null);
   let chosen={id:current.id,mode:current.mode};
   const back=el("div","modalback"),box=el("div","modal");
@@ -1394,7 +1417,7 @@ function openDeviceThemePicker(){
       const mini=el("span","minicard");mini.style.background="linear-gradient(135deg,"+k.accent+","+k.brand+" 58%,"+k.bg+")";
       mini.style.borderColor=k.brand;mini.style.boxShadow="inset 0 0 0 2px "+k.brand;
       const lab=el("span",null,THEMES[id].name);b.append(mini,lab);
-      b.addEventListener("click",()=>{chosen.id=id;save();done();});grid.appendChild(b);}
+      b.addEventListener("click",()=>{chosen.id=id;save();draw();});grid.appendChild(b);}
     box.querySelectorAll("[data-dmode]").forEach(n=>n.setAttribute("aria-pressed",String(n.dataset.dmode===chosen.mode)));
   }
   function save(){try{localStorage.setItem(deviceThemeKey(),JSON.stringify(chosen))}catch(_){}
@@ -1403,7 +1426,7 @@ function openDeviceThemePicker(){
   modes.setAttribute("aria-label","Hell, Dunkel oder Automatisch");
   for(const [mode,label] of [["light","Hell"],["dark","Dunkel"],["auto","Automatisch"]]){
     const b=el("button","seg",label);b.type="button";b.dataset.dmode=mode;b.setAttribute("aria-pressed","false");
-    b.addEventListener("click",()=>{chosen.mode=mode;save();done();});modes.appendChild(b);}
+    b.addEventListener("click",()=>{chosen.mode=mode;save();draw();});modes.appendChild(b);}
   const row=el("div","btnrow");
   const reset=el("button","btn ghost","Ladenfarbe verwenden");reset.type="button";reset.id="deviceThemeReset";
   const close=el("button","btn primary","Fertig");close.type="button";close.id="deviceThemeClose";close.style.width="auto";
@@ -1460,7 +1483,7 @@ function renderStamps(container, stamps, goal) {
     if (i < s) d.appendChild(crownSvg("crown"));
     d.setAttribute("aria-hidden", "true"); container.appendChild(d);
   }
-  container.setAttribute("aria-label", s + " von " + g + " Stempeln");
+  container.setAttribute("aria-label", Math.min(s,g) + " von " + g + " Stempeln");
 }
 let toastTimer = null;
 function toast(msg, actionLabel, onAction, ms) {
@@ -3001,7 +3024,10 @@ function renderLineChart(box, series) {
     finally { $("saveBtn").disabled = false; }
   });
 
-  function flyerDefaultUrl() { const u = new URL("index.html", location.href); u.searchParams.set("shop", SHOP); return u.toString(); }
+  function flyerDefaultUrl() { /* v176: QR nie auf localhost (Handy-Scan kaputt) */
+    if (/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname) || location.protocol === "file:")
+      return "https://azo-system.github.io/Azo-Print-/karte.html?shop=" + encodeURIComponent(SHOP);
+    const u = new URL("karte.html", location.href); u.searchParams.set("shop", SHOP); return u.toString(); }
   function flyerUrl() {
     try {
       const custom = (localStorage.getItem("azo_flyer_link_" + SHOP) || "").trim();
@@ -3443,8 +3469,8 @@ function qrEncode(text) {
   }
   const azoLogoImg = new Image(); azoLogoImg.src = "azo-logo.svg";
   azoLogoImg.onload = () => { try { drawFlyer(); } catch (_) {} };
-  function drawFlyer() {
-    const canvas = $("flyerCanvas"); if (!canvas) return;
+  function drawFlyer(targetCanvas, themeOverride) {
+    const canvas = targetCanvas || $("flyerCanvas"); if (!canvas) return;
     syncFlyerFields();
     const ctx = canvas.getContext("2d");
     /* v152 Erlebnis V4: Luxus Gold, 6 satte Farbwelten klar getrennt,
@@ -3458,7 +3484,8 @@ function qrEncode(text) {
       "pearl-amethyst": ["#7c3aed","#140e20","#c084fc"],
       "graphite-copper": ["#c2410c","#101114","#fb923c"]
     };
-    const pal = PAL[flyerThemeId] || PAL["obsidian-champagne"];
+    const themeId176 = themeOverride || flyerThemeId;
+    const pal = PAL[themeId176] || PAL["obsidian-champagne"];
     const SERIF = 'Georgia,"Times New Roman",serif';
     const SANS = 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
     const goal = 10;
@@ -3484,60 +3511,86 @@ function qrEncode(text) {
     gold.addColorStop(0,"#f6e27a"); gold.addColorStop(.5,"#d4af63"); gold.addColorStop(1,"#f6e27a");
     ctx.textAlign="center"; ctx.textBaseline="middle";
     rr(ctx,44,44,W-88,H-88,36); ctx.strokeStyle=gold; ctx.lineWidth=5; ctx.stroke();
-    drawCrownCanvas(ctx,CX,168,150,gold);
-    ctx.fillStyle="#f6e27a"; ctx.font="700 40px "+SANS;
-    try{ctx.letterSpacing="4px"}catch(_){}
-    ctx.fillText("♛ AZO STEMPELKARTE",CX,292);
+    /* Original-Logo oben (0 Grad, keine Neigung), rund beschnitten */
+    if (azoLogoImg.complete && azoLogoImg.naturalWidth) {
+      ctx.save(); ctx.beginPath(); ctx.arc(CX,168,92,0,Math.PI*2); ctx.clip();
+      ctx.drawImage(azoLogoImg,CX-92,76,184,184); ctx.restore();
+      ctx.beginPath(); ctx.arc(CX,168,92,0,Math.PI*2); ctx.strokeStyle=gold; ctx.lineWidth=4; ctx.stroke();
+    } else drawCrownCanvas(ctx,CX,168,150,gold);
+    ctx.fillStyle="#f6e27a"; ctx.font="700 38px "+SANS;
+    try{ctx.letterSpacing="6px"}catch(_){}
+    ctx.fillText("AZO STEMPELKARTE",CX,300);
     try{ctx.letterSpacing="0px"}catch(_){}
-    ctx.fillStyle="#fffaf0"; fitFont(ctx,headline,"700",SERIF,96,52,1500); ctx.fillText(headline,CX,392);
-    ctx.fillStyle="#f0dda6"; fitFont(ctx,brand,"700",SANS,56,34,1400); ctx.fillText(brand,CX,482);
-    if(slogan){ctx.fillStyle="rgba(255,250,240,.85)";ctx.font="500 42px "+SANS;ctx.fillText(slogan,CX,544);}
+    /* Headline wie Bild: 2 Zeilen Serif */
+    ctx.fillStyle="#fffaf0";
+    const hl = headline.replace(/\s+/g," ").trim();
+    const hlParts = hl.includes("wartet") ? ["Deine Prämie","wartet auf dich."] : wrapLines(ctx,hl,1420,2);
+    fitFont(ctx,hlParts[0],"700",SERIF,104,56,1420); ctx.fillText(hlParts[0],CX,392);
+    if (hlParts[1]) { fitFont(ctx,hlParts[1],"700",SERIF,104,56,1420); ctx.fillText(hlParts[1],CX,500); }
+    ctx.fillStyle="#f0dda6"; ctx.font="600 46px "+SANS;
+    fitFont(ctx,"10 Stempel = Prämie · "+brand,"600",SANS,46,32,1420);
+    ctx.fillText("10 Stempel = Prämie · "+brand,CX,578);
     /* 3 Schritte */
     const steps=["1  Scannen","2  Stempel sichern","3  Prämie holen"];
-    let sx=CX-660;
     ctx.font="800 40px "+SANS;
-    for(const st of steps){ const w=ctx.measureText(st).width+64;
-      rr(ctx,sx,578,w,78,39); ctx.fillStyle="rgba(0,0,0,.42)"; ctx.fill(); ctx.strokeStyle=gold; ctx.lineWidth=3; ctx.stroke();
-      ctx.fillStyle="#fffaf0"; ctx.fillText(st,sx+w/2,619); sx+=w+28; }
-    /* Schoener QR */
-    const qrSize=780,qrY=752,qrX=CX-qrSize/2;
-    rr(ctx,qrX-26,qrY-26,qrSize+52,qrSize+52,64); ctx.strokeStyle=gold; ctx.lineWidth=10; ctx.stroke();
-    rr(ctx,qrX,qrY,qrSize,qrSize,56); ctx.fillStyle="#ffffff"; ctx.fill();
-    try{const qr=qrEncode(url),cell=Math.floor((qrSize-96)/(qr.size+8)),qrPx=cell*(qr.size+8),qx=CX-qrPx/2,qy=qrY+(qrSize-qrPx)/2;
-      ctx.fillStyle="#06231b";
-      for(let r=0;r<qr.size;r++)for(let c=0;c<qr.size;c++)if(qr.modules[r][c]){
-        const x=qx+(c+4)*cell,y=qy+(r+4)*cell,rad=Math.min(7,cell*.28);
-        rr(ctx,x+1,y+1,cell-2,cell-2,rad); ctx.fill(); }
-      ctx.beginPath(); ctx.arc(CX,qrY+qrSize/2,74,0,Math.PI*2); ctx.fillStyle="#ffffff"; ctx.fill();
-      ctx.strokeStyle=gold; ctx.lineWidth=6; ctx.stroke();
-      drawCrownCanvas(ctx,CX,qrY+qrSize/2-6,96,"#b08a42");
-    }catch(e){console.error(e)}
-    /* Scan-Ecken */
-    ctx.strokeStyle="#f6e27a"; ctx.lineWidth=16; ctx.lineCap="round";
-    for(const [x,y,dx,dy] of [[qrX-58,qrY-58,1,1],[qrX+qrSize+58,qrY-58,-1,1],[qrX-58,qrY+qrSize+58,1,-1],[qrX+qrSize+58,qrY+qrSize+58,-1,-1]]){
-      ctx.beginPath(); ctx.moveTo(x+dx*110,y); ctx.lineTo(x,y); ctx.lineTo(x,y+dy*110); ctx.stroke(); }
-    ctx.fillStyle="#fffaf0"; fitFont(ctx,flyerCta,"800",SANS,68,40,1420); ctx.fillText(flyerCta,CX,1662);
-    ctx.fillStyle="#f0dda6"; fitFont(ctx,subtext,"600",SANS,48,32,1400); ctx.fillText(subtext,CX,1740);
-    /* Goldene Karte quer */
-    const cardX=174,cardY=1820,cardW=W-348,cardH=430;
-    const cg=ctx.createLinearGradient(cardX,cardY,cardX+cardW,cardY+cardH);
-    cg.addColorStop(0,"#f6e27a"); cg.addColorStop(.55,"#d4af63"); cg.addColorStop(1,"#b08a42");
-    rr(ctx,cardX,cardY,cardW,cardH,48); ctx.fillStyle=cg; ctx.fill();
-    ctx.strokeStyle="#06231b"; ctx.lineWidth=4; ctx.stroke();
-    ctx.fillStyle="#06231b"; ctx.textAlign="left"; ctx.font="800 52px "+SANS;
-    ctx.fillText("♛ AZO STEMPELKARTE",cardX+56,cardY+78);
-    ctx.textAlign="right"; ctx.font="800 48px "+SANS;
-    ctx.fillText("Karten-Nr. 0001",cardX+cardW-56,cardY+78);
-    ctx.textAlign="center";
-    const filled=7,gap=150,r=52;
+    const stepW=steps.map(st=>ctx.measureText(st).width+64);
+    let sx=CX-(stepW.reduce((a,b)=>a+b,0)+56)/2;
+    steps.forEach((st,i)=>{ const w=stepW[i];
+      rr(ctx,sx,618,w,78,39); ctx.fillStyle="rgba(0,0,0,.42)"; ctx.fill(); ctx.strokeStyle=gold; ctx.lineWidth=3; ctx.stroke();
+      ctx.fillStyle="#fffaf0"; ctx.fillText(st,sx+w/2,659); sx+=w+28; });
+    /* Goldene Karte wie Bild + IG-Kronen-Medaillons 2x5 (7 voll, 3 offen) */
+    const cardX=120,cardY=736,cardW=W-240,cardH=470;
+    const cg=ctx.createLinearGradient(cardX,cardY,cardX,cardY+cardH);
+    cg.addColorStop(0,"#f6e27a"); cg.addColorStop(.5,"#e8c877"); cg.addColorStop(1,"#d4af63");
+    rr(ctx,cardX,cardY,cardW,cardH,34); ctx.fillStyle=cg; ctx.fill();
+    ctx.strokeStyle="#8a6a24"; ctx.lineWidth=4; ctx.stroke();
+    ctx.textAlign="left"; ctx.fillStyle="#3a2a08";
+    drawCrownCanvas(ctx,cardX+66,cardY+62,64,"#3a2a08");
+    ctx.font="800 40px "+SANS; ctx.fillText("AZO STEMPELKARTE",cardX+118,cardY+66);
+    ctx.textAlign="right"; ctx.font="600 44px "+SANS;
+    ctx.fillText("Karte Nr. 1",cardX+cardW-52,cardY+62);
+    ctx.font="700 58px "+SERIF; ctx.fillText("7/10",cardX+cardW-52,cardY+126);
+    ctx.textAlign="left"; fitFont(ctx,brand,"700",SERIF,64,38,700);
+    ctx.fillText(brand,cardX+52,cardY+140);
+    const filled=7,gapX=272,gapY=132,r=56,startX=cardX+190;
     for(let i=0;i<10;i++){const rowI=i<5?0:1,col=i%5;
-      const x=CX-((4)*gap)/2+col*gap,y=cardY+176+rowI*118;
+      const x=startX+col*gapX,y=cardY+228+rowI*gapY;
       ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
-      if(i<filled){ctx.fillStyle="#06231b";ctx.fill();drawCrownCanvas(ctx,x,y-4,58,"#f6e27a");}
-      else{ctx.setLineDash([9,8]);ctx.strokeStyle="#06231b";ctx.lineWidth=4;ctx.stroke();ctx.setLineDash([]);drawCrownCanvas(ctx,x,y-4,58,"rgba(6,35,27,.60)");}}
-    ctx.fillStyle="#06231b";ctx.font="800 46px "+SANS;
-    ctx.fillText("7/10 · Noch 3 bis zur Prämie · 10 Stempel = Prämie",CX,cardY+cardH-46);
-    ctx.fillStyle="#fffaf0"; fitFont(ctx,flyerFooter,"700",SANS,44,30,1480); ctx.fillText(flyerFooter,CX,2336);
+      if(i<filled){ /* IG-Medaillon: dunkler Grund, Goldring, filigrane Goldkrone */
+        ctx.fillStyle="#2b2109"; ctx.fill();
+        ctx.strokeStyle="#8a6a24"; ctx.lineWidth=5; ctx.stroke();
+        ctx.beginPath();ctx.arc(x,y,r-9,0,Math.PI*2);
+        ctx.strokeStyle="rgba(246,226,122,.75)"; ctx.lineWidth=2; ctx.stroke();
+        drawCrownCanvas(ctx,x,y-4,82,gold);
+      } else { /* offen: gedimmt, Umriss-Krone */
+        ctx.fillStyle="rgba(58,42,8,.14)"; ctx.fill();
+        ctx.strokeStyle="rgba(58,42,8,.55)"; ctx.lineWidth=4; ctx.stroke();
+        drawCrownCanvas(ctx,x,y-4,82,"rgba(58,42,8,.45)");
+      }}
+    ctx.textAlign="center"; ctx.fillStyle="#3a2a08"; ctx.font="700 40px "+SANS;
+    ctx.fillText("Noch 3 bis zur Prämie",CX,cardY+cardH-28);
+    /* QR groß, helles Badge, dunkler Code, Ruhezone 4 Module, keine Krone im QR */
+    const qrSize=730,qrY=1266,qrX=CX-qrSize/2;
+    rr(ctx,qrX-24,qrY-24,qrSize+48,qrSize+48,60); ctx.strokeStyle=gold; ctx.lineWidth=10; ctx.stroke();
+    rr(ctx,qrX,qrY,qrSize,qrSize,52); ctx.fillStyle="#F7F4EA"; ctx.fill();
+    try{const qr=qrEncode(url),cell=Math.floor((qrSize-24)/(qr.size+8)),qrPx=cell*(qr.size+8),qx=CX-qrPx/2,qy=qrY+(qrSize-qrPx)/2;
+      ctx.fillStyle="#111111";
+      for(let r2=0;r2<qr.size;r2++)for(let c=0;c<qr.size;c++)if(qr.modules[r2][c])
+        ctx.fillRect(qx+(c+4)*cell,qy+(r2+4)*cell,cell,cell);
+    }catch(e){console.error(e)}
+    ctx.strokeStyle="#f6e27a"; ctx.lineWidth=15; ctx.lineCap="round";
+    for(const [x,y,dx,dy] of [[qrX-54,qrY-54,1,1],[qrX+qrSize+54,qrY-54,-1,1],[qrX-54,qrY+qrSize+54,1,-1],[qrX+qrSize+54,qrY+qrSize+54,-1,-1]]){
+      ctx.beginPath(); ctx.moveTo(x+dx*104,y); ctx.lineTo(x,y); ctx.lineTo(x,y+dy*104); ctx.stroke(); }
+    ctx.textAlign="center"; ctx.fillStyle="#fffaf0";
+    fitFont(ctx,flyerCta,"800",SANS,72,42,1420); ctx.fillText(flyerCta,CX,2086);
+    ctx.fillStyle="#f0dda6"; fitFont(ctx,subtext,"600",SANS,50,32,1400); ctx.fillText(subtext,CX,2164);
+    ctx.fillStyle="#fffaf0"; fitFont(ctx,flyerFooter,"700",SANS,44,30,1480); ctx.fillText(flyerFooter,CX,2252);
+    /* Theme-Badge wie Bild */
+    const THEME_LABEL={"obsidian-champagne":"LUXUS GOLD","ivory-emerald":"EMERALD GRÜN","midnight-sapphire":"SAPHIR BLAU","bordeaux-rose":"RUBIN BORDEAUX","pearl-amethyst":"AMETHYST VIOLETT","graphite-copper":"KUPFER ORANGE"};
+    const badge=THEME_LABEL[themeId176]||"";
+    ctx.font="800 34px "+SANS; const bw=ctx.measureText(badge).width+72;
+    rr(ctx,CX-bw/2,2312,bw,62,31); ctx.fillStyle=pal[2]; ctx.fill();
+    ctx.fillStyle="#1a1206"; ctx.fillText(badge,CX,2344);
     const readable=$("flyerReadableUrl");if(readable)readable.textContent=flyerDisplayUrl();
     const linkInput=$("flyerLink");if(linkInput&&document.activeElement!==linkInput)linkInput.value=url;
   }
@@ -3571,9 +3624,45 @@ function qrEncode(text) {
       await copyText(flyerUrl(), "Teilen hier nicht möglich – Link kopiert. Flyer kannst du herunterladen und weiterleiten.", () => logFlyer("link"));
     }
   });
+  let flyerPrintMode = "single";
+  if ($("flyerPrintMode")) $("flyerPrintMode").addEventListener("click", e => {
+    const b = e.target.closest("[data-pmode]"); if (!b) return;
+    flyerPrintMode = b.dataset.pmode;
+    document.querySelectorAll("#flyerPrintMode .seg").forEach(n =>
+      n.setAttribute("aria-pressed", String(n.dataset.pmode === flyerPrintMode)));
+  });
+  function flyerCanvasFor(themeId) {
+    const c = document.createElement("canvas"); c.width = FLYER_W; c.height = FLYER_H;
+    drawFlyer(c, themeId); return c;
+  }
+  if ($("downloadAll6Btn")) $("downloadAll6Btn").addEventListener("click", async () => {
+    for (const id of THEME_IDS) {
+      const blob = await new Promise(r => flyerCanvasFor(id).toBlob(r, "image/png"));
+      if (!blob) continue;
+      const a = el("a"); a.href = URL.createObjectURL(blob);
+      a.download = "azo-flyer-" + SHOP + "-" + id + ".png"; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+      await new Promise(r => setTimeout(r, 350));
+    }
+    logFlyer("png6");
+    setStatus("flyerStatus", "Alle 6 Farben heruntergeladen.", "ok");
+  });
   function prepareFlyerPrint() {
-    drawFlyer();
-    $("flyerPrintImg").src = $("flyerCanvas").toDataURL("image/png");
+    const box = $("flyerPrint"); box.replaceChildren();
+    if (flyerPrintMode === "all6") {
+      box.classList.add("all6");
+      for (const id of THEME_IDS) {
+        const img = el("img"); img.alt = "";
+        img.src = flyerCanvasFor(id).toDataURL("image/png");
+        box.appendChild(img);
+      }
+    } else {
+      box.classList.remove("all6");
+      drawFlyer();
+      const img = el("img"); img.id = "flyerPrintImg"; img.alt = "";
+      img.src = $("flyerCanvas").toDataURL("image/png");
+      box.appendChild(img);
+    }
   }
   window.addEventListener("beforeprint", prepareFlyerPrint);
   if($("printFlyerBtn")) $("printFlyerBtn").addEventListener("click", () => {
@@ -3624,6 +3713,40 @@ function qrEncode(text) {
     push: "per Push", onboarding: "beim Anlegen des Ladens", system: "automatisch" };
   let auditRows = [], auditTotal = 0, auditOffset = 0, auditLoaded = false;
   let auditToken = null, auditTokenExpires = 0;
+  /* v174: Admin-Sitzung einmal pro Browser-Sitzung (sessionStorage).
+     Gespeichert wird nur das Server-Token + Ablauf, nie PIN/Sondercode. */
+  const ADMIN_SESSION_KEY = "azo_admin_session";
+  function saveAdminSession() {
+    try { sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify(
+      { tenant: SHOP, token: auditToken, expiresAt: auditTokenExpires })); } catch (_) {}
+    syncAuditGateUi();
+  }
+  function loadAdminSession() {
+    try {
+      const v = JSON.parse(sessionStorage.getItem(ADMIN_SESSION_KEY) || "null");
+      if (v && v.tenant === SHOP && v.token && v.expiresAt > Date.now() + 15000) {
+        auditToken = v.token; auditTokenExpires = v.expiresAt; return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+  function clearAdminSession() {
+    auditToken = null; auditTokenExpires = 0;
+    try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (_) {}
+    syncAuditGateUi();
+  }
+  function adminSessionValid() {
+    return !!(auditToken && Date.now() < auditTokenExpires - 15000) || loadAdminSession();
+  }
+  function syncAuditGateUi() {
+    const ok = !!(auditToken && Date.now() < auditTokenExpires - 15000);
+    for (const id of ["auditPin", "auditCode"]) {
+      const n = $(id); if (!n) continue;
+      const wrap = n.closest("div"); if (wrap) wrap.classList.toggle("hidden", ok);
+    }
+  }
+  window.AZO_ADMIN_SESSION = { valid: adminSessionValid, clear: clearAdminSession,
+    unlock: (pin, code) => auditUnlock(pin, code), sync: syncAuditGateUi };
   const auditLabel = a => AUDIT_LABELS[a] ||
     (a ? a.replace(/_/g, " ").replace(/^./, c => c.toUpperCase()) : "Eintrag");
   { const sel = $("auditAction");
@@ -3656,9 +3779,12 @@ function qrEncode(text) {
     if (auditQuick === "push" && !p.p_area) p.p_area = "push";
     return p;
   }
-  async function auditUnlock() {
-    const pin = $("auditPin").value.trim();
-    const code = $("auditCode") ? $("auditCode").value : "";
+  async function auditUnlock(pinArg, codeArg) {
+    if (adminSessionValid()) return { status: "ok", audit_token: auditToken };
+    const pin = pinArg != null ? String(pinArg).trim()
+      : (($("adminGatePin") && $("adminGatePin").value.trim()) || $("auditPin").value.trim());
+    const code = codeArg != null ? String(codeArg)
+      : (($("adminGateCode") && $("adminGateCode").value) || ($("auditCode") ? $("auditCode").value : ""));
     const r = row(await rpc("studio_audit_unlock", { p_tenant_slug: SHOP, p_pin: pin, p_code: code || null }));
     if (!r) throw new Error("AUDIT_UNLOCK_FAILED");
     if (r.status === "pin_not_set") throw new Error("AUDIT_PIN_NOT_SET");
@@ -3669,7 +3795,10 @@ function qrEncode(text) {
     if (!r.audit_token) throw new Error("AUDIT_UNLOCK_FAILED");
     auditToken = r.audit_token;
     auditTokenExpires = r.expires_at ? new Date(r.expires_at).getTime() : Date.now() + 9 * 60000;
-    $("auditPin").value = ""; if ($("auditCode")) $("auditCode").value = ""; /* PIN/Code nicht stehen lassen */
+    $("auditPin").value = ""; if ($("auditCode")) $("auditCode").value = "";
+    if ($("adminGatePin")) $("adminGatePin").value = "";
+    if ($("adminGateCode")) $("adminGateCode").value = ""; /* PIN/Code nicht stehen lassen */
+    saveAdminSession();
     return r;
   }
   async function auditCall(name, extra) {
@@ -3679,7 +3808,7 @@ function qrEncode(text) {
         { p_tenant_slug: SHOP, p_audit_token: auditToken }, auditParams(), extra));
     } catch (err) {
       if (!String(err && err.message || "").includes("AUDIT_PIN_REQUIRED_OR_INVALID")) throw err;
-      auditToken = null; await auditUnlock(); /* Token abgelaufen: einmal neu entsperren */
+      clearAdminSession(); await auditUnlock(); /* abgelaufen: Gate erneut, kein Audit-Re-Auth */
       return rpc(name, Object.assign(
         { p_tenant_slug: SHOP, p_audit_token: auditToken }, auditParams(), extra));
     }
@@ -3714,7 +3843,7 @@ function qrEncode(text) {
     return "Jemand";
   }
   function auditCardText(r) {
-    const nr = r.card_number && r.card_number !== "0000" ? "Karten-Nr. " + r.card_number : "";
+    const nr = r.card_number && r.card_number !== "0000" ? "Karten-Nr. " + String(r.card_number).padStart(4,"0") : "";
     const holder = auditClean(r.holder_name);
     if (nr && holder) return nr + " von " + holder;
     return nr || (holder ? "die Karte von " + holder : "");
@@ -4338,7 +4467,7 @@ const quietTxt = "feste Ruhezeit 22:00–10:00 Uhr (Europe/Berlin)";
     const session = data && data.session;
     $("loginForm").classList.toggle("hidden", !!session);
     $("logoutBtn").classList.toggle("hidden", !session);
-    $("studio").classList.add("hidden"); $("onboardForm").classList.add("hidden");
+    $("studio").classList.add("hidden"); $("onboardForm").classList.add("hidden"); $("adminGateForm").classList.add("hidden");
     if (!session) { showApp(); return; }
     $("staffLine").textContent = session.user.email || "";
     let ok = false; window.AZO_IS_CHEF = false;
@@ -4348,6 +4477,14 @@ const quietTxt = "feste Ruhezeit 22:00–10:00 Uhr (Europe/Berlin)";
     } catch (_) { ok = false; }
     showApp();
     if (!ok) { $("obSlug").value = SHOP; $("onboardForm").classList.remove("hidden"); return; }
+    /* v174: Admin (chef) erst nach einmaligem Sondercode-Gate in dieser Sitzung.
+       Mitarbeiter sehen weiter nur Flyer + eigene PIN, kein Gate. */
+    if (window.AZO_IS_CHEF && !(window.AZO_ADMIN_SESSION && window.AZO_ADMIN_SESSION.valid())) {
+      $("adminGateForm").classList.remove("hidden");
+      return;
+    }
+    $("adminGateForm").classList.add("hidden");
+    if (window.AZO_ADMIN_SESSION) window.AZO_ADMIN_SESSION.sync();
     $("studio").classList.remove("hidden");
     $("flyerLink").value = flyerUrl();
     try {
@@ -4359,6 +4496,26 @@ const quietTxt = "feste Ruhezeit 22:00–10:00 Uhr (Europe/Berlin)";
     if (window.AZO_IS_CHEF) { loadWalletDesign(); loadAuditClearStatus(); loadPush(); loadEmailRoles(); }
     loadStats();
   }
+  $("adminGateForm").addEventListener("submit", async e => {
+    e.preventDefault(); $("adminGateBtn").disabled = true;
+    try {
+      await window.AZO_ADMIN_SESSION.unlock($("adminGatePin").value, $("adminGateCode").value);
+      setStatus("adminGateStatus", "");
+      await checkSession();
+    } catch (err) {
+      const m = String(err && err.message || "");
+      /* Kein Code/PIN gesetzt: nicht aussperren, Setup im Studio (Kontrolle) zeigen. */
+      if (m.includes("AUDIT_CODE_NOT_SET") || m.includes("AUDIT_PIN_NOT_SET")) {
+        window.AZO_ADMIN_GATE_SETUP = true;
+        $("adminGateForm").classList.add("hidden");
+        $("studio").classList.remove("hidden");
+        applyRoleView(); loadPremiumSettings(); loadWalletDesign();
+        loadAuditClearStatus(); loadPush(); loadEmailRoles(); loadStats();
+        setStatus("auditStatus", "Bitte zuerst Admin-PIN + Sondercode unter Kontrolle setzen. Danach gilt: einmal eingeben, Sitzung offen.", "err");
+      } else setStatus("adminGateStatus", auditFriendly(err), "err");
+    }
+    finally { $("adminGateBtn").disabled = false; }
+  });
   $("loginForm").addEventListener("submit", async e => {
     e.preventDefault(); $("loginBtn").disabled = true;
     try {
@@ -4384,6 +4541,7 @@ const quietTxt = "feste Ruhezeit 22:00–10:00 Uhr (Europe/Berlin)";
     finally{$("registerBtn").disabled=false;}
   });
   $("logoutBtn").addEventListener("click", async () => {
+    if (window.AZO_ADMIN_SESSION) window.AZO_ADMIN_SESSION.clear();
     try { await sb.auth.signOut({ scope: "local" }); } catch (_) {}
     $("staffLine").textContent = ""; await checkSession();
   });
@@ -4398,8 +4556,8 @@ const quietTxt = "feste Ruhezeit 22:00–10:00 Uhr (Europe/Berlin)";
 })();
 
 </script>
-<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js?v=172",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});</script>
-<script>(function(){try{var q=new URLSearchParams(location.search),shop=q.get('shop');document.querySelectorAll('[data-role-link]').forEach(function(a){var page=a.getAttribute('data-role-link')+'.html';a.href=page+(shop?('?shop='+encodeURIComponent(shop)+'&v=172'):'?v=172')})}catch(e){}})();</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js?v=176",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});</script>
+<script>(function(){try{var q=new URLSearchParams(location.search),shop=q.get('shop');document.querySelectorAll('[data-role-link]').forEach(function(a){var page=a.getAttribute('data-role-link')+'.html';a.href=page+(shop?('?shop='+encodeURIComponent(shop)+'&v=176'):'?v=176')})}catch(e){}})();</script>
 <script>/* v135: Focus-Trap – Tab/Shift-Tab bleibt im offenen Modal (aria-modal) */
 document.addEventListener("keydown",function(e){
   if(e.key!=="Tab")return;
