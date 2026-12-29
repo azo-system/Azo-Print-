@@ -512,10 +512,10 @@ if(page==='index'){
     if(!/^[a-z0-9-]+$/.test(shop))shop='azo';
     var labels=['1 DÖNER','2 BARBER','3 CAFÉ','4 BÄCKEREI','5 KONDITOREI','6 NÄGEL / LASH','7 UND VIELE MEHR'];
     var chips=['1 Döner','2 Barber','3 Café','4 Bäckerei','5 Konditorei','6 Nägel / Lash','7 UND VIELE MEHR'];
-    var stamps='';for(var i=0;i<10;i++){stamps+='<span class="v196-stamp'+(i<7?'':' off')+'"><img src="azo-logo.svg?v=210" alt=""></span>';}
+    var stamps='';for(var i=0;i<10;i++){stamps+='<span class="v196-stamp'+(i<7?'':' off')+'"><img src="azo-logo.svg?v=211" alt=""></span>';}
     var s=document.createElement('section');s.className='v206-hero';s.setAttribute('aria-label','AZO Stempelkarte');
     s.innerHTML='<div class="v206-brand"><b>AZO</b> STEMPELKARTE</div>'
-      +'<div class="v206-logo"><img src="azo-logo.svg?v=210" alt="AZO Stempelkarte Logo"></div>'
+      +'<div class="v206-logo"><img src="azo-logo.svg?v=211" alt="AZO Stempelkarte Logo"></div>'
       +'<h1>Stammgäste gehen <em>leise.</em></h1>'
       +'<p class="v206-claim">Keine App. Kein Konto. Nur scannen.</p>'
       +'<div class="v206-now" aria-live="off">1 DÖNER</div>'
@@ -523,7 +523,7 @@ if(page==='index'){
       +'<div class="v196-grid" role="img" aria-label="2 mal 5 Stempel mit AZO-Logo, 7 von 10 voll">'+stamps+'</div>'
       +'<div class="v206-count">7/10 · Noch 3 bis zur Prämie</div>'
       +'<p class="v206-cardnr">Karten-Nr. 0001</p>'
-      +'<a class="v206-cta" href="karte.html?shop='+encodeURIComponent(shop)+'&v=210">Karte öffnen</a>';
+      +'<a class="v206-cta" href="karte.html?shop='+encodeURIComponent(shop)+'&v=211">Karte öffnen</a>';
     var main=document.querySelector('main:not(.hidden)')||document.querySelector('main')||document.body;
     main.classList.add('v206-has-hero');main.insertBefore(s,main.firstChild);var app=document.getElementById('app');if(app&&'MutationObserver' in window){new MutationObserver(function(){if(!app.classList.contains('hidden'))s.remove();}).observe(app,{attributes:true,attributeFilter:['class']});}
     if(reduce)return;
@@ -782,5 +782,8 @@ html[data-theme] input,html[data-theme] textarea,html[data-theme] select{backgro
 html[data-theme] .btn{border-color:rgba(238,194,94,.6)!important}
 html[data-theme] .v138-card,html[data-theme] .v178-gold{background:linear-gradient(150deg,#f3d98b,#d9b45c 55%,#b98a3e)!important;color:#2e2108!important}
 html[data-theme] .v138-card .muted,html[data-theme] .v138-card small,html[data-theme] .v178-gold .muted{color:#5c4517!important}
+</style><style id="v211-tausch">/* V211: Ladenname und Karten-Nr. tauschen Plaetze */
+.v138-shop{display:flex!important;flex-direction:column-reverse!important;align-items:flex-end!important}
+.v138-shop span{margin-top:0!important;margin-bottom:5px!important}
 </style></body>
 </html>
