@@ -32,7 +32,7 @@ self.addEventListener("push", (event) => {
   try { data = event.data ? event.data.json() : {}; } catch (_) { data = {}; }
   const title = String(data.title || "Deine Stempelkarte").slice(0, 80);
   const body = String(data.body || "Es gibt Neuigkeiten bei deinem Laden.").slice(0, 240);
-  const target = validPushUrl(data.url) || { url: "./karte.html?v=202", shop: "" };
+  const target = validPushUrl(data.url) || { url: "./karte.html?v=203", shop: "" };
   const rawTag = typeof data.tag === "string" ? data.tag.replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40) : "push";
   const options = {
     body,
@@ -49,7 +49,7 @@ self.addEventListener("push", (event) => {
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   const data = event.notification.data || {};
-  const target = validPushUrl(data.url) || { url: "./karte.html?v=202", shop: "" };
+  const target = validPushUrl(data.url) || { url: "./karte.html?v=203", shop: "" };
   const targetUrl = new URL(target.url, self.registration.scope).toString();
   event.waitUntil((async () => {
     const wins = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
