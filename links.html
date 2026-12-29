@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#04120d">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AZO Stempelkarte">
-<meta property="og:description" content="Instagram und TikTok auf einen Blick. Testmonat 0 €, danach 30 €/Monat.">
+<meta property="og:description" content="Instagram und TikTok auf einen Blick. Keine App. Kein Konto. Nur scannen.">
 <meta property="og:image" content="https://azo-system.github.io/Azo-Print-/icon-512.png">
 <meta property="og:url" content="https://azo-system.github.io/Azo-Print-/links.html">
 <link rel="canonical" href="https://azo-system.github.io/Azo-Print-/links.html">
@@ -199,7 +199,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;b
 
   <!-- ============================================================
        LINKS HIER EINTRAGEN (nur diese drei Zeilen ändern):
-       TikTok:   "https://www.tiktok.com/@DEINNAME"
+       TikTok:   "https://www.tiktok.com/@azo_stempelkarte"
        Sobald ein Link eingetragen ist, wird der Button aktiv.
        ============================================================ -->
   <div id="links"></div>
@@ -225,7 +225,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;b
   });
   </script>
 
-  <p class="price">Testmonat <b>0 €</b> · danach <b>30 €/Monat</b><br>Keine Mindestlaufzeit, jederzeit abbrechbar.</p>
+  <p class="price">Stammgäste gehen leise. AZO bringt sie zurück.<br>1 Scannen · 2 Sammeln · 3 Prämie holen</p>
   <p class="cta">Kommentiere <b>KARTE</b> oder schreib mir<br>direkt eine Nachricht auf Instagram.</p>
   <footer>♛ AZO STEMPELKARTE</footer>
 </main>
@@ -481,7 +481,7 @@ var raf=0;addEventListener('scroll',function(){if(raf)return;raf=requestAnimatio
 }catch(e){}})();</script>
 <style id="v198-fix">.v197-shop.s1{left:8px}.v197-shop.s2{right:8px}.v197-shop.s3{left:6px}.v197-shop.s4{right:6px}.v197-shop.s7{bottom:10px}</style>
 
-<style id="v206-chef-profi">
+<style id="v207-chef-profi">
 /* V206 Chef-Profi: ruhige Premium-Buehne, klare Uebersicht, kein Overflow.
    Logo bleibt exakt 0 Grad, nur Goldring/Halo/Glanz als Praesentation. */
 html{scroll-behavior:smooth}
@@ -550,7 +550,7 @@ main>section:not(.v196-hero){content-visibility:auto;contain-intrinsic-size:auto
 @media print{.v206-cta,.v199-now{display:none}}
 </style>
 
-<script id="v206-chef-profi-js">(function(){try{
+<script id="v207-chef-profi-js">(function(){try{
 var page=(location.pathname.split('/').pop()||'index.html').replace('.html','')||'index';
 document.body.classList.add('v206-page-'+page);
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -568,10 +568,10 @@ if(page==='index'){
     if(!/^[a-z0-9-]+$/.test(shop))shop='azo';
     var labels=['1 DÖNER','2 BARBER','3 CAFÉ','4 BÄCKEREI','5 KONDITOREI','6 NÄGEL / LASH','7 UND VIELE MEHR'];
     var chips=['1 Döner','2 Barber','3 Café','4 Bäckerei','5 Konditorei','6 Nägel / Lash','7 UND VIELE MEHR'];
-    var stamps='';for(var i=0;i<10;i++){stamps+='<span class="v196-stamp'+(i<7?'':' off')+'"><img src="azo-logo.svg?v=206" alt=""></span>';}
+    var stamps='';for(var i=0;i<10;i++){stamps+='<span class="v196-stamp'+(i<7?'':' off')+'"><img src="azo-logo.svg?v=207" alt=""></span>';}
     var s=document.createElement('section');s.className='v206-hero';s.setAttribute('aria-label','AZO Stempelkarte');
     s.innerHTML='<div class="v206-brand"><b>AZO</b> STEMPELKARTE</div>'
-      +'<div class="v206-logo"><img src="azo-logo.svg?v=206" alt="AZO Stempelkarte Logo"></div>'
+      +'<div class="v206-logo"><img src="azo-logo.svg?v=207" alt="AZO Stempelkarte Logo"></div>'
       +'<h1>Stammgäste gehen <em>leise.</em></h1>'
       +'<p class="v206-claim">Keine App. Kein Konto. Nur scannen.</p>'
       +'<div class="v206-now" aria-live="off">1 DÖNER</div>'
@@ -579,7 +579,7 @@ if(page==='index'){
       +'<div class="v196-grid" role="img" aria-label="2 mal 5 Stempel mit AZO-Logo, 7 von 10 voll">'+stamps+'</div>'
       +'<div class="v206-count">7/10 · Noch 3 bis zur Prämie</div>'
       +'<p class="v206-cardnr">Karten-Nr. 0001</p>'
-      +'<a class="v206-cta" href="karte.html?shop='+encodeURIComponent(shop)+'&v=206">Karte öffnen</a>';
+      +'<a class="v206-cta" href="karte.html?shop='+encodeURIComponent(shop)+'&v=207">Karte öffnen</a>';
     var main=document.querySelector('main:not(.hidden)')||document.querySelector('main')||document.body;
     main.classList.add('v206-has-hero');main.insertBefore(s,main.firstChild);var app=document.getElementById('app');if(app&&'MutationObserver' in window){new MutationObserver(function(){if(!app.classList.contains('hidden'))s.remove();}).observe(app,{attributes:true,attributeFilter:['class']});}
     if(reduce)return;
