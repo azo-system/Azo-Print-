@@ -4,7 +4,7 @@
    Manifest ohne ?shop) nie aus dem HTTP-Cache wiederkommt. Alte Caches
    frueherer Versionen werden bei Aktivierung geloescht. */
 "use strict";
-const AZO_SW_VERSION = "227";
+const AZO_SW_VERSION = "228";
 const AZO_CACHE = "azo-shell-" + AZO_SW_VERSION;
 
 self.addEventListener("install", (event) => {
