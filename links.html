@@ -242,62 +242,6 @@ footer a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;b
 .v138-shop [data-v138-number]{margin-top:3px!important;letter-spacing:.06em!important;font-size:.72rem!important;white-space:nowrap}
 @media(max-width:430px){.v138-brand b{font-size:1.08rem!important}.v138-shop .v193-holder{font-size:.92rem}.v138-shop [data-v138-number]{font-size:.64rem!important}}
 </style>
-<script id="v193-karte-name-js">
-(function(){
- function txt(id){var e=document.getElementById(id);return e?(e.value!==undefined&&e.tagName==='INPUT'?e.value:e.textContent||'').trim():''}
- function poss(n){n=String(n||'').trim();if(!n)return '';if(/['\u2019]s$/i.test(n))return n;if(/[s\u00df]$/i.test(n))return n+'\u2019';return n+'\u2019s'}
- function stripPoss(n){return String(n||'').replace(/['\u2019]s$/i,'').replace(/\u2019$/,'').trim()}
- var savedHolder='';
- function shopName(){
-   var f=txt('fBrand'); if(f)return f;
-   var page=location.pathname;
-   if(/karte\.html$/.test(page)){
-     var s=txt('slogan'); if(s&&s!=='Stempelkarte')return s;
-     var b=stripPoss(txt('brandName')); if(b&&b!=='Stempelkarte')return b;
-     return 'Dein Laden';
-   }
-   if(/studio\.html$/.test(page))return txt('pvBrand')||stripPoss(txt('brandName').replace(/\s*\u00b7\s*Studio$/,''))||'Dein Laden';
-   if(/kasse\.html$/.test(page))return txt('brandName').replace(/\s*\u00b7\s*Kasse$/,'').trim()||'Dein Laden';
-   if(/links\.html$/.test(page))return 'Dein Laden';
-   return txt('brandName')||'Dein Laden';
- }
- function holderName(){
-   var h=txt('holderInput'); if(h){savedHolder=poss(h);return savedHolder}
-   var hl=txt('holderLine').replace(/\s+Stempelkarte$/,''); if(hl&&hl!=='Meine'){savedHolder=poss(stripPoss(hl));return savedHolder}
-   var nv=txt('v190NameView').replace(/^Dein Name:\s*/,''); if(nv&&nv!=='Dein Name'){savedHolder=poss(stripPoss(nv));return savedHolder}
-   if(/karte\.html$/.test(location.pathname)){
-     var b=txt('brandName'),s=txt('slogan');
-     if(b&&/['\u2019]s$/i.test(b)&&s&&stripPoss(b)!==s){savedHolder=b;return b}
-     return savedHolder;
-   }
-   return 'Max\u2019s';
- }
- function sync(){
-   var shop=shopName(),holder=holderName();
-   document.querySelectorAll('.v138-head').forEach(function(head){
-     var br=head.querySelector('.v138-brand');
-     if(br){var b=br.querySelector('b'); if(b&&b.textContent!==shop)b.textContent=shop;
-       var old=br.querySelector('.v192-holder'); if(old)old.remove();}
-     var sh=head.querySelector('.v138-shop'); if(!sh)return;
-     var em=sh.querySelector('.v193-holder');
-     if(!em){em=document.createElement('em');em.className='v193-holder';
-       var num=sh.querySelector('[data-v138-number]');
-       if(num)sh.insertBefore(em,num);else sh.appendChild(em);}
-     if(em.textContent!==holder)em.textContent=holder;
-     em.style.display=holder?'':'none';
-   });
-   /* Oben (Karte): nur Dein Laden, kein Max's darueber/darunter */
-   if(/karte\.html$/.test(location.pathname)){
-     var bn=document.getElementById('brandName'),bs=document.getElementById('slogan');
-     if(bn&&shop&&bn.textContent!==shop)bn.textContent=shop;
-     if(bs)bs.style.display='none';
-   }
- }
- sync();setInterval(sync,250);
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sync);
- setTimeout(sync,400);setTimeout(sync,1500);
-})();
-</script>
 
 <style id="v194-fix">
 /* V194: Screenshot-Fehler: Kontrast, Ecken-Glyphe raus, Kronen Gold wie Logo */
@@ -568,10 +512,10 @@ if(page==='index'){
     if(!/^[a-z0-9-]+$/.test(shop))shop='azo';
     var labels=['1 DÖNER','2 BARBER','3 CAFÉ','4 BÄCKEREI','5 KONDITOREI','6 NÄGEL / LASH','7 UND VIELE MEHR'];
     var chips=['1 Döner','2 Barber','3 Café','4 Bäckerei','5 Konditorei','6 Nägel / Lash','7 UND VIELE MEHR'];
-    var stamps='';for(var i=0;i<10;i++){stamps+='<span class="v196-stamp'+(i<7?'':' off')+'"><img src="azo-logo.svg?v=207" alt=""></span>';}
+    var stamps='';for(var i=0;i<10;i++){stamps+='<span class="v196-stamp'+(i<7?'':' off')+'"><img src="azo-logo.svg?v=208" alt=""></span>';}
     var s=document.createElement('section');s.className='v206-hero';s.setAttribute('aria-label','AZO Stempelkarte');
     s.innerHTML='<div class="v206-brand"><b>AZO</b> STEMPELKARTE</div>'
-      +'<div class="v206-logo"><img src="azo-logo.svg?v=207" alt="AZO Stempelkarte Logo"></div>'
+      +'<div class="v206-logo"><img src="azo-logo.svg?v=208" alt="AZO Stempelkarte Logo"></div>'
       +'<h1>Stammgäste gehen <em>leise.</em></h1>'
       +'<p class="v206-claim">Keine App. Kein Konto. Nur scannen.</p>'
       +'<div class="v206-now" aria-live="off">1 DÖNER</div>'
@@ -579,7 +523,7 @@ if(page==='index'){
       +'<div class="v196-grid" role="img" aria-label="2 mal 5 Stempel mit AZO-Logo, 7 von 10 voll">'+stamps+'</div>'
       +'<div class="v206-count">7/10 · Noch 3 bis zur Prämie</div>'
       +'<p class="v206-cardnr">Karten-Nr. 0001</p>'
-      +'<a class="v206-cta" href="karte.html?shop='+encodeURIComponent(shop)+'&v=207">Karte öffnen</a>';
+      +'<a class="v206-cta" href="karte.html?shop='+encodeURIComponent(shop)+'&v=208">Karte öffnen</a>';
     var main=document.querySelector('main:not(.hidden)')||document.querySelector('main')||document.body;
     main.classList.add('v206-has-hero');main.insertBefore(s,main.firstChild);var app=document.getElementById('app');if(app&&'MutationObserver' in window){new MutationObserver(function(){if(!app.classList.contains('hidden'))s.remove();}).observe(app,{attributes:true,attributeFilter:['class']});}
     if(reduce)return;
@@ -692,5 +636,136 @@ var iv=setInterval(function(){
 },250);
 }catch(e){}})();</script>
 
+<style id="v208-marke-logo-stempel">
+/* V208: Kopf = Markenzeichen, Karte = Laden's Stempelkarte, Stempel = echtes AZO-Logo */
+.brandbar .bn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(.76rem,3.7vw,1.15rem)!important;letter-spacing:.03em!important}
+.slot,.wp-coin{overflow:hidden!important;position:relative}
+.slot::after{content:none!important}
+.slot .crown,.wp-coin .crown{display:none!important}
+.slot .stamp-logo,.wp-coin .stamp-logo{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important;display:block!important;transform:none!important}
+.slot:not(.filled) .stamp-logo,.wp-coin:not(.filled) .stamp-logo{opacity:.34;filter:grayscale(.55) brightness(.75)}
+.slot.filled .stamp-logo,.wp-coin.filled .stamp-logo{opacity:1;filter:none}
+.slot.filled{border:2px solid #eec25e!important;box-shadow:0 0 0 1px rgba(238,194,94,.35),0 7px 18px rgba(0,0,0,.42)!important}
+.v138-brand b{max-width:52vw}
+</style>
+<script id="v208-marke-logo-stempel-js">
+(function(){
+ function txt(id){var e=document.getElementById(id);if(!e)return '';return (e.tagName==='INPUT'||e.tagName==='TEXTAREA'?e.value:e.textContent||'').trim().replace(/\s+/g,' ')}
+ function norm(n){return String(n||'').trim().replace(/\s+/g,' ').toLowerCase()}
+ var PLACE={'':1,'slogan':1,'spruch':1,'stempelkarte':1,'azo':1,'azo stempelkarte':1,'dein name':1,'dein name eintragen':1,'meine':1,'laden':1,'ladenname':1,'firma / ladenname':1,'studio':1,'kasse':1,'max mustermann':1};
+ function clean(n){
+   n=String(n||'').trim().replace(/\s+/g,' ');
+   n=n.replace(/\s*[·•]\s*(Studio|Kasse)$/i,'').replace(/\s+Stempelkarte$/i,'').trim();
+   if(PLACE[norm(n)])return '';
+   return n;
+ }
+ function stripPoss(n){return String(n||'').replace(/['’]s$/i,'').replace(/’$/,'').trim()}
+ function poss(n){
+   n=clean(stripPoss(n))||String(n||'').trim();
+   if(!n)return '';
+   if(/['’]s$/i.test(n))return n;
+   if(/[sß]$/i.test(n))return n+'’';
+   return n+'’s';
+ }
+ function firstName(n){n=clean(n);return n?n.split(' ')[0]:''}
+ function shopName(){
+   var page=location.pathname, shop=window.__azoShop||{};
+   if(/studio\.html$/.test(page)){
+     var active=document.activeElement&&document.activeElement.id;
+     var brand=clean(active==='fBrand2'?txt('fBrand2'):txt('fBrand'))||clean(txt('fBrand2'))||clean(shop.brand_name);
+     if(brand)return brand;
+     var owner=firstName(txt('fOwnerName'))||firstName(shop.owner_name);
+     if(owner)return owner;
+     return 'Dein Laden';
+   }
+   var b=clean(shop.brand_name);
+   if(b)return b;
+   var o=firstName(shop.owner_name);
+   if(o)return o;
+   var pv=clean(txt('pvBrand'))||clean(txt('apvBrand'));
+   if(pv)return pv;
+   return 'Dein Laden';
+ }
+ function sloganText(){
+   var page=location.pathname, shop=window.__azoShop||{};
+   var s=/studio\.html$/.test(page)?txt('fSlogan'):(shop.slogan||'');
+   s=String(s||'').trim().replace(/\s+/g,' ');
+   if(PLACE[norm(s)]||norm(s)===norm(shopName()))return '';
+   return s;
+ }
+ function holderText(){
+   var h=clean(txt('holderInput'));
+   if(!h)h=clean(txt('holderLine'));
+   if(!h)h=clean(txt('v190NameView').replace(/^Dein Name:\s*/,''));
+   if(h)return poss(h);
+   return 'Dein Name eintragen';
+ }
+ function logoStamps(){
+   document.querySelectorAll('.slot,.wp-coin').forEach(function(slot){
+     if(slot.querySelector('.stamp-logo'))return;
+     var img=document.createElement('img');
+     img.className='stamp-logo';img.src='azo-logo-stamp.jpg?v=208';img.alt='';img.loading='lazy';img.decoding='async';
+     slot.appendChild(img);
+   });
+ }
+ function sync(){
+   var shop=shopName(), cardTitle=poss(shop), holder=holderText(), page=location.pathname;
+   /* 1) Kopf: immer Markenzeichen statt Slogan/Platzhalter */
+   var bn=document.getElementById('brandName');
+   if(bn){
+     var head='♛ AZO Stempelkarte';
+     if(/studio\.html$/.test(page))head+=' · Studio';
+     if(/kasse\.html$/.test(page))head+=' · Kasse';
+     if(bn.textContent!==head)bn.textContent=head;
+   }
+   var bs=document.getElementById('slogan');
+   if(bs){
+     var sl=sloganText();
+     if(bs.textContent!==sl)bs.textContent=sl;
+     bs.style.display=sl?'':'none';
+   }
+   /* 2) Karte: Dein Laden's / Max's + darunter STEMPELKARTE; rechts Dein Name mit 's */
+   document.querySelectorAll('.v138-head').forEach(function(headEl){
+     var br=headEl.querySelector('.v138-brand');
+     if(br){
+       var b=br.querySelector('b');
+       if(b&&b.textContent!==cardTitle)b.textContent=cardTitle;
+       var small=br.querySelector('small');
+       if(small&&small.textContent!=='STEMPELKARTE')small.textContent='STEMPELKARTE';
+       var crown=br.querySelector('.v138-crown');if(crown)crown.style.display='none';
+       var old=br.querySelector('.v192-holder');if(old)old.remove();
+     }
+     var sh=headEl.querySelector('.v138-shop');
+     if(sh){
+       var strong=sh.querySelector('[data-v138-shop]');
+       if(strong){strong.style.display='none';if(strong.textContent!==shop)strong.textContent=shop;}
+       var em=sh.querySelector('.v193-holder');
+       if(!em){em=document.createElement('em');em.className='v193-holder';
+         var num=sh.querySelector('[data-v138-number]');
+         if(num)sh.insertBefore(em,num);else sh.appendChild(em);}
+       if(em.textContent!==holder)em.textContent=holder;
+       em.style.display='';
+     }
+   });
+   /* Studio-Vorschauen: Ladenname mit 's zeigen, Slogan-Feld bleibt aenderbar */
+   ['pvBrand','apvBrand','lpvBrand'].forEach(function(id){
+     var e=document.getElementById(id);
+     if(e&&e.textContent!==cardTitle+' Stempelkarte')e.textContent=cardTitle+' Stempelkarte';
+   });
+   /* Regel: Gast aendert nur eigenen Namen; Ladenname nur Admin/Chef */
+   if(/studio\.html$/.test(page)){
+     var staff=/Mitarbeiter/.test(txt('staffLine'));
+     ['fBrand','fBrand2','fOwnerName','flyerBrand'].forEach(function(id){
+       var e=document.getElementById(id); if(e){e.disabled=staff;e.readOnly=staff;
+         e.title=staff?'Ladenname darf nur der Admin ändern':'';}
+     });
+   }
+   logoStamps();
+ }
+ sync();setInterval(sync,250);
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sync);
+ setTimeout(sync,400);setTimeout(sync,1500);
+})();
+</script>
 </body>
 </html>
