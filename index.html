@@ -617,7 +617,7 @@ label.check input[type=checkbox]{width:22px;height:22px;accent-color:var(--brand
       <div class="stamps" id="stampPreview" role="img"></div><div class="v138-side" aria-hidden="true"><div class="v138-count" data-v138-count>7/10</div><div class="v138-remain" data-v138-remain>Noch 3 bis zur Prämie</div><div class="v138-gift">🎁<small>PRÄMIE</small></div></div>
       <div class="progress" aria-hidden="true"><i id="progressBar" style="width:0%"></i></div>
       <p class="muted" id="progressText" style="margin:12px 0 18px"></p>
-      <a class="btn primary" id="ctaCard" href="karte.html">Meine Stempelkarte öffnen</a>
+      <a class="btn primary" id="ctaCard" href="karte.html">Deine Karte ansehen</a>
       <p class="small muted" style="margin-top:12px">Ohne App und ohne Konto – deine Karte bleibt auf diesem Handy gespeichert.</p>
     </div>
   </section>
@@ -1519,7 +1519,7 @@ function renderLineChart(box, series) {
   else {
     /* QR erneut gescannt / Tabs geschlossen: direkt zur gespeicherten
        Karte auf diesem Geraet, gleiche Nummer, keine neue Karte. */
-    $("ctaCard").textContent = "Meine gespeicherte Karte öffnen";
+    $("ctaCard").textContent = "Deine Karte ansehen";
     if (!params.has("stay")) { location.replace($("ctaCard").href); return; }
   }
   /* V188: Wallet/Home/Nachrichten nur auf Karte, nicht auf Start */
@@ -2116,7 +2116,7 @@ if(page==='index'){
       +'<div class="v196-grid" role="img" aria-label="2 mal 5 Stempel mit AZO-Logo, 7 von 10 voll">'+stamps+'</div>'
       +'<div class="v206-count">7/10 · Noch 3 bis zur Prämie</div>'
       +'<p class="v206-cardnr">Karten-Nr. 0001</p>'
-      +'<a class="v206-cta" href="karte.html?shop='+encodeURIComponent(shop)+'&v=214">Karte öffnen</a>';
+      +'<a class="v206-cta" href="karte.html?shop='+encodeURIComponent(shop)+'&v=222">Deine Karte ansehen</a>';
     var main=document.querySelector('main:not(.hidden)')||document.querySelector('main')||document.body;
     main.classList.add('v206-has-hero');main.insertBefore(s,main.firstChild);var app=document.getElementById('app');if(app&&'MutationObserver' in window){new MutationObserver(function(){if(!app.classList.contains('hidden'))s.remove();}).observe(app,{attributes:true,attributeFilter:['class']});}
     if(reduce)return;
@@ -2189,7 +2189,7 @@ if(page==='index'){
 <p class="v207-proof">Deine Karte: <b>7/10</b> · Noch 3 bis zur Prämie</p>
 <div class="v207-steps"><span><b>1</b> Scannen — QR mit der Kamera</span><span><b>2</b> Sammeln — Stempel auf dem Handy</span><span><b>3</b> Prämie holen — Karte zeigen</span></div>
 <p class="v207-faq"><b>App nötig?</b> Nein. <b>Konto nötig?</b> Nein. <b>iPhone und Samsung?</b> Ja. <b>Einrichtung?</b> Persönlich durch AZO, mit deinem Ladenname groß auf der Karte.</p>
-<a class="v207-cta" href="karte.html?shop=azo&v=214">Demo-Karte ansehen</a>
+<a class="v207-cta" href="karte.html?shop=azo&v=222">Deine Karte ansehen</a>
 <p class="v207-sectors">Für 1 Döner · 2 Barber · 3 Café · 4 Bäckerei · 5 Konditorei · 6 Nägel/Lash · 7 UND VIELE MEHR<br>Beispiel-Prämien legt jeder Laden selbst fest.</p>
 </section>
 <style id="v208-marke-logo-stempel">
