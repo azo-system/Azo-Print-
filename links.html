@@ -512,10 +512,10 @@ if(page==='index'){
     if(!/^[a-z0-9-]+$/.test(shop))shop='azo';
     var labels=['1 DÖNER','2 BARBER','3 CAFÉ','4 BÄCKEREI','5 KONDITOREI','6 NÄGEL / LASH','7 UND VIELE MEHR'];
     var chips=['1 Döner','2 Barber','3 Café','4 Bäckerei','5 Konditorei','6 Nägel / Lash','7 UND VIELE MEHR'];
-    var stamps='';for(var i=0;i<10;i++){stamps+='<span class="v196-stamp'+(i<7?'':' off')+'"><img src="azo-logo.svg?v=211" alt=""></span>';}
+    var stamps='';for(var i=0;i<10;i++){stamps+='<span class="v196-stamp'+(i<7?'':' off')+'"><img src="azo-logo.svg?v=212" alt=""></span>';}
     var s=document.createElement('section');s.className='v206-hero';s.setAttribute('aria-label','AZO Stempelkarte');
     s.innerHTML='<div class="v206-brand"><b>AZO</b> STEMPELKARTE</div>'
-      +'<div class="v206-logo"><img src="azo-logo.svg?v=211" alt="AZO Stempelkarte Logo"></div>'
+      +'<div class="v206-logo"><img src="azo-logo.svg?v=212" alt="AZO Stempelkarte Logo"></div>'
       +'<h1>Stammgäste gehen <em>leise.</em></h1>'
       +'<p class="v206-claim">Keine App. Kein Konto. Nur scannen.</p>'
       +'<div class="v206-now" aria-live="off">1 DÖNER</div>'
@@ -523,7 +523,7 @@ if(page==='index'){
       +'<div class="v196-grid" role="img" aria-label="2 mal 5 Stempel mit AZO-Logo, 7 von 10 voll">'+stamps+'</div>'
       +'<div class="v206-count">7/10 · Noch 3 bis zur Prämie</div>'
       +'<p class="v206-cardnr">Karten-Nr. 0001</p>'
-      +'<a class="v206-cta" href="karte.html?shop='+encodeURIComponent(shop)+'&v=211">Karte öffnen</a>';
+      +'<a class="v206-cta" href="karte.html?shop='+encodeURIComponent(shop)+'&v=212">Karte öffnen</a>';
     var main=document.querySelector('main:not(.hidden)')||document.querySelector('main')||document.body;
     main.classList.add('v206-has-hero');main.insertBefore(s,main.firstChild);var app=document.getElementById('app');if(app&&'MutationObserver' in window){new MutationObserver(function(){if(!app.classList.contains('hidden'))s.remove();}).observe(app,{attributes:true,attributeFilter:['class']});}
     if(reduce)return;
@@ -768,22 +768,33 @@ var iv=setInterval(function(){
  setTimeout(sync,400);setTimeout(sync,1500);
 })();
 </script>
-<style id="v209-farben-bild">/* V209: nur Farbe wie Bild 6 Farben, Layout V208 unveraendert */
-html[data-theme="obsidian-champagne"]{--v209-top:#c69c40;--v209-mid:#8a6420;--v209-bot:#241806;--v209-panel:rgba(58,40,10,.72)}
-html[data-theme="ivory-emerald"]{--v209-top:#0b9668;--v209-mid:#066647;--v209-bot:#02231a;--v209-panel:rgba(3,48,34,.72)}
-html[data-theme="midnight-sapphire"]{--v209-top:#2066cc;--v209-mid:#14458f;--v209-bot:#041233;--v209-panel:rgba(7,32,74,.72)}
-html[data-theme="bordeaux-rose"]{--v209-top:#c81e4e;--v209-mid:#8f1138;--v209-bot:#2b0413;--v209-panel:rgba(66,7,27,.72)}
-html[data-theme="pearl-amethyst"]{--v209-top:#8336c9;--v209-mid:#57239a;--v209-bot:#1a0733;--v209-panel:rgba(43,16,82,.72)}
-html[data-theme="graphite-copper"]{--v209-top:#e88222;--v209-mid:#ad5a12;--v209-bot:#331803;--v209-panel:rgba(74,36,6,.72)}
-html[data-theme] body{background:radial-gradient(rgba(255,214,120,.55) 1px,transparent 1.6px),radial-gradient(rgba(255,214,120,.35) 1px,transparent 1.6px),linear-gradient(180deg,var(--v209-top) 0%,var(--v209-mid) 45%,var(--v209-bot) 100%)!important;background-size:90px 90px,140px 140px,100% 100%!important;background-position:0 0,45px 70px,0 0!important;background-attachment:fixed!important;color:#fff8e7!important}
-html[data-theme] .card,html[data-theme] .panel,html[data-theme] .modal,html[data-theme] .themeopt,html[data-theme] .v207-sales,html[data-theme] section{background:var(--v209-panel)!important;border-color:rgba(238,194,94,.45)!important;color:#fff8e7!important;backdrop-filter:blur(6px)}
-html[data-theme] .muted,html[data-theme] .lead,html[data-theme] small{color:#f3e5c3!important}
-html[data-theme] input,html[data-theme] textarea,html[data-theme] select{background:rgba(0,0,0,.35)!important;color:#fff8e7!important;border-color:rgba(238,194,94,.5)!important}
-html[data-theme] .btn{border-color:rgba(238,194,94,.6)!important}
-html[data-theme] .v138-card,html[data-theme] .v178-gold{background:linear-gradient(150deg,#f3d98b,#d9b45c 55%,#b98a3e)!important;color:#2e2108!important}
+<style id="v209-farben-bild">/* V212: Farben 1:1 aus Azos Bild gesampelt, Layout unveraendert */
+html[data-theme="obsidian-champagne"]{--v209-top:#ad8530;--v209-upper:#a67f31;--v209-mid:#2c1903;--v209-bot:#654c1e;--v209-panel:rgba(120,84,20,.30)}
+html[data-theme="ivory-emerald"]{--v209-top:#09966c;--v209-upper:#0a8a62;--v209-mid:#04382a;--v209-bot:#0a5c42;--v209-panel:rgba(4,80,58,.30)}
+html[data-theme="midnight-sapphire"]{--v209-top:#306acf;--v209-upper:#2a5cb4;--v209-mid:#0d1c4a;--v209-bot:#1d3a7d;--v209-panel:rgba(16,48,110,.32)}
+html[data-theme="bordeaux-rose"]{--v209-top:#b91d3a;--v209-upper:#a11a32;--v209-mid:#4d0d18;--v209-bot:#77132d;--v209-panel:rgba(110,14,38,.32)}
+html[data-theme="pearl-amethyst"]{--v209-top:#944ec1;--v209-upper:#8446a7;--v209-mid:#3d185c;--v209-bot:#592d84;--v209-panel:rgba(82,38,130,.32)}
+html[data-theme="graphite-copper"]{--v209-top:#c85813;--v209-upper:#ac4a0f;--v209-mid:#481705;--v209-bot:#813e13;--v209-panel:rgba(130,58,10,.32)}
+html[data-theme] body{background:radial-gradient(rgba(255,226,150,.95) 1.1px,transparent 1.7px),radial-gradient(rgba(255,214,120,.75) 1px,transparent 1.6px),radial-gradient(rgba(255,240,190,.6) .8px,transparent 1.3px),radial-gradient(120% 70% at 85% 100%,rgba(255,205,110,.28),transparent 55%),linear-gradient(180deg,var(--v209-top) 0%,var(--v209-upper) 18%,var(--v209-mid) 48%,var(--v209-mid) 68%,var(--v209-bot) 100%)!important;background-size:37px 37px,61px 61px,89px 89px,100% 100%,100% 100%!important;background-position:0 0,19px 27px,43px 11px,0 0,0 0!important;background-attachment:fixed!important;color:#fff8e7!important}
+html[data-theme] .card,html[data-theme] .panel,html[data-theme] .modal,html[data-theme] .themeopt,html[data-theme] .v207-sales,html[data-theme] section{background:var(--v209-panel)!important;border-color:rgba(243,217,130,.55)!important;color:#fff8e7!important;backdrop-filter:blur(3px)}
+html[data-theme] .muted,html[data-theme] .lead,html[data-theme] small{color:#f7ead0!important}
+html[data-theme] input,html[data-theme] textarea,html[data-theme] select{background:rgba(0,0,0,.28)!important;color:#fff8e7!important;border-color:rgba(243,217,130,.55)!important}
+html[data-theme] .btn{border-color:rgba(243,217,130,.65)!important}
+html[data-theme] .v138-card,html[data-theme] .v178-gold{background:linear-gradient(155deg,#f7e3a1,#f3d982 38%,#dcb95e 72%,#c9a24b)!important;color:#2e2108!important}
 html[data-theme] .v138-card .muted,html[data-theme] .v138-card small,html[data-theme] .v178-gold .muted{color:#5c4517!important}
-</style><style id="v211-tausch">/* V211: Ladenname und Karten-Nr. tauschen Plaetze */
+</style><style id="v211-tausch">/* V212: Ladenname und Karten-Nr. tauschen Plaetze */
 .v138-shop{display:flex!important;flex-direction:column-reverse!important;align-items:flex-end!important}
 .v138-shop span{margin-top:0!important;margin-bottom:5px!important}
+</style><style id="v212-motion">/* V212 High-End Motion: Licht, Kamera-Push, Logo-Reveal, Stempel-Fall */
+@keyframes v212cam{0%{transform:scale(1.14);filter:brightness(.45) saturate(.75)}45%{filter:brightness(1.12) saturate(1.08)}100%{transform:scale(1);filter:brightness(1) saturate(1)}}
+@keyframes v212beam{0%{opacity:0;transform:translateX(-130%) skewX(-18deg)}35%{opacity:.85}100%{opacity:0;transform:translateX(230%) skewX(-18deg)}}
+@keyframes v212drop{0%{transform:translateY(-46px) scale(1.9);opacity:0;filter:brightness(1.8)}55%{transform:translateY(3px) scale(.9);opacity:1}75%{transform:translateY(-2px) scale(1.05)}100%{transform:none;opacity:1;filter:none}}
+@keyframes v212ring{0%{box-shadow:0 0 0 0 rgba(238,194,94,.75)}100%{box-shadow:0 0 0 22px rgba(238,194,94,0)}}
+.v197-stage{animation:v212cam 2.6s cubic-bezier(.16,.84,.24,1) both;overflow:hidden}
+.v197-stage::after{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:34%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,240,190,.34),transparent);animation:v212beam 2.2s .35s cubic-bezier(.2,.7,.2,1) both;z-index:20}
+.v200-orbit-on .v197-logo{filter:drop-shadow(0 18px 34px rgba(0,0,0,.65)) drop-shadow(0 0 34px rgba(238,194,94,.55))}
+.v196-stamp,.v178-gold .slot.filled,.v138-card .slot.filled{animation:v212drop .62s cubic-bezier(.2,.9,.3,1.25) both,v212ring .8s ease-out both}
+.v196-stamp:nth-child(2){animation-delay:.08s}.v196-stamp:nth-child(3){animation-delay:.16s}.v196-stamp:nth-child(4){animation-delay:.24s}.v196-stamp:nth-child(5){animation-delay:.32s}.v196-stamp:nth-child(6){animation-delay:.4s}.v196-stamp:nth-child(7){animation-delay:.48s}
+@media (prefers-reduced-motion:reduce){.v197-stage,.v197-stage::after,.v196-stamp,.slot.filled{animation:none!important}}
 </style></body>
 </html>
