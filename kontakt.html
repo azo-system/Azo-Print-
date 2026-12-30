@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AZO Stempelkarte: Seite ansehen oder direkt eine E-Mail schreiben.">
+<title>AZO Stempelkarte – Seite &amp; E-Mail</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{
+    font-family:Arial,Helvetica,sans-serif;
+    color:#fff8e7;
+    background:
+      radial-gradient(circle at 18% 12%,rgba(246,227,172,.28) 0 2px,transparent 3px),
+      radial-gradient(circle at 82% 20%,rgba(246,227,172,.22) 0 2px,transparent 3px),
+      radial-gradient(circle at 70% 82%,rgba(246,227,172,.18) 0 2px,transparent 3px),
+      linear-gradient(160deg,#0b5b43 0%,#063d2e 48%,#021f18 100%);
+    display:grid;
+    place-items:center;
+    padding:24px 16px;
+  }
+  main{
+    width:min(100%,460px);
+    text-align:center;
+    padding:34px 24px 28px;
+    border:1px solid rgba(246,227,172,.72);
+    border-radius:28px;
+    background:rgba(2,31,24,.72);
+    box-shadow:0 24px 70px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.14);
+  }
+  img{width:112px;height:112px;object-fit:contain;display:block;margin:0 auto 14px}
+  .brand{letter-spacing:.16em;font-weight:700;color:#f6e3ac;font-size:14px}
+  h1{font-family:Georgia,'Times New Roman',serif;font-size:38px;line-height:1.08;margin:16px 0 12px;color:#fff8e7}
+  p{font-size:17px;line-height:1.5;margin:0 auto 24px;color:#f4ead2;max-width:360px}
+  .actions{display:grid;gap:14px}
+  a.button{
+    display:block;
+    padding:18px 20px;
+    border-radius:18px;
+    text-decoration:none;
+    font-size:20px;
+    font-weight:800;
+    line-height:1.25;
+  }
+  a.button small{display:block;font-size:14px;font-weight:600;margin-top:4px}
+  a.site{background:linear-gradient(180deg,#ffe9a8,#c79a35);color:#173d2c;box-shadow:0 12px 28px rgba(199,154,53,.28)}
+  a.email{background:rgba(255,248,231,.08);color:#fff8e7;border:1px solid rgba(246,227,172,.78)}
+  .note{font-size:14px;margin:22px 0 0;color:#d8cda9}
+  a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <img src="azo-logo.svg" alt="AZO Stempelkarte Logo">
+  <div class="brand">♛ AZO STEMPELKARTE</div>
+  <h1>Ein QR-Code.<br>Beide Wege.</h1>
+  <p>Sieh dir AZO direkt an oder schreib mir eine E-Mail. Preis und Kundenunterlage schicke ich dir persönlich als 2. Nachricht.</p>
+  <div class="actions">
+    <a class="button site" href="./?shop=azo&amp;v=275">AZO-Seite ansehen<small>Demo direkt öffnen</small></a>
+    <a class="button email" href="mailto:amin-azo@muse.ai?subject=KARTE&amp;body=Hallo%20AZO%2C%20ich%20will%20mehr%20erfahren.%20Bitte%20schick%20mir%20Preis%20und%20Kundenunterlage.">E-Mail schreiben<small>amin-azo@muse.ai · Betreff: KARTE</small></a>
+  </div>
+  <p class="note">Keine App. Kein Konto. Nur scannen.</p>
+</main>
+</body>
+</html>
