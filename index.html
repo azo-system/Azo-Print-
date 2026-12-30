@@ -58,7 +58,7 @@ body{background:var(--azo-early-bg,#04120d)}
    iOS liest das Manifest beim "Zum Home-Bildschirm" u.U. bevor spaeteres JS
    laeuft; die generische Manifest-URL startete sonst ohne ?shop. */
 (function(){try{
-  var V="269",valid=function(s){return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(s||"")?s:null};
+  var V="270",valid=function(s){return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(s||"")?s:null};
   var shop=valid((new URLSearchParams(location.search).get("shop")||"").trim().toLowerCase());
   if(!shop){var cards=[],hints=[];
     for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||"",m;
@@ -1403,7 +1403,7 @@ if (SHOP) {
     }
   } catch (_) {}
 }
-const APP_VERSION = "269";
+const APP_VERSION = "270";
 (function installShopManifest(){
   if (!SHOP) return;
   try {
