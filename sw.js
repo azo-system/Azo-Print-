@@ -4,7 +4,7 @@
    Manifest ohne ?shop) nie aus dem HTTP-Cache wiederkommt. Alte Caches
    frueherer Versionen werden bei Aktivierung geloescht. */
 "use strict";
-const AZO_SW_VERSION = "261";
+const AZO_SW_VERSION = "262";
 const AZO_CACHE = "azo-shell-" + AZO_SW_VERSION;
 
 self.addEventListener("install", (event) => {
@@ -81,7 +81,7 @@ self.addEventListener("fetch", (event) => {
   if (u.origin !== self.location.origin) return; /* Supabase/API nie anfassen */
   const fresh = req.mode === "navigate" || /\.(?:html|js|webmanifest)$/.test(u.pathname);
   if (!fresh) return;
-  event.respondWith(fetch(req, { cache: "no-store" }).catch(() => fetch(req)));
+  event.respondWith(fetch(req.url, { cache: "no-store", credentials: "same-origin" }).catch(() => fetch(req)));
 });
 
 /* Subscription kann vom Browser erneuert werden: Seite informieren, damit
