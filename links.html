@@ -220,6 +220,11 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
  box-shadow:inset 62px -82px 104px rgba(0,0,0,.5),inset -28px 40px 76px rgba(255,205,110,.16)!important}
 .v234-shop img,.v196-hero img{filter:saturate(1.06) contrast(1.03)}
 .card{box-shadow:inset 40px -56px 84px rgba(24,12,0,.22),0 22px 50px rgba(0,0,0,.4)}
+</style><style id="v259-marke-gesperrt">/* V259: Markenkopf, Foto und Logo systemseitig gesperrt.
+   Logo immer 0 Grad, ohne Verzerrung und ohne Umfaerbung.
+   Aenderung an Foto/Logo nur durch Admin nach Freigabe. */
+.brandbar .logo img,.logo img,.v206-logo img,.v178-logo,.profile-logo,.stamp-logo,.wp-coin img{transform:none!important;rotate:0deg!important;filter:none!important;object-fit:contain!important}
+#fLogoUrl,#fPhotoUrl{display:none!important}
 </style></head>
 <body>
 <main class="wrap">
@@ -271,7 +276,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
   <p class="price">Stammgäste gehen leise. AZO bringt sie zurück.<br>1 Scannen · 2 Sammeln · 3 Prämie holen</p>
   <p class="cta">Kommentiere <b>KARTE</b> oder schreib mir<br>direkt eine Nachricht auf Instagram.</p>
   <p class="cta" style="font-size:15px">Email: <a href="mailto:amin-azo@muse.ai" style="color:#f6e3ac">amin-azo@muse.ai</a><br>Insta: @azo_stempelkarte</p>
-  <footer><a id="footAzo" href="index.html?shop=azo&amp;v=258" aria-label="AZO Stempelkarte – zur Start-Ansicht">♛ AZO STEMPELKARTE</a> · Impressum: AZO Stempelkarte, Amine Lrhoul · Email: amin-azo@muse.ai</footer>
+  <footer><a id="footAzo" href="index.html?shop=azo&amp;v=259" aria-label="AZO Stempelkarte – zur Start-Ansicht">♛ AZO STEMPELKARTE</a> · Impressum: AZO Stempelkarte, Amine Lrhoul · Email: amin-azo@muse.ai</footer>
 </main>
 
 <style id="v193-karte-name">
@@ -556,10 +561,10 @@ if(page==='index'){
     if(!/^[a-z0-9-]+$/.test(shop))shop='azo';
     var labels=['1 DÖNER','2 BARBER','3 CAFÉ','4 BÄCKEREI','5 KONDITOREI','6 NÄGEL / LASH','7 ÜBERSICHT'];
     var chips=['1 Döner','2 Barber','3 Café','4 Bäckerei','5 Konditorei','6 Nägel / Lash','7 ÜBERSICHT'];
-    var stamps='';for(var i=0;i<10;i++){stamps+='<span class="v196-stamp'+(i<7?'':' off')+'"><img src="azo-logo.svg?v=258" alt=""></span>';}
+    var stamps='';for(var i=0;i<10;i++){stamps+='<span class="v196-stamp'+(i<7?'':' off')+'"><img src="azo-logo.svg?v=259" alt=""></span>';}
     var s=document.createElement('section');s.className='v206-hero';s.setAttribute('aria-label','AZO Stempelkarte');
     s.innerHTML='<div class="v206-brand"><b>AZO</b> STEMPELKARTE</div>'
-      +'<div class="v206-logo"><img src="azo-logo.svg?v=258" alt="AZO Stempelkarte Logo"></div>'
+      +'<div class="v206-logo"><img src="azo-logo.svg?v=259" alt="AZO Stempelkarte Logo"></div>'
       +'<h1>Stammgäste gehen <em>leise.</em></h1>'
       +'<p class="v206-claim">Keine App. Kein Konto. Nur scannen.</p>'
       +'<div class="v206-now" aria-live="off">1 DÖNER</div>'
@@ -567,7 +572,7 @@ if(page==='index'){
       +'<div class="v196-grid" role="img" aria-label="2 mal 5 Stempel mit AZO-Logo, 7 von 10 voll">'+stamps+'</div>'
       +'<div class="v206-count">7/10 · Noch 3 bis zur Prämie</div>'
       +'<p class="v206-cardnr">Karten-Nr. 0001</p>'
-      +'<a class="v206-cta" href="karte.html?shop='+encodeURIComponent(shop)+'&v=258">Deine Karte ansehen</a>';
+      +'<a class="v206-cta" href="karte.html?shop='+encodeURIComponent(shop)+'&v=259">Deine Karte ansehen</a>';
     var main=document.querySelector('main:not(.hidden)')||document.querySelector('main')||document.body;
     main.classList.add('v206-has-hero');main.insertBefore(s,main.firstChild);var app=document.getElementById('app');if(app&&'MutationObserver' in window){new MutationObserver(function(){if(!app.classList.contains('hidden'))s.remove();}).observe(app,{attributes:true,attributeFilter:['class']});}
     if(reduce)return;
@@ -758,7 +763,7 @@ var iv=setInterval(function(){
    /* 1) Kopf: immer Markenzeichen statt Slogan/Platzhalter */
    var bn=document.getElementById('brandName');
    if(bn){
-     var head='♛ AZO Stempelkarte';
+     var head='♛ AZO STEMPELKARTE';
      if(/studio\.html$/.test(page))head+=' · Studio';
      if(/kasse\.html$/.test(page))head+=' · Kasse';
      if(bn.textContent!==head)bn.textContent=head;
@@ -862,7 +867,7 @@ function fr(t){var dt=paused?0:Math.min(50,t-t0);t0=t;x.clearRect(0,0,W,H);
  requestAnimationFrame(fr)}
 requestAnimationFrame(fr);})();
 </script>
-<script>/*footAzoShop*/(function(){var a=document.getElementById("footAzo");if(!a)return;var shop=new URLSearchParams(location.search).get("shop")||"azo";a.href="index.html?shop="+encodeURIComponent(shop)+"&v=258";})();</script>
+<script>/*footAzoShop*/(function(){var a=document.getElementById("footAzo");if(!a)return;var shop=new URLSearchParams(location.search).get("shop")||"azo";a.href="index.html?shop="+encodeURIComponent(shop)+"&v=259";})();</script>
 <style id="v258-hell-lesbar">/* V258: Hell-Ansicht lesbar. Helle Karten = dunkle Schrift.
    Gold-Karte, VIP-Karte und Start-Hero bleiben unveraendert. */
 html[data-theme-variant="light"] .card:not(.v138-card):not(.v178-gold):not(#vipCard),
