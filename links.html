@@ -191,7 +191,35 @@ main.wrap,#app,.wrap{position:relative;z-index:1}
 .brandbar .logo img,.logo img,.v206-logo img,.v178-logo{transform:none!important;border-radius:50%;box-shadow:0 0 0 2px rgba(238,194,94,.85),0 0 26px rgba(238,194,94,.55)}
 .slot .stamp-logo,.wp-coin .stamp-logo,.v196-stamp img{transform:none!important;border-radius:50%}
 .slot.filled .stamp-logo,.wp-coin.filled .stamp-logo{opacity:1!important;filter:none!important}
-</style><style id="v228-overlay-fix">#azoV221Shade{display:none!important}#azoV221Dots{z-index:0!important;opacity:.32}.wrap,main,nav{position:relative;z-index:2}.modalback{z-index:10000!important}</style></head>
+</style><style id="v228-overlay-fix">#azoV221Shade{display:none!important}#azoV221Dots{z-index:0!important;opacity:.32}.wrap,main,nav{position:relative;z-index:2}.modalback{z-index:10000!important}</style><style id="azo-v239-kino">
+/* AZO V239 Premium-Kino: Farben krasser, goldene Punkte, Schatten unten links.
+   Punkte/Schatten nur Hintergrund (z-index 0), nie vor Text/Karte/QR. */
+#azoV221Shade{display:block!important;opacity:.85!important;background:
+ radial-gradient(125% 92% at 0% 112%,rgba(10,4,0,.82) 0%,rgba(10,4,0,.48) 36%,transparent 66%),
+ radial-gradient(85% 62% at 112% -8%,rgba(255,196,86,.20) 0%,transparent 58%),
+ linear-gradient(205deg,transparent 48%,rgba(10,4,0,.42) 100%)!important}
+#azoV221Dots{opacity:.55!important;z-index:0!important}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.9;
+ background-image:
+  radial-gradient(circle,rgba(255,226,150,.95) 1.3px,transparent 2px),
+  radial-gradient(circle,rgba(240,190,90,.85) 1px,transparent 1.7px),
+  radial-gradient(circle,rgba(255,240,200,.75) .8px,transparent 1.4px),
+  radial-gradient(circle,rgba(222,170,80,.65) 1.8px,transparent 2.8px);
+ background-size:67px 67px,113px 113px,41px 41px,173px 173px;
+ background-position:6px 10px,34px 52px,18px 26px,80px 120px;
+ animation:azoV239fall 26s linear infinite}
+@keyframes azoV239fall{to{background-position:6px 144px,34px 278px,18px 108px,80px 466px}}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
+.wrap,main,nav{position:relative;z-index:2}
+.modalback{z-index:10000!important}
+#v234Start{background:radial-gradient(125% 72% at 50% 0%,#3d6bff 0%,#1b46c4 38%,#0b2470 72%,#050f38 100%)!important;
+ box-shadow:inset 90px -120px 140px rgba(0,0,0,.62),inset -40px 60px 110px rgba(120,170,255,.28),0 30px 70px rgba(0,0,0,.55)!important}
+#v234Start::before{opacity:.95!important;background-size:52px 52px,89px 89px!important}
+.v234-stage{background:radial-gradient(95% 95% at 50% 40%,#0f8a6c 0%,#0a5c48 52%,#03241e 100%)!important;
+ box-shadow:inset 70px -90px 110px rgba(0,0,0,.66),inset -30px 44px 80px rgba(255,205,110,.20)!important}
+.v234-shop img,.v196-hero img{filter:saturate(1.28) contrast(1.07)}
+.card{box-shadow:inset 46px -64px 90px rgba(24,12,0,.28),0 22px 50px rgba(0,0,0,.42)}
+</style></head>
 <body>
 <main class="wrap">
   <div class="crown" aria-hidden="true">♛</div>
@@ -525,10 +553,10 @@ if(page==='index'){
     if(!/^[a-z0-9-]+$/.test(shop))shop='azo';
     var labels=['1 DÖNER','2 BARBER','3 CAFÉ','4 BÄCKEREI','5 KONDITOREI','6 NÄGEL / LASH','7 ÜBERSICHT'];
     var chips=['1 Döner','2 Barber','3 Café','4 Bäckerei','5 Konditorei','6 Nägel / Lash','7 ÜBERSICHT'];
-    var stamps='';for(var i=0;i<10;i++){stamps+='<span class="v196-stamp'+(i<7?'':' off')+'"><img src="azo-logo.svg?v=235" alt=""></span>';}
+    var stamps='';for(var i=0;i<10;i++){stamps+='<span class="v196-stamp'+(i<7?'':' off')+'"><img src="azo-logo.svg?v=239" alt=""></span>';}
     var s=document.createElement('section');s.className='v206-hero';s.setAttribute('aria-label','AZO Stempelkarte');
     s.innerHTML='<div class="v206-brand"><b>AZO</b> STEMPELKARTE</div>'
-      +'<div class="v206-logo"><img src="azo-logo.svg?v=235" alt="AZO Stempelkarte Logo"></div>'
+      +'<div class="v206-logo"><img src="azo-logo.svg?v=239" alt="AZO Stempelkarte Logo"></div>'
       +'<h1>Stammgäste gehen <em>leise.</em></h1>'
       +'<p class="v206-claim">Keine App. Kein Konto. Nur scannen.</p>'
       +'<div class="v206-now" aria-live="off">1 DÖNER</div>'
@@ -536,7 +564,7 @@ if(page==='index'){
       +'<div class="v196-grid" role="img" aria-label="2 mal 5 Stempel mit AZO-Logo, 7 von 10 voll">'+stamps+'</div>'
       +'<div class="v206-count">7/10 · Noch 3 bis zur Prämie</div>'
       +'<p class="v206-cardnr">Karten-Nr. 0001</p>'
-      +'<a class="v206-cta" href="karte.html?shop='+encodeURIComponent(shop)+'&v=235">Deine Karte ansehen</a>';
+      +'<a class="v206-cta" href="karte.html?shop='+encodeURIComponent(shop)+'&v=239">Deine Karte ansehen</a>';
     var main=document.querySelector('main:not(.hidden)')||document.querySelector('main')||document.body;
     main.classList.add('v206-has-hero');main.insertBefore(s,main.firstChild);var app=document.getElementById('app');if(app&&'MutationObserver' in window){new MutationObserver(function(){if(!app.classList.contains('hidden'))s.remove();}).observe(app,{attributes:true,attributeFilter:['class']});}
     if(reduce)return;
