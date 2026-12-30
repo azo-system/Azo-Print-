@@ -1117,12 +1117,20 @@ main{padding-bottom:calc(28px + env(safe-area-inset-bottom))!important}
 @media print{.azo-bottom-nav{display:none!important}body{padding-bottom:0!important}}
 </style>
 <style id="azo-v270-a5-einfach">
-/* V288: Tresen wie PDF V287 Energie - A5 einzeln + alle 6 A4 quer, sonst einfach wie V270 */
+/* V289: Tresen wie PDF V287 Energie + Farbauswahl sichtbar - A5 einzeln + alle 6 A4 quer, sonst einfach wie V270 */
 #flyerAll6Wrap{margin-top:18px}
 #flyerAll6Canvas{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.35)}
 #flyerAll6Wrap h3{margin:0 0 10px;font-size:1.05rem}
 #downloadAll6A4Btn{width:100%;margin-top:12px;min-height:56px;font-size:1.05rem;font-weight:900}
-#flyerThemeLabel,#flyerThemeGrid,#flyerThemeMode{display:none!important}
+#flyerThemeMode{display:none!important}
+#flyerThemeLabel{display:block!important;font-size:1.12rem;font-weight:900;margin:6px 0 2px}
+#flyerColorHint{margin:0 0 10px;line-height:1.45}
+#flyerThemeGrid{display:grid!important;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px}
+#flyerThemeGrid .themeopt{position:relative;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;min-height:98px;padding:10px 8px;text-align:center;font-weight:900;line-height:1.2;border-radius:16px}
+#flyerThemeGrid .minicard{width:100%;height:46px;border-radius:12px;border:2px solid rgba(212,175,55,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 18px rgba(0,0,0,.30)}
+#flyerThemeGrid .themeopt[aria-checked="true"]{border-color:#d4af37;box-shadow:0 0 0 3px rgba(212,175,55,.55),0 12px 26px rgba(0,0,0,.32)}
+#flyerThemeGrid .themeopt[aria-checked="true"]::after{content:"✓";position:absolute;top:6px;right:8px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#d4af37;color:#173d2c;font-weight:900;box-shadow:0 4px 10px rgba(0,0,0,.35)}
+@media(max-width:520px){#flyerThemeGrid{grid-template-columns:repeat(2,1fr)}#flyerThemeGrid .themeopt{min-height:94px}}
 .flyer-wrap{grid-template-columns:minmax(0,420px)!important;justify-content:center}
 .flyer-wrap>div>label,.flyer-wrap>div>input,.flyer-wrap>div>textarea,.flyer-wrap>div>.v190-stack,.flyer-wrap>div>.segments,#flyerTextReset,#flyerLinkReset,#shareFlyerBtn,#downloadAll6Btn,#flyerReadable{display:none!important}
 .flyer-actions{display:grid!important;gap:10px;margin-top:14px}
@@ -1369,7 +1377,8 @@ main{padding-bottom:calc(28px + env(safe-area-inset-bottom))!important}
 
     <section class="card gold">
       <h2>🖨️ Tresen / Tisch – DIN A5 + alle 6 DIN A4 quer</h2>
-      <label id="flyerThemeLabel">Farbwelt für den Flyer</label>
+      <label id="flyerThemeLabel">🎨 Farbe für den Flyer wählen</label>
+      <p class="muted small" id="flyerColorHint">Tippe eine Farbe an. Die Vorschau unten ändert sich sofort. Herunterladen und Drucken nehmen genau diese Farbe.</p>
       <div class="theme-grid" id="flyerThemeGrid" role="radiogroup" aria-labelledby="flyerThemeLabel"></div>
       <div class="segments" id="flyerThemeMode" role="group" aria-label="Flyer Hell, Dunkel oder Automatisch">
         <button class="seg" type="button" data-fmode="light" aria-pressed="false">Hell</button>
@@ -1681,7 +1690,7 @@ if (SHOP) {
     }
   } catch (_) {}
 }
-const APP_VERSION = "288";
+const APP_VERSION = "289";
 (function installShopManifest(){
   if (!SHOP) return;
   try {
@@ -3602,8 +3611,8 @@ function renderLineChart(box, series) {
 
   function flyerDefaultUrl() { /* V288: ein QR fuer Seite + E-Mail + Insta & TikTok, Shop bleibt erhalten */
     if (/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname) || location.protocol === "file:")
-      return "https://azo-system.github.io/Azo-Print-/kontakt.html?shop=" + encodeURIComponent(SHOP) + "&v=288";
-    const u = new URL("kontakt.html", location.href); u.searchParams.set("shop", SHOP); u.searchParams.set("v", "288"); return u.toString(); }
+      return "https://azo-system.github.io/Azo-Print-/kontakt.html?shop=" + encodeURIComponent(SHOP) + "&v=289";
+    const u = new URL("kontakt.html", location.href); u.searchParams.set("shop", SHOP); u.searchParams.set("v", "289"); return u.toString(); }
   function flyerUrl() {
     try {
       const custom = (localStorage.getItem("azo_flyer_link_" + SHOP) || "").trim();
@@ -3919,7 +3928,7 @@ function qrEncode(text) {
   try {
     const ft = JSON.parse(localStorage.getItem("azo_flyer_theme_v152_" + SHOP) || "{}");
     if (THEMES[ft.id]) flyerThemeId = ft.id;
-    if (["light","dark","auto"].includes(ft.mode)) flyerMode = ft.mode;
+    flyerMode = "dark"; /* V289: Energie-Farben wie PDF, keine Hell/Dunkel-Auswahl noetig */
   } catch (_) {}
   function saveFlyerTheme() { try { localStorage.setItem("azo_flyer_theme_v152_" + SHOP, JSON.stringify({ id: flyerThemeId, mode: flyerMode })); } catch (_) {} }
   const FLYER_SYNC = [["flyerBrand","fBrand"],["flyerSlogan","fSlogan"],["flyerOffer","fOfferTitle"],["flyerGoal","fGoal"]];
@@ -3981,9 +3990,11 @@ function qrEncode(text) {
       const b = el("button", "themeopt"); b.type = "button"; b.dataset.flyerTheme = id;
       b.setAttribute("role", "radio");
       b.setAttribute("aria-checked", String(id === flyerThemeId));
-      const FLYER_NAMES={"obsidian-champagne":"Luxus Gold","ivory-emerald":"Emerald Grün","midnight-sapphire":"Saphir Blau","bordeaux-rose":"Rubin Bordeaux","pearl-amethyst":"Amethyst Violett","graphite-copper":"Kupfer Orange"}; b.setAttribute("aria-label", "Flyer-Farbwelt " + (FLYER_NAMES[id]||t.name));
+      const FLYER_NAMES={"obsidian-champagne":"1 · Luxus Gold","ivory-emerald":"2 · Emerald Grün","midnight-sapphire":"3 · Saphir Blau","bordeaux-rose":"4 · Rubin Bordeaux","pearl-amethyst":"5 · Amethyst Violett","graphite-copper":"6 · Kupfer Orange"};
+      const FLYER_BASE={"obsidian-champagne":"#e59b00","ivory-emerald":"#00c88c","midnight-sapphire":"#005dff","bordeaux-rose":"#f4002d","pearl-amethyst":"#9e09fe","graphite-copper":"#ff6100"};
+      b.setAttribute("aria-label", "Flyer-Farbe " + (FLYER_NAMES[id]||t.name));
       const mini = el("div", "minicard");
-      mini.style.background = "linear-gradient(155deg," + k.accent + "," + k.brand + " 58%," + k.bg + ")";
+      mini.style.background = "linear-gradient(155deg," + (FLYER_BASE[id]||k.brand) + " 0%," + (FLYER_BASE[id]||k.brand) + " 55%,rgba(0,0,0,.55) 135%)";
       mini.style.borderColor = k.brand; mini.style.color = k.text;
       const crown = crownSvg("mc-crown"); crown.style.color = k.brandText;
       mini.appendChild(crown);
@@ -3991,7 +4002,7 @@ function qrEncode(text) {
       mini.appendChild(l1);
       b.appendChild(mini);
       b.appendChild(el("span", "tname", FLYER_NAMES[id]||t.name));
-      b.addEventListener("click", () => { flyerThemeId = id; saveFlyerTheme(); buildFlyerThemeGrid(); scheduleFlyer(); });
+      b.addEventListener("click", () => { flyerThemeId = id; flyerMode = "dark"; saveFlyerTheme(); buildFlyerThemeGrid(); scheduleFlyer(); setStatus("flyerStatus", "Farbe gewählt: " + (FLYER_NAMES[id]||t.name) + ". Vorschau, Herunterladen und Drucken nutzen diese Farbe.", "ok"); });
       grid.appendChild(b);
     }
     document.querySelectorAll("#flyerThemeMode .seg").forEach(n =>
