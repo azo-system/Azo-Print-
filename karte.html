@@ -1248,7 +1248,7 @@ main{padding-bottom:calc(28px + env(safe-area-inset-bottom))!important}
 <a href="studio.html" data-role-link="studio"><b>👑 Admin</b></a>
 </nav>
 
-  <section id="welcome" class="card gold v138-card hidden" data-v138-card style="text-align:center"><span class="v138-corner tl" aria-hidden="true">❦</span><span class="v138-corner tr" aria-hidden="true">❦</span><span class="v138-corner bl" aria-hidden="true">❦</span><span class="v138-corner br" aria-hidden="true">❦</span><div class="v138-head"><div class="v138-brand"><span class="v138-crown" aria-hidden="true">♛</span><b>AZO</b><small>STEMPELKARTE</small></div><div class="v138-shop"><strong data-v138-shop>Dein Laden’s</strong><span data-v138-number>Karten-Nr. 0001</span></div></div><a class="insta-line" data-insta-line href="https://www.instagram.com/azo_stempelkarte/" target="_blank" rel="noopener">INSTAGRAM:@azo_stempelkarte</a>
+  <section id="welcome" class="card gold v138-card hidden" data-v138-card style="text-align:center"><span class="v138-corner tl" aria-hidden="true">❦</span><span class="v138-corner tr" aria-hidden="true">❦</span><span class="v138-corner bl" aria-hidden="true">❦</span><span class="v138-corner br" aria-hidden="true">❦</span><div class="v138-head"><div class="v138-brand"><span class="v138-crown" aria-hidden="true">♛</span><b>AZO</b><small>STEMPELKARTE</small></div><div class="v138-shop"><strong data-v138-shop>Dein Laden’s</strong><span data-v138-number>Karten-Nr. 0001</span></div></div><a class="insta-line" data-insta-fixed="azo" href="https://www.instagram.com/azo_stempelkarte/" target="_blank" rel="noopener">INSTAGRAM:@azo_stempelkarte</a>
     <div class="eyebrow">Willkommen</div>
     <h1 id="welcomeTitle" style="font-size:2rem"></h1>
     <p class="lead" id="welcomeText"></p>
@@ -1282,7 +1282,7 @@ main{padding-bottom:calc(28px + env(safe-area-inset-bottom))!important}
   <section id="cardView" class="hidden">
     <div id="winback" class="banner winback hidden" role="status"><div class="bt" id="winbackTitle"></div><div id="winbackText"></div></div>
     <div id="broadcast" class="banner broadcast hidden" role="status"></div>
-    <div class="card gold vip-card v138-card" id="vipCard" data-v138-card aria-label="Stempelkarte"><span class="v138-corner tl" aria-hidden="true">❦</span><span class="v138-corner tr" aria-hidden="true">❦</span><span class="v138-corner bl" aria-hidden="true">❦</span><span class="v138-corner br" aria-hidden="true">❦</span><div class="v138-head"><div class="v138-brand"><span class="v138-crown" aria-hidden="true">♛</span><b>AZO</b><small>STEMPELKARTE</small></div><div class="v138-shop"><strong data-v138-shop>Dein Laden’s</strong><span data-v138-number>Karten-Nr. 0001</span></div></div><a class="insta-line" data-insta-line href="https://www.instagram.com/azo_stempelkarte/" target="_blank" rel="noopener">INSTAGRAM:@azo_stempelkarte</a>
+    <div class="card gold vip-card v138-card" id="vipCard" data-v138-card aria-label="Stempelkarte"><span class="v138-corner tl" aria-hidden="true">❦</span><span class="v138-corner tr" aria-hidden="true">❦</span><span class="v138-corner bl" aria-hidden="true">❦</span><span class="v138-corner br" aria-hidden="true">❦</span><div class="v138-head"><div class="v138-brand"><span class="v138-crown" aria-hidden="true">♛</span><b>AZO</b><small>STEMPELKARTE</small></div><div class="v138-shop"><strong data-v138-shop>Dein Laden’s</strong><span data-v138-number>Karten-Nr. 0001</span></div></div><a class="insta-line" data-insta-line data-insta-card="1" href="https://www.instagram.com/azo_stempelkarte/" target="_blank" rel="noopener">INSTAGRAM:@azo_stempelkarte</a>
       <div class="vip-crown" id="vipCrown" aria-hidden="true"></div>
       <div class="eyebrow">AZO · Stempelkarte</div>
       <div id="holderLine">Meine Stempelkarte</div>
@@ -1442,7 +1442,7 @@ if (SHOP) {
     }
   } catch (_) {}
 }
-const APP_VERSION = "289";
+const APP_VERSION = "290";
 (function installShopManifest(){
   if (!SHOP) return;
   try {
@@ -1506,7 +1506,7 @@ function requireShop() {
   return false;
 }
 
-async function refreshInstaLine(){try{const v=await rpc("get_instagram_line_active",{p_tenant_slug:SHOP});document.querySelectorAll("[data-insta-line]").forEach(n=>n.classList.toggle("hidden",v===false));}catch(_){}}
+async function refreshInstaLine(){/* V290: Schalter gilt nur fuer die echte Karte nach Erstellung, Vorschau bleibt fest @azo_stempelkarte. */document.querySelectorAll("[data-insta-fixed]").forEach(n=>{n.classList.remove("hidden");n.href="https://www.instagram.com/azo_stempelkarte/";n.textContent="INSTAGRAM:@azo_stempelkarte";});try{const v=await rpc("get_instagram_line_active",{p_tenant_slug:SHOP});document.querySelectorAll("[data-insta-card]").forEach(n=>n.classList.toggle("hidden",v===false));}catch(_){}}
 async function loadShop() {
   const shop = row(await rpc("get_public_shop", { p_tenant_slug: SHOP }));
   if (!shop) { const e = new Error("shop not found"); e.code = "SHOP_NOT_FOUND"; throw e; }
@@ -3545,12 +3545,14 @@ document.addEventListener("keydown",function(e){
   /* Push aktiv -> Kästchen weg (Wallet macht das schon) */
   var push=document.getElementById('pushCard'),btn=document.getElementById('pushToggleBtn');
   if(push&&btn){var check=function(){push.classList.remove('hidden');push.classList.toggle('azo-compact',/deaktivieren/i.test(btn.textContent))};check();new MutationObserver(check).observe(btn,{childList:true,characterData:true,subtree:true});}
-  /* Instagram vom Laden: Profil-Link uebernimmt Zeile oben */
+  /* V290: Admin-Instagram nur auf der echten Karte nach Erstellung.
+     Welcome/Vorschau vor der Erstellung bleibt fest @azo_stempelkarte. */
   var prof=document.getElementById('shopProfile');
-  function syncInsta(){if(!prof)return;var a=prof.querySelector('a[href*="instagram.com/"]');if(!a)return;
-   var m=/instagram\.com\/([A-Za-z0-9._]+)/.exec(a.href);if(!m)return;
-   document.querySelectorAll('[data-insta-line]').forEach(function(n){n.href='https://www.instagram.com/'+m[1]+'/';n.textContent='INSTAGRAM:@'+m[1]});}
-  if(prof){syncInsta();new MutationObserver(syncInsta).observe(prof,{childList:true,subtree:true});}
+  function syncInsta(){var a=prof?prof.querySelector('a[href*="instagram.com/"]'):null;
+   var m=a?/instagram\.com\/([A-Za-z0-9._]+)/.exec(a.href):null;
+   document.querySelectorAll('[data-insta-fixed]').forEach(function(n){n.classList.remove('hidden');n.href='https://www.instagram.com/azo_stempelkarte/';n.textContent='INSTAGRAM:@azo_stempelkarte'});
+   document.querySelectorAll('[data-insta-card]').forEach(function(n){if(m){n.href='https://www.instagram.com/'+m[1]+'/';n.textContent='INSTAGRAM:@'+m[1]}else{n.href='https://www.instagram.com/azo_stempelkarte/';n.textContent='INSTAGRAM:@azo_stempelkarte'}});}
+  syncInsta();if(prof){new MutationObserver(syncInsta).observe(prof,{childList:true,subtree:true});}
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
  setTimeout(init,900);setTimeout(init,2200);

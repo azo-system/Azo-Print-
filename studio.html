@@ -1233,6 +1233,7 @@ main{padding-bottom:calc(28px + env(safe-area-inset-bottom))!important}
           <h3 style="margin-top:0">Vorschau</h3>
           <p class="muted small">Du tippst, unten siehst du sofort die Kundenkarte.</p>
           <div class="bn" id="apvBrand" style="font-weight:800;font-size:1.15rem"></div>
+          <p class="small" style="margin:4px 0 0;font-weight:800">INSTAGRAM:@azo_stempelkarte</p>
           <div class="muted small" id="apvOwner"></div>
           <div class="bs muted small" id="apvSlogan"></div>
           <h3 id="apvOffer" style="margin:12px 0 4px"></h3>
@@ -1249,9 +1250,9 @@ main{padding-bottom:calc(28px + env(safe-area-inset-bottom))!important}
         <label for="fAddress">Adresse (für Route)</label><input id="fAddress" maxlength="240" placeholder="Straße Nr., PLZ Ort">
         <div class="field-grid">
           <div><label for="fPhone">Telefon (Anrufen)</label><input id="fPhone" type="tel" maxlength="40" placeholder="+49 …"></div>
-          <div><label for="fInstagram">Dein Instagram (@deinname)</label><input id="fInstagram" maxlength="121" placeholder="@deinladen"></div>
+          <div><label for="fInstagram">Dein Instagram für die echte Karte (@deinname)</label><input id="fInstagram" maxlength="121" placeholder="@deinladen"></div>
         </div>
-        <label class="check"><input type="checkbox" id="fInstagramLine" checked> Instagram oben auf Start + Karte zeigen</label>
+        <label class="check"><input type="checkbox" id="fInstagramLine" checked> Instagram oben auf der echten Karte zeigen (nicht Startseite/Vorschau)</label>
         <label class="check"><input type="checkbox" id="fOpen247"> Durchgehend geöffnet (jeden Tag, immer offen)</label>
         <label for="fOpeningHours">Öffnungszeiten (eine Zeile pro Tag)</label>
         <textarea id="fOpeningHours" maxlength="700" placeholder="Montag 09:00-18:00&#10;Dienstag 09:00-18:00&#10;Sonntag geschlossen"></textarea>
@@ -1690,7 +1691,7 @@ if (SHOP) {
     }
   } catch (_) {}
 }
-const APP_VERSION = "289";
+const APP_VERSION = "290";
 (function installShopManifest(){
   if (!SHOP) return;
   try {
@@ -2674,7 +2675,7 @@ function renderLineChart(box, series) {
     const lpvAddr=$("fAddress").value.trim(), lpvTel=$("fPhone").value.trim(), lpvIg=$("fInstagram").value.trim(), lpvHrs=$("fOpeningHours").value.trim();
     $("lpvAddress").textContent = lpvAddr ? "📍 " + lpvAddr : "";
     $("lpvPhone").textContent = lpvTel ? "📞 " + lpvTel : "";
-    $("lpvInstagram").textContent = lpvIg ? "Instagram: " + lpvIg : "";
+    $("lpvInstagram").textContent = lpvIg ? "Instagram nur auf echter Karte: " + lpvIg + " · Startseite/Vorschau: @azo_stempelkarte" : "";
     $("lpvHours").textContent = $("fOpen247").checked ? "Öffnungszeiten: Durchgehend geöffnet" : (lpvHrs ? "Öffnungszeiten:\n" + lpvHrs : "");
     $("lpvOpenState").textContent = $("fOpen247").checked ? "" : "";
     $("lpvEmpty").classList.toggle("hidden", !!(lpvAddr||lpvTel||lpvIg||lpvHrs||logoUrl||photoUrl));
@@ -3611,8 +3612,8 @@ function renderLineChart(box, series) {
 
   function flyerDefaultUrl() { /* V288: ein QR fuer Seite + E-Mail + Insta & TikTok, Shop bleibt erhalten */
     if (/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname) || location.protocol === "file:")
-      return "https://azo-system.github.io/Azo-Print-/kontakt.html?shop=" + encodeURIComponent(SHOP) + "&v=289";
-    const u = new URL("kontakt.html", location.href); u.searchParams.set("shop", SHOP); u.searchParams.set("v", "289"); return u.toString(); }
+      return "https://azo-system.github.io/Azo-Print-/kontakt.html?shop=" + encodeURIComponent(SHOP) + "&v=290";
+    const u = new URL("kontakt.html", location.href); u.searchParams.set("shop", SHOP); u.searchParams.set("v", "290"); return u.toString(); }
   function flyerUrl() {
     try {
       const custom = (localStorage.getItem("azo_flyer_link_" + SHOP) || "").trim();
@@ -5357,7 +5358,7 @@ document.addEventListener("keydown",function(e){
   fSlogan:'Wo: Start unter dem Ladenname. Kurz und klar.',
   fOfferTitle:'Wo: Start + Karte als Prämie. Beispiel: Gratis Getränk oder Gratis Haarschnitt.',
   fOfferText:'Wo: Start + Karte unter der Prämie. Ein kurzer Satz reicht.',
-  fInstagram:'Wo: Start + Karte oben als INSTAGRAM:@deinname. Hier deinen Instagram-Namen eintragen.',
+  fInstagram:'Wo: nur oben auf der echten Karte, wenn ein Gast seine Karte erstellt hat. Startseite und Vorschau bleiben fest INSTAGRAM:@azo_stempelkarte.',
   fOpeningHours:'Wo: Start + Karte im Ladenprofil. Eine Zeile pro Tag.',
   fAddress:'Wo: Ladenprofil. Nur für Route und Anzeige.',
   fPhone:'Wo: Ladenprofil als Anrufen-Knopf.'

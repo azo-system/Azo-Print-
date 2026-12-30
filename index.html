@@ -1309,7 +1309,7 @@ main{padding-bottom:calc(28px + env(safe-area-inset-bottom))!important}
   <div id="broadcast" class="banner broadcast hidden" role="status"></div>
   <section class="card gold vip-card v138-card v138-index" data-v138-card aria-label="Stempel-Fortschritt"><span class="v138-corner tl" aria-hidden="true">❦</span><span class="v138-corner tr" aria-hidden="true">❦</span><span class="v138-corner bl" aria-hidden="true">❦</span><span class="v138-corner br" aria-hidden="true">❦</span>
     <div style="text-align:center"><div class="v138-head"><div class="v138-brand"><span class="v138-crown" aria-hidden="true">♛</span><b>AZO</b><small>STEMPELKARTE</small></div><div class="v138-shop"><strong data-v138-shop>Dein Laden’s</strong><span data-v138-number>Karten-Nr. 0001</span></div></div>
-      <a class="insta-line" data-insta-line href="https://www.instagram.com/azo_stempelkarte/" target="_blank" rel="noopener">INSTAGRAM:@azo_stempelkarte</a><div class="card-toprow"><span class="pill" id="goalPill"></span></div>
+      <a class="insta-line" data-insta-fixed="azo" href="https://www.instagram.com/azo_stempelkarte/" target="_blank" rel="noopener">INSTAGRAM:@azo_stempelkarte</a><div class="card-toprow"><span class="pill" id="goalPill"></span></div>
       <div class="stamps" id="stampPreview" role="img"></div><div class="v138-side" aria-hidden="true"><div class="v138-count" data-v138-count>7/10</div><div class="v138-remain" data-v138-remain>Noch 3 bis zur Prämie</div><div class="v138-gift">🎁<small>PRÄMIE</small></div></div>
       <div class="progress" aria-hidden="true"><i id="progressBar" style="width:0%"></i></div>
       <p class="muted" id="progressText" style="margin:12px 0 18px"></p>
@@ -1419,7 +1419,7 @@ if (SHOP) {
     }
   } catch (_) {}
 }
-const APP_VERSION = "289";
+const APP_VERSION = "290";
 (function installShopManifest(){
   if (!SHOP) return;
   try {
@@ -1483,7 +1483,7 @@ function requireShop() {
   return false;
 }
 
-async function refreshInstaLine(){try{const v=await rpc("get_instagram_line_active",{p_tenant_slug:SHOP});document.querySelectorAll("[data-insta-line]").forEach(n=>n.classList.toggle("hidden",v===false));}catch(_){}}
+async function refreshInstaLine(){/* V290: Startseite + Vorschau fest @azo_stempelkarte. Admin-Instagram nur auf der echten Karte nach Erstellung. */document.querySelectorAll("[data-insta-fixed]").forEach(n=>{n.classList.remove("hidden");n.href="https://www.instagram.com/azo_stempelkarte/";n.textContent="INSTAGRAM:@azo_stempelkarte";});}
 async function loadShop() {
   const shop = row(await rpc("get_public_shop", { p_tenant_slug: SHOP }));
   if (!shop) { const e = new Error("shop not found"); e.code = "SHOP_NOT_FOUND"; throw e; }
@@ -1996,7 +1996,7 @@ function renderShopProfile(box, src) {
   }
   actionLink("Route öffnen", route);
   actionLink(phone ? "Anrufen · " + phone : "Anrufen", phoneHref(phone));
-  actionLink("Instagram", insta);
+  /* V290: Kein Admin-Instagram auf der Startseite, nur auf der echten Karte. */
   if (actions.children.length) box.appendChild(actions);
   return true;
 }
@@ -2402,11 +2402,10 @@ document.addEventListener("keydown",function(e){
     var tick=function(){d.querySelector('.v190-live-text').textContent=liveText()};tick();setInterval(tick,1000);
     var sec=cta.closest('section');if(sec)sec.after(d);else cta.before(d);}
   }
-  var prof=document.getElementById('shopProfile');
-  function syncInsta(){if(!prof)return;var a=prof.querySelector('a[href*="instagram.com/"]');if(!a)return;
-   var m=/instagram\.com\/([A-Za-z0-9._]+)/.exec(a.href);if(!m)return;
-   document.querySelectorAll('[data-insta-line]').forEach(function(n){n.href='https://www.instagram.com/'+m[1]+'/';n.textContent='INSTAGRAM:@'+m[1]});}
-  if(prof){syncInsta();new MutationObserver(syncInsta).observe(prof,{childList:true,subtree:true});}
+  /* V290: Startseite + Vorschau bleiben fest INSTAGRAM:@azo_stempelkarte.
+     Das vom Admin im Studio eingetragene Laden-Instagram erscheint nur
+     auf der echten Karte, wenn ein Gast seine Karte erstellt hat. */
+  document.querySelectorAll('[data-insta-fixed]').forEach(function(n){n.classList.remove('hidden');n.href='https://www.instagram.com/azo_stempelkarte/';n.textContent='INSTAGRAM:@azo_stempelkarte'});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
  setTimeout(init,900);
