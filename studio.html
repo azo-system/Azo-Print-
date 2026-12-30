@@ -1407,7 +1407,7 @@ main{padding-bottom:calc(28px + env(safe-area-inset-bottom))!important}
           <button class="btn small ghost" id="flyerTextReset" type="button">Flyer auf Standard zurücksetzen</button>
           <label for="flyerLink">QR-Link (genau dieser Link steckt im QR-Code, veränderbar)</label>
           <input id="flyerLink" inputmode="url" autocomplete="off">
-          <button class="btn small ghost" id="flyerLinkReset" type="button">QR-Link auf Seite + E-Mail + Insta &amp; TikTok zurücksetzen</button>
+          <button class="btn small ghost" id="flyerLinkReset" type="button">QR-Link direkt zur Stempelkarte zurücksetzen</button>
           <label>Druck-Modus</label>
           <div class="segments" id="flyerPrintMode" role="group" aria-label="Flyer Druck-Modus">
             <button class="seg" type="button" data-pmode="single" aria-pressed="true">Einzel A5</button>
@@ -1424,7 +1424,7 @@ main{padding-bottom:calc(28px + env(safe-area-inset-bottom))!important}
             <canvas id="flyerAll6Canvas" width="3508" height="2480" role="img" aria-label="Vorschau aller 6 Tresen-Farben zusammen auf DIN A4 quer"></canvas>
             <button class="btn" id="downloadAll6A4Btn" type="button">Alle 6 A4 herunterladen</button>
           </div>
-          <p class="muted" id="flyerReadable" style="font-weight:700;line-height:1.5">Ein QR-Code für alles: Seite + E-Mail + Insta &amp; TikTok – ohne App, ohne Konto.<br>Ziel: <span id="flyerReadableUrl"></span></p>
+          <p class="muted" id="flyerReadable" style="font-weight:700;line-height:1.5">QR scannen. Deine Stempelkarte öffnet sich direkt – ohne App, ohne Konto.<br>Ziel: <span id="flyerReadableUrl"></span></p>
           <p class="status" id="flyerStatus" aria-live="polite"></p>
         </div>
       </div>
@@ -1691,7 +1691,7 @@ if (SHOP) {
     }
   } catch (_) {}
 }
-const APP_VERSION = "299";
+const APP_VERSION = "300";
 (function installShopManifest(){
   if (!SHOP) return;
   try {
@@ -3610,14 +3610,14 @@ function renderLineChart(box, series) {
     finally { $("saveBtn").disabled = false; }
   });
 
-  function flyerDefaultUrl() { /* V288: ein QR fuer Seite + E-Mail + Insta & TikTok, Shop bleibt erhalten */
+  function flyerDefaultUrl() { /* V300: Tresen-QR fuehrt nur direkt zur Stempelkarte, Shop bleibt erhalten */
     if (/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname) || location.protocol === "file:")
-      return "https://azo-system.github.io/Azo-Print-/kontakt.html?shop=" + encodeURIComponent(SHOP) + "&v=299";
-    const u = new URL("kontakt.html", location.href); u.searchParams.set("shop", SHOP); u.searchParams.set("v", "290"); return u.toString(); }
+      return "https://azo-system.github.io/Azo-Print-/?shop=" + encodeURIComponent(SHOP) + "&v=300";
+    const u = new URL("./", location.href); u.searchParams.set("shop", SHOP); u.searchParams.set("v", "300"); return u.toString(); }
   function flyerUrl() {
     try {
       const custom = (localStorage.getItem("azo_flyer_link_" + SHOP) || "").trim();
-      if (custom) { const u = new URL(custom); if (u.protocol === "https:" || u.protocol === "http:") return u.toString(); }
+      if (custom && !custom.includes("kontakt.html")) { const u = new URL(custom); if (u.protocol === "https:" || u.protocol === "http:") return u.toString(); }
     } catch (_) {}
     return flyerDefaultUrl();
   }
@@ -3953,7 +3953,7 @@ function qrEncode(text) {
   if ($("flyerLinkReset")) $("flyerLinkReset").addEventListener("click", () => {
     try { localStorage.removeItem("azo_flyer_link_" + SHOP); } catch (_) {}
     $("flyerLink").value = flyerDefaultUrl(); scheduleFlyer();
-    setStatus("flyerStatus", "QR-Link zeigt wieder auf Seite + E-Mail + Insta & TikTok.", "ok");
+    setStatus("flyerStatus", "QR-Link führt wieder direkt zur Stempelkarte.", "ok");
   });
   let flyerTimer = null;
   function scheduleFlyer() {
@@ -4168,8 +4168,8 @@ function qrEncode(text) {
     ctx.fillStyle=LGOLD; fitFont(ctx,flyerCta,"700",SERIF,88,48,1420);
     shadowText(flyerCta,CX,1296);
     ctx.fillStyle=IVORY; fitFont(ctx,subtext,"700",SANS,48,32,1480); ctx.fillText(subtext,CX,1363);
-    ctx.fillStyle=LGOLD; fitFont(ctx,"Ein QR-Code für alles: Seite + E-Mail + Insta & TikTok","700",SANS,40,28,1520);
-    ctx.fillText("Ein QR-Code für alles: Seite + E-Mail + Insta & TikTok",CX,1429);
+    ctx.fillStyle=LGOLD; fitFont(ctx,"QR scannen. Deine Stempelkarte öffnet sich direkt.","700",SANS,40,28,1520);
+    ctx.fillText("QR scannen. Deine Stempelkarte öffnet sich direkt.",CX,1429);
     ctx.fillStyle=MUT; fitFont(ctx,flyerFooter,"700",SANS,42,30,1480); ctx.fillText(flyerFooter,CX,1488);
     /* Karte unten hell wie PDF, Name ueber Karten-Nr., 7/10 + Geschenk */
     const cardX=142,cardY=1554,cardW=W-284,cardH=517;
