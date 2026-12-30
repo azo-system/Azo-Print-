@@ -663,8 +663,8 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
         <p id="detailProgress" style="font-weight:750"></p>
       </div>
       <div class="actions" id="bookActions">
-        <button class="btn primary big" id="addBtn" type="button">+1 Stempel</button>
-        <button class="btn" id="subBtn" type="button">−1 Korrektur</button>
+        <button class="btn primary" id="addBtn" type="button" style="font-size:1.15rem;padding:18px 10px">+1 Stempel</button>
+        <button class="btn" id="subBtn" type="button" style="font-size:1.15rem;padding:18px 10px">−1 Korrektur</button>
         <button class="btn" id="redeemBtn" type="button">Prämie einlösen</button>
         <button class="btn danger" id="deleteBtn" type="button">In Papierkorb</button>
       </div>
@@ -775,7 +775,7 @@ if (SHOP) {
     }
   } catch (_) {}
 }
-const APP_VERSION = "255";
+const APP_VERSION = "256";
 (function installShopManifest(){
   if (!SHOP) return;
   try {
@@ -1754,12 +1754,12 @@ function renderLineChart(box, series) {
   $("addBtn").addEventListener("click", () => book("plus", null)); /* ein Tipp, kein Confirm */
   $("subBtn").addEventListener("click", async () => {
     if (!selected || busy) return;
-    const ok = await askConfirm({ title: "−1 Korrektur?", text: "Ein Stempel wird von Karten-Nr. " + String(selected.card_number).padStart(4,"0") + " abgezogen.", confirmLabel: "−1 buchen", pin: true });
-    if (ok) book("minus", ok.pin);
+    const ok = await askConfirm({ title: "−1 Korrektur?", text: "Ein Stempel wird von Karten-Nr. " + String(selected.card_number).padStart(4,"0") + " abgezogen. Die Buchung wird im Audit erfasst.", confirmLabel: "−1 buchen" });
+    if (ok) book("minus", null);
   });
   $("redeemBtn").addEventListener("click", async () => {
     if (!selected || busy) return;
-    const ok = await askConfirm({ title: "Prämie einlösen?", text: "Karten-Nr. " + String(selected.card_number).padStart(4,"0") + " ist voll. Die Prämie wird eingelöst und die nächste Runde startet bei 0.", confirmLabel: "Einlösen", pin: true });
+    const ok = await askConfirm({ title: "Prämie einlösen?", text: "Karten-Nr. " + String(selected.card_number).padStart(4,"0") + " ist voll. Die Prämie wird eingelöst und die nächste Runde startet bei 0. Dafür muss der Mitarbeiter seine PIN eingeben. Die Einlösung wird im Audit erfasst.", confirmLabel: "Einlösen", pin: true, pinRequired: true });
     if (ok) book("redeem", ok.pin);
   });
   $("deleteBtn").addEventListener("click", async () => {
@@ -1892,7 +1892,7 @@ function renderLineChart(box, series) {
     try { const shop = await loadShop(); shopPremium = shop; applyBrand(shop); $("brandName").textContent = (shop.brand_name || "Laden") + " · Kasse";
       const camp = renderCampaignBanner($("campaignBanner"), shop);
       if (camp && camp.multiplier > 1)
-        $("addBtn").textContent = "Stempel buchen · Aktion " + camp.multiplier + "-fach (Server entscheidet)";
+        $("addBtn").textContent = "+1 Stempel · " + camp.multiplier + "-fach Aktion";
       $("segStage1").textContent = "3+ Tage weg";
       $("segStage2").textContent = "15+ Tage weg";
       $("segStage2").disabled = false; }
