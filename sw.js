@@ -1,10 +1,10 @@
-/* AZO Stempelkarte v270 – Service Worker (Web Push + Home-Screen-App).
+/* AZO Stempelkarte v271 – Service Worker (Web Push + Home-Screen-App).
    Keine Kartendaten im Cache. Navigationen laufen network-first mit
    cache:"no-store", damit eine alte HTML-Version (z.B. generisches
    Manifest ohne ?shop) nie aus dem HTTP-Cache wiederkommt. Alte Caches
    frueherer Versionen werden bei Aktivierung geloescht. */
 "use strict";
-const AZO_SW_VERSION = "270";
+const AZO_SW_VERSION = "271";
 const AZO_CACHE = "azo-shell-" + AZO_SW_VERSION;
 
 self.addEventListener("install", (event) => {
