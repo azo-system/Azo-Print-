@@ -58,7 +58,7 @@ body{background:var(--azo-early-bg,#04120d)}
    iOS liest das Manifest beim "Zum Home-Bildschirm" u.U. bevor spaeteres JS
    laeuft; die generische Manifest-URL startete sonst ohne ?shop. */
 (function(){try{
-  var V="270",valid=function(s){return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(s||"")?s:null};
+  var V="271",valid=function(s){return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(s||"")?s:null};
   var shop=valid((new URLSearchParams(location.search).get("shop")||"").trim().toLowerCase());
   if(!shop){var cards=[],hints=[];
     for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||"",m;
@@ -1205,6 +1205,22 @@ main{padding-bottom:calc(28px + env(safe-area-inset-bottom))!important}
  #v234Start{margin-bottom:calc(104px + env(safe-area-inset-bottom))!important}
 @media print{.azo-bottom-nav{display:none!important}body{padding-bottom:0!important}}
 </style>
+<style id="v271-bilder-1-8-voll">
+/* V271: Bilder 1-8 komplett zeigen. Die Bilder sind quadratisch,
+   darum ist die Bildflaeche jetzt auch quadratisch statt flach
+   abgeschnitten. Kein Teil vom Laden wird oben/unten weggeschnitten. */
+.v234-stage{height:404px}
+.v234-shop{width:92px}
+.v234-aw{display:none!important}
+.v234-shop img{width:100%!important;height:auto!important;aspect-ratio:1/1;object-fit:contain!important;object-position:center;border-top:1px solid rgba(240,214,140,.85);border-radius:10px 10px 0 0;background:#042e28}
+.v224-item img{width:118px;height:auto!important;aspect-ratio:312/246;object-fit:contain!important;object-position:center;background:#042e28}
+@media(max-width:400px){
+ .v234-stage{height:376px}
+ .v234-shop{width:74px}
+ .v234-logo{width:108px;height:108px}
+ .v234-shop figcaption{font-size:8px}
+}
+</style>
 </head>
 <body>
 <nav class="azo-bottom-nav" aria-label="Hauptnavigation">
@@ -1403,7 +1419,7 @@ if (SHOP) {
     }
   } catch (_) {}
 }
-const APP_VERSION = "270";
+const APP_VERSION = "271";
 (function installShopManifest(){
   if (!SHOP) return;
   try {
