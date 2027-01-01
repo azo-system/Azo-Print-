@@ -32,6 +32,6 @@
   "orientation": "portrait",
   "scope": "./",
   "short_name": "Stempelkarte",
-  "start_url": "./karte.html?shop=azo&v=369",
+  "start_url": "./karte.html?shop=azo&v=370",
   "theme_color": "#04120d"
 }

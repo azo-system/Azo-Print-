@@ -63,7 +63,7 @@
   <h1>Ein QR-Code.<br>Alles drin.</h1>
   <p>Seite ansehen, E-Mail schreiben oder auf Insta &amp; TikTok folgen. Preis und Kundenunterlage schicke ich dir persönlich als 2. Nachricht.</p>
   <div class="actions">
-    <a class="button site" id="siteLink" href="./?shop=azo&amp;v=369&amp;start=1">AZO-Seite ansehen<small>Demo direkt öffnen</small></a>
+    <a class="button site" id="siteLink" href="./?shop=azo&amp;v=370&amp;start=1">AZO-Seite ansehen<small>Demo direkt öffnen</small></a>
     <a class="button email" href="mailto:amin-azo@muse.ai?subject=KARTE&amp;body=Hallo%20AZO%2C%20ich%20will%20mehr%20erfahren.%20Bitte%20schick%20mir%20Preis%20und%20Kundenunterlage.">E-Mail schreiben<small>amin-azo@muse.ai · Betreff: KARTE</small></a>
     <a class="button social" href="https://www.instagram.com/azo_stempelkarte/" target="_blank" rel="noopener">Instagram<small>@azo_stempelkarte</small></a>
     <a class="button social" href="https://www.tiktok.com/@azo_stempelkarte" target="_blank" rel="noopener">TikTok<small>@azo_stempelkarte</small></a>
@@ -74,7 +74,7 @@
   (function(){
     var shop = new URLSearchParams(location.search).get("shop") || "azo";
     if (!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(shop)) shop = "azo";
-    document.getElementById("siteLink").href = "./?shop=" + encodeURIComponent(shop) + "&v=369";
+    document.getElementById("siteLink").href = "./?shop=" + encodeURIComponent(shop) + "&v=370";
   })();
 </script>
 <style id="v362-dunkel-lesbar-farbe">/* V362: Dunkel ueberall lesbar, Start fest Dunkelgruen/Gold, Farbe nur Admin im Studio */
@@ -173,13 +173,7 @@ function modeBtn(){if(document.getElementById('azoModeBtn'))return;var b=documen
 function karteWeg(){document.querySelectorAll('button,a').forEach(function(e){if(/Neue Stempelkarte erstellen|Neue Karte erstellen/.test(e.textContent))e.textContent='Neue Karte erstellen – erster Stempel kostenlos'});
  if(/karte\.html/.test(location.pathname)&&!document.getElementById('v363Weg')){var d=document.createElement('div');d.id='v363Weg';d.className='status';d.textContent='So geht es: 1. Neue Karte erstellen – erster Stempel kostenlos. 2. Danach hier Benachrichtigungen aktivieren. 3. Karte zu Apple oder Google Wallet hinzufügen.';
   var m=document.querySelector('main')||document.body;m.insertBefore(d,m.firstChild)}}
-function kasseLock(){if(!/kasse\.html/.test(location.pathname))return;var lo=document.getElementById('logoutBtn');if(!lo||document.getElementById('azoLockBtn'))return;
- var b=document.createElement('button');b.id='azoLockBtn';b.type='button';b.className='btn small ghost';b.textContent='🔒 Sperren';
- b.onclick=async function(){try{if(typeof sb!=='undefined'&&sb&&sb.auth)await sb.auth.signOut()}catch(e){}location.reload()};
- lo.parentNode.insertBefore(b,lo.nextSibling);
- var sl=document.getElementById('staffLine');if(sl&&sl.textContent&&!/Angemeldet/.test(sl.textContent)){sl.textContent='Angemeldet: '+sl.textContent;sl.classList.add('v363-session')}
- var obs=new MutationObserver(function(){if(sl&&sl.textContent&&!/Angemeldet/.test(sl.textContent))sl.textContent='Angemeldet: '+sl.textContent;b.classList.toggle('hidden',lo.classList.contains('hidden'))});
- if(sl)obs.observe(sl,{childList:true,characterData:true,subtree:true});b.classList.toggle('hidden',lo.classList.contains('hidden'))}
+function kasseLock(){if(!/kasse\.html/.test(location.pathname))return;var lo=document.getElementById('logoutBtn');var old=document.getElementById('azoLockBtn');if(old)old.remove();var sl=document.getElementById('staffLine');if(sl&&sl.textContent&&!/Angemeldet/.test(sl.textContent)){sl.textContent='Angemeldet: '+sl.textContent;sl.classList.add('v363-session')}var obs=new MutationObserver(function(){if(sl&&sl.textContent&&!/Angemeldet/.test(sl.textContent))sl.textContent='Angemeldet: '+sl.textContent});if(sl)obs.observe(sl,{childList:true,characterData:true,subtree:true})}
 function run(){fixCarousel();modeBtn();karteWeg();kasseLock()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 setTimeout(run,800);setTimeout(run,2000);
