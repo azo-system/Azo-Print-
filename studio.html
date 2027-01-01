@@ -3612,7 +3612,7 @@ function renderLineChart(box, series) {
 
   function flyerDefaultUrl() { /* V301: Tresen-QR fuehrt nur direkt zur Stempelkarte, Shop bleibt erhalten */
     if (/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname) || location.protocol === "file:")
-      return "https://azo-system.github.io/Azo-Print-/?shop=" + encodeURIComponent(SHOP) + "&v=301";
+      return "https://azo-system.github.io/Azo-Print-/?shop=" + encodeURIComponent(SHOP) + "&v=357";
     const u = new URL("./", location.href); u.searchParams.set("shop", SHOP); u.searchParams.set("v", "300"); return u.toString(); }
   function flyerUrl() {
     try {
