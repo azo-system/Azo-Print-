@@ -10,7 +10,7 @@
  var themes={"obsidian-champagne":["#171106","#f7efdb"],"ivory-emerald":["#04150f","#e9f4ee"],"midnight-sapphire":["#050f24","#e8eff9"],"bordeaux-rose":["#1d050d","#f9e9ed"],"pearl-amethyst":["#150726","#f0eaf9"],"graphite-copper":["#1d0e05","#f9eee3"]};
  var q=new URLSearchParams(location.search),shop=(q.get("shop")||"").trim().toLowerCase();
  if(!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(shop))shop=localStorage.getItem("azo_last_shop")||localStorage.getItem("azo_pwa_shop")||"azo";
- var saved=null;try{saved=JSON.parse(localStorage.getItem("azo_device_theme_"+shop)||"null")}catch(e){}
+ var saved=null;saved=null;
  if(!saved||!themes[saved.id]){try{saved=JSON.parse(localStorage.getItem("azo_shop_theme_"+shop)||"null")}catch(e){}}
  var id=saved&&themes[saved.id]?saved.id:"obsidian-champagne";
  var mode=saved&&["light","dark","auto"].indexOf(saved.mode)>=0?saved.mode:"auto";
@@ -24,7 +24,7 @@ try{if("serviceWorker" in navigator){
  navigator.serviceWorker.addEventListener("controllerchange",function(){try{
   if(!had||sessionStorage.getItem("azo_sw_reload_265"))return;
   sessionStorage.setItem("azo_sw_reload_265","1");location.reload();}catch(e){}});
- navigator.serviceWorker.register("sw.js?v=361",{scope:"./",updateViaCache:"none"}).then(function(r){return r.update()}).catch(function(){});
+ navigator.serviceWorker.register("sw.js?v=362",{scope:"./",updateViaCache:"none"}).then(function(r){return r.update()}).catch(function(){});
 }}catch(e){}})();</script>
 <style id="v263-neuladen-fix">/* V265: Kein Farb-Fehler beim Neuladen.
    Diese Regeln stehen im Kopf, also vor dem ersten Bild auf dem Handy.
@@ -624,13 +624,17 @@ main{padding-bottom:calc(28px + env(safe-area-inset-bottom))!important}
 @media(max-width:380px){.azo-bottom-nav{left:7px;right:7px;gap:4px;padding:6px;border-radius:19px}.azo-bottom-nav a{min-height:48px;padding:5px 2px!important;font-size:.74rem;border-radius:14px}}
 @media print{.azo-bottom-nav{display:none!important}body{padding-bottom:0!important}}
 </style>
-</head>
+
+
+
+
+<style>h1{color:#2e2108!important}</style></head>
 <body>
 <nav class="azo-bottom-nav" aria-label="Hauptnavigation">
-  <a id="footIndex" href="index.html?shop=azo&amp;v=361">Meine Karte</a>
-  <a id="footKasse" href="kasse.html?shop=azo&amp;v=361">Kasse</a>
-  <a id="footStudio" href="studio.html?shop=azo&amp;v=361">Studio</a>
-  <a id="footAzo" href="index.html?shop=azo&amp;v=361" aria-label="AZO Stempelkarte – zu Meine Karte" aria-current="page">AZO Stempelkarte</a>
+  <a id="footIndex" href="index.html?shop=azo&amp;v=362">Meine Karte</a>
+  <a id="footKasse" href="kasse.html?shop=azo&amp;v=362">Kasse</a>
+  <a id="footStudio" href="studio.html?shop=azo&amp;v=362">Studio</a>
+  <a id="footAzo" href="index.html?shop=azo&amp;v=362" aria-label="AZO Stempelkarte – zu Meine Karte" aria-current="page">AZO Stempelkarte</a>
 </nav>
 
 <main class="wrap">
@@ -754,10 +758,10 @@ if(page==='index'){
     if(!/^[a-z0-9-]+$/.test(shop))shop='azo';
     var labels=['1 DÖNER','2 BARBER','3 CAFÉ','4 BÄCKEREI','5 KONDITOREI','6 NÄGEL / LASH','7 ÜBERSICHT'];
     var chips=['1 Döner','2 Barber','3 Café','4 Bäckerei','5 Konditorei','6 Nägel / Lash','7 ÜBERSICHT'];
-    var stamps='';for(var i=0;i<10;i++){stamps+='<span class="v196-stamp'+(i<7?'':' off')+'"><img src="azo-logo.svg?v=361" alt=""></span>';}
+    var stamps='';for(var i=0;i<10;i++){stamps+='<span class="v196-stamp'+(i<7?'':' off')+'"><img src="azo-logo.svg?v=362" alt=""></span>';}
     var s=document.createElement('section');s.className='v206-hero';s.setAttribute('aria-label','AZO Stempelkarte');
     s.innerHTML='<div class="v206-brand"><b>AZO</b> STEMPELKARTE</div>'
-      +'<div class="v206-logo"><img src="azo-logo.svg?v=361" alt="AZO Stempelkarte Logo"></div>'
+      +'<div class="v206-logo"><img src="azo-logo.svg?v=362" alt="AZO Stempelkarte Logo"></div>'
       +'<h1>Stammgäste gehen <em>leise.</em></h1>'
       +'<p class="v206-claim">Keine App. Kein Konto. Nur scannen.</p>'
       +'<div class="v206-now" aria-live="off">1 DÖNER</div>'
@@ -765,7 +769,7 @@ if(page==='index'){
       +'<div class="v196-grid" role="img" aria-label="2 mal 5 Stempel mit AZO-Logo, 7 von 10 voll">'+stamps+'</div>'
       +'<div class="v206-count">7/10 · Noch 3 bis zur Prämie</div>'
       +'<p class="v206-cardnr">Karten-Nr. 0001</p>'
-      +'<a class="v206-cta" href="karte.html?shop='+encodeURIComponent(shop)+'&v=361">Deine Karte ansehen</a>';
+      +'<a class="v206-cta" href="karte.html?shop='+encodeURIComponent(shop)+'&v=362">Deine Karte ansehen</a>';
     var main=document.querySelector('main:not(.hidden)')||document.querySelector('main')||document.body;
     main.classList.add('v206-has-hero');main.insertBefore(s,main.firstChild);var app=document.getElementById('app');if(app&&'MutationObserver' in window){new MutationObserver(function(){if(!app.classList.contains('hidden'))s.remove();}).observe(app,{attributes:true,attributeFilter:['class']});}
     if(reduce)return;
@@ -975,7 +979,78 @@ function fr(t){var dt=paused?0:Math.min(50,t-t0);t0=t;x.clearRect(0,0,W,H);
  requestAnimationFrame(fr)}
 requestAnimationFrame(fr);})();
 </script>
-<script>/*v268BottomNavShop*/(function(){var shop=new URLSearchParams(location.search).get("shop")||"azo";var q="?shop="+encodeURIComponent(shop)+"&v=361";var map={footIndex:"index.html",footKasse:"kasse.html",footStudio:"studio.html",footAzo:"index.html"};Object.keys(map).forEach(function(id){var a=document.getElementById(id);if(a)a.href=map[id]+q;});})();</script>
+<script>/*v268BottomNavShop*/(function(){var shop=new URLSearchParams(location.search).get("shop")||"azo";var q="?shop="+encodeURIComponent(shop)+"&v=362";var map={footIndex:"index.html",footKasse:"kasse.html",footStudio:"studio.html",footAzo:"index.html"};Object.keys(map).forEach(function(id){var a=document.getElementById(id);if(a)a.href=map[id]+q;});})();</script>
 
-</body>
+<style id="v362-dunkel-lesbar-farbe">/* V362: Dunkel ueberall lesbar, Start fest Dunkelgruen/Gold, Farbe nur Admin im Studio */
+#deviceThemeBtn{display:none!important}
+/* Gold-Karte: immer dunkle Schrift auf Gold, hell und dunkel */
+html[data-theme-variant] :is(.v138-card,.v178-gold,.wp-goldcard) :is(h1,h2,h3,h4,p,li,label,td,th,summary,dt,dd,span,div,b,strong,em,small,a){color:#2e2108!important}
+html[data-theme-variant] :is(.v138-card,.v178-gold) :is(.muted,.lead,.hint,.sub,small,.v138-remain){color:#4a380f!important;opacity:1!important}
+html[data-theme-variant] .v138-gift{color:#2e2108!important}
+html[data-theme-variant] .insta-line{background:#06231b!important;color:#ffe9ad!important;border:2px solid #c9a24b!important}
+html[data-theme-variant] .brandbar{background:#06231b!important;color:#fff8e7!important;border-color:#c9a24b!important}
+html[data-theme-variant] .brandbar :is(.bn,.bs,b,span,h1){color:#fff8e7!important}
+/* DUNKEL: helle Schrift auf dunklen Flaechen, keine Ausnahme */
+html[data-theme-variant="dark"]{--text:#fff8e7;--muted:#f0e2c4;--brand-text:#ffe9ad}
+html[data-theme-variant="dark"] body{color:#fff8e7!important}
+html[data-theme-variant="dark"] :is(.card,.panel,.modal,section,.themeopt,.stat,.access-card):not(.v138-card):not(.v178-gold):not(#vipCard){color:#fff8e7!important}
+html[data-theme-variant="dark"] :is(h1,h2,h3,h4,h5,p,li,label,td,th,summary,dt,dd,span,div,b,strong,em):not(.v138-card *):not(.v178-gold *){color:#fff8e7}
+html[data-theme-variant="dark"] :is(.muted,.lead,.hint,.sub,small,.eyebrow,.v185-over-qr,#holderLine){color:#f0e2c4!important;opacity:1!important}
+html[data-theme-variant="dark"] :is(.eyebrow,.v185-over-qr,#holderLine){color:#fff8e7!important}
+html[data-theme-variant="dark"] a:not(.btn){color:#ffe9ad!important}
+html[data-theme-variant="dark"] :is(input,textarea,select){background:#101010!important;color:#fff8e7!important;border:2px solid var(--brand)!important}
+html[data-theme-variant="dark"] :is(input,textarea)::placeholder{color:#e8dcc0!important;opacity:1!important}
+html[data-theme-variant="dark"] :is(.btn.primary,.gold-btn,.seg[aria-pressed="true"],.pill.on,.badge.on,.chip.on,.v206-chip.on){background:color-mix(in srgb,var(--brand) 62%,#000)!important;color:#ffffff!important;border-color:var(--brand)!important;text-shadow:none!important}
+html[data-theme-variant="dark"] :is(.btn.primary,.gold-btn,.seg[aria-pressed="true"]) :is(span,b,small,strong){color:#ffffff!important}
+html[data-theme-variant="dark"] .btn:not(.primary):not(.gold-btn):not(.danger){background:#1a1a1a!important;color:#fff8e7!important;border:2px solid var(--brand)!important}
+html[data-theme-variant="dark"] .btn:not(.primary):not(.gold-btn):not(.danger) :is(span,b,small,strong){color:#fff8e7!important}
+html[data-theme-variant="dark"] .btn.danger{background:#8f1d1d!important;color:#ffffff!important}
+html[data-theme-variant="dark"] :is(.bottom-nav,.role-nav,nav) a{background:#141414!important;color:#fff8e7!important;border-color:var(--brand)!important}
+html[data-theme-variant="dark"] :is(.bottom-nav,.role-nav,nav) a :is(b,span){color:#fff8e7!important}
+html[data-theme-variant="dark"] :is(.bottom-nav,.role-nav,nav) a.active,html[data-theme-variant="dark"] :is(.bottom-nav,.role-nav,nav) a[aria-current]{background:color-mix(in srgb,var(--brand) 62%,#000)!important;color:#ffffff!important}
+html[data-theme-variant="dark"] :is(.bottom-nav,.role-nav,nav) a.active :is(b,span),html[data-theme-variant="dark"] :is(.bottom-nav,.role-nav,nav) a[aria-current] :is(b,span){color:#ffffff!important}
+html[data-theme-variant="dark"] :is(table,tr,td,th){color:#fff8e7!important;border-color:var(--brand)!important}
+html[data-theme-variant="dark"] :is(button,.btn):disabled{background:#3a3a3a!important;color:#f2e8cf!important;border-color:#8a8a8a!important;opacity:1!important}
+/* HELL Kontrolle: dunkle Schrift, Gold-Buttons dunkle Schrift */
+html[data-theme-variant="light"] :is(.btn.primary,.gold-btn,.seg[aria-pressed="true"],.pill.on,.badge.on,.chip.on,.v206-chip.on){background:linear-gradient(145deg,var(--brand2),var(--brand))!important;color:#1d1503!important;border-color:var(--brand)!important;text-shadow:none!important}
+html[data-theme-variant="light"] :is(.btn.primary,.gold-btn,.seg[aria-pressed="true"]) :is(span,b,small,strong){color:#1d1503!important}
+html[data-theme-variant="light"] :is(.bottom-nav,.role-nav,nav) a.active,html[data-theme-variant="light"] :is(.bottom-nav,.role-nav,nav) a[aria-current]{background:var(--brand)!important;color:#1d1503!important}
+html[data-theme-variant="light"] :is(.bottom-nav,.role-nav,nav) a.active :is(b,span),html[data-theme-variant="light"] :is(.bottom-nav,.role-nav,nav) a[aria-current] :is(b,span){color:#1d1503!important}
+html[data-theme-variant="light"] .v207-sales :is(b,em){color:#8a6a14!important}
+html[data-theme-variant="light"] :is(.eyebrow,.v185-over-qr,#holderLine){color:#14231b!important}
+</style>
+<style id="v362b">html[data-theme-variant] :is(.v138-card,.v178-gold,.wp-goldcard,#vipCard) :is(h1,h2,h3,p,span,div,b,strong,em,small,label,summary){color:#2e2108!important}
+html[data-theme-variant] :is(.v206-chip.on,.chip.on,.pill.on,.badge.on){background:color-mix(in srgb,var(--brand) 62%,#000)!important;color:#fff!important}
+html[data-theme-variant] :is(.v206-chip.on,.chip.on,.pill.on,.badge.on) span{color:#fff!important}
+html[data-theme-variant="light"] :is(.v206-chip.on,.chip.on,.pill.on,.badge.on){background:var(--brand)!important;color:#1d1503!important}
+html[data-theme-variant="light"] :is(.v206-chip.on,.chip.on,.pill.on,.badge.on) span{color:#1d1503!important}
+</style>
+<style id="v362c">.v199-now span{background:#06231b!important;color:#ffe9ad!important;border:2px solid #c9a24b!important}</style>
+<style id="v362d">
+html body .v199-now span{background:#06231b!important;color:#ffe9ad!important;border:2px solid #c9a24b!important}
+html[data-theme-variant="light"] body{background:linear-gradient(180deg,#f7f1de,#efe6cc 55%,#e7dcbd)!important;color:#14231b!important}
+html[data-theme-variant="light"] :is(.card,.panel,.modal,section,.themeopt,.stat,.access-card):not(.v138-card):not(.v178-gold):not(#vipCard){background:#fffdf4!important;color:#14231b!important;border-color:var(--brand)!important}
+html[data-theme-variant="light"] :is(h1,h2,h3,h4,p,li,label,td,th,summary,dt,dd,span,div,b,strong,em):not(.v138-card *):not(.brandbar *){color:#14231b!important}
+html[data-theme-variant="light"] :is(.muted,.lead,.hint,.sub,small){color:#33463a!important;opacity:1!important}
+html[data-theme-variant="light"] :is(input,textarea,select){background:#ffffff!important;color:#14231b!important;border:2px solid var(--brand)!important}
+html[data-theme-variant="light"] :is(input,textarea)::placeholder{color:#4a5a50!important;opacity:1!important}
+html[data-theme-variant="light"] .btn:not(.primary):not(.gold-btn):not(.danger){background:#fffdf4!important;color:#14231b!important;border:2px solid var(--brand)!important}
+html[data-theme-variant="light"] .btn:not(.primary):not(.gold-btn):not(.danger) :is(span,b,small,strong){color:#14231b!important}
+html[data-theme-variant="dark"] :is(.card,.panel,.modal,section,.themeopt,.stat,.access-card):not(.v138-card):not(.v178-gold):not(#vipCard){background:color-mix(in srgb,var(--brand) 18%,#0a0a0a)!important;color:#fff8e7!important;border-color:var(--brand)!important}
+</style>
+<style>html[data-theme-variant="light"] .v251-loader-text{color:#14231b!important}html body div.v199-now>span{background:#06231b!important;color:#ffe9ad!important}</style><style id="v362e">
+html[data-theme-variant="light"]{--text:#14231b!important;--muted:#33463a!important;--panel:#fffdf4!important;--panel2:#f7f1de!important;--field:#ffffff!important;--bg:#f7f1de!important;--brand-text:#5c4517!important}
+html[data-theme-variant="dark"]{--text:#fff8e7!important;--muted:#f0e2c4!important;--brand-text:#ffe9ad!important}
+html body .v199-now span{background:#06231b!important;color:#ffe9ad!important;border:2px solid #c9a24b!important}
+</style><style id="v362f">
+html[data-theme-variant="light"] .insta-line{background:#06231b!important;color:#ffe9ad!important}
+html[data-theme-variant="light"] a:not(.btn):not(.insta-line){color:#075c3d!important}
+html body .v206-chip,html body .v206-chip span{background:#06231b!important;color:#ffe9ad!important;border-color:#c9a24b!important}
+html body .v206-chip.on,html body .v206-chip.on span{background:#c9a24b!important;color:#241a05!important}
+</style><style id="v362g">
+html[data-theme-variant] body .v206-chip,html[data-theme-variant] body .v206-chip span{background:#06231b!important;color:#ffe9ad!important;border-color:#c9a24b!important}
+html[data-theme-variant] body .v206-chip.on,html[data-theme-variant] body .v206-chip.on span{background:#c9a24b!important;color:#241a05!important}
+html[data-theme-variant] body a.insta-line{background:#06231b!important;color:#ffe9ad!important}
+html[data-theme-variant="light"] body :is(.bottom-nav,.role-nav,nav) a.active,html[data-theme-variant="light"] body :is(.bottom-nav,.role-nav,nav) a[aria-current]{color:#1d1503!important}
+</style><style>html[data-theme-variant] body a.insta-line{color:#ffe9ad!important;background:#06231b!important}</style></body>
 </html>
