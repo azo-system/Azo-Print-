@@ -996,7 +996,7 @@ main{padding-bottom:calc(28px + env(safe-area-inset-bottom))!important}
 @media(max-width:380px){.azo-bottom-nav{left:7px;right:7px;gap:4px;padding:6px;border-radius:19px}.azo-bottom-nav a{min-height:48px;padding:5px 2px!important;font-size:.74rem;border-radius:14px}}
 @media print{.azo-bottom-nav{display:none!important}body{padding-bottom:0!important}}
 </style>
-<style id="v358-lesbarkeit">/* V358 Lesbarkeit hell & dunkel: Kontrast schlaegt Effekt */
+<style id="v359-lesbarkeit">/* V359 Lesbarkeit hell & dunkel: Kontrast schlaegt Effekt */
 html[data-theme-variant="light"] body{background:linear-gradient(180deg,#f7f1de,#efe6cc 45%,#e7dcbd)!important;color:#14231b!important}
 html[data-theme-variant="light"] :is(.card,.panel,.modal,section,.themeopt):not(.v138-card):not(.v178-gold):not(#vipCard){background:#fffdf4!important;color:#14231b!important;border-color:#8a6d2f!important}
 html[data-theme-variant="light"] :is(h1,h2,h3,h4,p,li,label,td,th,summary,dt,dd,span,div){color:#14231b}
@@ -1022,7 +1022,35 @@ html[data-theme-variant="dark"] :is(.role-nav,.bottom-nav,nav) a :is(b,span){col
 html[data-theme-variant] :is(.v138-card,.v178-gold,#vipCard){color:#241a05!important}
 html[data-theme-variant] :is(.v138-card,.v178-gold,#vipCard) :is(h1,h2,h3,p,span,div,b,strong,small){color:#241a05!important}
 html[data-theme-variant] button{font-weight:700}
-</style></head>
+</style><style id="v359-kontrast">/* V359: Jeder Button lesbar. Gold=Helle Flaeche -> dunkle Schrift. Dunkelgruen -> helle Schrift. */
+html[data-theme-variant] :is(.v234-cta,.v207-cta,.v206-cta,.btn.primary,.gold-btn){background:linear-gradient(180deg,#ffe9ad,#e9b94e)!important;color:#231600!important;border:2px solid #8a6d2f!important;text-shadow:none!important}
+html[data-theme-variant] :is(.v234-cta,.v207-cta,.v206-cta,.btn.primary,.gold-btn) :is(span,b,small,strong){color:#231600!important}
+html[data-theme-variant="light"] .btn:not(.primary):not(.gold-btn){background:#0b3d2a!important;color:#fff8e7!important;border-color:#0b3d2a!important}
+html[data-theme-variant="light"] .btn:not(.primary):not(.gold-btn) :is(span,b,small,strong){color:#fff8e7!important}
+html[data-theme-variant="dark"] .btn:not(.primary):not(.gold-btn){background:#0a2e21!important;color:#fff8e7!important;border:2px solid #c9a24b!important}
+html[data-theme-variant="dark"] .btn:not(.primary):not(.gold-btn) :is(span,b,small,strong){color:#fff8e7!important}
+html[data-theme-variant] .btn.ghost{background:transparent!important}
+html[data-theme-variant="light"] .btn.ghost{color:#0b3d2a!important;border:2px solid #0b3d2a!important}
+html[data-theme-variant="light"] .btn.ghost :is(span,b,small){color:#0b3d2a!important}
+html[data-theme-variant="dark"] .btn.ghost{color:#ffd977!important;border:2px solid #ffd977!important}
+html[data-theme-variant="dark"] .btn.ghost :is(span,b,small){color:#ffd977!important}
+html[data-theme-variant] .btn.danger{background:#8f1d1d!important;color:#ffffff!important;border-color:#8f1d1d!important}
+html[data-theme-variant] .btn.danger :is(span,b,small){color:#ffffff!important}
+html[data-theme-variant] :is(.pill,.badge,.chip,.tag,.v206-chip){background:#0b3d2a!important;color:#fff8e7!important;border:1px solid #c9a24b!important}
+html[data-theme-variant] :is(.pill,.badge,.chip,.tag,.v206-chip) :is(span,b,small){color:#fff8e7!important}
+html[data-theme-variant] :is(.pill.on,.badge.on,.chip.on,.v206-chip.on){background:linear-gradient(180deg,#ffe9ad,#e9b94e)!important;color:#231600!important}
+html[data-theme-variant] :is(.pill.on,.v206-chip.on) :is(span,b,small){color:#231600!important}
+html[data-theme-variant="light"] :is(.role-nav,.bottom-nav,nav) a.active,html[data-theme-variant="light"] :is(.role-nav,.bottom-nav,nav) a[aria-current]{background:#0b3d2a!important;color:#fff8e7!important}
+html[data-theme-variant="dark"] :is(.role-nav,.bottom-nav,nav) a.active,html[data-theme-variant="dark"] :is(.role-nav,.bottom-nav,nav) a[aria-current]{background:linear-gradient(180deg,#ffe9ad,#e9b94e)!important;color:#231600!important}
+html[data-theme-variant] :is(button,.btn,a.btn,.v234-cta):is(:hover,:active){filter:brightness(1.06)}
+html[data-theme-variant] :is(button,.btn,a,input,textarea,select):focus-visible{outline:3px solid #ffd977!important;outline-offset:2px}
+html[data-theme-variant="light"] :is(button,.btn,a,input,textarea,select):focus-visible{outline-color:#075c3d!important}
+html[data-theme-variant] :is(button,.btn,input,select):disabled,html[data-theme-variant] .btn.locked,html[data-theme-variant] [aria-disabled="true"]{opacity:.75!important;cursor:not-allowed}
+html[data-theme-variant="light"] :is(button,.btn):disabled{background:#d8d2bd!important;color:#3a443c!important;border-color:#8a6d2f!important}
+html[data-theme-variant="dark"] :is(button,.btn):disabled{background:#33463a!important;color:#f2e8cf!important;border-color:#8a6d2f!important}
+html[data-theme-variant] :is(button,.btn):disabled :is(span,b,small){color:inherit!important}
+</style>
+</head>
 <body>
 <nav class="azo-bottom-nav" aria-label="Hauptnavigation">
   <a id="footIndex" href="index.html?shop=azo&amp;v=301">Meine Karte</a>
