@@ -63,7 +63,7 @@
   <h1>Ein QR-Code.<br>Alles drin.</h1>
   <p>Seite ansehen, E-Mail schreiben oder auf Insta &amp; TikTok folgen. Preis und Kundenunterlage schicke ich dir persönlich als 2. Nachricht.</p>
   <div class="actions">
-    <a class="button site" id="siteLink" href="./?shop=azo&amp;v=368">AZO-Seite ansehen<small>Demo direkt öffnen</small></a>
+    <a class="button site" id="siteLink" href="./?shop=azo&amp;v=369&amp;start=1">AZO-Seite ansehen<small>Demo direkt öffnen</small></a>
     <a class="button email" href="mailto:amin-azo@muse.ai?subject=KARTE&amp;body=Hallo%20AZO%2C%20ich%20will%20mehr%20erfahren.%20Bitte%20schick%20mir%20Preis%20und%20Kundenunterlage.">E-Mail schreiben<small>amin-azo@muse.ai · Betreff: KARTE</small></a>
     <a class="button social" href="https://www.instagram.com/azo_stempelkarte/" target="_blank" rel="noopener">Instagram<small>@azo_stempelkarte</small></a>
     <a class="button social" href="https://www.tiktok.com/@azo_stempelkarte" target="_blank" rel="noopener">TikTok<small>@azo_stempelkarte</small></a>
@@ -74,7 +74,7 @@
   (function(){
     var shop = new URLSearchParams(location.search).get("shop") || "azo";
     if (!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(shop)) shop = "azo";
-    document.getElementById("siteLink").href = "./?shop=" + encodeURIComponent(shop) + "&v=368";
+    document.getElementById("siteLink").href = "./?shop=" + encodeURIComponent(shop) + "&v=369";
   })();
 </script>
 <style id="v362-dunkel-lesbar-farbe">/* V362: Dunkel ueberall lesbar, Start fest Dunkelgruen/Gold, Farbe nur Admin im Studio */
@@ -184,5 +184,13 @@ function run(){fixCarousel();modeBtn();karteWeg();kasseLock()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 setTimeout(run,800);setTimeout(run,2000);
 })();</script>
+<style id="v369-gold-lesbar">/* V369: Instagram und AZO Gold, Navigation hell/gold klar lesbar, Start fest Dunkelgruen/Gold */
+#v234Start .v234-insta,.v234-insta{color:#ffd97a!important;background:rgba(44,25,3,.85)!important;border:1px solid #c9a44c!important}
+#v234Start .v234-brand,.v234-brand{color:#fff3d6!important}
+#v234Start .v234-brand b,.v234-brand b{color:#ffd97a!important}
+.insta-line{color:#ffd97a!important}
+.azo-bottom-nav a{background:#06231b!important;color:#ffe9ad!important;border:1px solid #c9a44c!important}
+.azo-bottom-nav a[aria-current="page"]{background:linear-gradient(180deg,#ffe9ad,#e9b94e)!important;color:#231600!important}
+</style>
 </body>
 </html>
