@@ -24,7 +24,7 @@ try{if("serviceWorker" in navigator){
  navigator.serviceWorker.addEventListener("controllerchange",function(){try{
   if(!had||sessionStorage.getItem("azo_sw_reload_265"))return;
   sessionStorage.setItem("azo_sw_reload_265","1");location.reload();}catch(e){}});
- navigator.serviceWorker.register("sw.js?v=301",{scope:"./",updateViaCache:"none"}).then(function(r){return r.update()}).catch(function(){});
+ navigator.serviceWorker.register("sw.js?v=356",{scope:"./",updateViaCache:"none"}).then(function(r){return r.update()}).catch(function(){});
 }}catch(e){}})();</script>
 <style id="v263-neuladen-fix">/* V265: Kein Farb-Fehler beim Neuladen.
    Diese Regeln stehen im Kopf, also vor dem ersten Bild auf dem Handy.
@@ -2888,8 +2888,10 @@ function renderLineChart(box, series) {
   }
   async function pushRegistration() {
     if (!("serviceWorker" in navigator)) return null;
-    const reg = await
-    reg.update().catch(() => {}); return reg;
+    const reg = await navigator.serviceWorker.register("sw.js?v=356", { scope: "./", updateViaCache: "none" });
+    await navigator.serviceWorker.ready;
+    reg.update().catch(() => {});
+    return reg;
   }
   async function loadPushConfig() {
     if (pushConfig) return pushConfig;
@@ -2920,9 +2922,9 @@ function renderLineChart(box, series) {
   }
   async function refreshPushUi() {
     if (!pushBtn || !card) return;
-    if (isIOSDevice && !isStandaloneApp() && !("Notification" in window)) {
+    if (isIOSDevice && !isStandaloneApp()) {
       setPushUi("Mitteilungen aktivieren", false,
-        "Tippe auf Aktivieren. Erscheint keine Abfrage, erlaubt dieses Gerät Mitteilungen hier nicht.");
+        "Noch nicht aktiv. Auf dem iPhone erst zum Home-Bildschirm hinzufügen: Teilen tippen, \u201eZum Home-Bildschirm\u201c wählen, Karte von dort öffnen, dann hier aktivieren.");
       return;
     }
     if (!pushSupported()) {
