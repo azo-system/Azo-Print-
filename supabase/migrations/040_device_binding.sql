@@ -70,9 +70,12 @@ begin
   if v_hash is not null and exists (
        select 1 from public.card_device_bindings b
         where b.card_id = p_card_id and b.device_hash = v_hash) then
-    update public.card_device_bindings set last_seen_at = now()
-     where card_id = p_card_id and device_hash = v_hash
-       and last_seen_at < now() - interval '1 hour';
+    begin
+      update public.card_device_bindings set last_seen_at = now()
+       where card_id = p_card_id and device_hash = v_hash
+         and last_seen_at < now() - interval '1 hour';
+    exception when others then null; -- Read-only-RPCs (z. B. Push-Status)
+    end;
     return;
   end if;
   raise exception 'DEVICE_NOT_BOUND';
