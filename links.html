@@ -24,7 +24,7 @@ try{if("serviceWorker" in navigator){
  navigator.serviceWorker.addEventListener("controllerchange",function(){try{
   if(!had||sessionStorage.getItem("azo_sw_reload_265"))return;
   sessionStorage.setItem("azo_sw_reload_265","1");location.reload();}catch(e){}});
- navigator.serviceWorker.register("sw.js?v=362",{scope:"./",updateViaCache:"none"}).then(function(r){return r.update()}).catch(function(){});
+ navigator.serviceWorker.register("sw.js?v=363",{scope:"./",updateViaCache:"none"}).then(function(r){return r.update()}).catch(function(){});
 }}catch(e){}})();</script>
 <style id="v263-neuladen-fix">/* V265: Kein Farb-Fehler beim Neuladen.
    Diese Regeln stehen im Kopf, also vor dem ersten Bild auf dem Handy.
@@ -631,10 +631,10 @@ main{padding-bottom:calc(28px + env(safe-area-inset-bottom))!important}
 <style>h1{color:#2e2108!important}</style></head>
 <body>
 <nav class="azo-bottom-nav" aria-label="Hauptnavigation">
-  <a id="footIndex" href="index.html?shop=azo&amp;v=362">Meine Karte</a>
-  <a id="footKasse" href="kasse.html?shop=azo&amp;v=362">Kasse</a>
-  <a id="footStudio" href="studio.html?shop=azo&amp;v=362">Studio</a>
-  <a id="footAzo" href="index.html?shop=azo&amp;v=362" aria-label="AZO Stempelkarte – zu Meine Karte" aria-current="page">AZO Stempelkarte</a>
+  <a id="footIndex" href="index.html?shop=azo&amp;v=363">Meine Karte</a>
+  <a id="footKasse" href="kasse.html?shop=azo&amp;v=363">Kasse</a>
+  <a id="footStudio" href="studio.html?shop=azo&amp;v=363">Studio</a>
+  <a id="footAzo" href="index.html?shop=azo&amp;v=363" aria-label="AZO Stempelkarte – zu Meine Karte" aria-current="page">AZO Stempelkarte</a>
 </nav>
 
 <main class="wrap">
@@ -758,10 +758,10 @@ if(page==='index'){
     if(!/^[a-z0-9-]+$/.test(shop))shop='azo';
     var labels=['1 DÖNER','2 BARBER','3 CAFÉ','4 BÄCKEREI','5 KONDITOREI','6 NÄGEL / LASH','7 ÜBERSICHT'];
     var chips=['1 Döner','2 Barber','3 Café','4 Bäckerei','5 Konditorei','6 Nägel / Lash','7 ÜBERSICHT'];
-    var stamps='';for(var i=0;i<10;i++){stamps+='<span class="v196-stamp'+(i<7?'':' off')+'"><img src="azo-logo.svg?v=362" alt=""></span>';}
+    var stamps='';for(var i=0;i<10;i++){stamps+='<span class="v196-stamp'+(i<7?'':' off')+'"><img src="azo-logo.svg?v=363" alt=""></span>';}
     var s=document.createElement('section');s.className='v206-hero';s.setAttribute('aria-label','AZO Stempelkarte');
     s.innerHTML='<div class="v206-brand"><b>AZO</b> STEMPELKARTE</div>'
-      +'<div class="v206-logo"><img src="azo-logo.svg?v=362" alt="AZO Stempelkarte Logo"></div>'
+      +'<div class="v206-logo"><img src="azo-logo.svg?v=363" alt="AZO Stempelkarte Logo"></div>'
       +'<h1>Stammgäste gehen <em>leise.</em></h1>'
       +'<p class="v206-claim">Keine App. Kein Konto. Nur scannen.</p>'
       +'<div class="v206-now" aria-live="off">1 DÖNER</div>'
@@ -769,7 +769,7 @@ if(page==='index'){
       +'<div class="v196-grid" role="img" aria-label="2 mal 5 Stempel mit AZO-Logo, 7 von 10 voll">'+stamps+'</div>'
       +'<div class="v206-count">7/10 · Noch 3 bis zur Prämie</div>'
       +'<p class="v206-cardnr">Karten-Nr. 0001</p>'
-      +'<a class="v206-cta" href="karte.html?shop='+encodeURIComponent(shop)+'&v=362">Deine Karte ansehen</a>';
+      +'<a class="v206-cta" href="karte.html?shop='+encodeURIComponent(shop)+'&v=363">Deine Karte ansehen</a>';
     var main=document.querySelector('main:not(.hidden)')||document.querySelector('main')||document.body;
     main.classList.add('v206-has-hero');main.insertBefore(s,main.firstChild);var app=document.getElementById('app');if(app&&'MutationObserver' in window){new MutationObserver(function(){if(!app.classList.contains('hidden'))s.remove();}).observe(app,{attributes:true,attributeFilter:['class']});}
     if(reduce)return;
@@ -979,7 +979,7 @@ function fr(t){var dt=paused?0:Math.min(50,t-t0);t0=t;x.clearRect(0,0,W,H);
  requestAnimationFrame(fr)}
 requestAnimationFrame(fr);})();
 </script>
-<script>/*v268BottomNavShop*/(function(){var shop=new URLSearchParams(location.search).get("shop")||"azo";var q="?shop="+encodeURIComponent(shop)+"&v=362";var map={footIndex:"index.html",footKasse:"kasse.html",footStudio:"studio.html",footAzo:"index.html"};Object.keys(map).forEach(function(id){var a=document.getElementById(id);if(a)a.href=map[id]+q;});})();</script>
+<script>/*v268BottomNavShop*/(function(){var shop=new URLSearchParams(location.search).get("shop")||"azo";var q="?shop="+encodeURIComponent(shop)+"&v=363";var map={footIndex:"index.html",footKasse:"kasse.html",footStudio:"studio.html",footAzo:"index.html"};Object.keys(map).forEach(function(id){var a=document.getElementById(id);if(a)a.href=map[id]+q;});})();</script>
 
 <style id="v362-dunkel-lesbar-farbe">/* V362: Dunkel ueberall lesbar, Start fest Dunkelgruen/Gold, Farbe nur Admin im Studio */
 #deviceThemeBtn{display:none!important}
@@ -1052,5 +1052,41 @@ html[data-theme-variant] body .v206-chip,html[data-theme-variant] body .v206-chi
 html[data-theme-variant] body .v206-chip.on,html[data-theme-variant] body .v206-chip.on span{background:#c9a24b!important;color:#241a05!important}
 html[data-theme-variant] body a.insta-line{background:#06231b!important;color:#ffe9ad!important}
 html[data-theme-variant="light"] body :is(.bottom-nav,.role-nav,nav) a.active,html[data-theme-variant="light"] body :is(.bottom-nav,.role-nav,nav) a[aria-current]{color:#1d1503!important}
-</style><style>html[data-theme-variant] body a.insta-line{color:#ffe9ad!important;background:#06231b!important}</style></body>
+</style><style>html[data-theme-variant] body a.insta-line{color:#ffe9ad!important;background:#06231b!important}</style>
+<style id="v363-fix">
+/* V363: Warnboxen, Hell/Dunkel-Schalter, Kasse-Sperre, Lesbarkeit */
+html[data-theme-variant] :is(.status.err,.status.error,.err-box,.error,.alert.err,.push-toast.err,.toast.err,.notice.err,.warn,.warning,.danger-box){background:#7f1d1d!important;color:#fff!important;border:2px solid #fca5a5!important}
+html[data-theme-variant] :is(.status.err,.err-box,.error,.warn,.warning,.danger-box) :is(span,b,small,strong,p){color:#fff!important}
+#azoModeBtn{position:fixed;top:10px;right:10px;z-index:9999;min-height:44px;padding:10px 14px;border-radius:999px;border:2px solid #c9a24b;background:#06231a;color:#fff8e7;font:700 15px system-ui;box-shadow:0 4px 18px rgba(0,0,0,.35);cursor:pointer}
+html[data-theme-variant="light"] #azoModeBtn{background:#fff8e7;color:#14231b}
+html[data-theme-variant="dark"] body{color:#fff8e7}
+html[data-theme-variant="dark"] :is(p,li,label,small,.muted){color:#f3ead2!important}
+#azoLockBtn{margin-left:8px}
+.v363-session{font-weight:800}
+</style>
+<script id="v363-fix-js">(function(){
+var names=['1 DÖNER','2 BARBER','3 CAFÉ','4 BÄCKEREI','5 KONDITOREI','6 NÄGEL / LASH','7 AUTOWÄSCHE','8 FITNESS','9 BLUMENLADEN','10 EISDIELE','11 BUCHLADEN','12 TIERLADEN'];
+function fixCarousel(){document.querySelectorAll('.v234-shop figcaption,.v224-item span').forEach(function(e,i){if(names[i%12])e.textContent=names[i%12]});
+ var bad=/MusterLaden|Pizza & Co|Friseur|Burger|Kiosk|Apotheke|ÜBERSICHT|VIELES MEHR/i;
+ document.querySelectorAll('figcaption,span,b').forEach(function(e){if(e.children.length===0&&bad.test(e.textContent)&&/shop|item|chip|now/i.test(e.className+e.parentElement.className))e.textContent=names[0]});}
+function modeBtn(){if(document.getElementById('azoModeBtn'))return;var b=document.createElement('button');b.id='azoModeBtn';b.type='button';
+ function label(){b.textContent=document.documentElement.dataset.themeVariant==='dark'?'☀️ Hell':'🌙 Dunkel';b.setAttribute('aria-label','Hell oder Dunkel umschalten')}label();
+ b.onclick=function(){var r=document.documentElement;var next=r.dataset.themeVariant==='dark'?'light':'dark';r.dataset.themeVariant=next;r.dataset.themeMode=next;r.style.colorScheme=next;
+  try{var shop=new URLSearchParams(location.search).get('shop')||'azo';var k='azo_shop_theme_'+shop;var cur=JSON.parse(localStorage.getItem(k)||'{}');cur.mode=next;if(!cur.id)cur.id=r.dataset.theme;localStorage.setItem(k,JSON.stringify(cur))}catch(e){}
+  label()};document.body.appendChild(b)}
+function karteWeg(){document.querySelectorAll('button,a').forEach(function(e){if(/Neue Stempelkarte erstellen|Neue Karte erstellen/.test(e.textContent))e.textContent='Neue Karte erstellen – erster Stempel kostenlos'});
+ if(/karte\.html/.test(location.pathname)&&!document.getElementById('v363Weg')){var d=document.createElement('div');d.id='v363Weg';d.className='status';d.textContent='So geht es: 1. Neue Karte erstellen – erster Stempel kostenlos. 2. Danach hier Benachrichtigungen aktivieren. 3. Karte zu Apple oder Google Wallet hinzufügen.';
+  var m=document.querySelector('main')||document.body;m.insertBefore(d,m.firstChild)}}
+function kasseLock(){if(!/kasse\.html/.test(location.pathname))return;var lo=document.getElementById('logoutBtn');if(!lo||document.getElementById('azoLockBtn'))return;
+ var b=document.createElement('button');b.id='azoLockBtn';b.type='button';b.className='btn small ghost';b.textContent='🔒 Sperren';
+ b.onclick=async function(){try{if(typeof sb!=='undefined'&&sb&&sb.auth)await sb.auth.signOut()}catch(e){}location.reload()};
+ lo.parentNode.insertBefore(b,lo.nextSibling);
+ var sl=document.getElementById('staffLine');if(sl&&sl.textContent&&!/Angemeldet/.test(sl.textContent)){sl.textContent='Angemeldet: '+sl.textContent;sl.classList.add('v363-session')}
+ var obs=new MutationObserver(function(){if(sl&&sl.textContent&&!/Angemeldet/.test(sl.textContent))sl.textContent='Angemeldet: '+sl.textContent;b.classList.toggle('hidden',lo.classList.contains('hidden'))});
+ if(sl)obs.observe(sl,{childList:true,characterData:true,subtree:true});b.classList.toggle('hidden',lo.classList.contains('hidden'))}
+function run(){fixCarousel();modeBtn();karteWeg();kasseLock()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+setTimeout(run,800);setTimeout(run,2000);
+})();</script>
+</body>
 </html>
