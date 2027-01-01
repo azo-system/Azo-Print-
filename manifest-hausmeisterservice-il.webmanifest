@@ -32,6 +32,6 @@
   "orientation": "portrait",
   "scope": "./",
   "short_name": "Stempelkarte",
-  "start_url": "./karte.html?shop=hausmeisterservice-il&v=403",
+  "start_url": "./karte.html?shop=hausmeisterservice-il&v=404",
   "theme_color": "#04120d"
 }
