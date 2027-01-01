@@ -996,7 +996,33 @@ main{padding-bottom:calc(28px + env(safe-area-inset-bottom))!important}
 @media(max-width:380px){.azo-bottom-nav{left:7px;right:7px;gap:4px;padding:6px;border-radius:19px}.azo-bottom-nav a{min-height:48px;padding:5px 2px!important;font-size:.74rem;border-radius:14px}}
 @media print{.azo-bottom-nav{display:none!important}body{padding-bottom:0!important}}
 </style>
-</head>
+<style id="v358-lesbarkeit">/* V358 Lesbarkeit hell & dunkel: Kontrast schlaegt Effekt */
+html[data-theme-variant="light"] body{background:linear-gradient(180deg,#f7f1de,#efe6cc 45%,#e7dcbd)!important;color:#14231b!important}
+html[data-theme-variant="light"] :is(.card,.panel,.modal,section,.themeopt):not(.v138-card):not(.v178-gold):not(#vipCard){background:#fffdf4!important;color:#14231b!important;border-color:#8a6d2f!important}
+html[data-theme-variant="light"] :is(h1,h2,h3,h4,p,li,label,td,th,summary,dt,dd,span,div){color:#14231b}
+html[data-theme-variant="light"] :is(.muted,.lead,.hint,.sub,small){color:#33463a!important;opacity:1!important}
+html[data-theme-variant="light"] a:not(.btn){color:#075c3d!important;font-weight:700}
+html[data-theme-variant="light"] :is(input,textarea,select){background:#ffffff!important;color:#14231b!important;border:2px solid #6b5626!important}
+html[data-theme-variant="light"] :is(input,textarea)::placeholder{color:#4a5a50!important;opacity:1!important}
+html[data-theme-variant="light"] .btn{background:#0b3d2a!important;color:#fff8e7!important;border-color:#0b3d2a!important}
+html[data-theme-variant="light"] .btn :is(span,b,small){color:#fff8e7!important}
+html[data-theme-variant="light"] :is(.role-nav,.bottom-nav,nav) a{background:#fffdf4!important;color:#14231b!important;border-color:#8a6d2f!important}
+html[data-theme-variant="light"] :is(.role-nav,.bottom-nav,nav) a :is(b,span){color:#14231b!important}
+html[data-theme-variant="dark"] body{background:linear-gradient(180deg,#06231a,#04170f 50%,#03100a)!important;color:#fff8e7!important}
+html[data-theme-variant="dark"] :is(.card,.panel,.modal,section,.themeopt):not(.v138-card):not(.v178-gold):not(#vipCard){background:#0a2e21!important;color:#fff8e7!important;border-color:#c9a24b!important}
+html[data-theme-variant="dark"] :is(h1,h2,h3,h4,p,li,label,td,th,summary,dt,dd){color:#fff8e7!important}
+html[data-theme-variant="dark"] :is(.muted,.lead,.hint,.sub,small){color:#e8dcc0!important;opacity:1!important}
+html[data-theme-variant="dark"] a:not(.btn){color:#ffd977!important;font-weight:700}
+html[data-theme-variant="dark"] :is(input,textarea,select){background:#04170f!important;color:#fff8e7!important;border:2px solid #c9a24b!important}
+html[data-theme-variant="dark"] :is(input,textarea)::placeholder{color:#cbbd97!important;opacity:1!important}
+html[data-theme-variant="dark"] .btn{background:#e8c877!important;color:#241a05!important;border-color:#e8c877!important}
+html[data-theme-variant="dark"] .btn :is(span,b,small){color:#241a05!important}
+html[data-theme-variant="dark"] :is(.role-nav,.bottom-nav,nav) a{background:#0a2e21!important;color:#fff8e7!important;border-color:#c9a24b!important}
+html[data-theme-variant="dark"] :is(.role-nav,.bottom-nav,nav) a :is(b,span){color:#fff8e7!important}
+html[data-theme-variant] :is(.v138-card,.v178-gold,#vipCard){color:#241a05!important}
+html[data-theme-variant] :is(.v138-card,.v178-gold,#vipCard) :is(h1,h2,h3,p,span,div,b,strong,small){color:#241a05!important}
+html[data-theme-variant] button{font-weight:700}
+</style></head>
 <body>
 <nav class="azo-bottom-nav" aria-label="Hauptnavigation">
   <a id="footIndex" href="index.html?shop=azo&amp;v=301">Meine Karte</a>
