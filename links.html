@@ -25,7 +25,7 @@ try{if("serviceWorker" in navigator){
  navigator.serviceWorker.addEventListener("controllerchange",function(){try{
   if(!had||sessionStorage.getItem("azo_sw_reload_265"))return;
   sessionStorage.setItem("azo_sw_reload_265","1");location.reload();}catch(e){}});
- navigator.serviceWorker.register("sw.js?v=438",{scope:"./",updateViaCache:"none"}).then(function(r){return r.update()}).catch(function(){});
+ navigator.serviceWorker.register("sw.js?v=439",{scope:"./",updateViaCache:"none"}).then(function(r){return r.update()}).catch(function(){});
 }}catch(e){}})();</script>
 <style id="v263-neuladen-fix">/* V265: Kein Farb-Fehler beim Neuladen.
    Diese Regeln stehen im Kopf, also vor dem ersten Bild auf dem Handy.
@@ -47,7 +47,7 @@ body{background:var(--azo-early-bg,#04120d)}
 <meta property="og:type" content="website">
 <meta property="og:title" content="AZO Stempelkarte">
 <meta property="og:description" content="Instagram und TikTok auf einen Blick. Keine App. Kein Konto. Nur scannen.">
-<meta property="og:image" content="https://azo-system.github.io/Azo-Print-/azo-logo.svg?v=438">
+<meta property="og:image" content="https://azo-system.github.io/Azo-Print-/azo-logo.svg?v=439">
 <meta property="og:url" content="https://azo-system.github.io/Azo-Print-/links.html">
 <link rel="canonical" href="https://azo-system.github.io/Azo-Print-/links.html">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -255,7 +255,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
 #v234Start{background:radial-gradient(125% 72% at 50% 0%,#ad8530 0%,#8a6a24 42%,#4a380f 74%,#2c1903 100%)!important;
  box-shadow:inset 80px -110px 130px rgba(0,0,0,.48),inset -36px 54px 100px rgba(120,170,255,.20),0 30px 70px rgba(0,0,0,.5)!important}
 #v234Start::before{opacity:.6!important;background-size:83px 83px,131px 131px!important}
-.v234-stage{background:radial-gradient(95% 95% at 50% 40%,#09966c 0%,#0a5c42 52%,#04382a 100%)!important;
+.v234-stage{background:radial-gradient(95% 95% at 50% 40%,#09966c 0%,#0a5c42 52%,#04392a 100%)!important;
  box-shadow:inset 62px -82px 104px rgba(0,0,0,.5),inset -28px 40px 76px rgba(255,205,110,.16)!important}
 .v234-shop img,.v196-hero img{filter:saturate(1.06) contrast(1.03)}
 .card{box-shadow:inset 40px -56px 84px rgba(24,12,0,.22),0 22px 50px rgba(0,0,0,.4)}
@@ -547,7 +547,7 @@ body{background-color:#04120d!important;color:#f5efe0}
 </style>
 <style id="v209-farben-bild">/* V212: Farben 1:1 aus Azos Bild gesampelt, Layout unveraendert */
 html[data-theme="obsidian-champagne"]{--v209-top:#ad8530;--v209-upper:#a67f31;--v209-mid:#2c1903;--v209-bot:#654c1e;--v209-panel:rgba(120,84,20,.30)}
-html[data-theme="ivory-emerald"]{--v209-top:#09966c;--v209-upper:#0a8a62;--v209-mid:#04382a;--v209-bot:#0a5c42;--v209-panel:rgba(4,80,58,.30)}
+html[data-theme="ivory-emerald"]{--v209-top:#09966c;--v209-upper:#0a8a62;--v209-mid:#04392a;--v209-bot:#0a5c42;--v209-panel:rgba(4,80,58,.30)}
 html[data-theme="midnight-sapphire"]{--v209-top:#306acf;--v209-upper:#2a5cb4;--v209-mid:#0d1c4a;--v209-bot:#1d3a7d;--v209-panel:rgba(16,48,110,.32)}
 html[data-theme="bordeaux-rose"]{--v209-top:#b91d3a;--v209-upper:#a11a32;--v209-mid:#4d0d18;--v209-bot:#77132d;--v209-panel:rgba(110,14,38,.32)}
 html[data-theme="pearl-amethyst"]{--v209-top:#944ec1;--v209-upper:#8446a7;--v209-mid:#3d185c;--v209-bot:#592d84;--v209-panel:rgba(82,38,130,.32)}
@@ -770,7 +770,7 @@ if(page==='index'){
       +'<div class="v196-grid" role="img" aria-label="2 mal 5 Stempel mit AZO-Logo, 7 von 10 voll">'+stamps+'</div>'
       +'<div class="v206-count">7/10 · Noch 3 bis zur Prämie</div>'
       +'<p class="v206-cardnr">Karten-Nr. 0001</p>'
-      +'<a class="v206-cta" href="karte.html?shop='+encodeURIComponent(shop)+'&v=438">Deine Karte ansehen</a>';
+      +'<a class="v206-cta" href="karte.html?shop='+encodeURIComponent(shop)+'&v=439">Deine Karte ansehen</a>';
     var main=document.querySelector('main:not(.hidden)')||document.querySelector('main')||document.body;
     main.classList.add('v206-has-hero');main.insertBefore(s,main.firstChild);var app=document.getElementById('app');if(app&&'MutationObserver' in window){new MutationObserver(function(){if(!app.classList.contains('hidden'))s.remove();}).observe(app,{attributes:true,attributeFilter:['class']});}
     if(reduce)return;
@@ -980,7 +980,7 @@ function fr(t){var dt=paused?0:Math.min(50,t-t0);t0=t;x.clearRect(0,0,W,H);
  requestAnimationFrame(fr)}
 requestAnimationFrame(fr);})();
 </script>
-<script>/*v268BottomNavShop*/(function(){var shop=new URLSearchParams(location.search).get("shop")||"azo";var q="?shop="+encodeURIComponent(shop)+"&v=438";var map={footIndex:"index.html",footKasse:"kasse.html",footStudio:"studio.html",footAzo:"index.html"};Object.keys(map).forEach(function(id){var a=document.getElementById(id);if(a)a.href=map[id]+q;});})();</script>
+<script>/*v268BottomNavShop*/(function(){var shop=new URLSearchParams(location.search).get("shop")||"azo";var q="?shop="+encodeURIComponent(shop)+"&v=439";var map={footIndex:"index.html",footKasse:"kasse.html",footStudio:"studio.html",footAzo:"index.html"};Object.keys(map).forEach(function(id){var a=document.getElementById(id);if(a)a.href=map[id]+q;});})();</script>
 
 <style id="v362-dunkel-lesbar-farbe">/* V362: Dunkel ueberall lesbar, Start fest Dunkelgruen/Gold, Farbe nur Admin im Studio */
 #deviceThemeBtn{display:none!important}
@@ -1114,7 +1114,7 @@ html body .azo-bottom-nav a[aria-current="page"]{background:linear-gradient(180d
 </style><style id="v408-links-final">html body nav.azo-bottom-nav a{color:#ffe9ad!important}html body nav.azo-bottom-nav a[aria-current="page"]{color:#231600!important}
 .v138-brand b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:190px!important;font-size:1rem!important;line-height:1.15!important}
 .v138-shop strong,[data-v138-shop]{display:none!important}</style><style id="v427-nav-final">.azo-bottom-nav a,.azo-bottom-nav a *{color:#fff8e7!important}</style><style id="v428-menu-dunkelgruen-gold">/* V431 Menue wie frueher: Dunkelgruen Gold, nicht Blau/Hell */
-.azo-bottom-nav{background:linear-gradient(180deg,#0a5c42,#04382a)!important;border:1px solid #c9a24b!important}
+.azo-bottom-nav{background:linear-gradient(180deg,#0a5c42,#04392a)!important;border:1px solid #c9a24b!important}
 .azo-bottom-nav a{background:#063f2e!important;color:#fff8e7!important;border:1px solid rgba(240,214,140,.65)!important}
 .azo-bottom-nav a[aria-current="page"],.azo-bottom-nav a.active{background:linear-gradient(180deg,#12a878,#0a6b4c)!important;color:#fff!important;border-color:#f0d68c!important}
 .role-nav a{background:#111!important;color:#fff8e7!important;border:1px solid rgba(240,214,140,.55)!important}
@@ -1124,7 +1124,7 @@ html body .azo-bottom-nav a[aria-current="page"]{background:linear-gradient(180d
 .v428-steps span{display:block;padding:11px 14px;border-radius:16px;background:rgba(4,46,36,.92);border:1px solid rgba(240,214,140,.65);color:#fff8e7;font:700 15px/1.35 Arial,sans-serif}
 .v428-steps b{color:#f5c95c;margin-right:8px}
 .azo-bottom-nav a *,.role-nav a *{color:inherit!important}html body nav.azo-bottom-nav a,html body nav.azo-bottom-nav a *{color:#fff8e7!important;-webkit-text-fill-color:#fff8e7!important}</style><style id="v432-schritte-gruen-gold-weiss">/* V432 Schritte fest Dunkelgruen Gold, Schrift Weiss, nie Blau */
-html body .v255-details .v207-steps span,html body .v207-steps span,html body .v428-steps span,html body .steps .step{background:linear-gradient(180deg,#0a5c42,#04382a)!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;border:1.5px solid #f0d68c!important;box-shadow:0 8px 22px rgba(0,0,0,.35)!important}
+html body .v255-details .v207-steps span,html body .v207-steps span,html body .v428-steps span,html body .steps .step{background:linear-gradient(180deg,#0a5c42,#04392a)!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;border:1.5px solid #f0d68c!important;box-shadow:0 8px 22px rgba(0,0,0,.35)!important}
 html body .v255-details .v207-steps span b,html body .v207-steps span b,html body .v428-steps span b,html body .steps .step b{color:#f5c95c!important;-webkit-text-fill-color:#f5c95c!important}
 </style><style id="v432-plus1-gruen-leuchten">/* V432 +1 Stempel immer Gruen leuchtend, auch bei Farbe aendern */
 html body button#addBtn.btn.primary,html body #addBtn{background:linear-gradient(135deg,#22c55e,#15803d)!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;border:2px solid #86efac!important;box-shadow:0 0 24px rgba(34,197,94,.9),0 10px 26px rgba(21,128,61,.5)!important;text-shadow:0 1px 5px rgba(0,0,0,.55)!important;opacity:1!important;filter:none!important}
