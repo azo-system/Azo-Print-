@@ -25,7 +25,7 @@ try{if("serviceWorker" in navigator){
  navigator.serviceWorker.addEventListener("controllerchange",function(){try{
   if(!had||sessionStorage.getItem("azo_sw_reload_265"))return;
   sessionStorage.setItem("azo_sw_reload_265","1");location.reload();}catch(e){}});
- navigator.serviceWorker.register("sw.js?v=474",{scope:"./",updateViaCache:"none"}).then(function(r){return r.update()}).catch(function(){});
+ navigator.serviceWorker.register("sw.js?v=475",{scope:"./",updateViaCache:"none"}).then(function(r){return r.update()}).catch(function(){});
 }}catch(e){}})();</script>
 <style id="v263-neuladen-fix">/* V265: Kein Farb-Fehler beim Neuladen.
    Diese Regeln stehen im Kopf, also vor dem ersten Bild auf dem Handy.
@@ -47,7 +47,7 @@ body{background:var(--azo-early-bg,#04120d)}
 <meta property="og:type" content="website">
 <meta property="og:title" content="AZO Stempelkarte">
 <meta property="og:description" content="Instagram und TikTok auf einen Blick. Keine App. Kein Konto. Nur scannen.">
-<meta property="og:image" content="https://azo-system.github.io/Azo-Print-/azo-logo.svg?v=474">
+<meta property="og:image" content="https://azo-system.github.io/Azo-Print-/azo-logo.svg?v=475">
 <meta property="og:url" content="https://azo-system.github.io/Azo-Print-/links.html">
 <link rel="canonical" href="https://azo-system.github.io/Azo-Print-/links.html">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -783,7 +783,7 @@ if(page==='index'){
       +'<div class="v196-grid" role="img" aria-label="2 mal 5 Stempel mit AZO-Logo, 7 von 10 voll">'+stamps+'</div>'
       +'<div class="v206-count">7/10 · Noch 3 bis zur Prämie</div>'
       +'<p class="v206-cardnr">Karten-Nr. 0001</p>'
-      +'<a class="v206-cta" href="karte.html?shop='+encodeURIComponent(shop)+'&v=474">Deine Karte ansehen</a>';
+      +'<a class="v206-cta" href="karte.html?shop='+encodeURIComponent(shop)+'&v=475">Deine Karte ansehen</a>';
     var main=document.querySelector('main:not(.hidden)')||document.querySelector('main')||document.body;
     main.classList.add('v206-has-hero');main.insertBefore(s,main.firstChild);var app=document.getElementById('app');if(app&&'MutationObserver' in window){new MutationObserver(function(){if(!app.classList.contains('hidden'))s.remove();}).observe(app,{attributes:true,attributeFilter:['class']});}
     if(reduce)return;
@@ -994,7 +994,7 @@ function fr(t){var dt=paused?0:Math.min(50,t-t0);t0=t;x.clearRect(0,0,W,H);
  requestAnimationFrame(fr)}
 requestAnimationFrame(fr);})();
 </script>
-<script>/*v268BottomNavShop*/(function(){var shop=new URLSearchParams(location.search).get("shop")||"azo";var q="?shop="+encodeURIComponent(shop)+"&v=474";var map={footIndex:"karte.html",footKasse:"kasse.html",footStudio:"studio.html"};var fa=document.getElementById("footAzo");if(fa)fa.href="index.html"+q+"&start=1";Object.keys(map).forEach(function(id){var a=document.getElementById(id);if(a)a.href=map[id]+q;});})();</script>
+<script>/*v268BottomNavShop*/(function(){var shop=new URLSearchParams(location.search).get("shop")||"azo";var q="?shop="+encodeURIComponent(shop)+"&v=475";var map={footIndex:"karte.html",footKasse:"kasse.html",footStudio:"studio.html"};var fa=document.getElementById("footAzo");if(fa)fa.href="index.html"+q+"&start=1";Object.keys(map).forEach(function(id){var a=document.getElementById(id);if(a)a.href=map[id]+q;});})();</script>
 
 <style id="v362-dunkel-lesbar-farbe">/* V362: Dunkel ueberall lesbar, Start fest Dunkelgruen/Gold, Farbe nur Admin im Studio */
 
@@ -1162,10 +1162,10 @@ body{padding-bottom:150px!important}main{padding-bottom:150px!important}
 <script id="v446-nav-fast">(function(){
 function fix(){try{var q=new URLSearchParams(location.search),shop=(q.get('shop')||'azo').toLowerCase();var saved=null;try{saved=JSON.parse(localStorage.getItem('azo_card_'+shop)||'null')}catch(e){}
 var hash=saved&&saved.card_number&&saved.owner_token?'#karte='+shop+'.'+saved.card_number+'.'+encodeURIComponent(saved.owner_token):'';
-document.querySelectorAll('[data-role-link],.azo-bottom-nav a').forEach(function(a){var page=a.getAttribute('data-role-link');if(!page){var m=(a.getAttribute('href')||'').match(/(karte|kasse|studio|index)\.html/);page=m&&m[1]}if(!page)return;a.href=page+'.html?shop='+encodeURIComponent(shop)+'&v=474'+(page==='index'?'&start=1':'')+(page==='karte'?hash:'');
+document.querySelectorAll('[data-role-link],.azo-bottom-nav a').forEach(function(a){var page=a.getAttribute('data-role-link');if(!page){var m=(a.getAttribute('href')||'').match(/(karte|kasse|studio|index)\.html/);page=m&&m[1]}if(!page)return;a.href=page+'.html?shop='+encodeURIComponent(shop)+'&v=475'+(page==='index'?'&start=1':'')+(page==='karte'?hash:'');
 a.addEventListener('pointerdown',function(){try{var l=document.createElement('link');l.rel='prefetch';l.href=a.href;document.head.appendChild(l)}catch(e){}},{once:true,passive:true});});}catch(e){}}
 fix();document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,600);
-})();</script><style id="v462-zentral">/* V474 zentrale Navigation/Daten, keine Emojis, Zahlen klar */
+})();</script><style id="v462-zentral">/* V475 zentrale Navigation/Daten, keine Emojis, Zahlen klar */
 body{font-variant-numeric:tabular-nums!important}
 .azo-bottom-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 .azo-bottom-nav a{min-height:52px!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;font-weight:900!important}
@@ -1181,7 +1181,7 @@ body{font-variant-numeric:tabular-nums!important}
   });
  }
  fix();document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,700);
-})();</script><script id="v466-helper">/* V474 zentraler Helper, Start geschuetzt */
+})();</script><script id="v466-helper">/* V475 zentraler Helper, Start geschuetzt */
 window.AZO=window.AZO||{};
 AZO.qs=function(s,r){return (r||document).querySelector(s)};
 AZO.qsa=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
@@ -1242,7 +1242,7 @@ setTimeout(clean,800);setTimeout(clean,2000);
 })();
 </script>
 <style id="v474-start-design">
-/* V474: Karte/Kasse/Studio wie Startseite Bild 2: hell Gruen/Gold, keine dunklen Kaesten, keine weissen Rahmen */
+/* V475: Karte/Kasse/Studio wie Startseite Bild 2: hell Gruen/Gold, keine dunklen Kaesten, keine weissen Rahmen */
 html{background:#0a4a34!important}
 html body{background:linear-gradient(180deg,#0d5c40,#12805c 55%,#0d5c40)!important;color:#fff8e7!important}
 html body .brandbar,html body .role-nav,html body #errorView .card,html body .card:not(.v138-card),html body section.card:not(.v138-card),html body form.card,html body .panel,html body .box{background:linear-gradient(165deg,#14916b,#0d5c40)!important;background-color:#0d7a55!important;border:1px solid rgba(212,175,55,.6)!important;color:#fff8e7!important;box-shadow:0 10px 28px rgba(0,0,0,.22)!important}
@@ -1259,5 +1259,110 @@ html body .azo-bottom-nav{background:#0a4a34!important;border-top:1px solid rgba
 html body .azo-bottom-nav a{background:#0d5c40!important;color:#fff8e7!important;border:1px solid rgba(212,175,55,.45)!important}
 html body .azo-bottom-nav a[aria-current="page"]{background:linear-gradient(165deg,#1db584,#0d7a55)!important;color:#04231b!important;border-color:#d4af37!important}
 </style>
+<style id="v475-meisterwerk">
+/* V475 Meisterwerk: Massstab Startseite hell Gruen/Gold auf Karte/Kasse/Studio/Kontakt/Links */
+html{background:#0a4a34!important}
+html body{background:linear-gradient(180deg,#0d5c40,#12805c 55%,#0d5c40)!important;color:#fff8e7!important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif!important}
+html body .card:not(.v138-card),html body section:not(.v138-card),html body form,html body .panel,html body .box,html body details,html body .tile,html body .stat,html body .metric,html body .studio-tile,html body [data-studio-target]{background:linear-gradient(165deg,#14916b,#0d5c40)!important;background-color:#0d7a55!important;border:1px solid rgba(212,175,55,.55)!important;color:#fff8e7!important;box-shadow:0 10px 28px rgba(0,0,0,.20)!important;border-radius:20px!important}
+html body input,html body textarea,html body select{background:linear-gradient(165deg,#12805c,#0a4a34)!important;background-color:#0d5c40!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;border:1px solid rgba(212,175,55,.7)!important;box-shadow:none!important;border-radius:14px!important;font-size:16px!important}
+html body input::placeholder,html body textarea::placeholder{color:rgba(255,248,231,.72)!important;-webkit-text-fill-color:rgba(255,248,231,.72)!important}
+html body button,html body .btn,html body a.btn{background:linear-gradient(165deg,#14916b,#0d5c40)!important;background-color:#0d7a55!important;color:#fff8e7!important;border:1px solid rgba(212,175,55,.65)!important;box-shadow:none!important;border-radius:16px!important}
+html body button.primary,html body .btn.primary,html body button[type="submit"]{background:linear-gradient(165deg,#1db584,#0d7a55)!important;color:#04231b!important;border-color:#d4af37!important;font-weight:800!important}
+html body button.danger,html body .btn.danger{background:linear-gradient(165deg,#b91c1c,#7f1d1d)!important;color:#fff!important;border-color:rgba(255,180,180,.6)!important}
+html body .role-nav a,html body .seg a,html body .seg button{background:#0d5c40!important;color:#fff8e7!important;border:1px solid rgba(212,175,55,.5)!important}
+html body .role-nav a[aria-current="page"],html body .seg a[aria-current="page"],html body .seg .on{background:linear-gradient(165deg,#1db584,#0d7a55)!important;color:#04231b!important;border-color:#d4af37!important}
+html body label,html body h1,html body h2,html body h3,html body h4,html body p,html body .muted,html body small{color:#fff8e7!important;border:0!important;box-shadow:none!important;background:transparent!important}
+html body .brandbar{background:linear-gradient(165deg,#14916b,#0d5c40)!important;border:1px solid rgba(212,175,55,.6)!important;border-radius:20px!important;overflow:hidden!important}
+html body .brandbar .bn,html body .brandbar .bs{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}
+html body .audit-filters,html body .filter-row,html body .filters{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;white-space:nowrap!important;scrollbar-width:none!important;padding-bottom:4px!important}
+html body .audit-filters::-webkit-scrollbar,html body .filters::-webkit-scrollbar{display:none!important}
+html body .pill,html body .chip,html body .filter-pill{flex:0 0 auto!important;white-space:nowrap!important;background:#0d5c40!important;color:#fff8e7!important;border:1px solid rgba(212,175,55,.55)!important;border-radius:999px!important}
+html body .pill.on,html body .chip.on,html body .filter-pill.on{background:linear-gradient(165deg,#1db584,#0d7a55)!important;color:#04231b!important;border-color:#d4af37!important}
+html body hr{display:none!important}
+html body .azo-bottom-nav{background:#0a4a34!important;border-top:1px solid rgba(212,175,55,.65)!important;opacity:1!important}
+html body .azo-bottom-nav a{background:#0d5c40!important;color:#fff8e7!important;border:1px solid rgba(212,175,55,.45)!important;white-space:nowrap!important}
+html body .azo-bottom-nav a[aria-current="page"]{background:linear-gradient(165deg,#1db584,#0d7a55)!important;color:#04231b!important;border-color:#d4af37!important}
+html body .v138-card .eyebrow,html body .eyebrow{color:#0a4a34!important;-webkit-text-fill-color:#0a4a34!important;text-shadow:none!important;font-weight:900!important;letter-spacing:.18em!important}
+html body main,html body .wrap{padding-bottom:calc(var(--bottom-bar-h,72px) + env(safe-area-inset-bottom) + 28px)!important}
+@media (prefers-reduced-motion: reduce){html body *{animation:none!important;transition:none!important}}
+</style>
+<script id="v475-meisterwerk-js">
+(function(){
+var EMOJI=/[\u{1F000}-\u{1FAFF}\u2600-\u2653\u2655-\u265A\u265C-\u27BF\uFE0F\u200D]/gu;
+function cleanText(s){return s.replace(EMOJI,'').replace(/\s{2,}/g,' ').replace(/\s+([.,!?:;])/g,'$1')}
+function clean(){
+ try{
+  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(function(n){
+    var p=n.parentElement;if(!p||/SCRIPT|STYLE|TEXTAREA/.test(p.tagName))return;
+    var t=n.nodeValue;if(!t)return;
+    var nt=cleanText(t).replace(/Ohne Namen/g,'Gast').replace(/0 Tage inaktiv/g,'Heute aktiv').replace(/Einzel A5 gewählt[^.]*\./g,'').replace(/Alle 6 Farben gewählt[^.]*\./g,'');
+    if(nt!==t)n.nodeValue=nt;
+  });
+  document.querySelectorAll('input,textarea').forEach(function(el){
+    if(el.type==='password')return;
+    if(el.value&&EMOJI.test(el.value)){el.value=cleanText(el.value).trim()}
+    if(el.placeholder&&EMOJI.test(el.placeholder)){el.placeholder=cleanText(el.placeholder).trim()}
+  });
+  document.querySelectorAll('div,span,p,section,button,a').forEach(function(el){
+    if(el.children.length===0&&!el.textContent.trim()&&/(pill|chip|bar|frame|rahmen|status|badge|oval)/i.test(el.className||'')){
+      el.style.setProperty('display','none','important');
+    }
+  });
+  document.querySelectorAll('button').forEach(function(b){
+    if(/Prämie einlösen/.test(b.textContent)){
+      b.style.setProperty('background','linear-gradient(165deg,#1db584,#0d7a55)','important');
+      b.style.setProperty('color','#04231b','important');
+      b.style.setProperty('border-color','#d4af37','important');
+    }
+  });
+ }catch(e){}
+}
+var pending=false;
+function schedule(){if(pending)return;pending=true;setTimeout(function(){pending=false;clean()},350)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean);else clean();
+setTimeout(clean,900);setTimeout(clean,2200);setTimeout(clean,4200);
+try{new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true})}catch(e){}
+})();
+</script>
+<style id="v475-meisterwerk-2">
+html body .card::before,html body .card::after,html body .panel::before,html body .panel::after,html body section::before,html body section::after{background-image:none!important}
+</style>
+<script id="v475-meisterwerk-js2">
+(function(){
+function paint(){
+ try{
+  document.querySelectorAll('input,textarea,select').forEach(function(el){
+   el.style.setProperty('background','linear-gradient(165deg,#12805c,#0a4a34)','important');
+   el.style.setProperty('color','#ffffff','important');
+   el.style.setProperty('-webkit-text-fill-color','#ffffff','important');
+   el.style.setProperty('border','1px solid rgba(212,175,55,.7)','important');
+  });
+  document.querySelectorAll('.role-nav a,.seg a,.seg button').forEach(function(el){
+   var active=el.getAttribute('aria-current')==='page'||el.classList.contains('on');
+   el.style.setProperty('background',active?'linear-gradient(165deg,#1db584,#0d7a55)':'#0d5c40','important');
+   el.style.setProperty('color',active?'#04231b':'#fff8e7','important');
+  });
+  document.querySelectorAll('button,.btn').forEach(function(el){
+   if(el.classList.contains('danger'))return;
+   if(/Papierkorb|Korrektur|Löschen/.test(el.textContent))return;
+   var primary=el.classList.contains('primary')||el.type==='submit';
+   el.style.setProperty('background',primary?'linear-gradient(165deg,#1db584,#0d7a55)':'linear-gradient(165deg,#14916b,#0d5c40)','important');
+   el.style.setProperty('color',primary?'#04231b':'#fff8e7','important');
+  });
+  document.querySelectorAll('#errorView .card,.card:not(.v138-card),.panel,.box').forEach(function(el){
+   el.style.setProperty('background','linear-gradient(165deg,#14916b,#0d5c40)','important');
+   el.style.setProperty('color','#fff8e7','important');
+  });
+ }catch(e){}
+}
+var pending=false;
+function schedule(){if(pending)return;pending=true;setTimeout(function(){pending=false;paint()},400)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',paint);else paint();
+setTimeout(paint,900);setTimeout(paint,2200);setTimeout(paint,4200);setTimeout(paint,7000);
+try{new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true})}catch(e){}
+})();
+</script>
 </body>
 </html>
