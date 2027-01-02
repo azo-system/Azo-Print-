@@ -1539,6 +1539,8 @@ body{padding-bottom:calc(var(--bottom-bar-h) + env(safe-area-inset-bottom) + 24p
           <input id="flyerHeadline" maxlength="90" placeholder="Leer = Deine Prämie wartet auf dich.">
           <label for="flyerSubtext">Zusatztext darunter (optional)</label>
           <textarea id="flyerSubtext" maxlength="220" placeholder="Leer = kein Zusatztext"></textarea>
+          <label for="flyerAboveQr">Zeile über dem QR-Code</label>
+          <input id="flyerAboveQr" maxlength="70" placeholder="Kamera draufhalten und scannen">
           <label for="flyerCta">Text unter dem QR-Code</label>
           <input id="flyerCta" maxlength="70" placeholder="JETZT SCANNEN">
           <label for="flyerFooter">Zeile darunter</label>
@@ -4107,7 +4109,7 @@ function qrEncode(text) {
     clearTimeout(flyerTimer);
     flyerTimer = setTimeout(drawFlyer, 90);
   }
-  const FLYER_TEXT_IDS = ["flyerHeadline","flyerSubtext","flyerCta","flyerFooter","flyerCardName","flyerCardStamps"];
+  const FLYER_TEXT_IDS = ["flyerHeadline","flyerSubtext","flyerAboveQr","flyerCta","flyerFooter","flyerCardName","flyerCardStamps"];
   try {
     const saved = JSON.parse(localStorage.getItem("azo_flyer_text_" + SHOP) || "{}");
     for (const id of FLYER_TEXT_IDS) if ($(id) && saved[id]) $(id).value = saved[id];
@@ -4242,6 +4244,7 @@ function qrEncode(text) {
     const headline = (($("flyerHeadline")?.value.trim()) || "Deine Prämie wartet auf dich.").replace(/\d+\s*Stempel/g, goal + " Stempel");
     let subtext = ($("flyerSubtext")?.value.trim()) || "Kamera draufhalten. Karte öffnet sich.";
     if (subtext === "Ersten Stempel sofort sichern") subtext = "Kamera draufhalten. Karte öffnet sich.";
+    const flyerAboveQr = (($("flyerAboveQr")?.value||"").trim()) || "Kamera draufhalten und scannen";
     let flyerCta = ($("flyerCta")?.value.trim()) || "JETZT SCANNEN";
     if (/^einfach einscannen$/i.test(flyerCta)) flyerCta = "JETZT SCANNEN";
     let flyerFooter = ($("flyerFooter")?.value.trim()) || "Keine App. Kein Konto. iPhone und Samsung.";
@@ -4304,6 +4307,8 @@ function qrEncode(text) {
     shadowText(headline,CX,533);
     ctx.fillStyle=MUT; ctx.font="700 46px "+SANS;
     /* V441: 10 Stempel = Praemie ueber QR weg */
+    ctx.fillStyle=IVORY; fitFont(ctx,flyerAboveQr,"700",SANS,44,30,1480);
+    shadowText(flyerAboveQr,CX,602);
     /* QR oben wie PDF, weiss und frei, Ruhezone 4 Module, keine Krone im QR */
     const qrSize=542,qrY=650,qrX=CX-qrSize/2;
     ctx.save(); rr(ctx,qrX-17,qrY+21,qrSize,qrSize,50); ctx.fillStyle="rgba(0,0,0,.35)"; ctx.fill(); ctx.restore();
@@ -6950,14 +6955,38 @@ function clean(){
  document.querySelectorAll('div,section,p').forEach(function(el){if(!el.children.length&&!el.textContent.trim()&&/bar|frame|rahmen|placeholder/i.test(el.className||''))el.style.display='none'});
  var ref=document.getElementById('referralCard');
  if(ref){var link=ref.querySelector('a[href]');var has=link&&link.href&&!/^javascript:/.test(link.getAttribute('href'));if(!has)ref.style.display='none'}
- // Flyer: Zeile über QR
- var cta=document.getElementById('flyerCta');
- if(cta&&!document.getElementById('flyerAboveQr')){
-   var lab=document.createElement('label');lab.htmlFor='flyerAboveQr';lab.textContent='Zeile über dem QR-Code';
-   var inp=document.createElement('input');inp.id='flyerAboveQr';inp.maxLength=70;inp.placeholder='Kamera draufhalten und scannen';
-   inp.value=localStorage.getItem('azoFlyerAboveQr')||'';
-   inp.addEventListener('input',function(){localStorage.setItem('azoFlyerAboveQr',inp.value)});
-   cta.parentNode.insertBefore(lab,cta);cta.parentNode.insertBefore(inp,cta);
+ // Flyer: Zeile über QR (Renderer + A5-Download lesen flyerAboveQr in drawFlyer)
+ var above=document.getElementById('flyerAboveQr');
+ if(above&&!above.value){var oldAbove='';try{oldAbove=localStorage.getItem('azoFlyerAboveQr')||''}catch(e){}
+   if(oldAbove){above.value=oldAbove;above.dispatchEvent(new Event('input',{bubbles:true}))}}
+ // 3. Vorschau: nur reine Flyer-Vorschau. Texte in eigenen Schritt davor, Alle-6 in Download-Schritt.
+ var flow=document.getElementById('v451FlyerFlow');
+ if(flow&&!document.getElementById('v472FlyerTextStep')){
+   var steps=flow.querySelectorAll('.v451-step');
+   var canvas=document.getElementById('flyerCanvas');
+   var previewStep=null,downloadStep=null;
+   steps.forEach(function(s){if(canvas&&s.contains(canvas))previewStep=s;
+     var h=s.querySelector('h3');if(h&&/Herunterladen/.test(h.textContent))downloadStep=s;});
+   if(previewStep){
+     var textStep=document.createElement('div');textStep.className='v451-step';textStep.id='v472FlyerTextStep';
+     textStep.innerHTML='<h3>2 · Texte ändern</h3><p>Zeile über dem QR-Code und die anderen Flyer-Texte. Die Vorschau ändert sich sofort.</p>';
+     flow.insertBefore(textStep,previewStep);
+     [].slice.call(previewStep.children).forEach(function(n){
+       if(n===canvas)return;
+       if(n.tagName==='H3'){n.textContent='3 · Vorschau sehen';return;}
+       if(n.id==='flyerAll6Wrap'&&downloadStep){downloadStep.appendChild(n);return;}
+       if(n.tagName==='P'){n.remove();return;} // Erklärtext raus, nur Vorschau
+       textStep.appendChild(n);
+     });
+     if(above){var al=document.querySelector('label[for="flyerAboveQr"]');
+       var ctaEl=document.getElementById('flyerCta');
+       var ctaLab=document.querySelector('label[for="flyerCta"]');
+       if(al)textStep.insertBefore(al,ctaLab||null);
+       textStep.insertBefore(above,ctaLab||null);}
+     if(downloadStep){var dh=downloadStep.querySelector('h3');if(dh)dh.textContent='4 · Herunterladen';}
+     var intro=flow.querySelector(':scope > p');
+     if(intro)intro.innerHTML='Flyer ist der Aufsteller mit QR-Code für Tresen oder Tisch.<br>1 Farbe wählen · 2 Texte ändern · 3 Vorschau sehen · 4 Herunterladen';
+   }
  }
  document.querySelectorAll('[data-azo-tap],.filter-pill,.btn-stamp,button').forEach(function(e){e.classList.add('azo-tap-pulse')});
 }
