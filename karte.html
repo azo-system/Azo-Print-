@@ -5177,7 +5177,7 @@ function paint(){
    el.style.setProperty('color',active?'#04231b':'#fff8e7','important');
   });
   document.querySelectorAll('button,.btn').forEach(function(el){
-   if(el.id==='v366Kreis'||el.id==='v405Kreis')return;
+   if(el.id==='v366Kreis'||el.id==='v405Kreis'||el.classList.contains('v366-blob')||el.classList.contains('v406-blob')||el.classList.contains('themeopt'))return;
    if(el.classList.contains('danger'))return;
    if(/Papierkorb|Korrektur|Löschen/.test(el.textContent))return;
    var primary=el.classList.contains('primary')||el.type==='submit';
@@ -5325,6 +5325,13 @@ html body #nameForm input#holderInput,html body #nameForm button#saveNameBtn{dis
 html body #nameForm button#saveNameBtn{margin-top:10px!important;min-height:52px!important;width:100%!important}
 html body #nameForm input#holderInput{min-height:52px!important;width:100%!important;box-sizing:border-box!important}
 .v193-holder,#v190NameView{cursor:pointer!important;-webkit-tap-highlight-color:transparent}
+#v366Menu .v366-blob[data-v366color="obsidian-champagne"],#v405Menu .v406-blob[data-v406color="obsidian-champagne"]{background:radial-gradient(circle at 32% 28%,#f8e4b8,#e8ab29 52%,#9b6e14)!important}
+#v366Menu .v366-blob[data-v366color="ivory-emerald"],#v405Menu .v406-blob[data-v406color="ivory-emerald"]{background:radial-gradient(circle at 32% 28%,#c3efd8,#29cf9e 52%,#00a474)!important}
+#v366Menu .v366-blob[data-v366color="midnight-sapphire"],#v405Menu .v406-blob[data-v406color="midnight-sapphire"]{background:radial-gradient(circle at 32% 28%,#c3d6f3,#2977ff 52%,#144baa)!important}
+#v366Menu .v366-blob[data-v366color="bordeaux-rose"],#v405Menu .v406-blob[data-v406color="bordeaux-rose"]{background:radial-gradient(circle at 32% 28%,#fbc0c2,#f4294f 52%,#a3142c)!important}
+#v366Menu .v366-blob[data-v366color="pearl-amethyst"],#v405Menu .v406-blob[data-v406color="pearl-amethyst"]{background:radial-gradient(circle at 32% 28%,#e8c2f3,#ad31fe 52%,#7019aa)!important}
+#v366Menu .v366-blob[data-v366color="copper-ember"],#v366Menu .v366-blob[data-v366color="graphite-copper"],#v405Menu .v406-blob[data-v406color="copper-ember"],#v405Menu .v406-blob[data-v406color="graphite-copper"]{background:radial-gradient(circle at 32% 28%,#ffd6b8,#ff7b29 52%,#aa4d14)!important}
+
 </style>
 <script id="v488-fix-js">(function(){
  function shop(){try{return new URLSearchParams(location.search).get('shop')||'azo'}catch(e){return 'azo'}}
@@ -5364,6 +5371,10 @@ html body #nameForm input#holderInput{min-height:52px!important;width:100%!impor
      var d='';try{d=localStorage.getItem(draftKey)||''}catch(e){}
      if(d&&input.value.trim()!==d)input.value=d;
    }
+   var blobColors={'obsidian-champagne':'#e8ab29','ivory-emerald':'#29cf9e','midnight-sapphire':'#2977ff','bordeaux-rose':'#f4294f','pearl-amethyst':'#ad31fe','copper-ember':'#ff7b29','graphite-copper':'#ff7b29'};
+   document.querySelectorAll('#v366Menu .v366-blob,#v405Menu .v406-blob').forEach(function(b){
+     var c=blobColors[b.dataset.v366color||b.dataset.v406color]; if(c)b.style.setProperty('background','radial-gradient(circle at 32% 28%,#ffffff88,transparent 42%),'+c,'important');
+   });
    var pal=document.getElementById('v366Farbwahl')||document.getElementById('v405Farbwahl');
    if(pal&&pal.parentElement!==document.body){document.body.appendChild(pal);}
    if(pal){pal.style.setProperty('position','fixed','important');pal.style.setProperty('top','calc(env(safe-area-inset-top,0px) + 14px)','important');pal.style.setProperty('right','14px','important');pal.style.setProperty('z-index','100000','important');}
