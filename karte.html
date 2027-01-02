@@ -4459,7 +4459,7 @@ function fixCarousel(){document.querySelectorAll('.v234-shop figcaption,.v224-it
  document.querySelectorAll('figcaption,span,b').forEach(function(e){if(e.children.length===0&&bad.test(e.textContent)&&/shop|item|chip|now/i.test(e.className+e.parentElement.className))e.textContent=names[0]});}
 function karteWeg(){document.querySelectorAll('button,a').forEach(function(e){if(/Neue Stempelkarte erstellen|Neue Karte erstellen/.test(e.textContent))e.textContent='Neue Karte erstellen – erster Stempel kostenlos'});
 }
-function kasseLock(){if(!/(kasse|studio)\.html/.test(location.pathname))return;var lo=document.getElementById('logoutBtn');var old=document.getElementById('azoLockBtn');if(old)old.remove();var sl=document.getElementById('staffLine');if(sl&&sl.textContent&&!/Angemeldet/.test(sl.textContent)){sl.textContent='Angemeldet: '+sl.textContent;sl.classList.add('v363-session')}var obs=new MutationObserver(function(){if(sl&&sl.textContent&&!/Angemeldet/.test(sl.textContent))sl.textContent='Angemeldet: '+sl.textContent});if(sl)obs.observe(sl,{childList:true,characterData:true,subtree:true})}
+function kasseLock(){if(!/(kasse|studio)\.html/.test(location.pathname))return;var lo=document.getElementById('logoutBtn');var old=document.getElementById('azoLockBtn');if(old)old.remove();var sl=document.getElementById('staffLine');if(sl)sl.classList.add('v363-session')}
 function run(){fixCarousel();if(typeof modeBtn==='function')modeBtn();karteWeg();kasseLock()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 setTimeout(run,800);setTimeout(run,2000);
