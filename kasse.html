@@ -1350,7 +1350,7 @@ html[data-theme-variant] body main .brandbar{display:grid!important;grid-templat
 html[data-theme-variant] body main .brandbar .logo{width:44px!important;height:44px!important;flex:none!important;margin:0!important;}
 html[data-theme-variant] body main .brandbar>div:nth-child(2){min-width:0!important;}
 html[data-theme-variant] body main .brandbar #brandName{font-size:clamp(.98rem,4.6vw,1.35rem)!important;line-height:1.08!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;}
-html[data-theme-variant] body main .brandbar .bs{font-size:.74rem!important;line-height:1.25!important;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere!important;max-width:100%!important;}
+html[data-theme-variant] body main .brandbar .bs{font-size:.74rem!important;line-height:1.25!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;text-transform:none!important;letter-spacing:normal!important;max-width:100%!important;}
 html[data-theme-variant] body main .brandbar #logoutBtn{margin:0!important;padding:8px 10px!important;font-size:.86rem!important;white-space:nowrap!important;align-self:center!important;}
 html[data-theme-variant] body main .brandbar #v366Farbwahl,html[data-theme-variant] body main .brandbar #v405Farbwahl{position:relative!important;inset:auto!important;top:auto!important;right:auto!important;left:auto!important;bottom:auto!important;margin:0!important;flex:none!important;z-index:9500!important;transform:none!important;}
 html[data-theme-variant] body main #v366Kreis,html[data-theme-variant] body main #v405Kreis{width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;display:grid!important;place-items:center!important;}
@@ -1361,6 +1361,7 @@ html[data-theme-variant] body main #v366Menu .v366-title,html[data-theme-variant
 html[data-theme-variant] body main .role-nav{margin:0 0 18px!important;gap:10px!important;}
 html[data-theme-variant] body main #scanCard{margin-top:14px!important;}
 html[data-theme-variant] body main #scanCard>h2{margin:0 0 10px!important;}
+html[data-theme-variant] body main .brandbar::after{display:none!important;content:none!important;}
 @media (max-width:600px){html[data-theme-variant] body main.wrap{padding-left:14px!important;padding-right:14px!important;}}
 </style>
 </head>
@@ -3779,11 +3780,13 @@ function fix(){
  document.querySelectorAll('#v366Menu .v366-blob,#v405Menu .v406-blob').forEach(function(b){
    var c=cols[b.getAttribute('aria-label')]; if(c)b.style.setProperty('background','radial-gradient(circle at 32% 28%,#ffffff99,transparent 42%),'+c,'important');
  });
+ var sl=document.getElementById('staffLine');
+ if(sl&&/^Angemeldet:\s*/.test(sl.textContent))sl.textContent=sl.textContent.replace(/^Angemeldet:\s*/,'');
  var pv=document.getElementById('pvRealCustomer');
  if(pv&&pv.textContent.trim()==='Dein Name eintragen')pv.textContent='Beispiel: Dein Name';
 }
 fix();document.addEventListener('DOMContentLoaded',fix);
-[300,900,1800,3200].forEach(function(ms){setTimeout(fix,ms)});
+[300,900,1800,3200].forEach(function(ms){setTimeout(fix,ms)});setInterval(fix,700);
 })();
 </script>
 </body>
