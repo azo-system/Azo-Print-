@@ -25,7 +25,7 @@ try{if("serviceWorker" in navigator){
  navigator.serviceWorker.addEventListener("controllerchange",function(){try{
   if(!had||sessionStorage.getItem("azo_sw_reload_265"))return;
   sessionStorage.setItem("azo_sw_reload_265","1");location.reload();}catch(e){}});
- navigator.serviceWorker.register("sw.js?v=473",{scope:"./",updateViaCache:"none"}).then(function(r){return r.update()}).catch(function(){});
+ navigator.serviceWorker.register("sw.js?v=474",{scope:"./",updateViaCache:"none"}).then(function(r){return r.update()}).catch(function(){});
 }}catch(e){}})();</script>
 <style id="v263-neuladen-fix">/* V265: Kein Farb-Fehler beim Neuladen.
    Diese Regeln stehen im Kopf, also vor dem ersten Bild auf dem Handy.
@@ -47,7 +47,7 @@ body{background:var(--azo-early-bg,#04120d)}
 <meta property="og:type" content="website">
 <meta property="og:title" content="AZO Stempelkarte">
 <meta property="og:description" content="Instagram und TikTok auf einen Blick. Keine App. Kein Konto. Nur scannen.">
-<meta property="og:image" content="https://azo-system.github.io/Azo-Print-/azo-logo.svg?v=473">
+<meta property="og:image" content="https://azo-system.github.io/Azo-Print-/azo-logo.svg?v=474">
 <meta property="og:url" content="https://azo-system.github.io/Azo-Print-/links.html">
 <link rel="canonical" href="https://azo-system.github.io/Azo-Print-/links.html">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -783,7 +783,7 @@ if(page==='index'){
       +'<div class="v196-grid" role="img" aria-label="2 mal 5 Stempel mit AZO-Logo, 7 von 10 voll">'+stamps+'</div>'
       +'<div class="v206-count">7/10 · Noch 3 bis zur Prämie</div>'
       +'<p class="v206-cardnr">Karten-Nr. 0001</p>'
-      +'<a class="v206-cta" href="karte.html?shop='+encodeURIComponent(shop)+'&v=473">Deine Karte ansehen</a>';
+      +'<a class="v206-cta" href="karte.html?shop='+encodeURIComponent(shop)+'&v=474">Deine Karte ansehen</a>';
     var main=document.querySelector('main:not(.hidden)')||document.querySelector('main')||document.body;
     main.classList.add('v206-has-hero');main.insertBefore(s,main.firstChild);var app=document.getElementById('app');if(app&&'MutationObserver' in window){new MutationObserver(function(){if(!app.classList.contains('hidden'))s.remove();}).observe(app,{attributes:true,attributeFilter:['class']});}
     if(reduce)return;
@@ -994,7 +994,7 @@ function fr(t){var dt=paused?0:Math.min(50,t-t0);t0=t;x.clearRect(0,0,W,H);
  requestAnimationFrame(fr)}
 requestAnimationFrame(fr);})();
 </script>
-<script>/*v268BottomNavShop*/(function(){var shop=new URLSearchParams(location.search).get("shop")||"azo";var q="?shop="+encodeURIComponent(shop)+"&v=473";var map={footIndex:"karte.html",footKasse:"kasse.html",footStudio:"studio.html"};var fa=document.getElementById("footAzo");if(fa)fa.href="index.html"+q+"&start=1";Object.keys(map).forEach(function(id){var a=document.getElementById(id);if(a)a.href=map[id]+q;});})();</script>
+<script>/*v268BottomNavShop*/(function(){var shop=new URLSearchParams(location.search).get("shop")||"azo";var q="?shop="+encodeURIComponent(shop)+"&v=474";var map={footIndex:"karte.html",footKasse:"kasse.html",footStudio:"studio.html"};var fa=document.getElementById("footAzo");if(fa)fa.href="index.html"+q+"&start=1";Object.keys(map).forEach(function(id){var a=document.getElementById(id);if(a)a.href=map[id]+q;});})();</script>
 
 <style id="v362-dunkel-lesbar-farbe">/* V362: Dunkel ueberall lesbar, Start fest Dunkelgruen/Gold, Farbe nur Admin im Studio */
 
@@ -1162,10 +1162,10 @@ body{padding-bottom:150px!important}main{padding-bottom:150px!important}
 <script id="v446-nav-fast">(function(){
 function fix(){try{var q=new URLSearchParams(location.search),shop=(q.get('shop')||'azo').toLowerCase();var saved=null;try{saved=JSON.parse(localStorage.getItem('azo_card_'+shop)||'null')}catch(e){}
 var hash=saved&&saved.card_number&&saved.owner_token?'#karte='+shop+'.'+saved.card_number+'.'+encodeURIComponent(saved.owner_token):'';
-document.querySelectorAll('[data-role-link],.azo-bottom-nav a').forEach(function(a){var page=a.getAttribute('data-role-link');if(!page){var m=(a.getAttribute('href')||'').match(/(karte|kasse|studio|index)\.html/);page=m&&m[1]}if(!page)return;a.href=page+'.html?shop='+encodeURIComponent(shop)+'&v=473'+(page==='index'?'&start=1':'')+(page==='karte'?hash:'');
+document.querySelectorAll('[data-role-link],.azo-bottom-nav a').forEach(function(a){var page=a.getAttribute('data-role-link');if(!page){var m=(a.getAttribute('href')||'').match(/(karte|kasse|studio|index)\.html/);page=m&&m[1]}if(!page)return;a.href=page+'.html?shop='+encodeURIComponent(shop)+'&v=474'+(page==='index'?'&start=1':'')+(page==='karte'?hash:'');
 a.addEventListener('pointerdown',function(){try{var l=document.createElement('link');l.rel='prefetch';l.href=a.href;document.head.appendChild(l)}catch(e){}},{once:true,passive:true});});}catch(e){}}
 fix();document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,600);
-})();</script><style id="v462-zentral">/* V473 zentrale Navigation/Daten, keine Emojis, Zahlen klar */
+})();</script><style id="v462-zentral">/* V474 zentrale Navigation/Daten, keine Emojis, Zahlen klar */
 body{font-variant-numeric:tabular-nums!important}
 .azo-bottom-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 .azo-bottom-nav a{min-height:52px!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;font-weight:900!important}
@@ -1181,7 +1181,7 @@ body{font-variant-numeric:tabular-nums!important}
   });
  }
  fix();document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,700);
-})();</script><script id="v466-helper">/* V473 zentraler Helper, Start geschuetzt */
+})();</script><script id="v466-helper">/* V474 zentraler Helper, Start geschuetzt */
 window.AZO=window.AZO||{};
 AZO.qs=function(s,r){return (r||document).querySelector(s)};
 AZO.qsa=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
@@ -1204,7 +1204,7 @@ main{padding-bottom:calc(var(--bottom-bar-h) + env(safe-area-inset-bottom) + 28p
 .azo-bottom-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:9999!important;background:#04231b!important;opacity:1!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;padding:7px 7px calc(7px + env(safe-area-inset-bottom))!important;border-top:1px solid rgba(212,175,55,.45)!important}
 .azo-bottom-nav a{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;overflow-wrap:normal!important;color:#fff8e7!important}
 .azo-bottom-nav a[aria-current="page"]{box-shadow:inset 0 -2px 0 #d4af37!important}
-*{border-style:solid}
+
 .card,section{border-color:rgba(212,175,55,.35)!important}
 hr{display:none!important}
 .audit-filters,.audit-filter-row{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;white-space:nowrap!important;scrollbar-width:none}
@@ -1240,5 +1240,24 @@ function clean(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean);else clean();
 setTimeout(clean,800);setTimeout(clean,2000);
 })();
-</script></body>
+</script>
+<style id="v474-start-design">
+/* V474: Karte/Kasse/Studio wie Startseite Bild 2: hell Gruen/Gold, keine dunklen Kaesten, keine weissen Rahmen */
+html{background:#0a4a34!important}
+html body{background:linear-gradient(180deg,#0d5c40,#12805c 55%,#0d5c40)!important;color:#fff8e7!important}
+html body .brandbar,html body .role-nav,html body #errorView .card,html body .card:not(.v138-card),html body section.card:not(.v138-card),html body form.card,html body .panel,html body .box{background:linear-gradient(165deg,#14916b,#0d5c40)!important;background-color:#0d7a55!important;border:1px solid rgba(212,175,55,.6)!important;color:#fff8e7!important;box-shadow:0 10px 28px rgba(0,0,0,.22)!important}
+html body .brandbar .bn,html body .brandbar .bs{border:0!important;box-shadow:none!important;background:transparent!important;color:#fff8e7!important}
+html body .role-nav a{background:#0d5c40!important;color:#fff8e7!important;border:1px solid rgba(212,175,55,.5)!important;box-shadow:none!important}
+html body .role-nav a b{border:0!important;box-shadow:none!important;background:transparent!important;color:inherit!important}
+html body .role-nav a[aria-current="page"]{background:linear-gradient(165deg,#1db584,#0d7a55)!important;color:#04231b!important;border-color:#d4af37!important}
+html body label,html body h1,html body h2,html body h3{border:0!important;box-shadow:none!important;background:transparent!important;color:#fff8e7!important}
+html body input,html body textarea,html body select{background:#0d5c40!important;color:#ffffff!important;border:1px solid rgba(212,175,55,.65)!important;box-shadow:none!important}
+html body input::placeholder,html body textarea::placeholder{color:rgba(255,248,231,.75)!important}
+html body .btn.primary,html body button.primary{background:linear-gradient(165deg,#1db584,#0d7a55)!important;color:#04231b!important;border:1px solid #d4af37!important}
+html body .v138-card .eyebrow{color:#0a4a34!important;-webkit-text-fill-color:#0a4a34!important;text-shadow:none!important;border:0!important;box-shadow:none!important;background:transparent!important}
+html body .azo-bottom-nav{background:#0a4a34!important;border-top:1px solid rgba(212,175,55,.65)!important}
+html body .azo-bottom-nav a{background:#0d5c40!important;color:#fff8e7!important;border:1px solid rgba(212,175,55,.45)!important}
+html body .azo-bottom-nav a[aria-current="page"]{background:linear-gradient(165deg,#1db584,#0d7a55)!important;color:#04231b!important;border-color:#d4af37!important}
+</style>
+</body>
 </html>
