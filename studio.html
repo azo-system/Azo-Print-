@@ -5163,6 +5163,10 @@ function qrEncode(text) {
     },"image/png");
   });
   $("downloadPngBtn").addEventListener("click", () => {
+    const btn = $("downloadPngBtn");
+    if (btn.dataset.busy === "1") return;
+    btn.dataset.busy = "1"; btn.disabled = true;
+    setTimeout(() => { btn.dataset.busy = ""; btn.disabled = false; }, 2500);
     drawFlyer();
     $("flyerCanvas").toBlob(blob => {
       if (!blob) { setStatus("flyerStatus", "PNG konnte nicht erzeugt werden.", "err"); return; }
@@ -5203,17 +5207,21 @@ function qrEncode(text) {
     const c = document.createElement("canvas"); c.width = FLYER_W; c.height = FLYER_H;
     drawFlyer(c, themeId); return c;
   }
-  if ($("downloadAll6Btn")) $("downloadAll6Btn").addEventListener("click", async () => {
-    for (const id of THEME_IDS) {
-      const blob = await new Promise(r => flyerCanvasFor(id).toBlob(r, "image/png"));
-      if (!blob) continue;
+  /* V479: Alle 6 Farben = EIN Download (A4 quer, alle 6 zusammen).
+     Vorher 6 einzelne Dateien, iPhone musste 6x oeffnen/zurueck. */
+  if ($("downloadAll6Btn")) $("downloadAll6Btn").addEventListener("click", () => {
+    const btn = $("downloadAll6Btn");
+    if (btn.dataset.busy === "1") return;
+    btn.dataset.busy = "1"; btn.disabled = true;
+    drawFlyerAll6();
+    $("flyerAll6Canvas").toBlob(blob => {
+      btn.dataset.busy = ""; btn.disabled = false;
+      if (!blob) { setStatus("flyerStatus", "Bild konnte nicht erzeugt werden.", "err"); return; }
       const a = el("a"); a.href = URL.createObjectURL(blob);
-      a.download = "azo-flyer-" + SHOP + "-" + id + ".png"; a.click();
+      a.download = "azo-tresen-alle-6-farben-" + SHOP + "-a4-quer.png"; a.click(); logFlyer("png6a4");
       setTimeout(() => URL.revokeObjectURL(a.href), 3000);
-      await new Promise(r => setTimeout(r, 350));
-    }
-    logFlyer("png6");
-    setStatus("flyerStatus", "Alle 6 Farben heruntergeladen.", "ok");
+      setStatus("flyerStatus", "Alle 6 Farben als ein Bild heruntergeladen (DIN A4 quer).", "ok");
+    }, "image/png");
   });
   function prepareFlyerPrint() {
     const box = $("flyerPrint"); box.replaceChildren();
