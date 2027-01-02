@@ -4,11 +4,18 @@
    Manifest ohne ?shop) nie aus dem HTTP-Cache wiederkommt. Alte Caches
    frueherer Versionen werden bei Aktivierung geloescht. */
 "use strict";
-const AZO_SW_VERSION = "502";
+const AZO_SW_VERSION = "503";
 const AZO_CACHE = "azo-shell-" + AZO_SW_VERSION;
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(self.skipWaiting());
+  /* V503: alte SW-Caches (490/502/etc.) aktiv bereinigen */
+  event.waitUntil((async () => {
+    try {
+      const keys = await caches.keys();
+      await Promise.all(keys.filter((k) => k !== AZO_CACHE).map((k) => caches.delete(k)));
+    } catch (_) {}
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", (event) => {
@@ -34,7 +41,7 @@ self.addEventListener("push", (event) => {
   try { data = event.data ? event.data.json() : {}; } catch (_) { data = {}; }
   const title = String(data.title || "Deine Stempelkarte").slice(0, 80);
   const body = String(data.body || "Es gibt Neuigkeiten bei deinem Laden.").slice(0, 240);
-  const target = validPushUrl(data.url) || { url: "./karte.html?v=502", shop: "" };
+  const target = validPushUrl(data.url) || { url: "./karte.html?v=503", shop: "" };
   const rawTag = typeof data.tag === "string" ? data.tag.replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40) : "push";
   const options = {
     body,
@@ -51,7 +58,7 @@ self.addEventListener("push", (event) => {
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   const data = event.notification.data || {};
-  const target = validPushUrl(data.url) || { url: "./karte.html?v=502", shop: "" };
+  const target = validPushUrl(data.url) || { url: "./karte.html?v=503", shop: "" };
   const targetUrl = new URL(target.url, self.registration.scope).toString();
   event.waitUntil((async () => {
     const wins = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
