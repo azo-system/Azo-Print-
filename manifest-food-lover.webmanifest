@@ -32,6 +32,6 @@
   "orientation": "portrait",
   "scope": "./",
   "short_name": "Stempelkarte",
-  "start_url": "./karte.html?shop=food-lover&v=487",
+  "start_url": "./karte.html?shop=food-lover&v=488",
   "theme_color": "#04120d"
 }
