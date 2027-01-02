@@ -32,6 +32,6 @@
   "orientation": "portrait",
   "scope": "./",
   "short_name": "Stempelkarte",
-  "start_url": "./karte.html?v=483",
+  "start_url": "./karte.html?v=484",
   "theme_color": "#04120d"
 }
