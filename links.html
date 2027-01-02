@@ -25,7 +25,7 @@ try{if("serviceWorker" in navigator){
  navigator.serviceWorker.addEventListener("controllerchange",function(){try{
   if(!had||sessionStorage.getItem("azo_sw_reload_265"))return;
   sessionStorage.setItem("azo_sw_reload_265","1");location.reload();}catch(e){}});
- navigator.serviceWorker.register("sw.js?v=482",{scope:"./",updateViaCache:"none"}).then(function(r){return r.update()}).catch(function(){});
+ navigator.serviceWorker.register("sw.js?v=483",{scope:"./",updateViaCache:"none"}).then(function(r){return r.update()}).catch(function(){});
 }}catch(e){}})();</script>
 <style id="azo-v476-alle-layer">
 /* layer:v263-neuladen-fix */
@@ -939,7 +939,7 @@ html body .card::before,html body .card::after,html body .panel::before,html bod
 <meta property="og:type" content="website">
 <meta property="og:title" content="AZO Stempelkarte">
 <meta property="og:description" content="Instagram und TikTok auf einen Blick. Keine App. Kein Konto. Nur scannen.">
-<meta property="og:image" content="https://azo-system.github.io/Azo-Print-/azo-logo.svg?v=482">
+<meta property="og:image" content="https://azo-system.github.io/Azo-Print-/azo-logo.svg?v=483">
 <meta property="og:url" content="https://azo-system.github.io/Azo-Print-/links.html">
 <link rel="canonical" href="https://azo-system.github.io/Azo-Print-/links.html">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -1116,7 +1116,7 @@ if(page==='index'){
       +'<div class="v196-grid" role="img" aria-label="2 mal 5 Stempel mit AZO-Logo, 7 von 10 voll">'+stamps+'</div>'
       +'<div class="v206-count">7/10 · Noch 3 bis zur Prämie</div>'
       +'<p class="v206-cardnr">Karten-Nr. 0001</p>'
-      +'<a class="v206-cta" href="karte.html?shop='+encodeURIComponent(shop)+'&v=482">Deine Karte ansehen</a>';
+      +'<a class="v206-cta" href="karte.html?shop='+encodeURIComponent(shop)+'&v=483">Deine Karte ansehen</a>';
     var main=document.querySelector('main:not(.hidden)')||document.querySelector('main')||document.body;
     main.classList.add('v206-has-hero');main.insertBefore(s,main.firstChild);var app=document.getElementById('app');if(app&&'MutationObserver' in window){new MutationObserver(function(){if(!app.classList.contains('hidden'))s.remove();}).observe(app,{attributes:true,attributeFilter:['class']});}
     if(reduce)return;
@@ -1327,7 +1327,7 @@ function fr(t){var dt=paused?0:Math.min(50,t-t0);t0=t;x.clearRect(0,0,W,H);
  requestAnimationFrame(fr)}
 requestAnimationFrame(fr);})();
 </script>
-<script>/*v268BottomNavShop*/(function(){var shop=new URLSearchParams(location.search).get("shop")||"azo";var q="?shop="+encodeURIComponent(shop)+"&v=482";var map={footIndex:"karte.html",footKasse:"kasse.html",footStudio:"studio.html"};var fa=document.getElementById("footAzo");if(fa)fa.href="index.html"+q+"&start=1";Object.keys(map).forEach(function(id){var a=document.getElementById(id);if(a)a.href=map[id]+q;});})();</script>
+<script>/*v268BottomNavShop*/(function(){var shop=new URLSearchParams(location.search).get("shop")||"azo";var q="?shop="+encodeURIComponent(shop)+"&v=483";var map={footIndex:"karte.html",footKasse:"kasse.html",footStudio:"studio.html"};var fa=document.getElementById("footAzo");if(fa)fa.href="index.html"+q+"&start=1";Object.keys(map).forEach(function(id){var a=document.getElementById(id);if(a)a.href=map[id]+q;});})();</script>
 
 
 
@@ -1354,7 +1354,7 @@ setTimeout(run,800);setTimeout(run,2000);
 <script id="v446-nav-fast">(function(){
 function fix(){try{var q=new URLSearchParams(location.search),shop=(q.get('shop')||'azo').toLowerCase();var saved=null;try{saved=JSON.parse(localStorage.getItem('azo_card_'+shop)||'null')}catch(e){}
 var hash=saved&&saved.card_number&&saved.owner_token?'#karte='+shop+'.'+saved.card_number+'.'+encodeURIComponent(saved.owner_token):'';
-document.querySelectorAll('[data-role-link],.azo-bottom-nav a').forEach(function(a){var page=a.getAttribute('data-role-link');if(!page){var m=(a.getAttribute('href')||'').match(/(karte|kasse|studio|index)\.html/);page=m&&m[1]}if(!page)return;a.href=page+'.html?shop='+encodeURIComponent(shop)+'&v=482'+(page==='index'?'&start=1':'')+(page==='karte'?hash:'');
+document.querySelectorAll('[data-role-link],.azo-bottom-nav a').forEach(function(a){var page=a.getAttribute('data-role-link');if(!page){var m=(a.getAttribute('href')||'').match(/(karte|kasse|studio|index)\.html/);page=m&&m[1]}if(!page)return;a.href=page+'.html?shop='+encodeURIComponent(shop)+'&v=483'+(page==='index'?'&start=1':'')+(page==='karte'?hash:'');
 a.addEventListener('pointerdown',function(){try{var l=document.createElement('link');l.rel='prefetch';l.href=a.href;document.head.appendChild(l)}catch(e){}},{once:true,passive:true});});}catch(e){}}
 fix();document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,600);
 })();</script>
@@ -1511,6 +1511,14 @@ try{new MutationObserver(schedule).observe(document.body,{childList:true,subtree
  [300,900,1800,3200].forEach(function(ms){setTimeout(fix,ms);});
  setInterval(fix,1500);
 })();
+</script>
+
+<style id="v483-bottom-fixed">/* V483: Anzeige unten fest beim Scrollen */
+html body .azo-bottom-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;z-index:99999!important;transform:none!important;visibility:visible!important;opacity:1!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;background:#0a4a34!important;border-top:1px solid rgba(212,175,55,.65)!important;padding:8px 8px calc(8px + env(safe-area-inset-bottom))!important;margin:0!important}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
+</style>
+<script id="v483-bottom-fixed-js">(function(){function fix(){var n=document.querySelector('.azo-bottom-nav');if(n&&n.parentNode!==document.body)document.body.appendChild(n);}
+fix();document.addEventListener('DOMContentLoaded',fix);[400,1200,2400].forEach(function(ms){setTimeout(fix,ms)});})();
 </script>
 </body>
 </html>
