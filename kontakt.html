@@ -510,7 +510,7 @@ function paint(){
    el.style.setProperty('color',active?'#04231b':'#fff8e7','important');
   });
   document.querySelectorAll('button,.btn').forEach(function(el){
-   if(el.id==='v366Kreis'||el.id==='v405Kreis')return;
+   if(el.id==='v366Kreis'||el.id==='v405Kreis'||el.classList.contains('v366-blob')||el.classList.contains('v406-blob')||el.classList.contains('themeopt'))return;
    if(el.classList.contains('danger'))return;
    if(/Papierkorb|Korrektur|Löschen/.test(el.textContent))return;
    var primary=el.classList.contains('primary')||el.type==='submit';
