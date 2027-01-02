@@ -24,7 +24,7 @@ try{if("serviceWorker" in navigator){
  navigator.serviceWorker.addEventListener("controllerchange",function(){try{
   if(!had||sessionStorage.getItem("azo_sw_reload_265"))return;
   sessionStorage.setItem("azo_sw_reload_265","1");location.reload();}catch(e){}});
- navigator.serviceWorker.register("sw.js?v=495",{scope:"./",updateViaCache:"none"}).then(function(r){return r.update()}).catch(function(){});
+ navigator.serviceWorker.register("sw.js?v=496",{scope:"./",updateViaCache:"none"}).then(function(r){return r.update()}).catch(function(){});
 }}catch(e){}})();</script>
 
 
@@ -36,7 +36,7 @@ try{if("serviceWorker" in navigator){
 <meta property="og:type" content="website">
 <meta property="og:title" content="AZO Stempelkarte">
 <meta property="og:description" content="Instagram und TikTok auf einen Blick. Keine App. Kein Konto. Nur scannen.">
-<meta property="og:image" content="https://azo-system.github.io/Azo-Print-/azo-logo.svg?v=495">
+<meta property="og:image" content="https://azo-system.github.io/Azo-Print-/azo-logo.svg?v=496">
 <meta property="og:url" content="https://azo-system.github.io/Azo-Print-/links.html">
 <link rel="canonical" href="https://azo-system.github.io/Azo-Print-/links.html">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -839,16 +839,16 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important;}
 /* V489 Ueberschriften */
 #brandName{white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;}
 body.v488-studio #brandName{font-size:clamp(1.35rem,6vw,1.8rem)!important;font-weight:900!important;letter-spacing:.04em!important;}
-/* V495: Wechsel Start/Karte/Kasse/Studio sicher antippbar */
+/* V496: Wechsel Start/Karte/Kasse/Studio sicher antippbar */
 html body .azo-bottom-nav,html body .role-nav{pointer-events:auto!important;}
 html body .azo-bottom-nav a,html body .role-nav a{pointer-events:auto!important;touch-action:manipulation!important;-webkit-tap-highlight-color:transparent!important;cursor:pointer!important;}</style>
 </head>
 <body>
 <nav class="azo-bottom-nav" aria-label="Hauptnavigation">
-  <a id="footIndex" href="karte.html?shop=azo&amp;v=495">Meine Karte</a>
-  <a id="footKasse" href="kasse.html?shop=azo&amp;v=495">Kasse</a>
-  <a id="footStudio" href="studio.html?shop=azo&amp;v=495">Studio</a>
-  <a id="footAzo" href="index.html?shop=azo&amp;v=495&amp;start=1" aria-label="AZO Stempelkarte – Startseite mit Karussell">AZO</a>
+  <a id="footIndex" href="karte.html?shop=azo&amp;v=496">Meine Karte</a>
+  <a id="footKasse" href="kasse.html?shop=azo&amp;v=496">Kasse</a>
+  <a id="footStudio" href="studio.html?shop=azo&amp;v=496">Studio</a>
+  <a id="footAzo" href="index.html?shop=azo&amp;v=496&amp;start=1" aria-label="AZO Stempelkarte – Startseite mit Karussell">AZO</a>
 </nav>
 
 <main class="wrap">
@@ -983,7 +983,7 @@ if(page==='index'){
       +'<div class="v196-grid" role="img" aria-label="2 mal 5 Stempel mit AZO-Logo, 7 von 10 voll">'+stamps+'</div>'
       +'<div class="v206-count">7/10 · Noch 3 bis zur Prämie</div>'
       +'<p class="v206-cardnr">Karten-Nr. 0001</p>'
-      +'<a class="v206-cta" href="karte.html?shop='+encodeURIComponent(shop)+'&v=495">Deine Karte ansehen</a>';
+      +'<a class="v206-cta" href="karte.html?shop='+encodeURIComponent(shop)+'&v=496">Deine Karte ansehen</a>';
     var main=document.querySelector('main:not(.hidden)')||document.querySelector('main')||document.body;
     main.classList.add('v206-has-hero');main.insertBefore(s,main.firstChild);var app=document.getElementById('app');if(app&&'MutationObserver' in window){new MutationObserver(function(){if(!app.classList.contains('hidden'))s.remove();}).observe(app,{attributes:true,attributeFilter:['class']});}
     if(reduce)return;
@@ -1194,7 +1194,7 @@ function fr(t){var dt=paused?0:Math.min(50,t-t0);t0=t;x.clearRect(0,0,W,H);
  requestAnimationFrame(fr)}
 requestAnimationFrame(fr);})();
 </script>
-<script>/*v268BottomNavShop*/(function(){var shop=new URLSearchParams(location.search).get("shop")||"azo";var q="?shop="+encodeURIComponent(shop)+"&v=495";var map={footIndex:"karte.html",footKasse:"kasse.html",footStudio:"studio.html"};var fa=document.getElementById("footAzo");if(fa)fa.href="index.html"+q+"&start=1";Object.keys(map).forEach(function(id){var a=document.getElementById(id);if(a)a.href=map[id]+q;});})();</script>
+<script>/*v268BottomNavShop*/(function(){var shop=new URLSearchParams(location.search).get("shop")||"azo";var q="?shop="+encodeURIComponent(shop)+"&v=496";var map={footIndex:"karte.html",footKasse:"kasse.html",footStudio:"studio.html"};var fa=document.getElementById("footAzo");if(fa)fa.href="index.html"+q+"&start=1";Object.keys(map).forEach(function(id){var a=document.getElementById(id);if(a)a.href=map[id]+q;});})();</script>
 
 
 
@@ -1221,7 +1221,7 @@ setTimeout(run,800);setTimeout(run,2000);
 <script id="v446-nav-fast">(function(){
 function fix(){try{var q=new URLSearchParams(location.search),shop=(q.get('shop')||'azo').toLowerCase();var saved=null;try{saved=JSON.parse(localStorage.getItem('azo_card_'+shop)||'null')}catch(e){}
 var hash=saved&&saved.card_number&&saved.owner_token?'#karte='+shop+'.'+saved.card_number+'.'+encodeURIComponent(saved.owner_token):'';
-document.querySelectorAll('[data-role-link],.azo-bottom-nav a').forEach(function(a){var page=a.getAttribute('data-role-link');if(!page){var m=(a.getAttribute('href')||'').match(/(karte|kasse|studio|index)\.html/);page=m&&m[1]}if(!page)return;a.href=page+'.html?shop='+encodeURIComponent(shop)+'&v=495'+(page==='index'?'&start=1':'')+(page==='karte'?hash:'');
+document.querySelectorAll('[data-role-link],.azo-bottom-nav a').forEach(function(a){var page=a.getAttribute('data-role-link');if(!page){var m=(a.getAttribute('href')||'').match(/(karte|kasse|studio|index)\.html/);page=m&&m[1]}if(!page)return;a.href=page+'.html?shop='+encodeURIComponent(shop)+'&v=496'+(page==='index'?'&start=1':'')+(page==='karte'?hash:'');
 a.addEventListener('pointerdown',function(){try{var l=document.createElement('link');l.rel='prefetch';l.href=a.href;document.head.appendChild(l)}catch(e){}},{once:true,passive:true});});}catch(e){}}
 fix();document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,600);
 })();</script>
@@ -1408,7 +1408,7 @@ fix();document.addEventListener('DOMContentLoaded',fix);[500,1500,3000].forEach(
 </script>
 
 
-<script id="v490-nav-wechsel-js">/* V495: Eine zentrale Wechsel-Logik. Alte Schichten duerfen Shop, Version,
+<script id="v490-nav-wechsel-js">/* V496: Eine zentrale Wechsel-Logik. Alte Schichten duerfen Shop, Version,
    Start-Parameter oder Karten-Hash nicht mehr kaputt schreiben. */
 (function(){
   var VERSION='490';
