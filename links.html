@@ -25,7 +25,7 @@ try{if("serviceWorker" in navigator){
  navigator.serviceWorker.addEventListener("controllerchange",function(){try{
   if(!had||sessionStorage.getItem("azo_sw_reload_265"))return;
   sessionStorage.setItem("azo_sw_reload_265","1");location.reload();}catch(e){}});
- navigator.serviceWorker.register("sw.js?v=433",{scope:"./",updateViaCache:"none"}).then(function(r){return r.update()}).catch(function(){});
+ navigator.serviceWorker.register("sw.js?v=434",{scope:"./",updateViaCache:"none"}).then(function(r){return r.update()}).catch(function(){});
 }}catch(e){}})();</script>
 <style id="v263-neuladen-fix">/* V265: Kein Farb-Fehler beim Neuladen.
    Diese Regeln stehen im Kopf, also vor dem ersten Bild auf dem Handy.
@@ -47,7 +47,7 @@ body{background:var(--azo-early-bg,#04120d)}
 <meta property="og:type" content="website">
 <meta property="og:title" content="AZO Stempelkarte">
 <meta property="og:description" content="Instagram und TikTok auf einen Blick. Keine App. Kein Konto. Nur scannen.">
-<meta property="og:image" content="https://azo-system.github.io/Azo-Print-/azo-logo.svg?v=433">
+<meta property="og:image" content="https://azo-system.github.io/Azo-Print-/azo-logo.svg?v=434">
 <meta property="og:url" content="https://azo-system.github.io/Azo-Print-/links.html">
 <link rel="canonical" href="https://azo-system.github.io/Azo-Print-/links.html">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -770,7 +770,7 @@ if(page==='index'){
       +'<div class="v196-grid" role="img" aria-label="2 mal 5 Stempel mit AZO-Logo, 7 von 10 voll">'+stamps+'</div>'
       +'<div class="v206-count">7/10 · Noch 3 bis zur Prämie</div>'
       +'<p class="v206-cardnr">Karten-Nr. 0001</p>'
-      +'<a class="v206-cta" href="karte.html?shop='+encodeURIComponent(shop)+'&v=433">Deine Karte ansehen</a>';
+      +'<a class="v206-cta" href="karte.html?shop='+encodeURIComponent(shop)+'&v=434">Deine Karte ansehen</a>';
     var main=document.querySelector('main:not(.hidden)')||document.querySelector('main')||document.body;
     main.classList.add('v206-has-hero');main.insertBefore(s,main.firstChild);var app=document.getElementById('app');if(app&&'MutationObserver' in window){new MutationObserver(function(){if(!app.classList.contains('hidden'))s.remove();}).observe(app,{attributes:true,attributeFilter:['class']});}
     if(reduce)return;
@@ -980,7 +980,7 @@ function fr(t){var dt=paused?0:Math.min(50,t-t0);t0=t;x.clearRect(0,0,W,H);
  requestAnimationFrame(fr)}
 requestAnimationFrame(fr);})();
 </script>
-<script>/*v268BottomNavShop*/(function(){var shop=new URLSearchParams(location.search).get("shop")||"azo";var q="?shop="+encodeURIComponent(shop)+"&v=433";var map={footIndex:"index.html",footKasse:"kasse.html",footStudio:"studio.html",footAzo:"index.html"};Object.keys(map).forEach(function(id){var a=document.getElementById(id);if(a)a.href=map[id]+q;});})();</script>
+<script>/*v268BottomNavShop*/(function(){var shop=new URLSearchParams(location.search).get("shop")||"azo";var q="?shop="+encodeURIComponent(shop)+"&v=434";var map={footIndex:"index.html",footKasse:"kasse.html",footStudio:"studio.html",footAzo:"index.html"};Object.keys(map).forEach(function(id){var a=document.getElementById(id);if(a)a.href=map[id]+q;});})();</script>
 
 <style id="v362-dunkel-lesbar-farbe">/* V362: Dunkel ueberall lesbar, Start fest Dunkelgruen/Gold, Farbe nur Admin im Studio */
 #deviceThemeBtn{display:none!important}
@@ -1128,5 +1128,5 @@ html body .v255-details .v207-steps span,html body .v207-steps span,html body .v
 html body .v255-details .v207-steps span b,html body .v207-steps span b,html body .v428-steps span b,html body .steps .step b{color:#f5c95c!important;-webkit-text-fill-color:#f5c95c!important}
 </style><style id="v432-plus1-gruen-leuchten">/* V432 +1 Stempel immer Gruen leuchtend, auch bei Farbe aendern */
 html body button#addBtn.btn.primary,html body #addBtn{background:linear-gradient(135deg,#22c55e,#15803d)!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;border:2px solid #86efac!important;box-shadow:0 0 24px rgba(34,197,94,.9),0 10px 26px rgba(21,128,61,.5)!important;text-shadow:0 1px 5px rgba(0,0,0,.55)!important;opacity:1!important;filter:none!important}
-</style></body>
+</style><style id="v434-name-nr-tausch-weiss">/* V434: Name oben, Karten-Nr. darunter; Keine App noetig Kein Konto weiss */ .v138-shop{flex-direction:column!important} .v138-shop .v193-holder,#pvRealCustomer{order:1!important} .v138-shop [data-v138-number]{order:2!important;margin-top:3px!important;margin-bottom:0!important} #pvRealCustomer{display:block!important} html[data-theme-variant] body #vipCard div.v185-over-qr,html body #vipCard div.v185-over-qr,html body .v234-sub,html body .v206-claim{color:#ffffff!important;opacity:1!important;text-shadow:0 1px 8px rgba(0,0,0,.55)!important}</style></body>
 </html>
